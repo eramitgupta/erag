@@ -24,7 +24,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. `erag:install-lang` publishes `config/inertia-lang.php`, and the defaults work as they are.
+Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026). `erag:install-lang` publishes `config/inertia-lang.php`, and the defaults work as they are.
 
 This guide uses the official Laravel Svelte starter kit (`laravel/svelte-starter-kit`, with Laravel 13, Inertia v3, Svelte 5 and TypeScript). The same steps work in any Laravel Inertia Svelte app.
 

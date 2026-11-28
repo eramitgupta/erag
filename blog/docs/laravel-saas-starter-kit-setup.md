@@ -1,5 +1,6 @@
 ---
 title: "Laravel SaaS Starter Kit Setup: Clone to First Tenant"
+titleTemplate: false
 headline: "Laravel SaaS Starter Kit Setup: Clone, Configure and Create Your First Tenant Step by Step"
 description: "Laravel SaaS starter kit setup, step by step: get repo access, clone, set .env, migrate and seed, serve subdomains with Herd and create your first tenant."
 date: 2026-11-11

@@ -1,5 +1,6 @@
 ---
 title: Laravel Inertia Error Pages (404, 500) Translated
+titleTemplate: false
 headline: "Translate Laravel Error Pages (404, 403, 500) in Inertia Vue and React"
 description: "Laravel Inertia error pages in any language: write titles in lang/errors.php and render a translated 404, 403 or 500 page in Vue or React with Inertia v3."
 date: 2026-10-25
@@ -24,7 +25,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-The last command publishes `config/inertia-lang.php`. Laravel Lang Sync Inertia has more than 50,000 installs on Packagist and works with Vue, React and Svelte on Inertia v2 and v3.
+The last command publishes `config/inertia-lang.php`. Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026) and works with Vue, React and Svelte on Inertia v2 and v3.
 
 ## The short version
 

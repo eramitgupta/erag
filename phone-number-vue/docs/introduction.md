@@ -1,5 +1,5 @@
 ---
-title: "What the Vue 3 Phone Number Composable Does"
+title: "What the Vue 3 Phone Composable Does"
 description: "Overview of @erag/phone-number-vue: the refs and computed values the usePhoneNumber composable returns, when it suits a Vue 3 form, and its limits."
 head:
     - - meta

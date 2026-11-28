@@ -1,5 +1,5 @@
 ---
-title: "Laravel Inertia Forms - PHP Forms for Vue, React & Svelte"
+title: "Laravel Inertia Forms - PHP Forms for Vue, React and Svelte"
 titleTemplate: false
 description: 'Define Laravel forms in PHP and render them in Inertia with one Form component for Vue, React, or Svelte. Validation, conditional fields, and uploads included.'
 layout: home

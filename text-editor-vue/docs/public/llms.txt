@@ -1,6 +1,6 @@
 # Text Editor Vue (@erag/text-editor-vue)
 
-> A modern dependency-free Vue 3 rich text editor (WYSIWYG) built with native browser APIs. Supports TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, and customizable toolbars.
+> A Vue 3 rich text editor (WYSIWYG) with no runtime dependencies, built on native browser APIs. Supports TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, and custom toolbars.
 
 ## Core Information
 - **Package**: `@erag/text-editor-vue`
@@ -9,7 +9,7 @@
 - **NPM Package**: https://www.npmjs.com/package/@erag/text-editor-vue
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Peer Dependencies**: `vue` (^3.3.0)
+- **Peer Dependencies**: `vue` (>=3.5.0 <4)
 - **Keywords**: vue, vue3, wysiwyg, rich-text-editor, editor, contenteditable, mentions, merge-tags, html-editor
 
 ## Quick Installation
@@ -28,15 +28,15 @@ yarn add @erag/text-editor-vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Editor } from '@erag/text-editor-vue'
-import '@erag/text-editor-vue/dist/style.css'
+import { Editor, type EditorInit } from '@erag/text-editor-vue'
+import '@erag/text-editor-vue/style.css'
 
 const content = ref('<p>Hello from <strong>Text Editor Vue</strong>!</p>')
 
-const editorConfig = {
+const editorConfig: EditorInit = {
   height: 400,
   menubar: true,
-  toolbar: 'undo redo | formatselect | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code',
+  toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code',
   placeholder: 'Start typing your document...',
 }
 </script>
@@ -51,30 +51,43 @@ const editorConfig = {
 </template>
 ```
 
-### Mentions (@) & Merge Tags ({{) Configuration
+Package exports: `Editor`, `defaultEditorConfig`, `sanitizeHtml`, plus TypeScript types (`EditorInit`, `EditorProps`, `EditorInstance`, `MentionItem`, `MergeTagItem`, `EditorTemplateItem`, and more). Stylesheet: `@erag/text-editor-vue/style.css`. `Editor` props: `modelValue` (`v-model`), `init`, `disabled`, `readonly`, `id`, `name`, `ariaLabel`.
+
+### Mentions (@), Merge Tags ({{) and Templates
 ```typescript
-const editorConfig = {
+import type { EditorInit } from '@erag/text-editor-vue'
+
+const editorConfig: EditorInit = {
   mentions: {
-    trigger: '@',
+    enabled: true,
     items: [
-      { id: 1, name: 'Amit Gupta', email: 'amit@erag.in' },
-      { id: 2, name: 'Developer Team', email: 'dev@erag.in' },
+      { id: 1, label: 'Amit Gupta', description: 'Developer', value: 'amit@example.com' },
+      { id: 2, label: 'Developer Team', value: 'dev@example.com' },
     ],
   },
-  mergeTags: [
-    { tag: '{{user.name}}', label: 'User Full Name' },
-    { tag: '{{user.email}}', label: 'User Email Address' },
-    { tag: '{{company.name}}', label: 'Company Name' },
-  ],
-  templates: [
-    {
-      title: 'Welcome Email',
-      description: 'Standard onboarding greeting',
-      content: '<h2>Welcome {{user.name}}!</h2><p>Thanks for joining us.</p>',
-    },
-  ],
+  mergeTags: {
+    enabled: true,
+    items: [
+      { value: '{{user.name}}', name: 'User full name', group: 'User' },
+      { value: '{{user.email}}', name: 'User email', group: 'User' },
+      { value: '{{company.name}}', name: 'Company name' },
+    ],
+  },
+  templates: {
+    enabled: true,
+    items: [
+      {
+        id: 'welcome',
+        label: 'Welcome Email',
+        description: 'Standard onboarding greeting',
+        content: '<h2>Welcome {{user.name}}!</h2><p>Thanks for joining us.</p>',
+      },
+    ],
+  },
 }
 ```
+
+Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`, `resize`, `selection-change`, `mention-search`, `mention-select`, `mention-remove`, `merge-tag-select`, `merge-tag-remove`, `template-insert`, `image-remove`.
 
 ---
 

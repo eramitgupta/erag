@@ -79,8 +79,11 @@ for (const file of htmlFiles) {
     errors.push(`${url}: expected exactly one absolute canonical URL`)
   }
 
-  if (robots.length !== 1 || robots[0].toLowerCase().includes('noindex')) {
-    errors.push(`${url}: expected one indexable robots directive`)
+  // Pages can opt out of the index on purpose (demo shells, link-only hubs); they must then stay out of the sitemap.
+  const isNoindex = robots.length === 1 && robots[0].toLowerCase().includes('noindex')
+
+  if (robots.length !== 1) {
+    errors.push(`${url}: expected exactly one robots directive`)
   }
 
   if (keywords.length > 0) {
@@ -95,13 +98,19 @@ for (const file of htmlFiles) {
     }
   }
 
-  pages.push({ url, canonical: canonicals[0] })
+  pages.push({ url, canonical: canonicals[0], isNoindex })
 }
 
 const expectedUrls = new Set(pages.map((page) => page.url))
 const selfCanonicalUrls = new Set()
 
+const noindexUrls = new Set(pages.filter((page) => page.isNoindex).map((page) => page.url))
+
 for (const page of pages) {
+  if (page.isNoindex) {
+    continue
+  }
+
   if (page.canonical === page.url) {
     selfCanonicalUrls.add(page.url)
   } else if (!expectedUrls.has(page.canonical)) {
@@ -124,7 +133,9 @@ for (const url of selfCanonicalUrls) {
 }
 
 for (const url of uniqueSitemapUrls) {
-  if (!selfCanonicalUrls.has(url)) {
+  if (noindexUrls.has(url)) {
+    errors.push(`sitemap.xml: lists noindex page ${url}`)
+  } else if (!selfCanonicalUrls.has(url)) {
     errors.push(`sitemap.xml: contains non-canonical or missing URL ${url}`)
   }
 }
@@ -135,4 +146,4 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
-console.log(`SEO audit passed for ${pages.length} pages and ${sitemapUrls.length} canonical URLs.`)
+console.log(`SEO audit passed for ${pages.length} pages (${noindexUrls.size} noindex) and ${sitemapUrls.length} canonical URLs.`)

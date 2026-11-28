@@ -1,5 +1,5 @@
 ---
-title: 'Installation & Setup'
+title: 'Installation and Setup'
 description: 'Install Laravel Lang Sync Inertia via Composer and npm to sync backend language files with Inertia.js Vue, React, and Svelte frontends.'
 head:
     - - meta

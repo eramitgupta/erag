@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Composable & Plugin"
+title: "Vue 3 Composable and Plugin"
 description: "Use Laravel Inertia Toast with Vue 3, including plugin registration, toast composables, confirmation modals, and the Inertia flash bridge."
 head:
     - - meta

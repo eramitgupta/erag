@@ -1,5 +1,6 @@
 ---
 title: One Set of Validation Rules for Laravel and Inertia
+titleTemplate: false
 description: Stop duplicating Laravel Inertia validation in PHP and Vue. Generate rules from field definitions, skip hidden fields, and test them with Pest.
 date: 2026-09-29
 package: laravel-inertia-forms

@@ -205,7 +205,7 @@ const content = shallowRef('<p>Hello World!</p>');
 
 ---
 
-## 2. Custom Toolbar & Menubar
+## 2. Custom Toolbar and Menubar
 
 A trimmed toolbar with the menubar turned off, built as a `computed` config.
 
@@ -246,11 +246,11 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ---
 
-## 3. Readonly & Disabled Modes
+## 3. Readonly and Disabled Modes
 
 Checkboxes bound with `v-model` switch the `readonly` and `disabled` props.
 
-<DemoTab title="3. Readonly & Disabled Modes">
+<DemoTab title="3. Readonly and Disabled Modes">
 <template #preview>
 <div style="margin-bottom: 1rem; display: flex; gap: 1.5rem; align-items: center; font-size: 0.9rem;">
   <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
@@ -421,11 +421,11 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ---
 
-## 6. Merge Tags (<code>&#123;&#123;</code>) & Slide-out Drawer
+## 6. Merge Tags (<code>&#123;&#123;</code>) and Slide-out Drawer
 
 Insert placeholders by typing <code>&#123;&#123;</code> or from the **Merge Tags** sidebar drawer.
 
-<DemoTab title="6. Merge Tags & Drawer">
+<DemoTab title="6. Merge Tags and Drawer">
 <template #preview>
 <ClientOnly>
   <Editor v-model="demo6Content" :init="demo6Config" />
@@ -520,7 +520,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ---
 
-## 8. Image Uploads & Progress
+## 8. Image Uploads and Progress
 
 Drop or choose an image and watch the simulated upload progress.
 

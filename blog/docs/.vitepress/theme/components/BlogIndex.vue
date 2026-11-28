@@ -159,7 +159,7 @@ const packageColor = (slug: string): string => packages[slug]?.color ?? '#a996ff
       </p>
       <div class="blog-byline">
         <img src="https://avatars.githubusercontent.com/u/72160684?v=4&size=64" alt="" width="32" height="32">
-        <span>by <strong>Amit Gupta</strong> · {{ posts.length }} articles</span>
+        <span>by <strong>Er Amit Gupta</strong> · {{ posts.length }} articles</span>
       </div>
     </header>
 

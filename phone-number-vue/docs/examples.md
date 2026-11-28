@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Phone Input Examples with usePhoneNumber"
+title: "Vue 3 Phone Input Examples"
 description: "Vue 3 SFC examples for usePhoneNumber: a computed full number on submit, an Inertia useForm profile form, ref-based API data and a Tailwind styled field."
 head:
     - - meta

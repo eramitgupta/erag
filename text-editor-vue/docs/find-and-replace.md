@@ -58,7 +58,7 @@ The [configuration reference](./configuration.html#plugins) explains how an expl
 
 ---
 
-## Interactive Find & Replace Dialog
+## Interactive Find and Replace Dialog
 
 Navigate to **Edit → Find and replace** or press `Ctrl+F` / `Cmd+F` while the editor is focused to open the dialog. `find-replace` is a plugin and menu action; it is not a toolbar keyword.
 

@@ -72,4 +72,4 @@ If a screen needs a very custom layout or heavy client-side logic, you can still
 
 ## Project status
 
-This is an independent open-source package under the MIT license. It supports **Laravel 13** and **Inertia 3** only. See [Requirements](/guide/requirements) for the full list. To report a bug or send a pull request, see [Contributing & Credits](/reference/contributing).
+This is an independent open-source package under the MIT license. It supports **Laravel 13** and **Inertia 3** only. See [Requirements](/guide/requirements) for the full list. To report a bug or send a pull request, see [Contributing and Credits](/reference/contributing).

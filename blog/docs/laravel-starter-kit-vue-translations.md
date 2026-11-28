@@ -1,5 +1,6 @@
 ---
 title: Laravel Starter Kit Vue Translations (Step by Step)
+titleTemplate: false
 headline: "How to Add Language Translations to the Laravel Vue Starter Kit"
 description: Add language translations to the Laravel Vue starter kit with Laravel lang files, a language switcher, translated validation and a simple Vue __() helper.
 date: 2026-10-12
@@ -54,7 +55,7 @@ Laravel Lang Sync Inertia removes that duplication:
 - **Small pages.** Only the files you choose are sent to the browser.
 - **Made for Inertia.** It supports Inertia v2 and v3, Laravel 8 to 13 and works with Vue, React and Svelte.
 
-It has more than 45,000 installs on Packagist and is the same translation layer used by the [SaaS Laravel starter kits](https://saas-laravel.com/) in 17 languages.
+It has more than 50,000 installs on Packagist (as of November 2026) and is the same translation layer used by the [SaaS Laravel starter kits](https://saas-laravel.com/) in 17 languages.
 
 ## Step 1: Install the package
 

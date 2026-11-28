@@ -1,5 +1,5 @@
 ---
-title: 'Fieldsets & Layout'
+title: 'Fieldsets and Layout'
 description: 'Group related fields under a legend and description, and lay them out in a responsive grid with columns and column spans.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Core Concepts</div>
 
-# Fieldsets & Layout
+# Fieldsets and Layout
 
 A fieldset groups related fields under an optional heading and lays them out in a responsive grid.
 

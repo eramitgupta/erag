@@ -1,5 +1,5 @@
 ---
-title: "React Hook & Provider Setup"
+title: "React Hook and Provider Setup"
 description: "Use Laravel Inertia Toast with React, including provider setup, toast hooks, confirmation modals, and the Inertia flash bridge."
 head:
     - - meta

@@ -5,13 +5,13 @@ description: "Test customizable toast notification alerts, positions, auto-close
 head:
     - - meta
       - name: robots
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: googlebot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: bingbot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
 ---
 <div style="display:none" hidden aria-hidden="true" data-nosnippet>
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/vue-toastification/docs/playground.md

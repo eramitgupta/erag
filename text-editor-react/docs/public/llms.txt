@@ -1,6 +1,6 @@
 # Text Editor React (@erag/text-editor-react)
 
-> A modern dependency-free React rich text editor (WYSIWYG) built with native browser APIs. Supports React 18 and 19, TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, and customizable toolbars.
+> A React rich text editor (WYSIWYG) with no runtime dependencies, built on native browser APIs. Supports React 18 and 19, TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, and custom toolbars.
 
 ## Core Information
 - **Package**: `@erag/text-editor-react`

@@ -1,6 +1,6 @@
 # Phone Number Vue (@erag/phone-number-vue)
 
-> Headless Vue 3 composable (`usePhoneNumber`) for country-aware phone inputs. Handles country selection, digit normalization, calling codes, mask patterns, and validation with zero dependencies.
+> Headless Vue 3 composable (`usePhoneNumber`) for country-aware phone inputs. Handles country selection, digit cleanup, calling codes, input masks, and length validation. No runtime dependencies.
 
 ## Core Information
 - **Package**: `@erag/phone-number-vue`
@@ -8,7 +8,7 @@
 - **Repository**: https://github.com/eramitgupta/phone-number-vue
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Peer Dependencies**: `vue` (^3.3.0)
+- **Peer Dependencies**: `vue` (^3.0.0)
 - **Keywords**: vue, vue3, composition-api, composable, phone-input, phone-number, international-phone, headless, validation
 
 ## Quick Installation
@@ -26,51 +26,53 @@ yarn add @erag/phone-number-vue
 import { usePhoneNumber } from '@erag/phone-number-vue'
 
 const {
-  countries,
+  countryOptions,
   selectedCountry,
   callingCode,
-  phone,
-  handleInput,
+  localPhone,
+  mask,
   isValid,
-  maskPattern,
-  formatExample
-} = usePhoneNumber({ initialCountry: 'IN' })
+  handleInput
+} = usePhoneNumber({ countryCode: 'IN' })
 </script>
 
 <template>
   <div class="phone-input-group">
     <select v-model="selectedCountry">
       <option
-        v-for="c in countries"
-        :key="c.code"
-        :value="c"
+        v-for="country in countryOptions"
+        :key="country.isoCode2 ?? country.key"
+        :value="country"
       >
-        {{ c.name }} ({{ c.dial_code }})
+        {{ country.name }}
       </option>
     </select>
 
     <span class="calling-code">{{ callingCode }}</span>
 
     <input
+      v-model="localPhone"
       type="tel"
-      :value="phone"
-      :placeholder="maskPattern || formatExample"
+      inputmode="numeric"
+      :placeholder="mask"
       @input="handleInput"
     />
 
-    <span v-if="phone && !isValid" class="error">
+    <span v-if="localPhone && !isValid" class="error">
       Please enter a valid phone number
     </span>
   </div>
 </template>
 ```
 
+Options (all optional): `countryCode` (default `'IN'`), `phone`, `countries`, `dialCodes`. Returns: `countryOptions`, `selectedCountry`, `mask`, `callingCode`, `localPhone`, `isValid`, `handleInput`. The package also exports `countries`, `dialCodes` and `phoneNumberData`.
+
 ## Documentation Sitemap
 - [Overview](https://erag.in/phone-number-vue/): Introduction and core capabilities
 - [Introduction](https://erag.in/phone-number-vue/introduction.html): Philosophy, headless design, and features
-- [Installation](https://erag.in/phone-number-vue/installation.html): Vue 3 installation and Vite / Nuxt setup
+- [Installation](https://erag.in/phone-number-vue/installation.html): npm, pnpm and yarn install for Vue 3
 - [Usage](https://erag.in/phone-number-vue/usage.html): Reactive usage, forms, and validation states
-- [Examples](https://erag.in/phone-number-vue/examples.html): Tailwind CSS, Inertia.js, and custom dropdowns
+- [Examples](https://erag.in/phone-number-vue/examples.html): Sign-up form, Inertia.js form, API-loaded countries and a Tailwind field
 - [Custom Data](https://erag.in/phone-number-vue/custom-data.html): Custom country datasets and API loading
 - [API Reference](https://erag.in/phone-number-vue/api.html): Complete composable options, returns, and helpers
 - [TypeScript Types](https://erag.in/phone-number-vue/types.html): TypeScript interfaces and type definitions

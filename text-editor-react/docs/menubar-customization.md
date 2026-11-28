@@ -57,7 +57,7 @@ const noMenubarConfig: EditorInit = {
 
 ## All Available Menubar Menus (`EditorMenuName`)
 
-| Menu Name     | Configuration Keyword | Sub-menu Items & Features                                                                                                                       |
+| Menu Name     | Configuration Keyword | Sub-menu Items and Features                                                                                                                       |
 | :------------ | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **File**      | `'file'`              | **New document**, **Print**, and **Preview**.                                                                                                   |
 | **Edit**      | `'edit'`              | **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Paste as plain text**, **Select all**, and **Find and replace**.                            |
@@ -88,7 +88,7 @@ Several Insert items have their own guides: [links and anchors](./links-and-anch
 - **Cut / Copy / Paste**: Standard clipboard operations.
 - **Paste as plain text**: Inserts clipboard text without copied HTML formatting.
 - **Select all**: Selects all text inside the canvas.
-- **Find and replace**: Opens the `Ctrl+F` search & replace modal.
+- **Find and replace**: Opens the `Ctrl+F` search and replace modal.
 
 ### 3. View Menu (`'view'`)
 
@@ -102,7 +102,7 @@ Several Insert items have their own guides: [links and anchors](./links-and-anch
 - **Media**: Video, audio, and iframe embed code tab.
 - **Table**: 10x10 interactive table insertion grid.
 - **Checklist**: Inserts an interactive checkbox list when the `lists` plugin is enabled.
-- **Link & Anchor**: Hyperlink dialog and internal page bookmarks.
+- **Link and Anchor**: Hyperlink dialog and internal page bookmarks.
 - **Special character**: Categorized symbol picker (Math, Currency, Arrows, etc.).
 - **Horizontal line**: Section divider (`<hr>`).
 - **Date/time**: Insert formatted timestamp.

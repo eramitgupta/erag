@@ -1,5 +1,6 @@
 ---
 title: These Credentials Do Not Match Our Records (Laravel)
+titleTemplate: false
 headline: 'Translate "These credentials do not match our records" and Other Laravel Auth Messages'
 description: 'Translate “These credentials do not match our records” and other Laravel auth messages, then use them in Inertia Vue or React pages with syncLangFiles and __().'
 date: 2026-10-25
@@ -16,7 +17,7 @@ image: /images/laravel-auth-messages-translation.jpg
 
 "These credentials do not match our records." is the `failed` line in Laravel's `auth.php` language file, and Laravel Fortify sends it with `trans('auth.failed')` when a login fails. Translate that file (if your language files come from laravel-lang/lang, the Spanish one already says "Estas credenciales no coinciden con nuestros registros."), set the locale, and the error reaches your page translated. To use the same auth lines in your own Vue or React UI, such as a live lockout countdown, share the file with Laravel Lang Sync Inertia: `syncLangFiles('auth')` on the server and `__('auth.throttle', { seconds })` in the component.
 
-Install it first. It has more than 50,000 installs on Packagist:
+Install it first. It has more than 50,000 installs on Packagist (as of November 2026):
 
 ```bash
 composer require erag/laravel-lang-sync-inertia

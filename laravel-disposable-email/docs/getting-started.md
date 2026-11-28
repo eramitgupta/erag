@@ -1,5 +1,5 @@
 ---
-title: "Installation & Setup"
+title: "Installation and Setup"
 description: "Install Laravel Disposable Email with Composer, configure service providers, publish package config, and run initial domain list sync."
 head:
     - - meta

@@ -1,5 +1,5 @@
 ---
-title: 'Tokens & Functions'
+title: 'Tokens and Functions'
 description: 'Use :name replacement tokens, function values for plurals and number formatting, and translate text that has elements inside.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Translations</div>
 
-# Tokens & Functions
+# Tokens and Functions
 
 A translation can be a plain string with `:tokens`, or a function that builds the text itself.
 

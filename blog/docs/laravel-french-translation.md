@@ -27,7 +27,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. `erag:install-lang` publishes `config/inertia-lang.php`, which tells the package where your `lang` folder is.
+Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026). `erag:install-lang` publishes `config/inertia-lang.php`, which tells the package where your `lang` folder is.
 
 The example in this guide is a workshop registration form built with Laravel 13, Inertia v3, Vue 3.5 and React 19. French has a few habits English doesn't, like elision, a different plural rule for zero and spaces before punctuation, and each one shows up somewhere in that form.
 

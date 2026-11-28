@@ -1,5 +1,5 @@
 ---
-title: 'Contributing & Credits'
+title: 'Contributing and Credits'
 description: 'Who maintains Laravel Inertia Forms, where the code lives, how to report bugs or security issues, and how to contribute or sponsor the project.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Reference</div>
 
-# Contributing & Credits
+# Contributing and Credits
 
 Bug reports, new field ideas and pull requests for Laravel Inertia Forms are welcome. This page lists who maintains the package and how to send a change.
 

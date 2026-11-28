@@ -125,7 +125,7 @@ Customized menubar entries can be array-defined or hidden entirely. The full lis
 
 ---
 
-## Disabled & Readonly Modes
+## Disabled and Readonly Modes
 
 `@erag/text-editor-vue` supports both `disabled` and `readonly` modes:
 

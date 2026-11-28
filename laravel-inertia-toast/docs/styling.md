@@ -1,5 +1,5 @@
 ---
-title: "Styling & Custom CSS"
+title: "Styling and Custom CSS"
 description: "Learn how toast and modal styling works in the Vue and React packages, including stylesheet imports, scoped classes, and customization notes."
 head:
     - - meta

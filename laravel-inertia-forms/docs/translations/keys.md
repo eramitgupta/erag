@@ -96,7 +96,7 @@ The hint under the drop zone is built from these keys, joined with ` · `, like 
 
 ## Calendar
 
-The calendar inside the Date Picker. Month and weekday names come from these keys, not from `Intl`, so the calendar shows exactly the words you set. [Calendar & Dates](/translations/calendar) shows how to capitalize them and pick the first day of the week.
+The calendar inside the Date Picker. Month and weekday names come from these keys, not from `Intl`, so the calendar shows exactly the words you set. [Calendar and Dates](/translations/calendar) shows how to capitalize them and pick the first day of the week.
 
 | Key | Default | Where it shows | Params |
 | --- | ------- | -------------- | ------ |

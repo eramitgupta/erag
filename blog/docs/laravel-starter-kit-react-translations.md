@@ -1,5 +1,6 @@
 ---
 title: Laravel Starter Kit React Translations (Step by Step)
+titleTemplate: false
 headline: "How to Add Language Translations to the Laravel React Starter Kit"
 description: Add translations to the Laravel React starter kit with Laravel lang files, reactLang() in your components, a language switcher and translated validation errors.
 date: 2026-10-20
@@ -46,7 +47,7 @@ Laravel Lang Sync Inertia lets React read the PHP files directly:
 - `syncLangFiles()` loads files for the active language and shares them as the `lang` page prop.
 - `reactLang()` gives you `__()`, `trans()`, `transChoice()` and `trans_choice()`, with Laravel's `:name` placeholders and `{0}|{1}|[2,*]` plural rules.
 - Translations come with each Inertia response, so there is no Vite plugin to set up.
-- The Laravel package supports Laravel 8 to 13, the npm helper works with Inertia v2 and v3, and the package has more than 45,000 installs on Packagist.
+- The Laravel package supports Laravel 8 to 13, the npm helper works with Inertia v2 and v3, and the package has more than 50,000 installs on Packagist (as of November 2026).
 
 ## Step 1: Install the package
 

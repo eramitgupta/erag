@@ -1,5 +1,6 @@
 ---
 title: "Livewire Email Validation: Block Disposable Emails"
+titleTemplate: false
 headline: "Livewire Email Validation: Block Disposable Emails in Real Time (Livewire 3 and 4)"
 description: "Livewire email validation that blocks disposable emails in Livewire 3 and 4. Use #[Validate], rules(), real-time checks on blur, Form objects and tests."
 date: 2026-10-23
@@ -35,7 +36,7 @@ php artisan erag:install-disposable-email
 php artisan erag:sync-disposable-email-list
 ```
 
-The first command adds the package, and Laravel registers it automatically. The second publishes `config/disposable-email.php`. The third loads the full list of disposable domains, which had 136,240 entries on 12 October 2026, into `storage/app/blacklist_file`. Even before you sync, about 3,750 common disposable domains are bundled, so the well-known services are blocked right away.
+The first command adds the package, and Laravel registers it automatically. The second publishes `config/disposable-email.php`. The third loads the full list of disposable domains, which had 148,000+ domains (as of November 2026), into `storage/app/blacklist_file`. Even before you sync, about 3,750 common disposable domains are bundled, so the well-known services are blocked right away.
 
 New burner services appear all the time. Schedule the sync in `routes/console.php`:
 

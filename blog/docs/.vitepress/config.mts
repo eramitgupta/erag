@@ -1,19 +1,38 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createContentLoader, defineConfig } from 'vitepress'
 import { packages } from './theme/packages'
 
 const siteOrigin = 'https://erag.in'
 const siteBase = '/blog'
 const siteUrl = `${siteOrigin}${siteBase}`
-const socialImage = 'https://avatars.githubusercontent.com/u/72160684?v=4&size=512'
-const authorName = 'Amit Gupta'
+const socialImage = `${siteOrigin}/og-image-erag.png`
+const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const rawMarkdownBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/blog/docs/'
+const authorName = 'Er Amit Gupta'
+const author = {
+  '@type': 'Person',
+  '@id': `${siteOrigin}/#person`,
+  name: authorName,
+  url: `${siteOrigin}/about.html`,
+  sameAs: ['https://github.com/eramitgupta', 'https://www.linkedin.com/in/eramitgupta/', 'https://www.npmjs.com/~eramitgupta'],
+}
 const publisher = {
   '@type': 'Organization',
-  '@id': 'https://erag.in/#organization',
+  '@id': `${siteOrigin}/#organization`,
   name: 'ERAG',
-  url: 'https://erag.in/',
-  logo: { '@type': 'ImageObject', url: 'https://erag.in/erag-logo-512.png', width: 512, height: 512 },
+  url: `${siteOrigin}/`,
+  logo: { '@type': 'ImageObject', url: `${siteOrigin}/erag-logo-512.png`, width: 512, height: 512 },
+  sameAs: [
+    'https://github.com/the-erag',
+    'https://www.linkedin.com/company/the-erag',
+    'https://x.com/the_erag',
+    'https://www.instagram.com/the.erag',
+    'https://packagist.org/packages/erag/',
+  ],
 }
 const searchConsoleVerification = 'OZHlBl5qnZRHEArDBmPQeDqrhUr0K32DjQDZ8YxrtuM'
 
@@ -35,6 +54,39 @@ const canonicalUrl = (page: string): string => {
   return `${siteUrl}/${path.replace(/^\//, '')}`
 }
 
+const firstCommitDates = new Map<string, string | null>()
+
+/** The date a post's source file was first committed, or null when git can't tell. */
+const firstCommitDate = (relativePath: string): string | null => {
+  if (!firstCommitDates.has(relativePath)) {
+    let date: string | null = null
+    try {
+      const output = execFileSync('git', ['log', '--diff-filter=A', '--follow', '--format=%cI', '--', relativePath], {
+        cwd: docsDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      date = output.trim().split('\n').filter(Boolean).pop() ?? null
+    } catch {
+      date = null
+    }
+    firstCommitDates.set(relativePath, date)
+  }
+  return firstCommitDates.get(relativePath) ?? null
+}
+
+/** Whether a sitemap URL's source page sets robots to noindex in its frontmatter. */
+const isNoindexPage = (url: string): boolean => {
+  const page = url.replace(/^\//, '').replace(/(^|\/)$/, '$1index.html').replace(/\.html$/, '.md')
+  try {
+    const frontmatter = readFileSync(join(docsDir, page), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
+    return /name:\s*['"]?robots['"]?\s*\n\s*content:\s*['"]?[^\n]*noindex/i.test(frontmatter)
+      || /^robots:\s*['"]?[^\n]*noindex/im.test(frontmatter)
+  } catch {
+    return false
+  }
+}
+
 export default defineConfig({
   base: `${siteBase}/`,
   title: 'ERAG Blog',
@@ -46,10 +98,12 @@ export default defineConfig({
   lastUpdated: true,
   sitemap: {
     hostname: siteOrigin,
-    transformItems: (items) => items.map((item) => ({
-      ...item,
-      url: `${siteBase}/${item.url}`.replace(/\/+/g, '/'),
-    })),
+    transformItems: (items) => items
+      .filter((item) => !isNoindexPage(item.url))
+      .map((item) => ({
+        ...item,
+        url: `${siteBase}/${item.url}`.replace(/\/+/g, '/'),
+      })),
   },
   head: [
     ['meta', { name: 'theme-color', content: '#7c5cff' }],
@@ -76,6 +130,24 @@ export default defineConfig({
         return href.startsWith(`${siteOrigin}/`)
           ? html.replace(/\s(target|rel)="[^"]*"/g, '')
           : html
+      }
+
+      const renderImage = md.renderer.rules.image
+        ?? ((tokens, index, options, env, self) => self.renderToken(tokens, index, options))
+
+      // The first /images/ picture in a post is its 1200x630 hero, usually the LCP element:
+      // reserve its space and fetch it first.
+      md.renderer.rules.image = (tokens, index, options, env, self) => {
+        const token = tokens[index]
+
+        if (!env.heroImageRendered && (token.attrGet('src') ?? '').startsWith('/images/')) {
+          env.heroImageRendered = true
+          token.attrSet('width', '1200')
+          token.attrSet('height', '630')
+          token.attrSet('fetchpriority', 'high')
+        }
+
+        return renderImage(tokens, index, options, env, self)
       }
     },
   },
@@ -127,49 +199,56 @@ export default defineConfig({
   transformHead({ page, pageData, title, description }) {
     const url = canonicalUrl(page)
     const isIndex = page === 'index.md'
+    const isNotFound = page === '404.md'
     const frontmatter = pageData.frontmatter
     const headline = frontmatter.headline || pageData.title || title
     const image = typeof frontmatter.image === 'string' && frontmatter.image.startsWith('/')
       ? `${siteUrl}${frontmatter.image}`
       : socialImage
-    const author = {
-      '@type': 'Person',
-      name: authorName,
-      url: 'https://erag.in/',
-      sameAs: ['https://github.com/eramitgupta', 'https://www.linkedin.com/in/eramitgupta/'],
-    }
+    const published = frontmatter.date
+      ? new Date(frontmatter.date).toISOString()
+      : isIndex || isNotFound ? null : firstCommitDate(page)
+    const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : published
 
-    const structuredData: Record<string, unknown> = isIndex
-      ? {
-        '@context': 'https://schema.org',
+    const graph: Record<string, unknown>[] = isIndex
+      ? [{
         '@type': 'Blog',
+        '@id': `${url}#blog`,
         name: 'ERAG Blog',
         description,
         url,
         inLanguage: 'en-US',
+        isPartOf: { '@id': `${siteOrigin}/#website` },
         author,
         publisher,
-      }
-      : {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline,
-        description,
-        url,
-        image,
-        inLanguage: 'en-US',
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        author,
-        publisher,
-        ...(frontmatter.date ? { datePublished: new Date(frontmatter.date).toISOString() } : {}),
-        ...(pageData.lastUpdated || frontmatter.date
-          ? { dateModified: new Date(pageData.lastUpdated || frontmatter.date).toISOString() }
-          : {}),
-        ...(Array.isArray(frontmatter.tags) ? { keywords: frontmatter.tags.join(', ') } : {}),
-        ...(frontmatter.package && packages[frontmatter.package]
-          ? { about: { '@type': 'SoftwareSourceCode', name: packages[frontmatter.package].name, url: packages[frontmatter.package].docs } }
-          : {}),
-      }
+      }]
+      : [
+        {
+          '@type': 'BlogPosting',
+          headline,
+          description,
+          url,
+          image,
+          inLanguage: 'en-US',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+          isPartOf: { '@id': `${siteUrl}/#blog` },
+          author,
+          publisher,
+          ...(published ? { datePublished: published } : {}),
+          ...(modified ? { dateModified: modified } : {}),
+          ...(Array.isArray(frontmatter.tags) ? { keywords: frontmatter.tags.join(', ') } : {}),
+          ...(frontmatter.package && packages[frontmatter.package]
+            ? { about: { '@type': 'SoftwareSourceCode', name: packages[frontmatter.package].name, url: packages[frontmatter.package].docs } }
+            : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { name: 'Blog', item: `${siteUrl}/` },
+            { name: headline, item: url },
+          ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+        },
+      ]
 
     return [
       ['link', { rel: 'canonical', href: url }],
@@ -178,12 +257,20 @@ export default defineConfig({
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:image', content: image }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
       ['meta', { name: 'twitter:image', content: image }],
       ['meta', { name: 'twitter:title', content: headline }],
       ['meta', { name: 'twitter:description', content: description }],
+      ...(isNotFound
+        ? []
+        : [['link', { rel: 'alternate', type: 'text/markdown', href: `${rawMarkdownBase}${pageData.relativePath}` }]]),
       ...(isIndex ? [] : [['meta', { property: 'article:author', content: authorName }]]),
-      ...(frontmatter.date ? [['meta', { property: 'article:published_time', content: new Date(frontmatter.date).toISOString() }]] : []),
-      ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
+      ...(!isIndex && published ? [['meta', { property: 'article:published_time', content: published }]] : []),
+      ...(!isIndex && modified ? [['meta', { property: 'article:modified_time', content: modified }]] : []),
+      ...(isNotFound
+        ? []
+        : [['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })]]),
     ]
   },
   themeConfig: {

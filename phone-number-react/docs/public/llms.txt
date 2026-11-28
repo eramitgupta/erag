@@ -1,6 +1,6 @@
 # Phone Number React (@erag/phone-number-react)
 
-> Headless React hook (`usePhoneNumber`) for country-aware phone inputs. Handles country selection, digit normalization, calling codes, mask patterns, and validation with zero dependencies.
+> Headless React hook (`usePhoneNumber`) for country-aware phone inputs. Handles country selection, digit cleanup, calling codes, input masks, and length validation. No runtime dependencies.
 
 ## Core Information
 - **Package**: `@erag/phone-number-react`
@@ -22,31 +22,32 @@ yarn add @erag/phone-number-react
 
 ## Quick Start (usePhoneNumber Hook)
 ```tsx
-import React from 'react'
 import { usePhoneNumber } from '@erag/phone-number-react'
 
 export function PhoneNumberField() {
   const {
-    countries,
+    countryOptions,
     selectedCountry,
-    setSelectedCountry,
     callingCode,
-    phone,
-    handleInput,
+    localPhone,
+    mask,
     isValid,
-    maskPattern,
-    formatExample
-  } = usePhoneNumber({ initialCountry: 'IN' })
+    handleInput
+  } = usePhoneNumber({ countryCode: 'IN' })
 
   return (
     <div className="phone-input-group">
       <select
-        value={selectedCountry.code}
-        onChange={(e) => setSelectedCountry(e.target.value)}
+        value={selectedCountry?.isoCode2 ?? ''}
+        onChange={(e) =>
+          handleInput(
+            countryOptions.find((c) => (c.isoCode2 ?? c.key) === e.target.value) ?? ''
+          )
+        }
       >
-        {countries.map((c) => (
-          <option key={c.code} value={c.code}>
-            {c.name} ({c.dial_code})
+        {countryOptions.map((country) => (
+          <option key={country.key} value={country.isoCode2 ?? country.key}>
+            {country.name}
           </option>
         ))}
       </select>
@@ -55,12 +56,13 @@ export function PhoneNumberField() {
 
       <input
         type="tel"
-        value={phone}
+        inputMode="numeric"
+        value={localPhone}
         onChange={handleInput}
-        placeholder={maskPattern || formatExample}
+        placeholder={mask}
       />
 
-      {phone && !isValid && (
+      {localPhone && !isValid && (
         <span className="error">Please enter a valid phone number</span>
       )}
     </div>
@@ -68,12 +70,14 @@ export function PhoneNumberField() {
 }
 ```
 
+Options (all optional): `countryCode` (default `'IN'`), `phone`, `countries`, `dialCodes`. Returns: `countryOptions`, `selectedCountry`, `mask`, `callingCode`, `localPhone`, `isValid`, `handleInput`. `handleInput` accepts a change event, a string, or a country object (which switches the country). The package also exports `countries`, `dialCodes` and `phoneNumberData`.
+
 ## Documentation Sitemap
 - [Overview](https://erag.in/phone-number-react/): Introduction and core capabilities
 - [Introduction](https://erag.in/phone-number-react/introduction.html): Philosophy, headless design, and features
-- [Installation](https://erag.in/phone-number-react/installation.html): React 18/19 installation and Next.js / Vite setup
+- [Installation](https://erag.in/phone-number-react/installation.html): npm, pnpm and yarn install for React 18 and 19
 - [Usage](https://erag.in/phone-number-react/usage.html): Basic usage, controlled inputs, and state management
-- [Examples](https://erag.in/phone-number-react/examples.html): Tailwind CSS, React Hook Form, and Inertia.js examples
+- [Examples](https://erag.in/phone-number-react/examples.html): Sign-up form, Inertia.js form, API-loaded countries and a Tailwind field
 - [Custom Data](https://erag.in/phone-number-react/custom-data.html): Custom country datasets and API loading
 - [API Reference](https://erag.in/phone-number-react/api.html): Complete hook options, returns, and handler signatures
 - [TypeScript Types](https://erag.in/phone-number-react/types.html): TypeScript interfaces and type definitions

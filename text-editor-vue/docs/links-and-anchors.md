@@ -25,7 +25,7 @@ For video, audio, and iframe URLs, use the separate dialog described in [media a
 
 ---
 
-## Toolbar & Menubar Configuration
+## Toolbar and Menubar Configuration
 
 Add `link` and `anchor` controls to your configuration:
 
@@ -62,7 +62,7 @@ const editorConfig: EditorInit = {
 
 ---
 
-## Link Insertion & Edit Dialog
+## Link Insertion and Edit Dialog
 
 Clicking the **Link** icon in the toolbar or navigating to **Insert → Link** opens the Link Modal Dialog with the following options:
 

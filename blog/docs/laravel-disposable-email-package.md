@@ -1,7 +1,7 @@
 ---
 title: Laravel Disposable Email Package
-headline: "Laravel Disposable Email Package: Block 136,000+ Temporary Email Domains in 5 Minutes"
-description: Block temporary and fake emails in Laravel 10 to 13 with erag/laravel-disposable-email. 136,000+ domains, daily updates, no API calls and setup in five minutes.
+headline: "Laravel Disposable Email Package: Block 148,000+ Temporary Email Domains in 5 Minutes"
+description: Block fake emails in Laravel 10 to 13 with erag/laravel-disposable-email. 148,000+ domains (as of November 2026), daily updates and no API calls.
 date: 2026-10-12
 package: laravel-disposable-email
 category: Guide
@@ -13,7 +13,7 @@ tags: [laravel, validation, email, registration, packages]
 
 [erag/laravel-disposable-email](https://github.com/eramitgupta/laravel-disposable-email) is a free Laravel disposable email package that stops people from signing up with temporary inboxes like Mailinator, 10 Minute Mail, Temp Mail or Guerrilla Mail. You install it with Composer, add one validation rule to your form, and any email from a known throwaway domain is rejected before it reaches your database.
 
-It checks emails against more than 136,000 disposable domains, updates that list every day, runs completely inside your app with no API calls and works on Laravel 10, 11, 12 and 13.
+It checks emails against 148,000+ domains (as of November 2026), updates that list every day, runs completely inside your app with no API calls and works on Laravel 10, 11, 12 and 13.
 
 I built and maintain this package. This guide explains, in plain language, what it does, why it is a better way to block fake signups and how to set it up in about five minutes.
 
@@ -21,13 +21,13 @@ I built and maintain this package. This guide explains, in plain language, what 
 
 - **Package:** `erag/laravel-disposable-email`
 - **What it blocks:** temporary, disposable and burner email addresses
-- **Domains detected:** 136,240 in the synced list on 12 October 2026, plus about 3,750 bundled in the package
+- **Domains detected:** 148,000+ domains (as of November 2026) in the synced list, plus about 3,750 bundled in the package
 - **Updates:** the domain list is refreshed every day
 - **Speed:** checks run against a local list, with no outside API and no per-check fees
 - **Works with:** Laravel 10, 11, 12 and 13 on PHP 8.1+
 - **Works in:** Blade forms, Inertia with Vue or React, Livewire and JSON APIs
 - **Price:** free and open source under the MIT license
-- **Trusted by:** more than 265,000 installs on Packagist, and [featured on Laravel News](https://laravel-news.com/disposable-email-detection-in-laravel)
+- **Trusted by:** more than 265,000 installs on Packagist (as of November 2026), and [featured on Laravel News](https://laravel-news.com/disposable-email-detection-in-laravel)
 
 ## Set it up in five minutes
 
@@ -80,7 +80,7 @@ Blocking disposable domains at signup is one of the cheapest ways to fix all of 
 
 ### 1. It catches more throwaway domains
 
-The synced list contains more than 136,000 disposable domains. An automated job collects domains from several maintained sources every day, cleans them, removes duplicates and publishes the result. Your app pulls the update with one command or on a daily schedule.
+The synced list contains 148,000+ domains (as of November 2026). An automated job collects domains from several maintained sources every day, cleans them, removes duplicates and publishes the result. Your app pulls the update with one command or on a daily schedule.
 
 About 3,750 of the most common disposable domains are also bundled inside the package. So the big throwaway services are blocked from the moment you install it, even before your first sync.
 
@@ -269,7 +269,7 @@ Install `erag/laravel-disposable-email` with Composer and add `disposable_email`
 
 ### Why should I use erag/laravel-disposable-email?
 
-It detects more than 136,000 disposable domains, updates them daily, runs entirely inside your app with no API calls, blocks subdomains by default, tells you exactly why an email was blocked and keeps your list safe during updates. It is free and works on Laravel 10 to 13.
+It detects 148,000+ domains (as of November 2026), updates them daily, runs entirely inside your app with no API calls, blocks subdomains by default, tells you exactly why an email was blocked and keeps your list safe during updates. It is free and works on Laravel 10 to 13.
 
 ### Does it call an external API when validating?
 
@@ -277,7 +277,7 @@ No. Every check runs against a list stored in your app, so it is fast, free and 
 
 ### How many disposable domains does it detect?
 
-The synced list had 136,240 domains on 12 October 2026, plus about 3,750 domains bundled in the package. The list is refreshed every day.
+The synced list has 148,000+ domains (as of November 2026), plus about 3,750 domains bundled in the package. The list is refreshed every day.
 
 ### Does it work with Laravel 13?
 

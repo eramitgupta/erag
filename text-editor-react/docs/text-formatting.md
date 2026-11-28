@@ -25,7 +25,7 @@ Lists and indentation have their own page, [lists and indentation](./lists-and-i
 
 ---
 
-## Formatting Controls & Toolbar Items
+## Formatting Controls and Toolbar Items
 
 Include any of the following formatting keywords in your `init.toolbar` string:
 

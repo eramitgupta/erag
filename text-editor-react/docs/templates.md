@@ -34,7 +34,7 @@ Template content can include [merge tags](./merge-tags.html) such as <code>&#123
 
 ---
 
-## Configuration & Item Properties
+## Configuration and Item Properties
 
 Define template items in `init.templates`:
 

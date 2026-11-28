@@ -1,5 +1,6 @@
 ---
 title: Laravel Registration Form With Inertia (Vue, React)
+titleTemplate: false
 headline: "Laravel Registration Form With Inertia: Password Confirmation, Terms and Validation"
 description: "Build a Laravel registration form with Inertia in Vue or React: password confirmation, a terms checkbox and validation from one PHP class, Fortify optional."
 date: 2026-11-11

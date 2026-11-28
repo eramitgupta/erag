@@ -64,7 +64,7 @@ See [Clean list HTML](/lists-and-indentation.html#clean-list-html).
 - The toolbar **More** button stays usable.
 - Blocked shortcuts such as `Ctrl+F` go to the browser instead of being swallowed.
 
-See [Disabled & read-only modes](/usage.html#disabled-read-only-modes).
+See [Disabled and read-only modes](/usage.html#disabled-read-only-modes).
 
 ### Sanitizer
 
@@ -72,7 +72,7 @@ See [Disabled & read-only modes](/usage.html#disabled-read-only-modes).
 - Images without a safe `src` are removed.
 - Empty `style` attributes are dropped.
 
-See [Security & Sanitization](/security.html).
+See [Security and Sanitization](/security.html).
 
 ### Other fixes
 

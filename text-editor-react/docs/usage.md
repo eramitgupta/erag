@@ -131,7 +131,7 @@ Customized menubar entries can be array-defined or hidden entirely. All menu nam
 
 ---
 
-## Disabled & Read-only Modes
+## Disabled and Read-only Modes
 
 `@erag/text-editor-react` supports both `disabled` and `readOnly` modes:
 

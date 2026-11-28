@@ -109,7 +109,7 @@ Already set up Boost? Run `php artisan boost:update --discover` to pick up the n
 php artisan vendor:publish --tag=inertia-forms-config
 ```
 
-`make:form` needs nothing published; it uses the stub inside the package. See [Artisan Command & Config](/reference/artisan-config) for both.
+`make:form` needs nothing published; it uses the stub inside the package. See [Artisan Command and Config](/reference/artisan-config) for both.
 
 ## Next step
 

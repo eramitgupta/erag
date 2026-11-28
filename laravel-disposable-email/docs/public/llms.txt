@@ -1,6 +1,6 @@
 # Laravel Disposable Email (erag/laravel-disposable-email)
 
-> High-performance Laravel package to block disposable, temporary, and fake burner email addresses with offline validation, 124,000+ local domains, custom blocklists, automated domain syncing, and optional RFC/DNS checks.
+> Laravel package that blocks disposable, temporary and fake email addresses offline. Covers 148,000+ domains (as of November 2026), with custom blocklists, domain syncing and optional RFC/DNS checks.
 
 ## Core Information
 - **Package**: `erag/laravel-disposable-email`
@@ -9,7 +9,7 @@
 - **Packagist**: https://packagist.org/packages/erag/laravel-disposable-email
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Requirements**: PHP 8.1+, Laravel 10.x, 11.x, 12.x+
+- **Requirements**: PHP 8.1+, Laravel 10, 11, 12 or 13
 - **Keywords**: laravel, email-validation, disposable-email, fake-email, spam-protection, rfc5322, mx-check
 
 ## Installation
@@ -50,15 +50,15 @@ class RegisterRequest extends FormRequest
 }
 ```
 
-Optional modifiers for strict RFC, live DNS MX lookup, and homoglyph spoofing:
+Optional modes (`rfc`, `strict`, `dns`, `spoof`, `filter`, `filter_unicode`) add Laravel's email checks:
 ```php
 'email' => ['required', 'disposable_email:rfc,dns,spoof']
 ```
 
 ### 2. Validation Rule Object
 ```php
+use EragLaravelDisposableEmail\Facades\Disposable;
 use EragLaravelDisposableEmail\Rules\DisposableEmailRule;
-use Disposable;
 
 // Using rule instance
 $request->validate([
@@ -83,9 +83,12 @@ if (Disposable::email($user->email)) {
 
 // Inspect comprehensive result object
 $result = Disposable::check($user->email);
-$isDisposable = $result->isDisposable();
-$matchedDomain = $result->domain();
-$dnsValid = $result->hasValidMx();
+$result->disposable();    // bool
+$result->domain();        // the checked domain
+$result->matchedDomain(); // the list entry that matched, or null
+$result->source();        // built-in, custom, or whitelist
+$result->whitelisted();   // bool
+$result->toArray();
 ```
 
 ### 4. Blade Directives
@@ -117,9 +120,9 @@ $dnsValid = $result->hasValidMx();
 - [Custom Blacklist](https://erag.in/laravel-disposable-email/domains/blacklist.html): Adding private blocked domains
 - [Whitelist](https://erag.in/laravel-disposable-email/domains/whitelist.html): Safelisting corporate & test domains
 - [Subdomains](https://erag.in/laravel-disposable-email/domains/subdomains.html): Subdomain recursive matching
-- [Domain Stats](https://erag.in/laravel-disposable-email/domains/stats.html): Domain statistics and package health
+- [Domain Stats](https://erag.in/laravel-disposable-email/domains/stats.html): Domain counts with `php artisan disposable:stats`
 - [RFC & DNS Checks](https://erag.in/laravel-disposable-email/advanced/rfc-dns.html): Strict RFC 5322 and live MX checks
-- [Caching](https://erag.in/laravel-disposable-email/advanced/cache.html): Redis & in-memory cache configuration
+- [Caching](https://erag.in/laravel-disposable-email/advanced/cache.html): `cache_enabled` and `cache_ttl` settings
 - [Scheduling](https://erag.in/laravel-disposable-email/advanced/schedule.html): Automated artisan sync cron jobs
 - [Contributing](https://erag.in/laravel-disposable-email/maintainers/contributing.html): Maintainer & contributor guide
 - [Troubleshooting](https://erag.in/laravel-disposable-email/troubleshooting.html): Common fixes and FAQ

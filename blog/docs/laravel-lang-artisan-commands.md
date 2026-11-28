@@ -24,7 +24,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. It works with Laravel 8 to 13 and with Inertia v2 and v3 in Vue, React and Svelte. The examples below use Laravel 13 and Inertia v3.
+Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026). It works with Laravel 8 to 13 and with Inertia v2 and v3 in Vue, React and Svelte. The examples below use Laravel 13 and Inertia v3.
 
 ## The short version
 

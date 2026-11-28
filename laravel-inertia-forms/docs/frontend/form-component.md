@@ -1,5 +1,5 @@
 ---
-title: 'Form Component & Events'
+title: 'Form Component and Events'
 description: 'Props and events of the Form component in Vue, React, and Svelte: success, error, and finish callbacks, extra content, and custom components.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Frontend</div>
 
-# Form Component & Events
+# Form Component and Events
 
 `<Form>` takes the serialized form from Laravel and renders every fieldset and field. It keeps the form state with Inertia's `useForm`, submits to the form's action, and shows validation errors.
 

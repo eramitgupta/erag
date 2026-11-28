@@ -25,7 +25,7 @@ Video, audio, and iframe URLs are handled by a separate dialog, described in [me
 
 ---
 
-## Toolbar & Menubar Configuration
+## Toolbar and Menubar Configuration
 
 Add `link` and `anchor` controls to your configuration:
 
@@ -54,7 +54,7 @@ export default function ArticleEditor() {
 
 ---
 
-## Link Insertion & Edit Dialog
+## Link Insertion and Edit Dialog
 
 Clicking the **Link** icon in the toolbar or navigating to **Insert → Link** opens the Link Modal Dialog with the following options:
 

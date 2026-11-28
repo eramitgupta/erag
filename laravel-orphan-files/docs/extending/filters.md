@@ -1,6 +1,6 @@
 ---
-title: "Filters"
-description: "Keep unreferenced files by your own rules with a FileFilter class."
+title: "Custom Filter Classes"
+description: "Write a class that implements FileFilter to keep orphaned files by your own rules, and register it in orphan-files.filters next to the built-in ones."
 head:
     - - meta
       - name: robots
@@ -16,7 +16,7 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-orphan-files/docs/extending/filters.md
 </div>
 
-# Filters
+# Custom Filter Classes
 
 A filter can keep an orphan that would otherwise be cleaned. The built-in grace period and the size and extension rules work the same way. Write your own for rules that depend on your app.
 

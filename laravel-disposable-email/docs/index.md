@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Laravel Disposable Email Validator & Blocker | ERAG"
+title: "Laravel Disposable Email Validator and Blocker | ERAG"
 titleTemplate: false
-description: "Detect and block disposable, temporary and fake email addresses in Laravel. Includes 124,000+ domains, DNS MX checks, custom lists and daily updates."
+description: "Detect and block disposable, temporary and fake email addresses in Laravel. Checks 148,000+ domains, DNS MX checks, custom lists and daily updates."
 head:
   - - link
     - rel: canonical
@@ -30,7 +30,7 @@ head:
 
   - - meta
     - property: og:description
-      content: "Block disposable, temporary and fake email addresses in Laravel using 124,000+ domains, DNS MX checks and daily blocklist updates."
+      content: "Block disposable, temporary and fake email addresses in Laravel using 148,000+ domains (as of November 2026), DNS MX checks and daily blocklist updates."
 
   - - meta
     - property: og:url

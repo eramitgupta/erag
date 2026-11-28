@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Laravel Inertia Toast - Flash Alerts & Modals for Vue 3 & React"
+title: "Laravel Inertia Toast: Alerts and Modals for Vue 3 and React"
 titleTemplate: false
 description: "Laravel Inertia Toast documentation for notifications, confirmation dialogs, Laravel integration, Vue 3, React, and the complete API."
 hero:

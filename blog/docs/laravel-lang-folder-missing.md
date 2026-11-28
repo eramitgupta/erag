@@ -16,7 +16,7 @@ image: /images/laravel-lang-folder-missing.jpg
 
 New Laravel apps have no `lang` folder because Laravel 11 removed it from the default skeleton, and Laravel 12 and 13 kept it that way. Run `php artisan lang:publish` to create `lang/en/` with `auth.php`, `pagination.php`, `passwords.php` and `validation.php`; if your language files come from laravel-lang/lang, its `lang:add` command creates the folder too. Once the folder exists, Laravel Lang Sync Inertia sends those same files to your Inertia Vue, React or Svelte pages, so `__('validation.required')` works in your components exactly like it does in PHP.
 
-Install it right after you publish the folder. It has more than 50,000 installs on Packagist:
+Install it right after you publish the folder. It has more than 50,000 installs on Packagist (as of November 2026):
 
 ```bash
 composer require erag/laravel-lang-sync-inertia

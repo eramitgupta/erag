@@ -1,11 +1,11 @@
 ---
 layout: home
-title: "Vue Toastification - Toast & Modal Library for Vue 3"
+title: "Vue Toastification - Toast and Modal Library for Vue 3"
 titleTemplate: false
 description: "Lightweight, high-performance toast notifications and promise-based confirmation modals for Vue 3 with smooth animations and Composition API."
 hero:
   name: '@erag/vue-toastification'
-  text: 'Lightweight Toast & Modal Library for Vue 3'
+  text: 'Lightweight Toast and Modal Library for Vue 3'
   tagline: 'Trigger clean, non-blocking toast notifications and await confirmation dialog decisions natively with a clean promise-based API.'
   image:
     src: /vue-toastification.svg?v=1
@@ -27,13 +27,13 @@ features:
     details: 'Await modal confirmation decisions directly in async functions using simple promise returns without messy callbacks.'
   - icon: '≈'
     title: 'Smooth Animations'
-    details: 'Delight users with Apple-style smooth slide-ins, fade-outs, and height-filling transitions on lists.'
+    details: 'Toasts slide up and fade in with a short spring curve, and the confirmation modal fades in and out.'
   - icon: '⌗'
     title: 'Scoped CSS isolation'
     details: 'All library layout classes are prefixed with erag- to prevent styling conflicts with Tailwind, Bootstrap, etc.'
   - icon: '⌥'
     title: 'Customizable settings'
-    details: 'Easily adjust positions, timeouts, confirm/cancel labels, titles, and dynamic themes globally or per call.'
+    details: 'Set a global position, then adjust durations, titles, confirm/cancel labels and modal types per call.'
   - icon: '✓'
     title: 'Zero dependencies'
     details: 'Maintains an extremely small package size and relies strictly on native Vue 3 rendering trees.'
@@ -58,10 +58,9 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/vue-toastification/docs/index.md
 </div>
 
-
 <div class="home-container">
 
-## Quick Showcase & Code Examples
+## Quick Showcase and Code Examples
 
 Get up and running with `@erag/vue-toastification` in seconds. Check out the core code structures below to see how to initialize, notify, and await modal decisions. The [installation guide](./installation.html) has the npm, yarn and pnpm commands.
 
@@ -108,11 +107,23 @@ When you trigger `modal.confirm()`, the library mounts a confirmation overlay an
 :::
 
 ::: details Are layout positions fully configurable?
-Yes. You can specify a default global position (e.g. `bottom-right`, `top-center`) during plugin setup, and dynamically override it on individual triggers whenever you need specific alerts positioned differently.
+Yes. You can specify a default global position (e.g. `bottom-right`, `top-center`) during plugin setup, and change it later with `setPosition()` or the `position` argument of a toast. All toasts share one container, so a new position applies to every toast on screen and to the ones after it.
 :::
 
 ::: details How is style contamination prevented?
-All CSS layout selectors used by the package are strictly prefixed with `erag-`. This guarantees that importing the stylesheet won't override or affect standard styling variables in Tailwind, Bootstrap, or custom stylesheets.
+All CSS layout selectors used by the package are strictly prefixed with `erag-` and scoped to the package components. Importing the stylesheet won't override your Tailwind, Bootstrap or custom styles. To restyle the package, see [CSS and Styling](./styling.html).
+:::
+
+::: details Which Vue versions are supported?
+Vue 3 only. The package lists `vue` `^3.0.0` as its single peer dependency. It does not work with Vue 2.
+:::
+
+::: details Can a toast stay open until the user closes it?
+No. Every toast closes after its duration, which is 4500 ms by default. Passing `0` closes it at once, so pass a long duration, such as `60000`, if a message should stay for a while. The × button closes any toast early.
+:::
+
+::: details Does it work with server-side rendering?
+Register the plugin in the browser only. When it is installed it creates its containers in `document.body`, which does not exist on the server.
 :::
 
 </div>

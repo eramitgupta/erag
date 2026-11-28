@@ -1,6 +1,6 @@
 # Vue Toastification (@erag/vue-toastification)
 
-> Lightweight, high-performance toast notifications and promise-based confirmation modals for Vue 3 with Apple-style smooth animations and Composition API.
+> Toast notifications and promise-based confirmation modals for Vue 3, with Apple-style animations and a Composition API (`useToast`, `useModal` / `useConfirmation`).
 
 ## Core Information
 - **Package**: `@erag/vue-toastification`
@@ -30,8 +30,7 @@ import '@erag/vue-toastification/dist/style.css'
 
 const app = createApp(App)
 app.use(ToastPlugin, {
-  position: 'bottom-right',
-  duration: 4500
+  position: 'bottom-right'
 })
 app.mount('#app')
 ```
@@ -44,13 +43,14 @@ import { useToast } from '@erag/vue-toastification'
 const { success, error, warning, info } = useToast()
 
 function notify() {
+  // success(message, title?, duration?, position?)
   success('Project successfully saved!', 'Saved')
   error('Failed to connect to database.', 'Connection Error')
 }
 </script>
 ```
 
-### 3. Awaiting Confirmation Modals (useModal)
+### 3. Awaiting Confirmation Modals (useModal, also exported as useConfirmation)
 ```vue
 <script setup lang="ts">
 import { useModal } from '@erag/vue-toastification'

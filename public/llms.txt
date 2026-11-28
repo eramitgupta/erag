@@ -1,28 +1,52 @@
 # ERAG Documentation
 
-ERAG — Engineer • Research • Advance • Grow. GitHub organization: https://github.com/the-erag
+> Documentation for ERAG open-source packages for Laravel, Inertia.js, Vue 3 and React, written and maintained by Er Amit Gupta. All packages are MIT licensed.
 
-> Official documentation for ERAG open-source packages for Laravel, Vue 3, and React. Built and maintained by Er Amit Gupta.
+ERAG stands for Engineer, Research, Advance, Grow. Each package below links to its documentation and also has its own `llms.txt` at `https://erag.in/<package>/llms.txt`.
 
 ## Packages
 
-- [Laravel Disposable Email](https://erag.in/laravel-disposable-email/): High-performance disposable and temporary email address validator for Laravel with DNS/MX verification, auto-syncing blacklists, and caching.
-- [Laravel Inertia Toast](https://erag.in/laravel-inertia-toast/): Lightweight toast notifications and promise-based confirmation dialog modals for Laravel and Inertia.js (Vue 3 and React).
-- [Laravel Lang Sync Inertia](https://erag.in/laravel-lang-sync-inertia/): Export and sync Laravel language translation files to Inertia.js applications with Vue, React, and Svelte i18n helpers.
-- [Phone Number Vue](https://erag.in/phone-number-vue/): Headless Vue 3 composable (usePhoneNumber) for country-aware phone input, dial codes, auto formatting, and validation.
-- [Phone Number React](https://erag.in/phone-number-react/): Headless React hook (usePhoneNumber) for country-aware phone input, dial codes, auto formatting, and validation in React 18 & 19.
-- [Laravel PWA](https://erag.in/laravel-pwa/): Turn Laravel apps into Progressive Web Apps (PWA) with manifest generation, service workers, custom install prompts, and logo uploads.
-- [Vue Toastification](https://erag.in/vue-toastification/): Smooth Apple-style toast notifications and promise-based confirmation modals for Vue 3 using the Composition API.
-- [Text Editor Vue](https://erag.in/text-editor-vue/): Dependency-free Vue 3 rich text editor (WYSIWYG) with mentions (@), merge tags ({{), templates, image uploads, tables, and HTML controls.
-- [Laravel Inertia Forms](https://erag.in/laravel-inertia-forms/): Define Laravel forms in PHP and render them in Inertia.js with one Form component for Vue, React, or Svelte, with generated validation, conditional fields, and file uploads.
-- [Text Editor React](https://erag.in/text-editor-react/): Dependency-free React rich text editor (WYSIWYG) for React 18 & 19 with mentions (@), merge tags ({{), templates, image uploads, tables, and HTML controls.
+- [Laravel Disposable Email](https://erag.in/laravel-disposable-email/): Composer package `erag/laravel-disposable-email`. Blocks disposable and temporary email addresses in Laravel with the `disposable_email` validation rule, a `Disposable` facade and a `@disposableEmail` Blade directive. Covers 148,000+ domains (as of November 2026) and syncs the list with `php artisan erag:sync-disposable-email-list`.
+- [Laravel Inertia Toast](https://erag.in/laravel-inertia-toast/): Composer package `erag/laravel-inertia-toast`. Flash toast messages from Laravel with the `toast()` helper and show them in Vue 3 or React, plus promise-based confirmation dialogs (`useToast`, `useConfirmation`).
+- [Laravel Lang Sync Inertia](https://erag.in/laravel-lang-sync-inertia/): Composer package `erag/laravel-lang-sync-inertia` with the npm helper `@erag/lang-sync-inertia`. Shares Laravel lang files with Inertia pages via `syncLangFiles()` and reads them in Vue, React and Svelte with `__()`, `trans()` and `transChoice()`.
+- [Laravel Inertia Forms](https://erag.in/laravel-inertia-forms/): Composer package `erag/inertia-forms` with `@erag/inertia-forms-vue`, `@erag/inertia-forms-react` and `@erag/inertia-forms-svelte`. Define forms in PHP and render them with one `<Form>` component, with validation rules from the fields, conditional fields and file uploads.
+- [Laravel Orphan Files](https://erag.in/laravel-orphan-files/): Composer package `erag/laravel-orphan-files`. Finds uploaded files on Laravel disks (local, public, S3 and S3-compatible) that no database row references and moves them to a restorable trash, using `orphan:scan`, `orphan:clean`, `orphan:restore` and related Artisan commands.
+- [Laravel PWA](https://erag.in/laravel-pwa/): Composer package `erag/laravel-pwa`. Turns a Laravel app into a Progressive Web App with a manifest, service worker, offline page, install prompt and logo upload. Set up with `php artisan erag:install-pwa` and the `@PwaHead` and `@RegisterServiceWorkerScript` Blade directives.
+- [Phone Number Vue](https://erag.in/phone-number-vue/): npm package `@erag/phone-number-vue`. Headless Vue 3 composable `usePhoneNumber` for country selection, calling codes, input masks and phone length validation.
+- [Phone Number React](https://erag.in/phone-number-react/): npm package `@erag/phone-number-react`. Headless React 18 and 19 hook `usePhoneNumber` for country selection, calling codes, input masks and phone length validation.
+- [Vue Toastification](https://erag.in/vue-toastification/): npm package `@erag/vue-toastification`. Toast notifications and promise-based confirmation modals for Vue 3 (`useToast`, `useModal`).
+- [Text Editor Vue](https://erag.in/text-editor-vue/): npm package `@erag/text-editor-vue`. Vue 3 rich text (WYSIWYG) editor with no runtime dependencies, with mentions (@), merge tags ({{), templates, image uploads, tables and HTML source editing.
+- [Text Editor React](https://erag.in/text-editor-react/): npm package `@erag/text-editor-react`. React 18 and 19 rich text (WYSIWYG) editor with no runtime dependencies, with mentions (@), merge tags ({{), templates, image uploads, tables and HTML source editing.
+
+## Source code
+
+- Laravel Disposable Email: https://github.com/eramitgupta/laravel-disposable-email
+- Laravel Inertia Toast: https://github.com/eramitgupta/laravel-inertia-toast
+- Laravel Lang Sync Inertia: https://github.com/eramitgupta/laravel-lang-sync-inertia (npm helper: https://github.com/eramitgupta/lang-sync-inertia)
+- Laravel Inertia Forms: https://github.com/eramitgupta/laravel-Inertia-forms
+- Laravel Orphan Files: https://github.com/eramitgupta/laravel-orphan-files
+- Laravel PWA: https://github.com/eramitgupta/laravel-pwa
+- Phone Number Vue: https://github.com/eramitgupta/phone-number-vue
+- Phone Number React: https://github.com/eramitgupta/phone-number-react
+- Vue Toastification: https://github.com/eramitgupta/vue-toastification
+- Text Editor Vue: https://github.com/eramitgupta/text-editor-vue
+- Text Editor React: https://github.com/the-erag/text-editor-react
 
 ## Blog
 
-- [ERAG Blog](https://erag.in/blog/): Practical guides by Amit Gupta for Laravel, Inertia.js, Vue and React developers, covering the problems each ERAG package solves. RSS: https://erag.in/blog/feed.xml
-- [How to Add Language Translations to the Laravel Vue Starter Kit](https://erag.in/blog/laravel-starter-kit-vue-translations.html): Step-by-step guide to translating the Laravel Vue starter kit with Laravel lang files, Laravel Lang Sync Inertia, a language switcher, translated validation errors and Pest tests.
-- [Laravel Disposable Email Package](https://erag.in/blog/laravel-disposable-email-package.html): How erag/laravel-disposable-email blocks 136,000+ temporary email domains in Laravel 10 to 13 with daily updates, no API calls, safe syncing and five-minute setup code.
+- [ERAG Blog](https://erag.in/blog/): Practical guides for Laravel, Inertia.js, Vue and React developers on validation, forms, toasts, translations, PWAs and rich text editors. RSS: https://erag.in/blog/feed.xml
+- [Free Laravel Packages for Inertia Apps](https://erag.in/blog/laravel-inertia-packages.html): Laravel Inertia packages for Vue and React apps: free, MIT-licensed tools for toasts, translations, forms, PWA, phone input, editors and email checks.
+- [Laravel Disposable Email Package](https://erag.in/blog/laravel-disposable-email-package.html): Block temporary and fake emails in Laravel 10 to 13 with erag/laravel-disposable-email. 148,000+ domains (as of November 2026), daily updates, no API calls and setup in five minutes.
+- [Build a Multilingual Laravel Inertia App](https://erag.in/blog/multilingual-laravel-inertia-app.html): Locale middleware, a language switcher, translated validation errors and lang files that scale with your pages.
+- [Toast Notifications in Laravel Inertia Apps](https://erag.in/blog/laravel-inertia-toast-notifications.html): Add toast notifications to Laravel with a `toast()` helper in your controllers and one plugin for Vue 3 or React. Setup, options and fixes.
+- [How to Turn a Laravel App Into a PWA](https://erag.in/blog/turn-laravel-app-into-pwa.html): Install the package, configure the manifest, add a 512x512 logo, register the service worker and test it over HTTPS.
+- [Laravel Inertia Form Builders Compared (2026)](https://erag.in/blog/laravel-inertia-form-builders-compared.html): Compares erag/inertia-forms, Inertia UI Forms, inlayphp/forms, inertify/form, Filament and Inertia's own Form.
+- [A Dependency-Free Rich Text Editor for Vue 3](https://erag.in/blog/vue-3-rich-text-editor.html): Add a Vue 3 rich text editor with v-model, per-screen toolbars, readonly mode and instance methods, using a component whose only peer dependency is Vue.
+- [A Lightweight WYSIWYG Editor for React](https://erag.in/blog/react-rich-text-editor-wysiwyg.html): Set up a React WYSIWYG editor for React 18 and 19 as a controlled or uncontrolled input, with Next.js, Inertia useForm, autosave and custom toolbars.
+- [Vue Phone Number Input With Country Codes](https://erag.in/blog/vue-3-phone-number-input.html): Build a Vue phone number input with a country selector, calling code, length checks and a clean v-model, using the headless usePhoneNumber composable.
+- [React Phone Number Input With a Headless Hook](https://erag.in/blog/react-phone-number-input-hook.html): Build a React phone number input with country selection, calling codes and length validation using the headless usePhoneNumber hook and your own JSX.
+- [Laravel Starter Kit Vue Translations (Step by Step)](https://erag.in/blog/laravel-starter-kit-vue-translations.html): Add language translations to the Laravel Vue starter kit with Laravel lang files, a language switcher, translated validation and a simple Vue `__()` helper.
 
 ## Details
 
-For full API references, installation guides, and code examples, see [Full LLM Documentation](https://erag.in/llms-full.txt).
+For install commands and code examples for every package, see [Full LLM Documentation](https://erag.in/llms-full.txt).

@@ -1,9 +1,40 @@
-import { defineConfig } from 'vitepress'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { defineConfig, type HeadConfig } from 'vitepress'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const srcDir = resolve(__dirname, '..')
 
 const siteOrigin = 'https://erag.in'
 const siteBase = '/phone-number-vue'
 const siteUrl = `${siteOrigin}${siteBase}`
-const socialImage = 'https://avatars.githubusercontent.com/u/72160684?v=4&size=512'
+const siteName = 'Phone Number Vue'
+const packageName = '@erag/phone-number-vue'
+const codeRepository = 'https://github.com/eramitgupta/phone-number-vue'
+const socialImage = 'https://erag.in/og-image-erag.png'
+const markdownSourceBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs'
+
+const softwareId = `${siteUrl}/#software`
+const sourceCodeId = `${siteUrl}/#source-code`
+
+const author = {
+  '@type': 'Person',
+  '@id': 'https://erag.in/#person',
+  name: 'Er Amit Gupta',
+  url: 'https://erag.in/about.html',
+  sameAs: ['https://github.com/eramitgupta', 'https://www.linkedin.com/in/eramitgupta/', 'https://www.npmjs.com/~eramitgupta'],
+}
+
+const publisher = {
+  '@type': 'Organization',
+  '@id': 'https://erag.in/#organization',
+  name: 'ERAG',
+  url: 'https://erag.in/',
+  logo: { '@type': 'ImageObject', url: 'https://erag.in/erag-logo-512.png', width: 512, height: 512 },
+  sameAs: ['https://github.com/the-erag', 'https://www.linkedin.com/company/the-erag', 'https://x.com/the_erag', 'https://www.instagram.com/the.erag', 'https://packagist.org/packages/erag/'],
+}
 
 const searchConsoleVerification = 'OZHlBl5qnZRHEArDBmPQeDqrhUr0K32DjQDZ8YxrtuM'
 
@@ -18,6 +49,58 @@ const canonicalUrl = (page: string): string => {
   return `${siteUrl}/${path.replace(/^\//, '')}`
 }
 
+const firstCommitDates = new Map<string, string | null>()
+
+/** The date a docs page was first committed (ISO 8601), cached per file; null when git cannot tell. */
+const firstCommitDate = (relativePath: string): string | null => {
+  if (!firstCommitDates.has(relativePath)) {
+    let date: string | null = null
+    try {
+      const output = execFileSync('git', ['log', '--diff-filter=A', '--follow', '--format=%cI', '--', relativePath], {
+        cwd: srcDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      date = output.trim().split('\n').filter(Boolean).pop() ?? null
+    } catch {
+      date = null
+    }
+    firstCommitDates.set(relativePath, date)
+  }
+  return firstCommitDates.get(relativePath) ?? null
+}
+
+/** The frontmatter `date` when set, otherwise the page's first git commit date. */
+const publishedDate = (frontmatterDate: unknown, relativePath: string): string | null => {
+  if (frontmatterDate instanceof Date && !Number.isNaN(frontmatterDate.getTime())) {
+    return frontmatterDate.toISOString()
+  }
+  if (typeof frontmatterDate === 'string' && frontmatterDate.trim()) {
+    return frontmatterDate.trim()
+  }
+  return firstCommitDate(relativePath)
+}
+
+/** The Markdown source file behind a sitemap URL (e.g. `api.html` -> `api.md`). */
+const sourceFileFromUrl = (url: string): string => {
+  const path = url.replace(/^\/+/, '')
+  if (!path || path.endsWith('/')) {
+    return `${path}index.md`
+  }
+  return path.replace(/\.html$/, '.md')
+}
+
+/** Whether a page's frontmatter sets a robots directive containing noindex. */
+const isNoindexPage = (relativePath: string): boolean => {
+  const file = resolve(srcDir, relativePath)
+  if (!existsSync(file)) {
+    return false
+  }
+  const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
+  return /^robots:.*noindex/im.test(frontmatter)
+    || /name:\s*['"]?robots['"]?\s*\r?\n\s*content:\s*[^\n]*noindex/i.test(frontmatter)
+}
+
 export default defineConfig({
   base: `${siteBase}/`,
   lang: 'en-US',
@@ -29,10 +112,12 @@ export default defineConfig({
   lastUpdated: true,
   sitemap: {
     hostname: siteOrigin,
-    transformItems: (items) => items.map((item) => ({
-      ...item,
-      url: `${siteBase}/${item.url}`.replace(/\/+/g, '/'),
-    })),
+    transformItems: (items) => items
+      .filter((item) => !isNoindexPage(sourceFileFromUrl(item.url)))
+      .map((item) => ({
+        ...item,
+        url: `${siteBase}/${item.url}`.replace(/\/+/g, '/'),
+      })),
   },
   head: [
     ['link', { rel: 'icon', href: 'https://avatars.githubusercontent.com/u/72160684?v=4&size=64' }],
@@ -44,6 +129,8 @@ export default defineConfig({
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:site_name', content: 'Phone Number Vue — ERAG' }],
     ['meta', { property: 'og:image', content: socialImage }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { property: 'og:image:alt', content: 'Phone Number Vue documentation' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:creator', content: '@_eramitgupta' }],
@@ -55,7 +142,10 @@ export default defineConfig({
     const url = canonicalUrl(page)
     const pageTitle = pageData.title || title || 'Phone Number Vue'
     const isHomePage = page === 'index.md'
-    return [
+    const isNotFoundPage = page === '404.md'
+    const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : null
+
+    const head: HeadConfig[] = [
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:type', content: isHomePage ? 'website' : 'article' }],
       ['meta', { property: 'og:title', content: pageTitle }],
@@ -63,52 +153,97 @@ export default defineConfig({
       ['meta', { property: 'og:url', content: url }],
       ['meta', { name: 'twitter:title', content: pageTitle }],
       ['meta', { name: 'twitter:description', content: description }],
-      [
-        'script',
-        { type: 'application/ld+json' },
-        JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': isHomePage ? ['WebSite', 'SoftwareApplication'] : 'TechArticle',
-          name: '@erag/phone-number-vue',
+    ]
+
+    if (isNotFoundPage) {
+      return head
+    }
+
+    head.push(['link', { rel: 'alternate', type: 'text/markdown', href: `${markdownSourceBase}/${pageData.relativePath}` }])
+
+    let graph: Record<string, unknown>[]
+
+    if (isHomePage) {
+      const webPageId = `${url}#webpage`
+      graph = [
+        {
+          '@type': 'WebPage',
+          '@id': webPageId,
+          url,
+          name: pageTitle,
+          description,
+          inLanguage: 'en-US',
+          isPartOf: { '@id': 'https://erag.in/#website' },
+          mainEntity: { '@id': softwareId },
+          author,
+          publisher,
+          ...(modified ? { dateModified: modified } : {}),
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': softwareId,
+          name: siteName,
+          alternateName: packageName,
+          description,
+          url,
+          image: socialImage,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Any',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          downloadUrl: 'https://www.npmjs.com/package/@erag/phone-number-vue',
+          license: 'https://opensource.org/licenses/MIT',
+          mainEntityOfPage: { '@id': webPageId },
+          author,
+          publisher,
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          '@id': sourceCodeId,
+          name: packageName,
+          description,
+          codeRepository,
+          programmingLanguage: 'TypeScript',
+          license: 'https://opensource.org/licenses/MIT',
+          targetProduct: { '@id': softwareId },
+          author,
+          publisher,
+        },
+      ]
+    } else {
+      const published = publishedDate(pageData.frontmatter.date, pageData.relativePath)
+      const crumbs = [
+        { name: 'Home', item: `${siteOrigin}/` },
+        { name: siteName, item: `${siteUrl}/` },
+        { name: pageTitle, item: url },
+      ]
+      graph = [
+        {
+          '@type': 'TechArticle',
+          '@id': `${url}#article`,
           headline: pageTitle,
           description,
           url,
           image: socialImage,
           inLanguage: 'en-US',
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-          downloadUrl: 'https://www.npmjs.com/package/@erag/phone-number-vue',
-          softwareVersion: '1.0.0',
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': url,
-          },
-          isPartOf: {
-            '@type': 'WebSite',
-            name: 'Phone Number Vue documentation',
-            url: `${siteUrl}/`,
-          },
-          codeRepository: 'https://github.com/eramitgupta/phone-number-vue',
-          programmingLanguage: 'TypeScript',
-          license: 'https://opensource.org/licenses/MIT',
-          author: {
-            '@type': 'Person',
-            name: 'Er Amit Gupta',
-            url: 'https://erag.in/',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'ERAG',
-            url: 'https://erag.in/',
-          },
-        }),
-      ],
-    ]
+          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+          isPartOf: { '@type': 'WebSite', name: 'Phone Number Vue documentation', url: `${siteUrl}/` },
+          about: { '@id': softwareId },
+          author,
+          publisher,
+          ...(published ? { datePublished: published } : {}),
+          ...(modified ? { dateModified: modified } : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+        },
+      ]
+    }
+
+    head.push(['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })])
+
+    return head
   },
   themeConfig: {
     nav: [

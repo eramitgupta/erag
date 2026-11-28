@@ -1,5 +1,5 @@
 ---
-title: 'Artisan Command & Config'
+title: 'Artisan Command and Config'
 description: 'Install with php artisan erag:install-inertia-forms, generate form classes with php artisan make:form, and publish the inertia-forms config and language files.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Reference</div>
 
-# Artisan Command & Config
+# Artisan Command and Config
 
 ## `erag:install-inertia-forms`
 

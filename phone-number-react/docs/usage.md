@@ -1,5 +1,5 @@
 ---
-title: "Using usePhoneNumber in a React Component"
+title: "usePhoneNumber in a React Component"
 description: "Wire usePhoneNumber to a controlled select and input in React: pass localPhone as value, handleInput as onChange, then set a default country or number."
 head:
     - - meta

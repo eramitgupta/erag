@@ -210,7 +210,7 @@ export default function App() {
 
 ---
 
-## 2. Custom Toolbar & Menubar
+## 2. Custom Toolbar and Menubar
 
 A shorter toolbar string and `menubar: false`, passed to the component through `init`.
 
@@ -249,11 +249,11 @@ export default function App() {
 
 ---
 
-## 3. Readonly & Disabled Modes
+## 3. Readonly and Disabled Modes
 
 Two checkboxes drive the `readOnly` and `disabled` props from React state.
 
-<DemoTab title="3. Readonly & Disabled Modes">
+<DemoTab title="3. Readonly and Disabled Modes">
 <template #preview>
 <div style="margin-bottom: 1rem; display: flex; gap: 1.5rem; align-items: center; font-size: 0.9rem;">
   <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
@@ -449,11 +449,11 @@ export default function App() {
 
 ---
 
-## 6. Merge Tags (<code>&#123;&#123;</code>) & Slide-out Drawer
+## 6. Merge Tags (<code>&#123;&#123;</code>) and Slide-out Drawer
 
 Merge tags come from `init.mergeTags`; type <code>&#123;&#123;</code> or open the **Merge Tags** drawer to insert one.
 
-<DemoTab title="6. Merge Tags & Drawer">
+<DemoTab title="6. Merge Tags and Drawer">
 <template #preview>
 <ClientOnly>
   <ReactEditor v-model="demo6Content" :init="demo6Config" />
@@ -544,7 +544,7 @@ export default function App() {
 
 ---
 
-## 8. Image Uploads & Progress
+## 8. Image Uploads and Progress
 
 A simulated `imagesUploadHandler` reports progress while you drop or pick an image.
 

@@ -48,9 +48,9 @@ const relatedPosts = computed(() => {
     </div>
 
     <div class="post-author">
-      <img src="https://avatars.githubusercontent.com/u/72160684?v=4&size=128" alt="Amit Gupta" width="56" height="56">
+      <img src="https://avatars.githubusercontent.com/u/72160684?v=4&size=128" alt="Er Amit Gupta" width="56" height="56">
       <div>
-        <strong>Written by Amit Gupta</strong>
+        <strong>Written by Er Amit Gupta</strong>
         <p>
           Full stack engineer and the maintainer of the ERAG open source packages for Laravel, Inertia.js, Vue and
           React. He writes about the problems these packages were built to solve.

@@ -36,7 +36,7 @@ I build and maintain every package on this list. For each one you'll find the pr
 
 It stops people from signing up with temporary, throwaway email addresses. You need it for any signup form, free trial or newsletter.
 
-- Checks a synced list of 136,240 domains (on 12 October 2026), plus about 3,750 bundled ones, with no API calls
+- Checks a synced list of 148,000+ domains (as of November 2026), plus about 3,750 bundled ones, with no API calls
 - A `disposable_email` validation rule, and `Disposable::email()` for checks in your own code
 - Whitelist, custom blacklist and subdomain blocking
 - `php artisan erag:sync-disposable-email-list` keeps the list up to date
@@ -51,7 +51,7 @@ $request->validate([
 ]);
 ```
 
-It has more than 265,000 Packagist installs and was featured on Laravel News in May 2025. [Docs](https://erag.in/laravel-disposable-email/getting-started.html) · [GitHub](https://github.com/eramitgupta/laravel-disposable-email) · Read next: [Laravel Disposable Email Package](./laravel-disposable-email-package.md)
+It has more than 265,000 Packagist installs (as of November 2026) and was featured on Laravel News in May 2025. [Docs](https://erag.in/laravel-disposable-email/getting-started.html) · [GitHub](https://github.com/eramitgupta/laravel-disposable-email) · Read next: [Laravel Disposable Email Package](./laravel-disposable-email-package.md)
 
 ## 2. Laravel Inertia Toast
 
@@ -97,7 +97,7 @@ syncLangFiles('messages');
 return Inertia::render('Dashboard');
 ```
 
-In the page, `const { __ } = vueLang()` (or `reactLang()`) gives you the same `__()` you know from Laravel. The package has more than 45,000 Packagist installs. [Docs](https://erag.in/laravel-lang-sync-inertia/installation.html) · [GitHub](https://github.com/eramitgupta/laravel-lang-sync-inertia) · Read next: [Use Laravel translations in Inertia Vue and React](./laravel-translations-inertia-vue-react.md)
+In the page, `const { __ } = vueLang()` (or `reactLang()`) gives you the same `__()` you know from Laravel. The package has more than 50,000 Packagist installs (as of November 2026). [Docs](https://erag.in/laravel-lang-sync-inertia/installation.html) · [GitHub](https://github.com/eramitgupta/laravel-lang-sync-inertia) · Read next: [Use Laravel translations in Inertia Vue and React](./laravel-translations-inertia-vue-react.md)
 
 ## 4. Laravel Inertia Forms
 

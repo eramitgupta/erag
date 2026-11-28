@@ -1,5 +1,5 @@
 ---
-title: "Binding usePhoneNumber with v-model in Vue 3"
+title: "usePhoneNumber with v-model in Vue 3"
 description: "Bind the Vue usePhoneNumber composable with v-model: selectedCountry on the select, localPhone with @input handleInput on the field, plus starting options."
 head:
     - - meta

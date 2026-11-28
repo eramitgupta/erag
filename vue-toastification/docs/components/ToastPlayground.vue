@@ -108,7 +108,7 @@ const deleteAccount = async () => {
 
 <template>
   <div class="playground-container">
-    <h1>🍞 Toast Playground</h1>
+    <h2 class="playground-title">🍞 Toast Playground</h2>
     <p>Test your @erag/vue-toastification library</p>
 
     <div class="controls">
@@ -175,9 +175,21 @@ const deleteAccount = async () => {
   padding: 1.25rem;
 }
 
-h1 {
+.playground-title {
   margin-bottom: 0.5rem;
   margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .playground-title {
+    font-size: 32px;
+  }
 }
 
 h3 {

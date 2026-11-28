@@ -1,6 +1,6 @@
 # Laravel Inertia Toast (erag/laravel-inertia-toast)
 
-> Seamless toast notifications and confirmation dialog modals for Laravel with Inertia.js (Vue 3 & React). Trigger flash alerts directly from Laravel controllers with zero boilerplate.
+> Toast notifications and confirmation dialogs for Laravel with Inertia.js (Vue 3 and React). Flash a toast from a Laravel controller with the `toast()` helper.
 
 ## Core Installation
 
@@ -26,7 +26,7 @@ npm install ./vendor/erag/laravel-inertia-toast/react
 - **Packagist**: https://packagist.org/packages/erag/laravel-inertia-toast
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Frontend Package Names**: `@erag/inertia-toast-vue`, `@erag/inertia-toast-react`
+- **Frontend Package Names**: `@erag/inertia-toast-vue`, `@erag/inertia-toast-react` (shipped inside the Composer package and installed from `./vendor/erag/laravel-inertia-toast/vue` or `/react`; they are not published on npm)
 
 ---
 
@@ -39,17 +39,17 @@ use Illuminate\Http\RedirectResponse;
 public function update(Request $request): RedirectResponse
 {
     // ... business logic
-    toast('Profile updated successfully!', 'Saved')->success();
+    toast('Profile updated successfully!', 'success', 'Saved');
 
     return redirect()->back();
 }
 ```
 
-Other helper methods:
+Signature: `toast(string $message, string $type = 'success', ?string $title = null, int $duration = 3000, ?string $position = null): void`. Types: `success`, `error`, `warning`, `info`.
 ```php
-toast('Record deleted permanently!')->danger();
-toast('Please review your account details.')->warning();
-toast('Export is processing in the background.')->info();
+toast('Record deleted permanently!', 'error');
+toast('Please review your account details.', 'warning');
+toast('Export is processing in the background.', 'info', 'Export', 4500, 'top-right');
 ```
 
 ### 2. Vue 3 Setup & Bridge
@@ -77,10 +77,10 @@ createInertiaApp({
 Client-side composable in Vue:
 ```vue
 <script setup lang="ts">
-import { useToast, useModal } from '@erag/inertia-toast-vue'
+import { useToast, useConfirmation } from '@erag/inertia-toast-vue'
 
 const { success, error } = useToast()
-const { confirm } = useModal()
+const { confirm } = useConfirmation()
 
 async function deleteItem() {
   const confirmed = await confirm({
@@ -116,11 +116,11 @@ createInertiaApp({
 
 Client-side hooks in React:
 ```tsx
-import { useToast, useModal } from '@erag/inertia-toast-react'
+import { useToast, useConfirmation } from '@erag/inertia-toast-react'
 
 export function ActionButton() {
   const { success } = useToast()
-  const { confirm } = useModal()
+  const { confirm } = useConfirmation()
 
   const handleClick = async () => {
     const ok = await confirm({ title: 'Proceed?', message: 'Confirm action' })

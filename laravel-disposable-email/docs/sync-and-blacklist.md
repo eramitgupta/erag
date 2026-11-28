@@ -1,16 +1,16 @@
 ---
-title: "Domain Sync & Blacklists"
+title: "Domain Sync and Blacklists"
 description: "Master disposable email domain management with remote feed syncing, custom blacklist files, whitelisting, and subdomain blocking."
 head:
     - - meta
       - name: robots
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: googlebot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: bingbot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
 ---
 <div style="display:none" hidden aria-hidden="true" data-nosnippet>
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-disposable-email/docs/sync-and-blacklist.md

@@ -54,7 +54,7 @@ Merge tags are disabled by default. The trigger is fixed as <code>&#123;&#123;</
 
 ---
 
-## Configuration & Item Interface
+## Configuration and Item Interface
 
 Define merge tag items in `init.mergeTags`:
 
@@ -110,7 +110,7 @@ The package does not invent merge tags. Supply at least one item for the menubar
 
 ---
 
-## Sidebar Panel & Menubar Integration
+## Sidebar Panel and Menubar Integration
 
 When `mergeTags.enabled` is `true`, a **Merge tag** menu option is added to the menubar. Clicking it opens a right slide-out sidebar drawer organized by category groups.
 
@@ -180,7 +180,7 @@ export default function App() {
 
 ---
 
-## HTML Output & Backend Replacement
+## HTML Output and Backend Replacement
 
 Inserted merge tags render as atomic non-editable token chips in exported HTML:
 

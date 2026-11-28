@@ -1,5 +1,6 @@
 ---
 title: Use Laravel Translations in Inertia Vue and React
+titleTemplate: false
 description: Use Laravel translations in Inertia Vue and React pages with syncLangFiles(), __() and trans(), including placeholders, plurals and missing keys.
 date: 2026-09-29
 package: laravel-lang-sync-inertia

@@ -34,7 +34,7 @@ Snippets can contain [merge tags](./merge-tags.html) like <code>&#123;&#123;clie
 
 ---
 
-## Configuration & Item Properties
+## Configuration and Item Properties
 
 Define template items in `init.templates`:
 

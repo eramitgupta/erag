@@ -1,5 +1,5 @@
 ---
-title: "Custom Country Data in Phone Number React"
+title: "Custom Country Data for React"
 description: "Replace the bundled country list in the React usePhoneNumber hook with your own records, including data loaded in useEffect and held in useState."
 head:
     - - meta

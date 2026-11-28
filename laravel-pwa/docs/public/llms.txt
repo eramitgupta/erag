@@ -1,6 +1,6 @@
 # Laravel PWA (`erag/laravel-pwa`)
 
-> Seamless Progressive Web App (PWA) integration for Laravel applications with automated manifest generation, background service workers, install prompts, and dynamic facade controls.
+> Turn a Laravel app into a Progressive Web App (PWA): manifest generation, a service worker, an install prompt, and a facade to update the manifest at runtime.
 
 ## Key Links & Documentation
 - [Official Documentation](https://erag.in/laravel-pwa/)
@@ -33,22 +33,39 @@ In your main HTML layout:
 </body>
 ```
 
-## Runtime Updates via Facade
+## Update the manifest
+After changing `config/pwa.php`, rewrite `public/manifest.json`:
+```bash
+php artisan erag:update-manifest
+```
+
+At runtime, pass the full manifest array (including `icons`) to the facade. It rewrites `public/manifest.json` and returns `true` or `false`:
 ```php
 use EragLaravelPwa\Facades\PWA;
 
-// Dynamically update manifest properties
 PWA::update([
     'name' => 'My App',
     'short_name' => 'App',
-    'theme_color' => '#f53003',
     'background_color' => '#ffffff',
+    'display' => 'fullscreen',
+    'description' => 'My Laravel PWA.',
+    'theme_color' => '#f53003',
+    'icons' => [
+        ['src' => 'logo.png', 'sizes' => '512x512', 'type' => 'image/png'],
+    ],
 ]);
 ```
 
+## Logo upload
+```php
+use EragLaravelPwa\Core\PWA;
+
+$response = PWA::processLogo($request); // PNG, at least 512x512, max 1 MB; saved as public/logo.png
+```
+
 ## Key Capabilities
-- Auto-generates `public/manifest.json` from `config/pwa.php`
-- In-built offline fallback page served when network disconnects
-- Livewire 3 compatibility via `data-navigate-once`
-- Full iOS Safari Add to Home Screen support with tooltip guidance
-- Dynamic logo resizing and manifest sync via `PWA::processLogo($request)`
+- `php artisan erag:install-pwa` publishes `config/pwa.php`, `manifest.json`, `sw.js`, `offline.html` and `logo.png`
+- `@PwaHead` adds the manifest link, `theme-color`, Apple web app meta tags and `apple-touch-icon`
+- `@RegisterServiceWorkerScript` registers `sw.js` and, when `install-button` is `true`, shows an install prompt (with Add to Home Screen steps on iOS Safari)
+- Offline fallback page (`offline.html`)
+- Livewire support: set `'livewire-app' => true` to add `data-navigate-once` to the script tag

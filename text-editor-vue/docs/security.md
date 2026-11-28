@@ -28,14 +28,14 @@ head:
 The internal sanitizer inspects HTML strings before inserting, previewing, or exporting content:
 
 - ❌ **Script Stripping**: Removes `<script>` tags, inline `javascript:` URIs, data-URIs with executable content, and inline event handlers (such as `onload=`, `onerror=`, `onclick=`).
-- ❌ **Unsafe Iframe & Style Blocking**: Blocks unauthorized iframe protocols and dangerous style declarations (e.g. `expression()`, `behavior`, `url()` injections).
+- ❌ **Unsafe Iframe and Style Blocking**: Blocks unauthorized iframe protocols and dangerous style declarations (e.g. `expression()`, `behavior`, `url()` injections).
 - 🔒 **Mention Markup Normalization**: Validates inserted [`@` mentions](./mentions.html) and strips unexpected or tampered attributes, keeping only allowlisted `data-erag-mention-*` properties and `contenteditable="false"`.
 - 🔒 **Merge-Tag Normalization**: Preserves only valid [`.erag-merge-tag`](./merge-tags.html) tokens with the expected marker, value, and non-editable state; malformed candidates become plain text.
 - 🧹 **Allowlisted Formatting**: Keeps configured tags and attributes while filtering style declarations to the package's safe property set.
 
 ---
 
-## Defense-in-Depth & Server-Side Sanitization
+## Defense-in-Depth and Server-Side Sanitization
 
 ::: warning IMPORTANT
 Client-side sanitization is defense-in-depth and cannot replace server-side validation.

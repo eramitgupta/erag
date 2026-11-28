@@ -13,6 +13,7 @@ on:
       - 'terms-and-conditions.html'
       - 'refund-policy.html'
       - 'contact.html'
+      - 'about.html'
       - 'public/**'
       - 'laravel-disposable-email/**'
       - 'laravel-inertia-toast/**'
@@ -123,6 +124,7 @@ jobs:
           cp terms-and-conditions.html site/terms-and-conditions.html
           cp refund-policy.html site/refund-policy.html
           cp contact.html site/contact.html
+          cp about.html site/about.html
           cp -R public/. site/
           cp -R laravel-disposable-email/docs/.vitepress/dist/* site/laravel-disposable-email/
           cp -R laravel-inertia-toast/docs/.vitepress/dist/* site/laravel-inertia-toast/

@@ -24,7 +24,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. The last command publishes `config/inertia-lang.php`, which points the package at your `lang` folder.
+Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026). The last command publishes `config/inertia-lang.php`, which points the package at your `lang` folder.
 
 This guide builds a checkout page for a Brazilian online store, with a CPF field and prices in reais, using Laravel 13, Inertia v3 and React 19. The Portuguese lines are copied from real Laravel language files.
 

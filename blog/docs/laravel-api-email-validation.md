@@ -58,7 +58,7 @@ php artisan erag:install-disposable-email
 php artisan erag:sync-disposable-email-list
 ```
 
-About 3,750 common disposable domains are bundled, so the big temporary inbox services are blocked right after you install. The sync command loads the full list, which had 136,240 domains on 12 October 2026, into `storage/app/blacklist_file`. Schedule it in `routes/console.php` so new domains are picked up:
+About 3,750 common disposable domains are bundled, so the big temporary inbox services are blocked right after you install. The sync command loads the full list, which had 148,000+ domains (as of November 2026), into `storage/app/blacklist_file`. Schedule it in `routes/console.php` so new domains are picked up:
 
 ```php
 use Illuminate\Support\Facades\Schedule;

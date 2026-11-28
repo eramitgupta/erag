@@ -361,4 +361,4 @@ Your replacement receives the same props as the original. Notes:
 - `Heading`, `Text`, `Html`, `Separator` and `Callout` are rendered without the label, help and error wrapper, and receive no useful `value`.
 - `Hidden` and `Submit` are handled by `<Form>` itself and can't be replaced through `components`. Use the form's children and a custom button if you need a different submit area.
 
-If you think a field belongs in the package itself, open an issue as described in [Contributing & Credits](/reference/contributing).
+If you think a field belongs in the package itself, open an issue as described in [Contributing and Credits](/reference/contributing).

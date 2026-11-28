@@ -104,7 +104,7 @@ if (Disposable::isDisposable($email)) {
     }
   },
   rfcdns: {
-    title: 'RFC & DNS Mode',
+    title: 'RFC and DNS Mode',
     filename: 'StrictCheckoutRequest.php',
     code: `// Combines local blacklist + RFC 5322 + live MX check
 $request->validate([
@@ -321,7 +321,7 @@ const tickerDomains = [
           <span class="stat-label">Zero HTTP Overhead</span>
         </div>
         <div class="stat-box">
-          <span class="stat-number">124,220+</span>
+          <span class="stat-number">148,000+</span>
           <span class="stat-label">Known Threat Domains</span>
         </div>
         <div class="stat-box">
@@ -330,7 +330,7 @@ const tickerDomains = [
         </div>
         <div class="stat-box">
           <span class="stat-number">100% Offline</span>
-          <span class="stat-label">GDPR & Privacy Safe</span>
+          <span class="stat-label">GDPR and Privacy Safe</span>
         </div>
         <div class="stat-box">
           <span class="stat-number">
@@ -437,7 +437,7 @@ const tickerDomains = [
       </div>
     </div>
 
-    <!-- Practical Usage & Real-World Implementation Section -->
+    <!-- Practical Usage and Real-World Implementation Section -->
     <div class="practical-section-wrapper">
       <div class="practical-header">
         <div class="practical-badge">
@@ -445,7 +445,7 @@ const tickerDomains = [
           <span class="badge-text">PRACTICAL USAGE</span>
         </div>
         <h2 class="practical-title">
-          Stop Fake Accounts & Trial Abuse Across Every Entry Point
+          Stop Fake Accounts and Trial Abuse Across Every Entry Point
         </h2>
         <p class="practical-subtitle">
           Deploy zero-latency email validation across user registrations, SaaS trials, lead capture, and API endpoints.
@@ -483,7 +483,7 @@ const tickerDomains = [
               <div class="feature-body">
                 <div class="feature-body-header">
                   <strong>Massive Threat Database</strong>
-                  <span class="feature-tag">124k+ Domains</span>
+                  <span class="feature-tag">148,000+ Domains</span>
                 </div>
                 <p>Large built-in disposable domain list ready to use out of the box with zero network latency.</p>
               </div>
@@ -500,7 +500,7 @@ const tickerDomains = [
               <div class="feature-body">
                 <div class="feature-body-header">
                   <strong>Flexible Validation Rules</strong>
-                  <span class="feature-tag">String & Object</span>
+                  <span class="feature-tag">String and Object</span>
                 </div>
                 <p>Seamless support for both classic <code>'disposable_email'</code> string rules and dedicated rule objects.</p>
               </div>
@@ -518,7 +518,7 @@ const tickerDomains = [
               <div class="feature-body">
                 <div class="feature-body-header">
                   <strong>Advanced Protocol Modes</strong>
-                  <span class="feature-tag">RFC & DNS MX</span>
+                  <span class="feature-tag">RFC and DNS MX</span>
                 </div>
                 <p>Optional RFC 5322 strict formatting, active DNS MX lookups, spoof prevention, and PHP filter modes.</p>
               </div>
@@ -533,7 +533,7 @@ const tickerDomains = [
               </div>
               <div class="feature-body">
                 <div class="feature-body-header">
-                  <strong>Facade & Runtime Checks</strong>
+                  <strong>Facade and Runtime Checks</strong>
                   <span class="feature-tag">Zero Overhead</span>
                 </div>
                 <p>Instant <code>Disposable::email(...)</code> verification for service classes, controllers, and custom business logic.</p>
@@ -567,7 +567,7 @@ const tickerDomains = [
               </div>
               <div class="feature-body">
                 <div class="feature-body-header">
-                  <strong>Auto-Sync & Local Cache</strong>
+                  <strong>Auto-Sync and Local Cache</strong>
                   <span class="feature-tag">Production Ready</span>
                 </div>
                 <p>Remote syncing via Artisan commands, custom blacklist files, and memory caching for high-volume pipelines.</p>
@@ -600,7 +600,7 @@ const tickerDomains = [
               <div class="usecase-number-badge">01</div>
               <div class="usecase-body">
                 <div class="usecase-body-header">
-                  <strong>Registration & Account Creation</strong>
+                  <strong>Registration and Account Creation</strong>
                   <span class="usecase-chip chip-cyan">Auth Flows</span>
                 </div>
                 <p>Block burner addresses instantly during signup to prevent database pollution, dead email accounts, and bot spam.</p>
@@ -612,7 +612,7 @@ const tickerDomains = [
               <div class="usecase-number-badge">02</div>
               <div class="usecase-body">
                 <div class="usecase-body-header">
-                  <strong>Free Trial & Promo Protection</strong>
+                  <strong>Free Trial and Promo Protection</strong>
                   <span class="usecase-chip chip-amber">Revenue Shield</span>
                 </div>
                 <p>Prevent users from endlessly creating new accounts to reuse free trial periods, starter credits, or welcome coupons.</p>
@@ -624,7 +624,7 @@ const tickerDomains = [
               <div class="usecase-number-badge">03</div>
               <div class="usecase-body">
                 <div class="usecase-body-header">
-                  <strong>B2B Onboarding & Corporate Leads</strong>
+                  <strong>B2B Onboarding and Corporate Leads</strong>
                   <span class="usecase-chip chip-emerald">Lead Quality</span>
                 </div>
                 <p>Ensure that whitepapers, webinars, demo bookings, and sales inquiries capture genuine business and corporate domains.</p>
@@ -636,7 +636,7 @@ const tickerDomains = [
               <div class="usecase-number-badge">04</div>
               <div class="usecase-body">
                 <div class="usecase-body-header">
-                  <strong>Admin Tools & Security Moderation</strong>
+                  <strong>Admin Tools and Security Moderation</strong>
                   <span class="usecase-chip chip-indigo">SecOps</span>
                 </div>
                 <p>Audit user databases, screen incoming contact form leads, and flag high-risk disposable accounts inside admin dashboards.</p>
@@ -648,7 +648,7 @@ const tickerDomains = [
               <div class="usecase-number-badge">05</div>
               <div class="usecase-body">
                 <div class="usecase-body-header">
-                  <strong>Invite Loops & Referral Systems</strong>
+                  <strong>Invite Loops and Referral Systems</strong>
                   <span class="usecase-chip chip-purple">Anti-Fraud</span>
                 </div>
                 <p>Eliminate referral fraud and fake invite exploits where bad actors trigger referral rewards with burner emails.</p>
@@ -721,7 +721,7 @@ const tickerDomains = [
           </div>
         </details>
 
-        <!-- FAQ 2: Offline Speed & 124k DB -->
+        <!-- FAQ 2: Offline Speed and local domain list -->
         <details class="faq-item">
           <summary>
             <div class="faq-summary-left">
@@ -733,15 +733,15 @@ const tickerDomains = [
             </span>
           </summary>
           <div class="faq-content">
-            <p><strong>Yes, completely offline.</strong> The package includes a pre-downloaded local threat database of over <strong>124,220+ known disposable domains</strong> stored directly on your server. Lookups execute in sub-millisecond time (under 0.4ms) using memory-efficient hash maps without relying on external SaaS APIs, API quotas, recurring monthly charges, or network latency.</p>
+            <p><strong>Yes, completely offline.</strong> The package bundles about 3,750 common disposable domains and syncs a local list of <strong>148,000+ domains (as of November 2026)</strong> stored directly on your server. Lookups execute in sub-millisecond time (under 0.4ms) using memory-efficient hash maps without relying on external SaaS APIs, API quotas, recurring monthly charges, or network latency.</p>
           </div>
         </details>
 
-        <!-- FAQ 3: RFC & DNS MX Check -->
+        <!-- FAQ 3: RFC and DNS MX Check -->
         <details class="faq-item">
           <summary>
             <div class="faq-summary-left">
-              <span class="faq-tag tag-cyan">RFC & DNS MX</span>
+              <span class="faq-tag tag-cyan">RFC and DNS MX</span>
               <span class="faq-question">How can I enable strict RFC 5322 syntax and live MX record DNS verification?</span>
             </div>
             <span class="faq-icon-arrow">
@@ -789,7 +789,7 @@ const tickerDomains = [
         <details class="faq-item">
           <summary>
             <div class="faq-summary-left">
-              <span class="faq-tag tag-indigo">Sync & Automation</span>
+              <span class="faq-tag tag-indigo">Sync and Automation</span>
               <span class="faq-question">How do I keep the disposable email domains blocklist updated automatically?</span>
             </div>
             <span class="faq-icon-arrow">
@@ -801,7 +801,7 @@ const tickerDomains = [
           </div>
         </details>
 
-        <!-- FAQ 7: Whitelisting & Custom Blacklist -->
+        <!-- FAQ 7: Whitelisting and Custom Blacklist -->
         <details class="faq-item">
           <summary>
             <div class="faq-summary-left">
@@ -821,7 +821,7 @@ const tickerDomains = [
         <details class="faq-item">
           <summary>
             <div class="faq-summary-left">
-              <span class="faq-tag tag-primary">Performance & Scale</span>
+              <span class="faq-tag tag-primary">Performance and Scale</span>
               <span class="faq-question">How do I cache disposable email domain checks in Redis for maximum throughput?</span>
             </div>
             <span class="faq-icon-arrow">
@@ -1518,7 +1518,7 @@ const tickerDomains = [
 /* Syntax Canvas & Lines */
 .hwb-editor {
   padding: 12px 0;
-  font-family: 'JetBrains Mono', 'Fira Code', var(--vp-font-family-mono), monospace !important;
+  font-family: var(--vp-font-family-mono) !important;
   font-size: 0.86rem;
   line-height: 1.6;
   color: #e6edf3;

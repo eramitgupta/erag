@@ -1,5 +1,6 @@
 ---
 title: Block Disposable Emails in the Laravel Starter Kit
+titleTemplate: false
 headline: "How to Block Disposable Emails in the Laravel Starter Kit Registration"
 description: Block disposable emails in Laravel starter kit registration and profile forms with one rule in the Fortify validation trait, a custom message and a Pest test.
 date: 2026-10-20
@@ -202,7 +203,7 @@ For other languages, add the same key to `lang/es/validation.php`, `lang/hi/vali
 
 ## Step 5: Load the full list and keep it fresh
 
-About 3,750 common disposable domains are bundled in the package, so the big services are blocked right after you install it. The full synced list had 136,240 domains on 12 October 2026. Load it with:
+About 3,750 common disposable domains are bundled in the package, so the big services are blocked right after you install it. The full synced list has 148,000+ domains (as of November 2026). Load it with:
 
 ```bash
 php artisan erag:sync-disposable-email-list

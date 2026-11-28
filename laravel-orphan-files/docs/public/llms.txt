@@ -22,7 +22,7 @@ php artisan orphan:install
 - `php artisan orphan:install` creates `config/orphan-files.php` and prints the next steps.
 - `php artisan orphan:scan` reports files, references, orphans and reclaimable size. Read-only. Excluded paths are skipped and not counted.
 - `php artisan orphan:clean` is a dry run; `--force` moves orphans to `.orphan-trash/{disk}/{date}/`; `--mode=delete` deletes them for good. A forced clean stops (exit code 1) when more than `max_orphan_ratio` (90%) of a disk would go.
-- `php artisan orphan:restore {path}` moves trashed files back to their original path, looking in the trash of every configured disk unless `--disk` is given. `--list` shows the trash, `--all` restores everything.
+- `php artisan orphan:restore {paths...}` moves trashed files (or directories) back to their original path, looking in the trash of every configured disk unless `--disk` is given. `--list` shows the trash, `--all` restores everything.
 - `php artisan orphan:purge-trash` deletes trash older than `trash.retention_days` (30) on every disk, for good. `--days=N` keeps the last N days, `--all` removes everything, `--dry-run` only counts.
 - `php artisan orphan:explain {path}` shows which rows reference a file, or why it is kept, excluded or an orphan. Read-only.
 

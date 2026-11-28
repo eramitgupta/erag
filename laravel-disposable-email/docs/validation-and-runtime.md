@@ -1,16 +1,16 @@
 ---
-title: "Validation & Runtime Guide"
+title: "Validation and Runtime Guide"
 description: "Complete guide to validating disposable emails in Laravel controllers, Form Requests, rule objects, Blade templates, and APIs."
 head:
     - - meta
       - name: robots
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: googlebot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: bingbot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
 ---
 <div style="display:none" hidden aria-hidden="true" data-nosnippet>
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-disposable-email/docs/validation-and-runtime.md

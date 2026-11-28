@@ -25,11 +25,11 @@ You can inspect any component element using browser DevTools (**Inspect Element*
 
 ---
 
-## Prefix & Overriding Rules
+## Prefix and Overriding Rules
 
 - **Class Namespace**: Every editor component uses the `.erag-` prefix (e.g. `.erag-editor`, `.erag-toolbar`, `.erag-mention`, `.erag-merge-tag`, `.erag-dialog`).
 - **CSS Custom Variables**: Variables use the `--erag-` prefix (e.g. `--erag-editor-border-color`, `--erag-editor-active-bg`).
-- **Inline & Custom Overrides**: Any rule can be easily overridden in your CSS file by targeting `.erag-editor` or inline style bindings.
+- **Inline and Custom Overrides**: Any rule can be easily overridden in your CSS file by targeting `.erag-editor` or inline style bindings.
 
 ---
 

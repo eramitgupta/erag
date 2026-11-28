@@ -36,7 +36,7 @@ php artisan erag:install-disposable-email
 php artisan erag:sync-disposable-email-list
 ```
 
-Composer adds the package and Laravel discovers it. The second command publishes `config/disposable-email.php`. The third downloads the full domain list, more than 136,000 entries, into `storage/app/blacklist_file`. Before you sync, the package already blocks about 3,750 well-known services from its built-in list. The [installation guide](https://erag.in/laravel-disposable-email/getting-started.html) covers manual provider registration and Laravel 10.
+Composer adds the package and Laravel discovers it. The second command publishes `config/disposable-email.php`. The third downloads the full domain list, 148,000+ domains (as of November 2026), into `storage/app/blacklist_file`. Before you sync, the package already blocks about 3,750 well-known services from its built-in list. The [installation guide](https://erag.in/laravel-disposable-email/getting-started.html) covers manual provider registration and Laravel 10.
 
 New burner services appear every week, so schedule the sync in `routes/console.php`:
 
@@ -351,7 +351,7 @@ TextInput::make('email')
     ]);
 ```
 
-That works for a handful of domains. The catch is keeping the list current, because new burner services appear all the time and many use subdomains. The package does that part for you: a synced list of more than 136,000 domains, subdomain matching, a whitelist and optional caching.
+That works for a handful of domains. The catch is keeping the list current, because new burner services appear all the time and many use subdomains. The package does that part for you: a synced list of 148,000+ domains (as of November 2026), subdomain matching, a whitelist and optional caching.
 
 ### Is blocking disposable emails enough to stop fake sign-ups?
 

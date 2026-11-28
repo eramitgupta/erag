@@ -58,7 +58,7 @@ const heroEditorConfig: EditorInit = {
         <section class="hero-section">
             <div class="hero-container">
                 <div class="hero-content">
-                    <div class="hero-badge">✨ 100% Free & Open Source</div>
+                    <div class="hero-badge">✨ 100% Free and Open Source</div>
                     <h1 class="hero-title">
                         Modern Rich Text <br />
                         Editor <span class="text-gradient">for Vue 3</span>
@@ -360,7 +360,7 @@ const heroEditorConfig: EditorInit = {
                             />
                         </svg>
                     </div>
-                    <h3>Image Upload & Resize</h3>
+                    <h3>Image Upload and Resize</h3>
                     <p>
                         Drag-and-drop uploads, custom server handlers, and
                         interactive corner-handle resizing.
@@ -554,7 +554,7 @@ const heroEditorConfig: EditorInit = {
                             <path d="M8 11h6" />
                         </svg>
                     </div>
-                    <h3>Find, Preview & Print</h3>
+                    <h3>Find, Preview and Print</h3>
                     <p>
                         Search and replace document text, inspect a sanitized
                         preview, and print only the editor content.
@@ -603,7 +603,7 @@ const heroEditorConfig: EditorInit = {
                             <path d="m14 9 3 3-3 3" />
                         </svg>
                     </div>
-                    <h3>Media & Content Tools</h3>
+                    <h3>Media and Content Tools</h3>
                     <p>
                         Safe links, video, audio, embeds, emoji, special
                         characters, anchors, horizontal rules, and date-time.
@@ -731,7 +731,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>CSS & Theme Customization</td>
+                            <td>CSS and Theme Customization</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -889,7 +889,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Image Drag & Drop Upload</td>
+                            <td>Image Drag and Drop Upload</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span>
                             </td>
@@ -972,7 +972,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Find, Preview, Print & Fullscreen UI</td>
+                            <td>Find, Preview, Print and Fullscreen UI</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1005,7 +1005,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Emoji, Symbols, Anchors & Date-Time</td>
+                            <td>Emoji, Symbols, Anchors and Date-Time</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1038,7 +1038,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Responsive Menubar, Overflow & Status Bar</td>
+                            <td>Responsive Menubar, Overflow and Status Bar</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1061,7 +1061,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Typed Vue Props, Events, Slots & Methods</td>
+                            <td>Typed Vue Props, Events, Slots and Methods</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1094,11 +1094,11 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Laravel & Inertia.js First-Class Guide</td>
+                            <td>Laravel and Inertia.js First-Class Guide</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
-                                    >Full guide & controllers</span
+                                    >Full guide and controllers</span
                                 >
                             </td>
                             <td>
@@ -1127,11 +1127,11 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>XSS Security & Safe HTML Sanitization</td>
+                            <td>XSS Security and Safe HTML Sanitization</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
-                                    >DOMPurify & Backend guide</span
+                                    >DOMPurify and Backend guide</span
                                 >
                             </td>
                             <td>
@@ -1160,7 +1160,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Interactive Live Demo & Code Tabs</td>
+                            <td>Interactive Live Demo and Code Tabs</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1193,11 +1193,11 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Bi-directional LTR & RTL Support</td>
+                            <td>Bi-directional LTR and RTL Support</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
-                                    >Native LTR & RTL</span
+                                    >Native LTR and RTL</span
                                 >
                             </td>
                             <td><span class="tbl-icon check"></span></td>
@@ -1216,7 +1216,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Advanced Table & Cell Properties Modals</td>
+                            <td>Advanced Table and Cell Properties Modals</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1234,11 +1234,11 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Word, Character & Sentence Statistics</td>
+                            <td>Word, Character and Sentence Statistics</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
-                                    >Statusbar & Dialog</span
+                                    >Statusbar and Dialog</span
                                 >
                             </td>
                             <td><span class="tbl-icon check"></span></td>
@@ -1257,7 +1257,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Searchable Emoji & Special Symbols Picker</td>
+                            <td>Searchable Emoji and Special Symbols Picker</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1280,7 +1280,7 @@ const heroEditorConfig: EditorInit = {
                             </td>
                         </tr>
                         <tr>
-                            <td>Configurable Date & Time Stamp Insertion</td>
+                            <td>Configurable Date and Time Stamp Insertion</td>
                             <td class="highlight-col">
                                 <span class="tbl-icon check"></span><br /><span
                                     class="tbl-sm-text"
@@ -1361,7 +1361,7 @@ const heroEditorConfig: EditorInit = {
                         Can I upload and resize images?
                     </summary>
                     <div class="faq-content">
-                        Yes. The editor supports drag & drop, clipboard paste,
+                        Yes. The editor supports drag and drop, clipboard paste,
                         and URL insertion. Once inserted, clicking an image
                         reveals active corner handles for interactive resizing.
                     </div>

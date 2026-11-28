@@ -97,7 +97,7 @@ const statusPills = computed(() => [
     ok: !isLoading.value && !hasRemoteError.value && (state.value === 'safe' || state.value === 'disposable'),
   },
   {
-    label: '124k+ Threat Blacklist',
+    label: '148,000+ Domain Blacklist',
     ok: !isLoading.value && !hasRemoteError.value && state.value === 'safe',
   },
   {
@@ -743,7 +743,7 @@ onMounted(async () => {
 .terminal-body {
   padding: 16px 20px;
   background: #ffffff;
-  font-family: 'JetBrains Mono', 'Fira Code', var(--vp-font-family-mono), monospace;
+  font-family: var(--vp-font-family-mono);
   font-size: 0.9rem;
   line-height: 1.75;
 }

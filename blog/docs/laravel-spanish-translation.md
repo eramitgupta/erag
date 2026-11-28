@@ -24,7 +24,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. `erag:install-lang` publishes `config/inertia-lang.php`, which tells the package where your `lang` folder is.
+Laravel Lang Sync Inertia has more than 50,000 installs on Packagist (as of November 2026). `erag:install-lang` publishes `config/inertia-lang.php`, which tells the package where your `lang` folder is.
 
 This guide builds an appointment booking form with Laravel 13, Inertia v3 and Vue 3.5. Every Spanish line in it is copied from real Laravel language files, so it's exactly what your users will see. Along the way it handles what Spanish adds on top of English: accented field names like "teléfono", dates written as "25 de octubre de 2026", and number formats that differ between Spain and Mexico.
 

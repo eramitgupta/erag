@@ -50,7 +50,7 @@ The trailing paragraph gives the caret a valid place to continue typing after th
 
 ---
 
-## Date & Time Stamps (`date-time`)
+## Date and Time Stamps (`date-time`)
 
 Open **Insert → Date/time** and choose a configured value. Date and time values are generated when the menu opens, so they do not become stale. `date-time` is a plugin name, not a toolbar keyword.
 

@@ -1,5 +1,6 @@
 ---
 title: "Vue Toastification in Vue 3: Install, Fix or Migrate"
+titleTemplate: false
 headline: "Does Vue Toastification Work With Vue 3? Install It, Fix the npm Error or Migrate"
 description: "Does vue-toastification work with Vue 3? Yes, via vue-toastification@next. Install it, fix the ERESOLVE error, compare Vue 3 toast libraries or migrate."
 date: 2026-11-11

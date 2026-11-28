@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,89 @@ const homeImage = `${siteUrl}/og-image.png`;
 const docsImage = `${siteUrl}/og-docs.png`;
 const organizationId = `${siteOrigin}/#organization`;
 const websiteId = `${siteUrl}/#website`;
+const eragWebsiteId = `${siteOrigin}/#website`;
+const softwareId = `${siteUrl}/#software`;
+const sourceCodeId = `${siteUrl}/#source-code`;
+const repository = 'https://github.com/eramitgupta/laravel-Inertia-forms';
+const composerPackage = 'erag/inertia-forms';
+const docsDir = resolve(__dirname, '..');
+const rawMarkdownBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-inertia-forms/docs/';
+
+const author = {
+    '@type': 'Person',
+    '@id': `${siteOrigin}/#person`,
+    name: 'Er Amit Gupta',
+    url: `${siteOrigin}/about.html`,
+    sameAs: ['https://github.com/eramitgupta', 'https://www.linkedin.com/in/eramitgupta/', 'https://www.npmjs.com/~eramitgupta'],
+};
+
+const organization = {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: 'ERAG',
+    url: `${siteOrigin}/`,
+    logo: { '@type': 'ImageObject', url: `${siteOrigin}/erag-logo-512.png`, width: 512, height: 512 },
+    sameAs: [
+        'https://github.com/the-erag',
+        'https://www.linkedin.com/company/the-erag',
+        'https://x.com/the_erag',
+        'https://www.instagram.com/the.erag',
+        'https://packagist.org/packages/erag/',
+    ],
+};
+
+/**
+ * The released version, read from the frontend package's package.json in the
+ * library checkout. Null when the library source isn't available.
+ */
+const softwareVersion = ((): string | null => {
+    for (const file of ['packages/core/package.json', 'packages/vue/package.json']) {
+        const path = join(librarySource, file);
+        if (!existsSync(path)) continue;
+        try {
+            const version = JSON.parse(readFileSync(path, 'utf8')).version;
+            if (typeof version === 'string' && version) return version;
+        } catch {
+            // Unreadable package.json: fall through to the next one.
+        }
+    }
+    return null;
+})();
+
+const firstCommitDates = new Map<string, string | null>();
+
+/** The date a page's source file was first committed, or null when git can't tell. */
+function firstCommitDate(relativePath: string): string | null {
+    if (!firstCommitDates.has(relativePath)) {
+        let date: string | null = null;
+        try {
+            const output = execFileSync('git', ['log', '--diff-filter=A', '--follow', '--format=%cI', '--', relativePath], {
+                cwd: docsDir,
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore'],
+            });
+            date = output.trim().split('\n').filter(Boolean).pop() ?? null;
+        } catch {
+            date = null;
+        }
+        firstCommitDates.set(relativePath, date);
+    }
+    return firstCommitDates.get(relativePath) ?? null;
+}
+
+/** Whether a sitemap URL's source page sets robots to noindex in its frontmatter. */
+function isNoindexPage(url: string): boolean {
+    const page = url.replace(/^\//, '').replace(/(^|\/)$/, '$1index.html').replace(/\.html$/, '.md');
+    try {
+        const frontmatter = readFileSync(join(docsDir, page), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+        return (
+            /name:\s*['"]?robots['"]?\s*\n\s*content:\s*['"]?[^\n]*noindex/i.test(frontmatter) ||
+            /^robots:\s*['"]?[^\n]*noindex/im.test(frontmatter)
+        );
+    } catch {
+        return false;
+    }
+}
 
 /** The sidebar group each docs folder belongs to, used for breadcrumbs. */
 const sections: Record<string, { name: string; url: string }> = {
@@ -102,7 +186,7 @@ export default defineConfig({
     sitemap: {
         hostname: siteOrigin,
         transformItems: (items) =>
-            items.map((item) => {
+            items.filter((item) => !isNoindexPage(item.url)).map((item) => {
                 const path = item.url.replace(/^\//, '');
                 const priority =
                     path === '' || path === 'index.html'
@@ -186,20 +270,20 @@ export default defineConfig({
     transformHead({ page, pageData, title, description }) {
         const url = canonicalUrl(page);
         const isHomePage = page === 'index.md';
+        const isNotFound = page === '404.md';
         const pageTitle = pageData.title || title;
         const image = isHomePage ? homeImage : docsImage;
         const imageAlt = isHomePage ? 'Laravel Inertia Forms: build Inertia forms in PHP' : pageTitle;
         const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : null;
+        const published = pageData.frontmatter.date
+            ? new Date(pageData.frontmatter.date).toISOString()
+            : firstCommitDate(page);
+        const dates = {
+            ...(published ? { datePublished: published } : {}),
+            ...(modified ? { dateModified: modified } : {}),
+        };
         const section = sections[page.split('/')[0] ?? ''];
 
-        const organization = {
-            '@type': 'Organization',
-            '@id': organizationId,
-            name: 'ERAG',
-            url: `${siteOrigin}/`,
-            logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
-            sameAs: ['https://github.com/the-erag', 'https://github.com/eramitgupta'],
-        };
         const website = {
             '@type': 'WebSite',
             '@id': websiteId,
@@ -213,21 +297,52 @@ export default defineConfig({
         const graph: Record<string, unknown>[] = [organization, website];
 
         if (isHomePage) {
-            graph.push({
-                '@type': 'SoftwareApplication',
-                name: siteName,
-                description,
-                url: `${siteUrl}/`,
-                image,
-                applicationCategory: 'DeveloperApplication',
-                operatingSystem: 'Any',
-                softwareVersion: '0.0.3',
-                license: 'https://opensource.org/licenses/MIT',
-                downloadUrl: 'https://packagist.org/packages/erag/inertia-forms',
-                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-                author: { '@type': 'Person', name: 'Er Amit Gupta', url: 'https://github.com/eramitgupta' },
-                publisher: { '@id': organizationId },
-            });
+            graph.push(
+                {
+                    '@type': 'WebPage',
+                    '@id': `${url}#webpage`,
+                    url,
+                    name: pageTitle,
+                    description,
+                    inLanguage: 'en-US',
+                    isPartOf: { '@id': eragWebsiteId },
+                    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+                    mainEntity: { '@id': softwareId },
+                    author,
+                    publisher: { '@id': organizationId },
+                    ...dates,
+                },
+                {
+                    '@type': 'SoftwareApplication',
+                    '@id': softwareId,
+                    name: siteName,
+                    description,
+                    url: `${siteUrl}/`,
+                    image,
+                    applicationCategory: 'DeveloperApplication',
+                    operatingSystem: 'Any',
+                    ...(softwareVersion ? { softwareVersion } : {}),
+                    license: 'https://opensource.org/licenses/MIT',
+                    downloadUrl: `https://packagist.org/packages/${composerPackage}`,
+                    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                    author,
+                    publisher: { '@id': organizationId },
+                },
+                {
+                    '@type': 'SoftwareSourceCode',
+                    '@id': sourceCodeId,
+                    name: composerPackage,
+                    description,
+                    url: repository,
+                    codeRepository: repository,
+                    programmingLanguage: ['PHP', 'TypeScript'],
+                    runtimePlatform: 'Laravel',
+                    license: 'https://opensource.org/licenses/MIT',
+                    targetProduct: { '@id': softwareId },
+                    author,
+                    publisher: { '@id': organizationId },
+                },
+            );
         } else {
             graph.push({
                 '@type': 'TechArticle',
@@ -238,9 +353,10 @@ export default defineConfig({
                 image,
                 inLanguage: 'en-US',
                 isPartOf: { '@id': websiteId },
+                about: { '@id': softwareId },
                 publisher: { '@id': organizationId },
-                author: { '@type': 'Person', name: 'Er Amit Gupta', url: 'https://github.com/eramitgupta' },
-                ...(modified ? { dateModified: modified } : {}),
+                author,
+                ...dates,
             });
             const crumbs = [
                 { name: 'erag.in', item: `${siteOrigin}/` },
@@ -269,14 +385,29 @@ export default defineConfig({
             ['meta', { name: 'twitter:description', content: description }],
             ['meta', { name: 'twitter:image', content: image }],
             ['meta', { name: 'twitter:image:alt', content: imageAlt }],
+            ...(isNotFound
+                ? []
+                : [
+                      [
+                          'link',
+                          { rel: 'alternate', type: 'text/markdown', href: `${rawMarkdownBase}${pageData.relativePath}` },
+                      ] as [string, Record<string, string>],
+                  ]),
+            ...(published && !isHomePage
+                ? [['meta', { property: 'article:published_time', content: published }] as [string, Record<string, string>]]
+                : []),
             ...(modified && !isHomePage
                 ? [['meta', { property: 'article:modified_time', content: modified }] as [string, Record<string, string>]]
                 : []),
-            [
-                'script',
-                { type: 'application/ld+json' },
-                JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }),
-            ],
+            ...(isNotFound
+                ? []
+                : [
+                      [
+                          'script',
+                          { type: 'application/ld+json' },
+                          JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }),
+                      ] as [string, Record<string, string>, string],
+                  ]),
         ];
     },
 
@@ -311,7 +442,7 @@ export default defineConfig({
                 text: 'Core Concepts',
                 items: [
                     { text: 'Form Class', link: '/concepts/form-class.html' },
-                    { text: 'Fieldsets & Layout', link: '/concepts/fieldsets.html' },
+                    { text: 'Fieldsets and Layout', link: '/concepts/fieldsets.html' },
                     { text: 'Conditional Visibility', link: '/concepts/visibility.html' },
                     { text: 'Validation', link: '/concepts/validation.html' },
                     { text: 'Authorization', link: '/concepts/authorization.html' },
@@ -381,7 +512,7 @@ export default defineConfig({
             {
                 text: 'Frontend',
                 items: [
-                    { text: 'Form Component & Events', link: '/frontend/form-component.html' },
+                    { text: 'Form Component and Events', link: '/frontend/form-component.html' },
                     { text: 'Styling', link: '/frontend/styling.html' },
                     { text: 'Custom Fields', link: '/frontend/custom-fields.html' },
                     { text: 'Standalone Components', link: '/frontend/standalone.html' },
@@ -394,8 +525,8 @@ export default defineConfig({
                     { text: 'Overview', link: '/translations/' },
                     { text: 'Laravel Messages', link: '/translations/laravel.html' },
                     { text: 'Frontend Setup', link: '/translations/frontend.html' },
-                    { text: 'Tokens & Functions', link: '/translations/tokens.html' },
-                    { text: 'Calendar & Dates', link: '/translations/calendar.html' },
+                    { text: 'Tokens and Functions', link: '/translations/tokens.html' },
+                    { text: 'Calendar and Dates', link: '/translations/calendar.html' },
                     { text: 'Switching Language', link: '/translations/switching-language.html' },
                     { text: 'Custom Components', link: '/translations/custom-components.html' },
                     { text: 'Key Reference', link: '/translations/keys.html' },
@@ -407,8 +538,8 @@ export default defineConfig({
                 items: [
                     { text: 'Visibility Operators', link: '/reference/visibility-operators.html' },
                     { text: 'Serialized Schema', link: '/reference/schema.html' },
-                    { text: 'Artisan & Config', link: '/reference/artisan-config.html' },
-                    { text: 'Contributing & Credits', link: '/reference/contributing.html' },
+                    { text: 'Artisan and Config', link: '/reference/artisan-config.html' },
+                    { text: 'Contributing and Credits', link: '/reference/contributing.html' },
                 ],
             },
         ],

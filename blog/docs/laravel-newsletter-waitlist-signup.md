@@ -49,7 +49,7 @@ php artisan erag:install-disposable-email
 php artisan erag:sync-disposable-email-list
 ```
 
-About 3,750 common disposable domains are bundled, so well-known services are blocked as soon as you install. The sync command loads the full list, which had 136,240 domains on 12 October 2026, into `storage/app/blacklist_file`. Checks run against that local list, so nobody waits on an outside API when they submit your form.
+About 3,750 common disposable domains are bundled, so well-known services are blocked as soon as you install. The sync command loads the full list, which had 148,000+ domains (as of November 2026), into `storage/app/blacklist_file`. Checks run against that local list, so nobody waits on an outside API when they submit your form.
 
 Schedule the sync so new burner domains are picked up:
 

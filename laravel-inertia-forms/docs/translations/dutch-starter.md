@@ -1,6 +1,6 @@
 ---
 title: 'Dutch Starter File'
-description: 'A ready-to-copy Dutch translation file with all 130 frontend keys, to start a new language from.'
+description: 'A ready-to-copy Dutch file with all 130 frontend keys for Laravel Inertia Forms, plus where to put it, how to load it and adapt it to a new language.'
 head:
     - - meta
       - name: robots
@@ -16,14 +16,56 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-inertia-forms/docs/translations/dutch-starter.md
 </div>
 
-
 <div class="doc-category">Translations</div>
 
 # Dutch Starter File
 
-A complete translation file with every key. Copy it, rename it to your language and translate the values.
+This page holds a complete translation file for the text the form components render in the browser: buttons, placeholders, empty states, screen reader labels, file sizes, and calendar month and weekday names. It has all 130 keys from the [Key Reference](/translations/keys), translated to Dutch. Use it in two ways: as a ready Dutch translation, or as a template when you add another language, because every key is already listed and grouped by component.
 
-All 130 keys translated to Dutch. Copy it to `resources/js/lang/inertia-forms/nl.ts`, adjust the wording, and use it as the template for other languages. [Switching Language](/translations/switching-language#locale-files-in-your-frontend) shows how to load one file per locale, and the Laravel side has its own file under [Laravel Messages](/translations/laravel).
+## What the file is
+
+It is a TypeScript module that exports one object as its default export. The keys are the frontend translation keys, and the values are the Dutch text. The `satisfies Translations` line at the end makes TypeScript report a misspelled key as an error. The `import type` line only imports the type, so nothing extra ends up in your bundle. Change `@erag/inertia-forms-vue` to `-react` or `-svelte` to match the package you installed.
+
+The file only covers the component text. Your own labels and help text are translated with `__()` in the form class, and the few validation messages the package writes on the server live in a PHP file. The [translations overview](/translations/) explains the split.
+
+## Where it goes
+
+Save it as `resources/js/lang/inertia-forms/nl.ts`. That folder is the one the [locale helper](/translations/switching-language#locale-files-in-your-frontend) scans with `import.meta.glob('../lang/inertia-forms/*.ts')`, and it picks the file by name. So name each file after the language code: `nl.ts`, `de.ts`, `fr.ts`.
+
+## How to load it
+
+If the app only ever runs in Dutch, import the file and pass it to `setTranslations()` in your app entry, before `createInertiaApp()`, as shown in [Frontend Setup](/translations/frontend):
+
+```ts
+// resources/js/app.ts
+import { setTranslations } from '@erag/inertia-forms-vue'; // or -react / -svelte
+import nl from './lang/inertia-forms/nl';
+
+setTranslations(nl);
+```
+
+Every form now shows Dutch text, for example **Versturen** on the submit button `<Form>` adds when a form has no Submit field, and **Kies een datum** in an empty Date Picker. If users can switch languages, use the `applyFormLocale()` helper from [Switching Language](/translations/switching-language#locale-files-in-your-frontend) instead. It loads the file that matches the current locale and starts from `defaultTranslations`, so no Dutch text stays behind after a switch.
+
+For the server side, copy the Dutch PHP file from [Laravel Messages](/translations/laravel) to `lang/vendor/inertia-forms/nl/inertia-forms.php`.
+
+## Adapting it to another language
+
+1. Copy the file to `resources/js/lang/inertia-forms/de.ts` (or your language code).
+2. Translate the values. Leave the keys as they are.
+3. Keep every `:token`. Move it wherever your grammar needs it. Use `:Name` or `:Month` when the word should start with a capital letter, as explained in [Tokens and Functions](/translations/tokens).
+4. Keep the slot tokens `:action`, `:enter` and `:newline`, written in lower case. They mark where the link or the `<kbd>` keys are rendered, and a missing one is not shown.
+5. Write month and weekday names the way your language writes them. The calendar uses these keys, not the browser's `Intl`. See [Calendar and Dates](/translations/calendar).
+6. For plural rules or number formats, replace a string with a function, such as `file_upload_max_files`.
+
+To be told when a future package update adds a key your file is missing, change the last line to `satisfies Record<TranslationKey, TranslationValue>` and import both types. The [TypeScript section](/translations/custom-components#typescript) shows it.
+
+## Common mistakes
+
+- **Switching with `setTranslations(de)` alone.** Each call merges, so any key `de` lacks keeps its Dutch text. Spread `defaultTranslations` first.
+- **Dropping a slot token.** Without `:action`, the File Upload prompt loses its clickable link.
+- **A file in the wrong folder or with the wrong name.** The glob helper finds nothing and the form stays in English.
+
+## The file
 
 ::: details resources/js/lang/inertia-forms/nl.ts
 

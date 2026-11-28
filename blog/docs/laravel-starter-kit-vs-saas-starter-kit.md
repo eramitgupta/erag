@@ -1,5 +1,6 @@
 ---
 title: "Laravel 13 Starter Kits Explained: When You Need More"
+titleTemplate: false
 headline: "Laravel 13 Starter Kits Explained: Frontends, Teams, WorkOS and When You Need a SaaS Kit"
 description: "Laravel 13 starter kits explained: the laravel new prompts, React vs Vue vs Svelte vs Livewire, Teams, WorkOS and passkeys, and when a SaaS starter kit fits."
 date: 2026-11-11

@@ -1,16 +1,16 @@
 ---
-title: "Live Demos & Examples"
+title: "Live Demos and Examples"
 description: "Watch the Laravel Inertia Toast demo to see server-side toasts, client-side notifications, multiple positions, and confirmation modal flows in action."
 head:
     - - meta
       - name: robots
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: googlebot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
     - - meta
       - name: bingbot
-        content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        content: 'noindex, follow'
 ---
 <div style="display:none" hidden aria-hidden="true" data-nosnippet>
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-inertia-toast/docs/demo.md

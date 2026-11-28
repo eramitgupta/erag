@@ -1,7 +1,7 @@
 ---
 title: Laravel React SaaS Starter Kit
 headline: "Laravel React SaaS Starter Kit: Ship a Multi-Tenant SaaS with React 19"
-description: A plain-English look at the SaaS Laravel React starter kit, with React 19, TypeScript, multi-tenancy, login, roles and 17 languages ready on day one, for $30 once.
+description: "A plain-English look at the SaaS Laravel React starter kit: React 19, TypeScript, multi-tenancy, login, roles and 17 languages, for $30 once."
 date: 2026-10-12
 category: Guide
 tags: [laravel, react, saas, inertia, starter-kit]

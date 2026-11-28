@@ -71,7 +71,7 @@ public function rules(): array
 
 Keep Laravel's `email` rule in front of it. `email` checks the address is written correctly, and `disposable_email` checks whether its domain belongs to a throwaway service.
 
-About 3,750 common disposable domains are bundled in the package, so the big services are blocked from the moment you install it. Load the full list, which had 136,240 domains on 12 October 2026, with one command:
+About 3,750 common disposable domains are bundled in the package, so the big services are blocked from the moment you install it. Load the full list, which had 148,000+ domains (as of November 2026), with one command:
 
 ```bash
 php artisan erag:sync-disposable-email-list

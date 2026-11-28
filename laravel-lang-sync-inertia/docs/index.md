@@ -1,5 +1,5 @@
 ---
-title: "Laravel Lang Sync - Translation Sync for Inertia Vue & React"
+title: "Lang Sync Inertia - Translation Sync for Vue and React"
 titleTemplate: false
 description: 'Synchronize server-side Laravel translations directly to Inertia Vue, React, and Svelte apps with zero API endpoints and native SSR hydration.'
 layout: home
@@ -326,7 +326,7 @@ Supporting 12 languages
 <details class="faq-item">
 <summary>Can I bundle or pre-compile translations for production?</summary>
 <div class="faq-content">
-<p>Yes. The package includes an Artisan export command (<code>php artisan lang:sync-export</code>) that pre-compiles PHP translation files into static JSON assets, eliminating disk I/O and reducing server memory usage under high traffic.</p>
+<p>Yes. Run <code>php artisan erag:generate-lang</code> to turn your PHP lang files into JSON files. They are written to the <code>output_lang</code> path in <code>config/inertia-lang.php</code> (default <code>resources/js/lang</code>). Run <code>php artisan erag:install-lang</code> first if you have not published the config yet.</p>
 </div>
 </details>
 

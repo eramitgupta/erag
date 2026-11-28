@@ -1,5 +1,6 @@
 ---
 title: "Laravel Email Validation: RFC, DNS and MX Explained"
+titleTemplate: false
 description: Laravel email validation with DNS and RFC modes explained. Learn what rfc, strict, dns and spoof check, when MX lookups help and when they slow you down.
 date: 2026-09-29
 package: laravel-disposable-email

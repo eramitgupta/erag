@@ -329,7 +329,7 @@ Each one adds tags or attributes to the saved HTML, so extend the server allow-l
 
 ### The toolbar has no styling
 
-The stylesheet isn't loaded. Add `@erag/text-editor-vue/style.css` to the `css` array in `nuxt.config.ts`.
+The stylesheet isn't loaded. Check that `nuxt.config.ts` lists `@erag/text-editor-vue/style.css` under `css`, as in step 2 of the short version.
 
 ### The PostEditor.client.vue component renders on the server anyway
 

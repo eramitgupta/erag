@@ -50,7 +50,7 @@ const editorConfig: EditorInit = {
 
 ---
 
-## Categories & Features
+## Categories and Features
 
 Opening **Insert → Special character** launches a categorized modal:
 
@@ -59,8 +59,8 @@ Opening **Insert → Special character** launches a categorized modal:
     - **Currency**: `€`, `£`, `¥`, `₹`, `¢`, `¤`, `₠`, `₢`, `₣`, `₤`, `₱`
     - **Quotations**: `«`, `»`, `“`, `”`, `‘`, `’`, `‹`, `›`, `„`
     - **Mathematical**: `±`, `×`, `÷`, `≠`, `≈`, `≤`, `≥`, `∞`, `∑`, `∏`, `√`, `∂`, `∫`
-    - **Symbols & Arrows**: `©`, `®`, `™`, `§`, `¶`, `†`, `‡`, `←`, `↑`, `→`, `↓`, `↔`
-    - **Extended Latin & Greek**: `α`, `β`, `γ`, `δ`, `λ`, `π`, `Ω`, `Æ`, `Ø`, `Å`
+    - **Symbols and Arrows**: `©`, `®`, `™`, `§`, `¶`, `†`, `‡`, `←`, `↑`, `→`, `↓`, `↔`
+    - **Extended Latin and Greek**: `α`, `β`, `γ`, `δ`, `λ`, `π`, `Ω`, `Æ`, `Ø`, `Å`
 
 Clicking any symbol instantly inserts it at the active editor selection caret and closes the dialog.
 
@@ -68,4 +68,4 @@ Clicking any symbol instantly inserts it at the active editor selection caret an
 
 **Insert → Emoji** opens a separate searchable, categorized emoji picker. `special-character` and `emoji` are plugin names; neither is a toolbar keyword. Keep both in `plugins` when you want both Insert-menu actions.
 
-Emoji categories include **Smileys & People**, **Animals & Nature**, **Food & Drink**, **Activity**, **Travel & Places**, **Objects**, **Symbols**, and **Flags**. Search matches the emoji label, and selecting a result inserts its Unicode value at the saved caret.
+Emoji categories include **Smileys and People**, **Animals and Nature**, **Food and Drink**, **Activity**, **Travel and Places**, **Objects**, **Symbols**, and **Flags**. Search matches the emoji label, and selecting a result inserts its Unicode value at the saved caret.

@@ -1,5 +1,5 @@
 ---
-title: 'Calendar & Dates'
+title: 'Calendar and Dates'
 description: 'Translate month and weekday names, date formats and the first day of the week in the Date Picker.'
 head:
     - - meta
@@ -19,7 +19,7 @@ head:
 
 <div class="doc-category">Translations</div>
 
-# Calendar & Dates
+# Calendar and Dates
 
 How the Date Picker shows month and weekday names, dates, and the first day of the week.
 

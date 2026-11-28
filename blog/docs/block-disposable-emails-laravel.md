@@ -19,7 +19,7 @@ This tutorial shows how to block disposable emails in Laravel with a single vali
 
 ## What the package checks
 
-The core idea is simple: take the domain part of the address and look it up in a list of known disposable domains. The package ships with a large built-in list (the docs put it at 124,220+ domains) and it runs the lookup inside your app. There is no API call during sign-up, no API key, and nothing to go down at 2am.
+The core idea is simple: take the domain part of the address and look it up in a list of known disposable domains. The package ships with a large built-in list (the synced list has 148,000+ domains (as of November 2026)) and it runs the lookup inside your app. There is no API call during sign-up, no API key, and nothing to go down at 2am.
 
 On top of the built-in list you get:
 

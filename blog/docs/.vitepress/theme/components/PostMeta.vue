@@ -29,7 +29,7 @@ const packageInfo = computed(() => packages[frontmatter.value.package])
     <div class="post-byline">
       <img src="https://avatars.githubusercontent.com/u/72160684?v=4&size=64" alt="" width="36" height="36">
       <div>
-        <strong>Amit Gupta</strong>
+        <strong>Er Amit Gupta</strong>
         <span>
           <time :datetime="post.date">{{ formatDate(post.date) }}</time>
           · {{ post.readingMinutes }} min read

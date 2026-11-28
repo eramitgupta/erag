@@ -1,5 +1,5 @@
 ---
-title: "Exclusions, File Rules and Grace Period"
+title: "File Exclusions and Grace Period"
 description: "Keep files that must never be cleaned: exclusions, size and extension rules, and the grace period for recent uploads."
 head:
     - - meta

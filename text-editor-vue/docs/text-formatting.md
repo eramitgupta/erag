@@ -25,7 +25,7 @@ Bulleted, numbered, and checklist controls are described in [lists and indentati
 
 ---
 
-## Formatting Controls & Toolbar Items
+## Formatting Controls and Toolbar Items
 
 Include any of the following formatting keywords in your `init.toolbar` string:
 

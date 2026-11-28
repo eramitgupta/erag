@@ -27,8 +27,8 @@ Every word a form shows can be translated. The text comes from three places, and
 | ---- | -------------- |
 | [Laravel Messages](/translations/laravel) | Publish the language file for the messages the package writes on the server. |
 | [Frontend Setup](/translations/frontend) | Call `setTranslations()` once in your app entry. |
-| [Tokens & Functions](/translations/tokens) | `:name` tokens, function values, and text with elements inside. |
-| [Calendar & Dates](/translations/calendar) | Month and weekday names, date formats, first day of the week. |
+| [Tokens and Functions](/translations/tokens) | `:name` tokens, function values, and text with elements inside. |
+| [Calendar and Dates](/translations/calendar) | Month and weekday names, date formats, first day of the week. |
 | [Switching Language](/translations/switching-language) | Change the language at runtime with Inertia. |
 | [Custom Components](/translations/custom-components) | `useTranslate()` in your own fields, and TypeScript types. |
 | [Key Reference](/translations/keys) | Every frontend key with its English default. |

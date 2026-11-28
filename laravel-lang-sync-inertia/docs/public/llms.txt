@@ -1,6 +1,6 @@
 # Laravel Lang Sync Inertia (erag/laravel-lang-sync-inertia)
 
-> Seamlessly export and synchronize Laravel PHP language & translation files directly to Inertia.js frontend applications with Vue, React, and Svelte i18n helpers. Zero custom API endpoints and native SSR hydration.
+> Share Laravel PHP language files with Inertia.js pages and read them in Vue, React, and Svelte with `__()`, `trans()` and `transChoice()` helpers. No custom API endpoints.
 
 ## Installation
 
@@ -32,7 +32,7 @@ php artisan erag:install-lang
 ## Quick Start
 
 ### 1. Backend Controller Usage
-Call `syncLangFiles()` before returning your Inertia response:
+Call `syncLangFiles()` with one or more lang file names before returning your Inertia response. The package middleware shares them as the `lang` page prop.
 ```php
 use Inertia\Inertia;
 use Inertia\Response;
@@ -41,83 +41,57 @@ class DashboardController extends Controller
 {
     public function index(): Response
     {
-        syncLangFiles();
+        syncLangFiles(['auth', 'messages']);
 
-        return Inertia::render('Dashboard', [
-            'stats' => $this->getStats(),
-        ]);
+        return Inertia::render('Dashboard');
     }
 }
 ```
 
-Or share globally in `HandleInertiaRequests` middleware:
-```php
-public function share(Request $request): array
-{
-    syncLangFiles();
-
-    return array_merge(parent::share($request), [
-        // other shared props
-    ]);
-}
-```
-
-### 2. Vue 3 Integration
-```typescript
-// resources/js/app.ts
-import { createApp, h } from 'vue'
-import { createInertiaApp } from '@inertiajs/vue3'
+### 2. Vue 3 Usage
+```vue
+<script setup>
 import { vueLang } from '@erag/lang-sync-inertia/vue'
 
-createInertiaApp({
-  resolve: (name) => {
-    const pages = import.meta.glob('./Pages/**/*.vue', { eager: true })
-    return pages[`./Pages/${name}.vue`]
-  },
-  setup({ el, App, props, plugin }) {
-    createApp({ render: () => h(App, props) })
-      .use(plugin)
-      .use(vueLang)
-      .mount(el)
-  },
-})
-```
+const { trans, __, transChoice } = vueLang()
+</script>
 
-Inside Vue template:
-```vue
 <template>
-  <h1>{{ __('messages.welcome', { name: user.name }) }}</h1>
-  <p>{{ trans('auth.failed') }}</p>
+  <h1>{{ __('auth.greeting') }}</h1>
+  <p>{{ trans('auth.welcome', { name: 'Amit' }) }}</p>
 </template>
 ```
 
-### 3. React Integration
+### 3. React Usage
 ```tsx
-// resources/js/Pages/Dashboard.tsx
-import React from 'react'
 import { reactLang } from '@erag/lang-sync-inertia/react'
 
-export default function Dashboard({ user }) {
-  const { __, trans } = reactLang()
+export default function Dashboard() {
+  const { trans, __ } = reactLang()
 
   return (
     <div>
-      <h1>{__('messages.welcome', { name: user.name })}</h1>
-      <p>{trans('auth.failed')}</p>
+      <h1>{__('auth.greeting')}</h1>
+      <p>{trans('auth.welcome', { name: 'Amit' })}</p>
     </div>
   )
 }
 ```
 
-### 4. Svelte 5 Integration
+### 4. Svelte 5 Usage
 ```svelte
 <script>
   import { svelteLang } from '@erag/lang-sync-inertia/svelte'
 
-  const { __, trans } = svelteLang()
+  const { trans, __ } = svelteLang()
 </script>
 
-<h1>{__('messages.welcome', { name: 'Amit' })}</h1>
+<h1>{__('auth.greeting')}</h1>
+```
+
+### 5. Generate JSON files (optional)
+```bash
+php artisan erag:generate-lang
 ```
 
 ---
@@ -126,11 +100,11 @@ export default function Dashboard({ user }) {
 - [Overview](https://erag.in/laravel-lang-sync-inertia/): Package architecture and high-level concepts
 - [Introduction](https://erag.in/laravel-lang-sync-inertia/introduction.html): Philosophy and core i18n features
 - [Installation](https://erag.in/laravel-lang-sync-inertia/installation.html): Composer, npm, and artisan setup
-- [Configuration](https://erag.in/laravel-lang-sync-inertia/config.html): Custom output directories and ignore groups
+- [Configuration](https://erag.in/laravel-lang-sync-inertia/config.html): `lang_path` and `output_lang` settings in `config/inertia-lang.php`
 - [Exporting](https://erag.in/laravel-lang-sync-inertia/exporting.html): Exporting PHP translations to static JSON files
 - [Laravel Usage](https://erag.in/laravel-lang-sync-inertia/laravel.html): Controller helper and middleware setup
 - [Vue Usage](https://erag.in/laravel-lang-sync-inertia/vue.html): Vue 3 plugin and template translation helpers
 - [React Usage](https://erag.in/laravel-lang-sync-inertia/react.html): React hooks and dynamic parameter interpolation
 - [Svelte Usage](https://erag.in/laravel-lang-sync-inertia/svelte.html): Svelte 5 reactivity and translation helpers
-- [API Reference](https://erag.in/laravel-lang-sync-inertia/api.html): Complete signatures for syncLangFiles(), __(), and trans()
+- [API Reference](https://erag.in/laravel-lang-sync-inertia/api.html): Signatures for syncLangFiles(), __(), trans() and transChoice()
 - [Contributing](https://erag.in/laravel-lang-sync-inertia/contributing.html): Development setup and pull request guidelines
