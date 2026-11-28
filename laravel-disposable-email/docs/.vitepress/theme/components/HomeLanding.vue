@@ -673,7 +673,7 @@ const tickerDomains = [
         <div class="home-saas-copy">
           <span class="home-saas-eyebrow">Featured sponsor</span>
           <h3 class="home-saas-title">Building a SaaS? Start with SaaS Laravel.</h3>
-          <p>Production-ready, multi-tenant starter kits for Laravel 13 and Inertia 3, in Vue, React or Svelte. Tenancy, sign-in with passkeys and two-factor, roles, translations and an admin dashboard come ready, so you start on your own product on day one.</p>
+          <p>Production-ready, multi-tenant starter kits for Laravel 13, in Vue, React or Svelte on Inertia 3, or in Livewire 4. Tenancy, sign-in with passkeys and two-factor, roles, translations and an admin dashboard come ready, so you start on your own product on day one.</p>
           <div class="home-saas-actions">
             <a class="home-saas-primary" href="https://saas-laravel.com" target="_blank" rel="noopener">
               Explore SaaS Laravel

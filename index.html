@@ -83,14 +83,14 @@
           "url": "https://saas-laravel.com/",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Web",
-          "description": "Production-ready Laravel 13 SaaS starter kits for Vue, React, and Svelte with multi-tenancy, authentication, roles & permissions, and localization.",
+          "description": "Production-ready Laravel 13 SaaS starter kits for Vue, React, Svelte, and Livewire with multi-tenancy, authentication, roles & permissions, and localization.",
           "author": { "@id": "https://erag.in/#person" },
           "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "USD",
-            "lowPrice": "29",
-            "highPrice": "79",
-            "offerCount": "4"
+            "lowPrice": "49",
+            "highPrice": "139",
+            "offerCount": "5"
           }
         },
         {
@@ -1252,6 +1252,7 @@
     .profile {
       display: flex;
       flex-direction: column;
+      align-self: start;
     }
 
     .profile-head {
@@ -1348,7 +1349,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
       gap: 32px;
       padding: 56px 0 40px;
     }
@@ -1665,7 +1666,7 @@
         <div>
           <a class="announce" href="https://saas-laravel.com/" target="_blank" rel="noopener">
             <b>NEW</b>
-            <span>SaaS Laravel starter kits for Vue, React & Svelte →</span>
+            <span>SaaS Laravel starter kits for Vue, React, Svelte & Livewire →</span>
           </a>
 
           <h1>
@@ -1765,7 +1766,7 @@
               <p>
                 <strong>SaaS Laravel</strong> is a production-ready Laravel 13 starter kit with multi-tenancy,
                 authentication, roles & permissions, and localization — built on one shared backend for Vue, React,
-                and Svelte.
+                Svelte, and Livewire.
               </p>
 
               <ul class="check-list">
@@ -1796,7 +1797,7 @@
                     <use href="#i-arrow"></use>
                   </svg>
                 </a>
-                <span class="price-note">From <strong>$29</strong> · one-time payment</span>
+                <span class="price-note">From <strong>$49</strong> · one-time payment</span>
               </div>
             </div>
 
@@ -1826,6 +1827,7 @@
                 <span class="fw" style="--c:#42b883"><i></i>Vue 3.5</span>
                 <span class="fw" style="--c:#61dafb"><i></i>React 19</span>
                 <span class="fw" style="--c:#ff3e00"><i></i>Svelte 5</span>
+                <span class="fw" style="--c:#fb70a9"><i></i>Livewire 4</span>
                 <span class="fw" style="--c:#ff4a3d"><i></i>Laravel 13</span>
               </div>
             </div>
@@ -2113,7 +2115,7 @@
               <span class="tag" style="color:var(--accent-soft);border-color:rgba(124,92,255,.35)">Starter kit</span>
             </div>
             <h3>SaaS Laravel</h3>
-            <p>Multi-tenant Laravel 13 SaaS starter kits for Vue, React & Svelte — auth, RBAC, localization and
+            <p>Multi-tenant Laravel 13 SaaS starter kits for Vue, React, Svelte & Livewire — auth, RBAC, localization and
               more.</p>
             <code>saas-laravel.com</code>
             <div class="doc-links">
@@ -2121,7 +2123,7 @@
                   aria-hidden="true">
                   <use href="#i-arrow"></use>
                 </svg></span>
-              <span class="github" style="color:var(--faint);font-size:.88rem;font-weight:600">From $29</span>
+              <span class="github" style="color:var(--faint);font-size:.88rem;font-weight:600">From $49</span>
             </div>
           </a>
         </div>
@@ -2235,25 +2237,24 @@
         <div class="footer-col">
           <h4>Packages</h4>
           <ul>
-            <li><a href="/laravel-pwa/">Laravel PWA</a></li>
-            <li><a href="/laravel-orphan-files/">Laravel Orphan Files</a></li>
-            <li><a href="/laravel-inertia-toast/">Inertia Toast</a></li>
-            <li><a href="/vue-toastification/">Vue Toastification</a></li>
-            <li><a href="/text-editor-vue/">Text Editor Vue</a></li>
-            <li><a href="/text-editor-react/">Text Editor React</a></li>
             <li><a href="/laravel-inertia-forms/">Laravel Inertia Forms</a></li>
+            <li><a href="/laravel-disposable-email/">Laravel Disposable Email</a></li>
+            <li><a href="/laravel-inertia-toast/">Laravel Inertia Toast</a></li>
+            <li><a href="/laravel-pwa/">Laravel PWA</a></li>
+            <li><a href="#docs">All packages →</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Products</h4>
+          <h4>Connect</h4>
           <ul>
             <li><a href="/blog/">Blog</a></li>
-            <li><a href="https://saas-laravel.com/" target="_blank" rel="noopener">SaaS Laravel</a></li>
-            <li><a href="https://github.com/the-erag" target="_blank" rel="noopener">ERAG on GitHub</a></li>
-            <li><a href="https://github.com/eramitgupta" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/eramitgupta/" target="_blank"
+            <li><a href="https://github.com/the-erag" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/the-erag" target="_blank"
                 rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com/the_erag" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://www.instagram.com/the.erag" target="_blank"
+                rel="noopener noreferrer">Instagram</a></li>
           </ul>
         </div>
 
