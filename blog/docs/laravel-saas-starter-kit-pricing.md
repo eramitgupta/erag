@@ -169,7 +169,7 @@ For an agency that has standardised on one stack, a single kit is enough. Use it
 3. Your GitHub account is invited to the kit repository right away, or to all four repositories with the bundle.
 4. Accept the invitation from GitHub's email or from the repository page, then clone it.
 
-The [How to pay](https://saas-laravel.com/how-to-pay.html) page walks through the same steps. If you were charged twice or by mistake, contact GitHub Support. If you paid and the invitation never arrived, email the team and they will sort it out.
+The [How to pay](https://saas-laravel.com/how-to-pay.html) page walks through the same steps. If you were charged twice or by mistake, contact GitHub Support. If you paid and the invitation never arrived, email the team and they will sort it out. After cloning, follow the [Laravel SaaS starter kit setup guide](./laravel-saas-starter-kit-setup.md) to configure `.env` and create your first tenant.
 
 ## Frequently asked questions
 

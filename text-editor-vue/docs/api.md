@@ -1,6 +1,6 @@
 ---
-title: "API Reference & Props"
-description: "Reference Editor props, emitted events, exposed methods, named slots, runtime exports, and payload contracts for @erag/text-editor-vue."
+title: "Vue Editor Props, Events and Slots"
+description: "Look up the Vue 3 Editor API: modelValue for v-model, readonly and disabled props, emitted events, named slots, and methods exposed through a template ref."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# API reference
+# Vue 3 API reference: props, emits, slots, and exposed methods
 
-This page describes the public surface of `@erag/text-editor-vue`. The examples use Vue 3, `<script setup lang="ts">`, and the package's published types.
+In a Vue template, `Editor` works like any other component: bind content with `v-model`, listen with `@` handlers, fill named slots, and call exposed methods through `useTemplateRef`. The snippets use `<script setup lang="ts">` and the types published with `@erag/text-editor-vue`. See the [configuration reference](./configuration.html) for everything `init` accepts, or the [examples page](./examples.html) for complete components.
 
 ## Runtime exports
 
@@ -141,6 +141,8 @@ function insertGreeting(): void {
 | `openSourceCode()`  | `void`                | Opens the source-code dialog.                          |
 | `openPreview()`     | `void`                | Opens the preview dialog.                              |
 | `getRootElement()`  | `HTMLElement \| null` | Returns the editable root, not the outer editor shell. |
+
+The `openSourceCode()` and `openPreview()` methods open the dialogs covered in [code, preview, and fullscreen](./code-and-preview.html).
 
 ## Slots
 

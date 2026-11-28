@@ -1,6 +1,6 @@
 ---
-title: "Installation & Setup Guide"
-description: "Install @erag/text-editor-react, configure its React and React DOM peer dependencies, import the editor stylesheet, and review its Node.js build requirements."
+title: "Install the React Text Editor"
+description: "Add @erag/text-editor-react with npm, pnpm or yarn, check the React 18/19 and React DOM peer range, import style.css, and set it up in Vite or Next.js."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Installation
+# Install Text Editor React
 
-You can install `@erag/text-editor-react` using your preferred package manager.
+`@erag/text-editor-react` is an ESM package with its own TypeScript declarations. Install it in a React 18 or React 19 project, import its stylesheet once, and render `<Editor />` from a component that keeps the HTML in `useState`. If you have not used the package before, the [introduction](./introduction.html) explains its controlled `value` and `onChange` model.
 
 ## Install Package
 
@@ -59,7 +59,7 @@ node --version
 # v24.0.0 or newer
 ```
 
-Node.js is not used by the editor at browser runtime.
+Node.js is not used by the editor at browser runtime. The Node.js version matters only when you work on the package itself, as described in the [contributing guide](./contributing.html).
 
 ---
 
@@ -111,6 +111,8 @@ export default function PostEditor() {
 If your application uses a CSS reset, list markers inside standard lists (`<ul>`, `<ol>`) might normally be hidden.
 
 `@erag/text-editor-react` includes scoped marker and indentation styles inside `.erag-editor`, ensuring list items and numbers render cleanly without conflicts.
+
+Once the editor renders, the [live examples](./examples.html) show common setups and the [API reference](./api.html) lists every prop and callback.
 
 ::: tip Related guide
 [Next.js rich text editor](https://erag.in/blog/nextjs-rich-text-editor.html) sets the editor up in the App Router and saves sanitized HTML with a Server Action.

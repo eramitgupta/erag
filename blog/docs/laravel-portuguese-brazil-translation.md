@@ -14,7 +14,7 @@ image: /images/laravel-portuguese-brazil-translation.jpg
 
 ![Brazilian Portuguese login form with an e-mail validation error and a reactLang() call in React](/images/laravel-portuguese-brazil-translation.jpg)
 
-To run Laravel in Brazilian Portuguese, set `APP_LOCALE=pt_BR`, with an underscore, and put your files in `lang/pt_BR`, for example the ones from laravel-lang/lang. Laravel then rejects an empty e-mail field with "É obrigatória a indicação de um valor para o campo e-mail." To show the same pt_BR text in Inertia React pages, install Laravel Lang Sync Inertia, call `syncLangFiles()` once the locale is set, and read the lines with `reactLang()`.
+Brazilian Portuguese is its own locale in Laravel, separate from the Portuguese of Portugal. Brazilians log in with a "senha" as a "usuário"; in Portugal it's a "palavra-passe" and a "utilizador", and laravel-lang/lang keeps the two in different folders. So the code is `pt_BR`, written with an underscore: set `APP_LOCALE=pt_BR` and keep your files in `lang/pt_BR`. For Inertia React pages, Laravel Lang Sync Inertia's `syncLangFiles()` sends those Brazilian lines as props, and `reactLang()` reads them in your components.
 
 Install it now:
 
@@ -26,7 +26,7 @@ php artisan erag:install-lang
 
 Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. The last command publishes `config/inertia-lang.php`, which points the package at your `lang` folder.
 
-This guide builds a checkout page for a Brazilian online store, with a CPF field, using Laravel 13, Inertia v3 and React 19. The Portuguese lines are copied from real Laravel language files.
+This guide builds a checkout page for a Brazilian online store, with a CPF field and prices in reais, using Laravel 13, Inertia v3 and React 19. The Portuguese lines are copied from real Laravel language files.
 
 ## The short version
 
@@ -89,7 +89,7 @@ Exactly one: the folder that matches `App::getLocale()`. That matters for Portug
 - The pt_BR passwords file says "Não existe nenhum usuário com o e-mail indicado." The pt one says "Não existe nenhum utilizador com o e-mail indicado."
 - The pt_BR validation file says "Falha no upload do arquivo :attribute." The pt one says "O upload do ficheiro :attribute falhou."
 
-A Brazilian customer who reads "palavra-passe" knows the shop wasn't built for them. `syncLangFiles()` never mixes folders and never falls back from `pt_BR` to `pt`, so pick `pt_BR` for a Brazilian app. If you serve both countries, add both codes to your supported list and make sure every group you sync exists in both folders.
+A Brazilian customer who reads "palavra-passe" knows the shop wasn't built for them. `syncLangFiles()` never mixes folders and never falls back from `pt_BR` to `pt`. Laravel doesn't either: a line missing from `lang/pt_BR` goes straight to `APP_FALLBACK_LOCALE`. So pick `pt_BR` for a Brazilian app. If you serve both countries, add both codes to your supported list and make sure every group you sync exists in both folders.
 
 ## Share pt_BR translations with every React page
 
@@ -621,7 +621,7 @@ php artisan test --compact tests/Feature/BrazilianCheckoutTest.php
 
 ## Common problems and fixes
 
-### React shows `validation.attributes.email` after switching to Portuguese
+### React shows keys like `checkout.cpf.label` after switching to Portuguese
 
 The locale is `pt-BR` or `pt-br` somewhere, so `syncLangFiles()` looked for a folder that doesn't exist. Use `pt_BR` in `.env`, in `SetLocale::SUPPORTED`, in the session value and in the folder name.
 
@@ -629,31 +629,43 @@ The locale is `pt-BR` or `pt-br` somewhere, so `syncLangFiles()` looked for a fo
 
 You passed `pt_BR` to `Intl`. Use the shared `intlLocale` prop, or `code.replace('_', '-')`, whenever you call `Intl.NumberFormat`, `Intl.DateTimeFormat` or `Intl.DisplayNames`.
 
-### A test comparing "R$ 1.234,50" fails
+### The space after "R$" breaks a string comparison
 
-The space after `R$` is a non-breaking space (U+00A0), not a normal one. In PHP, compare with `"R$\u{00A0}1.234,50"`, or strip the character before comparing.
+`Intl` and `Number::currency()` put a non-breaking space (U+00A0) between `R$` and the amount, not a normal space. In PHP, compare with `"R$\u{00A0}1.234,50"`, or strip the character before comparing.
 
-### A date shows one day early
+### A Brazilian date is off by one day
 
-`new Date('2026-10-25')` means midnight UTC, which is still the 24th in São Paulo. For date-only values, format with `timeZone: 'UTC'`. For real timestamps, pass `'America/Sao_Paulo'` as in the checkout page.
+`new Date('2026-10-25')` means midnight UTC, which is still the 24th in São Paulo. The other way round, an order placed at 22:00 in Brazil is already the next day in UTC. For date-only values, format with `timeZone: 'UTC'`. For real timestamps, pass `'America/Sao_Paulo'` as in the checkout page.
+
+### A CPF typed with dots and a dash fails validation
+
+You added `digits:11` or `numeric` to the `cpf` field. Those rules accept plain digits only, so "123.456.789-09", the way most Brazilians type a CPF, fails before the `Cpf` rule runs. Remove them: the `Cpf` rule already accepts both forms. If you want to store digits only, strip the punctuation in the form request's `prepareForValidation()`.
 
 ### The CPF error shows `checkout.cpf.invalid`
 
 You forgot `->translate()` after `$fail()`, so Laravel returned the key as the message. Or the current locale has no `checkout.php`. Every group you use needs a file in every supported folder.
 
-### Customers see "palavra-passe" or "utilizador"
+### Customers in Brazil see "palavra-passe" or "utilizador"
 
 Your app is reading the Portugal folder, `lang/pt`. Switch the locale to `pt_BR` and make sure `lang/pt_BR` has the same groups.
 
+### Customers in Portugal get the Brazilian text
+
+This happens when you pick the language from the browser with `getPreferredLanguage(['pt_BR', 'pt', 'en'])`. A `pt-PT` header has no exact match, so Symfony tries plain `pt` and returns the first supported code that starts with it, which is `pt_BR`. List `pt` first: `['pt', 'pt_BR', 'en']`. Brazilian browsers still get `pt_BR`, because the full `pt_BR` match is checked before plain `pt`.
+
 ## Frequently asked questions
 
-### Should I use pt_BR or pt-BR in Laravel?
+### Where do I write `pt_BR` and where `pt-BR`?
 
-Use `pt_BR` everywhere on the Laravel side: `APP_LOCALE`, folder names and session values. `syncLangFiles()` uses the locale as a folder name, so the spelling must match exactly. Convert to `pt-BR` only for browser APIs like `Intl`.
+Write `pt_BR` on the Laravel side: `APP_LOCALE`, folder names, session values and `SetLocale::SUPPORTED`. `syncLangFiles()` uses the locale as a folder name, so the spelling must match exactly. Write `pt-BR` only in the browser, for `Intl` and the `<html lang>` attribute. The shared `intlLocale` prop does that conversion in one place.
 
-### How do I show Laravel's pt_BR validation messages in React?
+### Can one app serve customers in Brazil and in Portugal?
 
-Call `syncLangFiles('validation')` in the controller after the locale is set, then read lines with `__()` from `reactLang()`. Validation errors from a failed submit already arrive in Portuguese, so you only need `__()` for labels, hints and other page text. The [validation errors guide](./laravel-lang-sync-validation-errors.md) has more patterns.
+Yes. Keep complete `lang/pt_BR` and `lang/pt` folders with the same groups, add both codes to `SetLocale::SUPPORTED`, and write your own groups twice as well. Vocabulary is the usual difference: a Brazilian form asks for a "celular", a Portuguese one for a "telemóvel". Format money per market too, `BRL` with `pt-BR` and `EUR` with `pt-PT`, where the euro sign goes after the amount.
+
+### Which pt_BR groups does the React checkout page load?
+
+Two calls cover it. The middleware syncs `actions` for every page, and `CheckoutController::create()` adds `syncLangFiles(['validation', 'checkout'])` for the form. Errors from a failed submit already arrive in Portuguese in `form.errors`, so those groups are only for labels, the CPF hint and the buttons. The [validation errors guide](./laravel-lang-sync-validation-errors.md) has more patterns.
 
 ### Are Fortify login errors translated to pt_BR?
 
@@ -663,17 +675,13 @@ Yes, as long as `lang/pt_BR/auth.php` exists. Fortify reads `auth.failed` and `a
 
 In your own group file, such as `lang/pt_BR/checkout.php`, with the same keys in `lang/en/checkout.php`. Use them in a rule with `$fail('checkout.cpf.invalid')->translate()` and in React with `__('checkout.cpf.invalid')` after `syncLangFiles('checkout')`.
 
-### Do Portuguese plurals work with transChoice()?
+### Does transChoice() agree with Laravel on Brazilian plurals?
 
-Yes. Laravel's rules for `pt_BR` use one form for 1 and another for every other number. The frontend `transChoice()` does the same when a line has two forms and no explicit `{n}` or `[a,b]` conditions. Add a `{0}` form if zero needs its own wording.
+Yes. Laravel's `trans_choice()` uses the first form only for 1 in `pt_BR`, and the frontend `transChoice()` does the same for a two-form line with no conditions, so `':count item|:count itens'` gives "0 itens", "1 item" and "2 itens" on both sides. Don't mix in the browser's `Intl.PluralRules('pt-BR')`, though: it follows CLDR, which counts 0 as "one" in Brazilian Portuguese. Many Brazilian interfaces skip the question with a zero sentence: `'{0} Nenhum item|{1} :count item|[2,*] :count itens'`.
 
-### Do I need separate JSON translation files for React?
+### Does erag:generate-lang keep accents like "não" and "preço"?
 
-No. `syncLangFiles()` sends your PHP group files through Inertia props. `php artisan erag:generate-lang` is optional and builds JSON from the same PHP files, so there's still only one source.
-
-### Does this work with Laravel 13, Inertia v3 and React 19?
-
-Yes. The PHP package supports Laravel 8 to 13 with inertia-laravel 1 to 3. The npm helper supports Inertia v2 and v3 and React 18 or 19, with TypeScript types included.
+Yes. The command writes JSON with `JSON_UNESCAPED_UNICODE`, so `resources/js/lang/pt_BR/checkout.json` shows "não" as written, not as `n\u00e3o`. The export is optional: `syncLangFiles()` already sends the PHP groups to React through Inertia props, so there's still one source.
 
 ## Install Laravel Lang Sync Inertia
 

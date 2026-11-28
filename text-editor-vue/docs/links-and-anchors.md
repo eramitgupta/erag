@@ -1,6 +1,6 @@
 ---
-title: "Links and Anchors"
-description: "Insert, edit, validate, and remove safe links, configure new-window behavior, and add generated bookmark anchors in the Vue editor."
+title: "Links and Anchors in Vue 3 Editor"
+description: "Turn on the Vue 3 link dialog and the Insert menu anchor action through :init to create, edit, and unlink safe hyperlinks and generated bookmarks."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Links & Anchors
+# Links and Anchors in the Vue 3 Editor
 
-`@erag/text-editor-vue` provides interactive dialog modals for inserting, editing, and managing hyperlinks and internal page anchors.
+In Vue 3, link and anchor tools are switched on through the `:init` binding of `<Editor>`. Adding `link` and `anchor` to `plugins` gives users a dialog for creating, editing, and unlinking hyperlinks, plus an **Insert → Anchor** action that drops a bookmark with a generated ID. The resulting `<a>` markup flows back into your `v-model` value.
+
+For video, audio, and iframe URLs, use the separate dialog described in [media and embeds](./media-and-embeds.html).
 
 ---
 
@@ -35,6 +37,29 @@ const editorConfig: EditorInit = {
 };
 ```
 
+Inside a single-file component, define the same object in `<script setup>` and bind it with `:init`:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef(
+    '<p>Read the <a href="https://example.com">guide</a>.</p>',
+);
+
+const editorConfig: EditorInit = {
+    plugins: ['link', 'anchor'],
+    menubar: ['insert'],
+    toolbar: 'undo redo | blocks | bold italic | link removeformat',
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
 ---
 
 ## Link Insertion & Edit Dialog
@@ -45,6 +70,8 @@ Clicking the **Link** icon in the toolbar or navigating to **Insert → Link** o
 2. **Text to Display**: Text label inserted inside `<a href="...">Text</a>`.
 3. **Title Attribute**: Accessibility tooltip title attribute.
 4. **Open in New Tab (`target="_blank"`)**: Adds `target="_blank"` and `rel="noopener noreferrer"` for external links.
+
+Links with unsafe protocols are not kept; see [security and sanitization](./security.html) for the full rules.
 
 ### Modifying Existing Links
 

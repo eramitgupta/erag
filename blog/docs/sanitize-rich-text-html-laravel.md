@@ -34,7 +34,7 @@ The docs say it directly: client-side sanitization is defense in depth and canno
 
 Everything in the browser is under the user's control. Your `onChange` handler, your `useForm` state, the sanitizer itself: an attacker simply doesn't run any of it. They send a `POST /posts` with a body of their choosing. Your Laravel app sees a string and has no way to know whether an editor produced it.
 
-There's also a practical limit. The exported `sanitizeHtml()` helper needs browser DOM APIs and returns an empty string when they're unavailable, so it can't run in Node during SSR, let alone in PHP.
+There's also a practical limit. The exported `sanitizeHtml()` helper needs browser DOM APIs and returns an empty string when they're unavailable, so it can't run in Node during SSR, let alone in PHP. In a Next.js app, a server-side library such as `sanitize-html` does this job, as shown in the [Next.js rich text editor guide](./nextjs-rich-text-editor.md).
 
 So the rule is simple: **sanitize on the server, every time HTML comes in.**
 
@@ -95,7 +95,7 @@ Compare it against your own source view before you trust it. A few decisions are
 - **Mention and merge-tag spans** keep their `data-erag-*` attributes, `class` and `contenteditable="false"`. These are exactly the attributes the security docs list. Strip them and mentions turn into plain text, and your backend can no longer find them.
 - **URLs** only allow `http`, `https`, `mailto` and relative paths. That's the line that stops `javascript:` links.
 - **No `style` attribute.** The editor keeps a filtered set of `style` declarations for formatting. If your toolbar includes controls that write inline styles, you have to allow `style` and your sanitizer must filter individual CSS properties. If it can't, remove those controls from the toolbar instead.
-- **No iframes.** The editor's media control can insert HTTPS iframes. Unless you need embeds, keep them out. If you do, allow only specific hosts in `src`.
+- **No iframes.** The editor's media control can insert HTTPS iframes. Unless you need embeds, keep them out. If you do, allow only specific hosts in `src`. The [YouTube embed guide](./rich-text-editor-embed-youtube.md) shows a Laravel class that does exactly that.
 
 ## Wire a sanitizer into Laravel
 

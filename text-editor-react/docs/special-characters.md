@@ -1,6 +1,6 @@
 ---
-title: "Special Characters and Emoji"
-description: "Insert searchable special characters and emoji from categorized, keyboard-accessible dialogs in @erag/text-editor-react."
+title: "Special Characters and Emoji in React"
+description: "Add a searchable symbol dialog and an emoji picker to the React Editor by listing special-character and emoji in the plugins array of the init prop."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Special Characters
+# Special Characters and Emoji in React
 
-The **Special Characters** plugin (`special-character`) provides a searchable modal dialog for inserting mathematical symbols, currency signs, quotation marks, arrows, Greek letters, and extended Latin characters.
+The React `Editor` ships two Insert-menu pickers: a searchable dialog for math, currency, quotation, arrow, Greek, and extended Latin symbols, and a separate emoji picker. Both are plugins rather than toolbar keywords, so you enable them by listing `special-character` and `emoji` in the `plugins` array of the `init` prop and keeping `insert` in the menubar. The chosen character is inserted at the caret and reaches your state through `onChange`.
+
+Both pickers sit in the Insert menu described in [menubar customization](./menubar-customization.html). For bold, colors, and other styling of the inserted text, see [text formatting](./text-formatting.html).
 
 ---
 
@@ -27,12 +29,21 @@ The **Special Characters** plugin (`special-character`) provides a searchable mo
 
 Enable the `special-character` plugin:
 
-```ts
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
+
 const editorConfig: EditorInit = {
     plugins: ['special-character', 'emoji'],
     menubar: ['insert'],
     toolbar: 'undo redo | blocks | bold italic | removeformat',
 };
+
+export default function PriceNotes() {
+    const [content, setContent] = useState('');
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
 ```
 
 ---

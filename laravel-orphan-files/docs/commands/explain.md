@@ -56,7 +56,7 @@ How to read it:
 
 - `File` is the path that was checked, and the disk.
 - `Exists` says whether the file is on the disk, with its size and age.
-- `Scanned directories` are the folders configured for that disk under `disks`.
+- `Scanned directories` are the folders configured for that disk under [`disks`](../configuration/disks.md).
 - `Sources checked` is how many sources were searched.
 - The table lists the rows that point to the file. `Source` is the table and column, `Row` is the row's primary key, and `Value` is the part of the column that mentions the file. Up to 25 rows are shown.
 - The last line is the verdict.
@@ -135,7 +135,7 @@ php artisan orphan:explain orphan-test/new/n1.jpg --disk=public
    INFO  Not referenced, but kept: it was modified within the grace period (3 minutes).
 ```
 
-The file was uploaded seconds ago, so it is inside the grace period. Once it is older than the grace period, it becomes an orphan if still no row points to it. Other reasons you can see here are a size or extension rule, a custom filter, or `it is outside the scanned directories (or in the trash)`.
+The file was uploaded seconds ago, so it is inside the grace period. Once it is older than the grace period, it becomes an orphan if still no row points to it. Other reasons you can see here are a [size or extension rule](../configuration/filters.md#size-and-extension-rules), a custom filter, or `it is outside the scanned directories (or in the trash)`.
 
 ### Excluded
 

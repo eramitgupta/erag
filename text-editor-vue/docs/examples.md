@@ -1,8 +1,8 @@
 ---
-title: "Examples & Live Demos"
+title: "Vue 3 Editor Demos with Code"
 sidebar: false
 aside: false
-description: "Explore live Vue 3 rich text editor demos for mentions, merge tags, templates, image uploads, tables, and advanced editing."
+description: "Run Vue 3 editor demos in the browser and copy the script setup code for v-model binding, toolbar presets, readonly state, template refs and mentions."
 head:
     - - meta
       - name: robots
@@ -167,9 +167,9 @@ const demo9Config: EditorInit = {
 };
 </script>
 
-# Examples & Live Demos
+# Vue 3 editor demos with SFC code
 
-Switch between the **Live Preview** tab to test interactive editors directly in your browser and the **Vue Code** tab to view the complete code snippets.
+These demos render `@erag/text-editor-vue` directly in the docs page. Try each editor under **Live Preview**, then open **Vue Code** to copy a `<script setup lang="ts">` component that binds the same content with `v-model`. Installation steps are in [installation](./installation.html), and the [API reference](./api.html) explains each prop and event.
 
 ---
 
@@ -207,7 +207,7 @@ const content = shallowRef('<p>Hello World!</p>');
 
 ## 2. Custom Toolbar & Menubar
 
-Minimal custom toolbar preset with top menubar disabled.
+A trimmed toolbar with the menubar turned off, built as a `computed` config.
 
 <DemoTab title="2. Custom Toolbar Configuration">
 <template #preview>
@@ -248,7 +248,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ## 3. Readonly & Disabled Modes
 
-Dynamically toggle the editor between editable, readonly, and disabled states.
+Checkboxes bound with `v-model` switch the `readonly` and `disabled` props.
 
 <DemoTab title="3. Readonly & Disabled Modes">
 <template #preview>
@@ -362,7 +362,7 @@ function clearContent(): void {
 
 ## 5. Mentions (@) Autocomplete
 
-Type `@` in the editor to trigger team member autocomplete.
+Type `@` to open the team list, fed by a `mentions` config in a `computed` init.
 
 <DemoTab title="5. Mentions (@) Autocomplete">
 <template #preview>
@@ -423,7 +423,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ## 6. Merge Tags (<code>&#123;&#123;</code>) & Slide-out Drawer
 
-Type <code>&#123;&#123;</code> or open the **Merge Tags** sidebar drawer.
+Insert placeholders by typing <code>&#123;&#123;</code> or from the **Merge Tags** sidebar drawer.
 
 <DemoTab title="6. Merge Tags & Drawer">
 <template #preview>
@@ -474,7 +474,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ## 7. Templates Selection
 
-Select structured document templates from the top menu.
+Pick a ready-made document from the templates menu in the Vue editor.
 
 <DemoTab title="7. Templates Selection">
 <template #preview>
@@ -522,7 +522,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ## 8. Image Uploads & Progress
 
-Drag & drop or select images with simulated progress reporting.
+Drop or choose an image and watch the simulated upload progress.
 
 <DemoTab title="8. Image Uploads with Progress">
 <template #preview>
@@ -577,7 +577,7 @@ const editorConfig = computed<EditorInit>(() => ({
 
 ## 9. Enterprise All-in-One Suite
 
-Complete production-grade setup with all plugins, mentions, merge tags, templates, and full toolbar.
+Mentions, merge tags, templates, uploads, and the full toolbar together in one Vue editor.
 
 <DemoTab title="9. Full Enterprise Suite">
 <template #preview>

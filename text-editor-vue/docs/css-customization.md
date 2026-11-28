@@ -1,6 +1,6 @@
 ---
-title: "CSS Customization"
-description: "Customize the editor with package-scoped erag- classes and --erag- CSS variables for light and dark surfaces, mentions, merge tags, images, dialogs, and states."
+title: "Vue 3 Editor CSS Variables and Themes"
+description: "Override --erag- variables and .erag- classes in a Vue 3 app, set light or dark themes on html, and style teleported dialogs, mentions and merge tags."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# CSS Customization & Variables
+# CSS customization for the Vue 3 editor
 
-All stylesheet classes and CSS custom variables in `@erag/text-editor-vue` use the **`erag-`** prefix (`.erag-*` and `--erag-*`).
+In a Vue 3 app the editor's styles come from `@erag/text-editor-vue/style.css`, and every class and custom property uses the **`erag-`** prefix (`.erag-*` and `--erag-*`). Put your overrides in a global stylesheet: a `<style scoped>` block only reaches the editor's inner elements through `:deep()`, and it does not reach dialogs that are teleported to `body`. The stylesheet itself is imported during [installation](./installation.html).
 
 You can inspect any component element using browser DevTools (**Inspect Element**) to discover its exact `.erag-*` class name or `--erag-*` custom property, and override it directly in your application CSS.
 
@@ -170,6 +170,8 @@ Load your override stylesheet after `@erag/text-editor-vue/style.css`. Avoid `!i
 ---
 
 ## Toolbar, menubar, and mention spacing
+
+How the toolbar and menubar respond to width is explained in [editor workflow and responsive UI](./editing-experience.html#responsive-toolbar-and-menus).
 
 Responsive toolbar overflow is rendered as `.erag-toolbar__overflow-row`, a full-width second toolbar row below the primary controls. Hidden groups keep the standard `.erag-toolbar__overflow-group`, `.erag-toolbar__button`, and `.erag-toolbar__select` classes.
 

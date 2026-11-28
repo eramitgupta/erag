@@ -1,6 +1,6 @@
 ---
-title: "Vue Editor Templates"
-description: "Provide searchable, grouped HTML templates through EditorInit, preview sanitized content, insert at the caret, and handle typed template events."
+title: "Content Templates in Vue 3 Editor"
+description: "Offer Vue 3 users a searchable picker of grouped HTML snippets defined under templates in :init, with sanitized preview and a template-insert event."
 head:
     - - meta
       - name: robots
@@ -17,18 +17,20 @@ head:
 </div>
 
 
-# Templates
+# Content Templates in the Vue 3 Editor
 
-The **Templates** feature allows users to insert predefined HTML snippets—such as quick email replies, proposal headers, meeting notes, and document structures—directly into the editor canvas at the active cursor position.
+A Vue 3 `<Editor>` can offer a picker of reusable HTML snippets, for example reply texts, proposal headers, or document outlines. Define them as `EditorTemplateItem` objects under `templates` in your `:init` binding and listen for `@template-insert` to run code after a user inserts one.
+
+Snippets can contain [merge tags](./merge-tags.html) like <code>&#123;&#123;client.name&#125;&#125;</code>; Step 5 of the [Laravel and Inertia guide](./laravel-integration.html) replaces them with real values after insertion.
 
 ---
 
 ## Key Highlights
 
-- 📋 **Preset Boilerplates**: Pre-load structured HTML templates for quick insertion.
-- 🔍 **Instant Search & Category Tabs**: Search templates by title or description, and filter by custom group names.
-- 👁️ **Live Preview Modal**: Preview sanitized template HTML rendering before inserting.
-- 🎯 **Caret Insertion**: Inserts template content precisely at the user's saved selection cursor.
+- 📋 **Consumer-defined content**: Templates come only from `init.templates.items`, so the list matches your app.
+- 🔍 **Searchable picker**: Filter by label or description, or switch between tabs built from each item's `group`.
+- 👁️ **Sanitized preview**: See how a template renders before it lands in the document.
+- 🎯 **Caret-aware insert**: The snippet is placed at the saved selection and the new HTML flows into `v-model`.
 
 ---
 
@@ -99,7 +101,7 @@ No starter templates are bundled. The Templates menu appears only when the featu
 
 ## Interactive Template Modal Dialog
 
-Enabling templates adds a dynamic top-level **Templates** menubar entry when configured items exist. If `menubar` is an explicit array, include `'templates'` at the desired position.
+Enabling templates adds a dynamic top-level **Templates** menubar entry when configured items exist. If `menubar` is an explicit array, include `'templates'` at the desired position, as shown in [menubar customization](./menubar-customization.html).
 
 Opening the modal presents:
 

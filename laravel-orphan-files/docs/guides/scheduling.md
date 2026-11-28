@@ -32,7 +32,7 @@ Do the first cleanup by hand before you schedule anything. The [Quick Start](../
 
 ## Start with the scan only
 
-Schedule `orphan:scan` first and leave the clean out for a few weeks. If the numbers stay steady and the files you spot-check with `orphan:explain` are really unused, add the clean.
+Schedule `orphan:scan` first and leave the clean out for a few weeks. If the numbers stay steady and the files you spot-check with `orphan:explain` are really unused, add [the clean](../commands/clean.md).
 
 A scan's report is also dispatched as the `OrphanScanCompleted` event, so you can log it or send it to a channel:
 

@@ -23,11 +23,11 @@ head:
 
 Every key the built-in components use, grouped by component. Copy the ones you need into `setTranslations()`.
 
-The full list, generated from `defaultTranslations` (130 keys). Every key is optional: anything you don't set shows the English default. Params are the tokens the component passes in.
+The full list, generated from `defaultTranslations` (130 keys). Every key is optional: anything you don't set shows the English default. Params are the [tokens](/translations/tokens) the component passes in.
 
 ## Actions
 
-Generic button text. Several are reserved: no built-in component renders them, so they are there for your own components and stay consistent with the rest of the form.
+Generic button text. Several are reserved: no built-in component renders them, so they are there for [your own components](/translations/custom-components) and stay consistent with the rest of the form.
 
 | Key | Default | Where it shows | Params |
 | --- | ------- | -------------- | ------ |
@@ -96,7 +96,7 @@ The hint under the drop zone is built from these keys, joined with ` · `, like 
 
 ## Calendar
 
-The calendar inside the Date Picker. Month and weekday names come from these keys, not from `Intl`, so the calendar shows exactly the words you set.
+The calendar inside the Date Picker. Month and weekday names come from these keys, not from `Intl`, so the calendar shows exactly the words you set. [Calendar & Dates](/translations/calendar) shows how to capitalize them and pick the first day of the week.
 
 | Key | Default | Where it shows | Params |
 | --- | ------- | -------------- | ------ |

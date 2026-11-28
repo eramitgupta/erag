@@ -111,7 +111,7 @@ Here is roughly what I use. Treat it as a starting point, not a rule.
 | Team invite | `disposable_email:rfc,spoof` |
 | Admin import of many users | `email` (no DNS) |
 
-The reasoning: sign-up and email change are the two places where a bad address creates an account you have to live with, so the extra lookup is worth it. A newsletter form can live without DNS because the first bounce tells you the same thing. Bulk imports should never do thousands of DNS lookups in one request.
+The reasoning: sign-up and email change are the two places where a bad address creates an account you have to live with, so the extra lookup is worth it. A newsletter form can live without DNS because the first bounce tells you the same thing. Bulk imports should never do thousands of DNS lookups in one request. If the form posts to a JSON API, the [API email validation guide](./laravel-api-email-validation.md) shows the 422 response these rules produce.
 
 Here is a Form Request for the sign-up case:
 

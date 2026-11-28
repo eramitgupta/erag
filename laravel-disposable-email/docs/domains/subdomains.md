@@ -27,4 +27,4 @@ Subdomain blocking is enabled by default:
 
 When `tempmail.com` is blocked, `mail.tempmail.com` is also blocked. Set the option to `false` when only exact domain matches should fail.
 
-The same matching behavior applies to whitelist entries.
+The same matching behavior applies to whitelist entries. For the other domain list options, see [Sync and Domain Lists](../sync-and-blacklist.html).

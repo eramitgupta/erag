@@ -21,7 +21,7 @@ head:
 
 # Display Helpers
 
-Five small classes put content between your fields: `Heading`, `Text`, `Html`, `Separator` and `Callout`. They only show something. They have no name to fill in and no value, so they are never part of `data()`, `rules()` or `validated()`.
+Five small classes put content between your fields: `Heading`, `Text`, `Html`, `Separator` and `Callout`. They only show something. They have no name to fill in and no value, so they are never part of `data()`, `rules()` or `validated()`. A [Hidden](/fields/hidden) field is the opposite: it sends a value but shows nothing.
 
 **When to use:** a heading in the middle of a long fieldset, a sentence explaining the next fields, a divider before an optional section, or a notice such as "Publishing is final".
 

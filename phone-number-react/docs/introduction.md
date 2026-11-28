@@ -1,6 +1,6 @@
 ---
-title: "Introduction & Features"
-description: "Discover @erag/phone-number-react — a zero-dependency headless React hook for international phone input formatting and country validation."
+title: "What the React Phone Number Hook Does"
+description: "Overview of @erag/phone-number-react: what the usePhoneNumber hook keeps in React state, when it suits your form, and what it leaves to your own JSX."
 head:
     - - meta
       - name: robots
@@ -16,50 +16,51 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/introduction.md
 </div>
 
+# Introduction to Phone Number React
 
-# Introduction
+`@erag/phone-number-react` gives a React function component one hook, `usePhoneNumber`, that holds the state of a phone field: the selected country and the local digits. Both are stored with `useState` inside the hook, so a keystroke or a country change triggers an ordinary re-render, and the values you read in JSX on that render are current.
 
-`@erag/phone-number-react` is a headless React hook that handles the full state management for a country-aware phone number input field.
+The hook renders nothing. You write the `<select>` and `<input>` yourself, give the input `phone.localPhone` as its controlled `value`, and give it `phone.handleInput` as its `onChange`. The [package home](./) shows a minimal component you can copy.
 
-It is designed for projects that already have their own UI components and just need the logic layer — no stylesheet, no component markup, no masking dependency.
+## What the hook keeps track of
 
-## What the hook does
+- The selected country. It starts as India (`IN`) unless you pass a `countryCode` option.
+- The local digits. Non-digit characters are removed, a leading calling code is removed, and the result is cut to the country's maximum length.
+- The calling code for the selected country, for example `+91`.
+- A mask pattern for the selected country, for example `+91 ##### #####` for India or `+1 (###) ###-####` for Canada.
+- A validity flag that is `true` when the digit count matches one of the country's allowed lengths.
+- The country list, for rendering options. The bundled list has 246 countries.
 
-- Tracks which country is selected, defaulting to India (`IN`)
-- Strips non-numeric characters from input as the user types
-- Truncates the phone number to the selected country's max length automatically
-- Returns the calling code for the selected country (for example `+91`)
-- Returns a mask pattern string (for example `XXXXX XXXXX`) without a masking library
-- Validates the current phone length against the selected country's allowed lengths
-- Provides a complete list of countries for use in a `<select>` or custom dropdown
+## When it is a good fit
 
-## When to use it
+Use `@erag/phone-number-react` when:
 
-Use `@erag/phone-number-react` when you:
+- Your app already has its own input, select or combobox components and you only need the phone logic behind them.
+- You want the field to reject extra digits for the chosen country without adding a masking library.
+- You want validation based on the chosen country's phone lengths rather than one global rule.
+- You use TypeScript and want typed state and handlers. Declarations ship with the package.
 
-- Already have a design system or UI components and want phone logic that fits inside them
-- Need country-aware input without installing a heavy phone masking library
-- Want validation tied to the selected country's actual phone lengths
-- Work in a TypeScript project and want full type safety for phone state
+## When to pick something else
 
-## When not to use it
+The package is logic only. It has no styles, no flag images and no dropdown component. If you want a ready-made, styled phone input, this hook is not that. It also checks length only; it does not tell you whether a number is assigned or reachable.
 
-This package is a logic-only hook. It does not render any UI. If you need a fully styled, pre-built phone input component with flags and dropdowns, you may need a different package.
+## How it fits into a React component
 
-## How it fits into a React project
-
-The hook is called inside a function component:
+Call the hook at the top level of a function component, like any other hook:
 
 ```tsx
 import { usePhoneNumber } from '@erag/phone-number-react'
 
 export function PhoneField() {
   const phone = usePhoneNumber()
-  // phone.selectedCountry, phone.countryOptions, phone.localPhone, etc.
+
+  return (
+    <input value={phone.localPhone} onChange={phone.handleInput} placeholder={phone.mask} />
+  )
 }
 ```
 
-From there you wire the returned values into your own JSX — a native `<select>`, a custom dropdown, or any component that accepts an `onChange` handler.
+Every render calls the hook again and gets plain values back: strings, a boolean, an array and a function. There are no refs or subscriptions to clean up. The `countries` you pass are read on each render, while `countryCode` and `phone` only seed the initial state.
 
 ## Package details
 
@@ -72,3 +73,7 @@ From there you wire the returned values into your own JSX — a native `<select>
 | Module format   | ESM                                            |
 | License         | MIT                                            |
 | Repository      | [github.com/eramitgupta/phone-number-react](https://github.com/eramitgupta/phone-number-react) |
+
+## Where to go next
+
+Start with [installation](./installation.html), then wire up a field with [basic usage](./usage.html). The [API reference](./api.html) lists every return value, and the [contributing guide](./contributing.html) explains how to report a bug or send a fix.

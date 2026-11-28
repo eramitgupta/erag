@@ -1,6 +1,6 @@
 ---
-title: "Rich Text Formatting"
-description: "Configure headings, fonts, sizes, bold, italic, underline, colors, alignment, change case, and clear-formatting controls in the Vue editor."
+title: "Text Formatting in the Vue 3 Editor"
+description: "Every Vue 3 formatting control, from headings and fonts to colors, alignment, line height, and change case, is a toolbar keyword you bind through :init."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Text Formatting
+# Text Formatting in the Vue 3 Editor
 
-`@erag/text-editor-vue` uses native browser editing commands for standard rich-text formatting and Range/Selection APIs for selection-aware editor interactions. Standard commands currently use `document.execCommand` for broad contenteditable behavior and native undo integration.
+In `@erag/text-editor-vue`, each formatting control is a toolbar keyword in the object you bind to `:init`. The set covers block formats and headings, fonts and sizes, inline styles, colors, alignment, line height, case changes, and clear formatting. Standard commands use `document.execCommand` with Range and Selection APIs, which keeps them in the native undo stack while `v-model` receives the styled HTML.
+
+Bulleted, numbered, and checklist controls are described in [lists and indentation](./lists-and-indentation.html). Symbols and emoji are on the [special characters](./special-characters.html) page, and hyperlinks on [links and anchors](./links-and-anchors.html).
 
 ---
 
@@ -27,7 +29,13 @@ head:
 
 Include any of the following formatting keywords in your `init.toolbar` string:
 
-```ts
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('<h2>Release notes</h2>');
+
 const editorConfig: EditorInit = {
     toolbar:
         'undo redo | blocks fontfamily fontsize | ' +
@@ -36,6 +44,11 @@ const editorConfig: EditorInit = {
         'lineheight alignment | ' +
         'removeformat',
 };
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
 ```
 
 ---

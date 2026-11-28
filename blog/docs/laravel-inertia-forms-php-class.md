@@ -183,7 +183,7 @@ class PostController extends Controller
 }
 ```
 
-The HTTP method comes from the route. `posts.update` is a `Route::put()`, so the edit form submits with `PUT` without you saying so.
+The HTTP method comes from the route. `posts.update` is a `Route::put()`, so the edit form submits with `PUT` without you saying so. For the edit-screen problems a plain `useForm` page runs into, see [prefilling a Laravel Inertia edit form](./laravel-inertia-edit-form.md).
 
 `#[Validate]` resolves the form and validates the current request before `store()` runs. In `update()` I validate manually instead. The attribute builds a fresh form with no bound model, and here the unique rule on `slug` needs the post to ignore it. The [validation docs](https://erag.in/laravel-inertia-forms/concepts/validation.html) call this out too.
 
@@ -264,7 +264,7 @@ It's not for every screen:
 - **Lots of client-only logic.** Live previews, fields driven by browser-only state, or calculations that never touch the server belong in a component you control.
 - **Older stacks.** Laravel 12 and Inertia 2 aren't supported, and the styling assumes Tailwind 4.
 
-For CRUD screens, settings pages and admin panels, where forms are mostly data entry and the backend should own the rules, it removes a lot of repetitive code.
+For CRUD screens, [settings pages](./laravel-settings-page-inertia.md) and admin panels, where forms are mostly data entry and the backend should own the rules, it removes a lot of repetitive code.
 
 ## Where to go next
 

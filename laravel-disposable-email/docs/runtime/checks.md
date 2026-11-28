@@ -37,4 +37,6 @@ The namespaced facade is also available:
 use EragLaravelDisposableEmail\Facades\Disposable;
 ```
 
-For match details, use the [detailed result](./result.html).
+For match details, use the [detailed result](./result.html). To branch inside a view instead, use the [Blade conditional](./blade.html).
+
+If your code still calls `DisposableEmail::isDisposable()`, see [Upgrade to 5.x](../upgrades/v5.html).

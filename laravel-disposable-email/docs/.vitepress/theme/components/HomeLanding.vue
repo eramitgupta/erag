@@ -879,7 +879,7 @@ const tickerDomains = [
         <a :href="withBase('/configuration.html')">Configuration options</a>
         <a :href="withBase('/advanced/rfc-dns.html')">RFC / DNS validation</a>
         <a :href="withBase('/sync-and-blacklist.html')">Sync and blacklist</a>
-        <a :href="withBase('/caching.html')">Caching notes</a>
+        <a :href="withBase('/advanced/cache.html')">Caching notes</a>
       </div>
     </div>
   </div>

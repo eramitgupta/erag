@@ -68,6 +68,8 @@ Defines the standard web application manifest options. When you configure these 
 ### `icons`
 Defines the app icon sizes and formats. The primary logo filename is fixed as `logo.png` and must be placed inside the `public/logo.png` directory.
 
+If you think an option is missing here, see [Contributing](./contributing.html) for how to report it.
+
 ---
 
 ## Updating the Manifest File
@@ -78,4 +80,4 @@ Whenever you change properties inside the `manifest` array in `config/pwa.php`, 
 php artisan erag:update-manifest
 ```
 
-This will parse your configuration settings and write the updated `manifest.json` file to the root of your application's public directory.
+This will parse your configuration settings and write the updated `manifest.json` file to the root of your application's public directory. To change manifest values at runtime instead, for example from an admin settings page, use the [PWA facade](./facade.html).

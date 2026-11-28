@@ -399,7 +399,7 @@ Not every list needs its own table. FAQ entries on a landing page or a user's so
 $page->update(['faq' => $form->validated('faq')]);
 ```
 
-Because the validated rows keep only known keys, the value is safe to store as it is, and `bind($page)` fills the repeater straight from the column. Use a separate table when you need to query, sum or link to individual rows.
+Because the validated rows keep only known keys, the value is safe to store as it is, and `bind($page)` fills the repeater straight from the column. Use a separate table when you need to query, sum or link to individual rows. For a whole page made of different blocks in one JSON column, see the [Laravel page builder tutorial](./laravel-inertia-page-builder.md).
 
 ## Common problems and fixes
 

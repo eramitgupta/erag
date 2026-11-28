@@ -1,6 +1,6 @@
 ---
-title: "React Form Input Examples"
-description: "Explore interactive React phone input component examples using Tailwind CSS, React Hook Form, Inertia.js, and country select dropdowns."
+title: "React Phone Input Examples"
+description: "React examples for usePhoneNumber: a sign-up form that builds the full number, an Inertia useForm profile form, API-loaded countries and a Tailwind field."
 head:
     - - meta
       - name: robots
@@ -16,12 +16,15 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/examples.md
 </div>
 
+# React Phone Field Examples
 
-# Examples
+Each example below is a complete React function component. Phone state stays in `usePhoneNumber`, the rest of the form lives in its own state or form library, and `callingCode` is joined with `localPhone` when the full number is needed.
+
+New to the hook? Read [basic usage](./usage.html) first. The return values used here are listed in the [API reference](./api.html).
 
 ## Form submission with full phone
 
-Combine `callingCode` and `localPhone` to build the full international phone number on submit:
+Join `callingCode` and `localPhone` to build the international number on submit:
 
 ```tsx
 import { usePhoneNumber } from '@erag/phone-number-react'
@@ -78,7 +81,11 @@ export function RegisterForm() {
 }
 ```
 
+`fullPhone` is computed during render, so it always matches the digits shown in the input.
+
 ## With Inertia.js (`@inertiajs/react`)
+
+The package does not depend on Inertia. Here the phone state stays in the hook and the full number is copied into the Inertia form with `setData`. Because React state from the hook updates on the next render, the handler reads the cleaned digits from `e.target.value`, which `handleInput` has already updated:
 
 ```tsx
 import { useForm } from '@inertiajs/react'
@@ -90,7 +97,7 @@ export function ProfileForm() {
 
   function onPhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
     phone.handleInput(e)
-    form.setData('phone', `${phone.callingCode}${phone.localPhone}`)
+    form.setData('phone', `${phone.callingCode ?? ''}${e.target.value}`)
   }
 
   return (
@@ -127,9 +134,11 @@ export function ProfileForm() {
 }
 ```
 
+The server still has to validate the number. `form.errors.phone` shows whatever error your Laravel controller returns for the `phone` field.
+
 ## Custom data loaded from an API
 
-Pass a custom data object when countries come from an API. Re-render triggers naturally when state updates:
+Pass a state object when countries come from an API. Calling `setData` triggers a re-render, and the hook reads the new list on that render. The [custom data page](./custom-data.html) explains what is and is not picked up after mount.
 
 ```tsx
 import { useState, useEffect } from 'react'
@@ -205,12 +214,14 @@ export function PhoneField() {
       </div>
 
       <p className="text-xs text-gray-400">
-        {phone.callingCode} · {phone.isValid ? '✅ Valid' : 'Enter a valid number'}
+        {phone.callingCode} · {phone.isValid ? 'Valid' : 'Enter a valid number'}
       </p>
     </div>
   )
 }
 ```
+
+To type the hook result when passing it to child components, see the [TypeScript types page](./types.html).
 
 ::: tip Related guide
 [React Hook Form phone number validation](https://erag.in/blog/react-hook-form-phone-number-validation.html) connects `usePhoneNumber` to React Hook Form with a Zod schema and sends E.164 numbers to Laravel.

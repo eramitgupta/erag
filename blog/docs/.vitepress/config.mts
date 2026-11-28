@@ -8,6 +8,13 @@ const siteBase = '/blog'
 const siteUrl = `${siteOrigin}${siteBase}`
 const socialImage = 'https://avatars.githubusercontent.com/u/72160684?v=4&size=512'
 const authorName = 'Amit Gupta'
+const publisher = {
+  '@type': 'Organization',
+  '@id': 'https://erag.in/#organization',
+  name: 'ERAG',
+  url: 'https://erag.in/',
+  logo: { '@type': 'ImageObject', url: 'https://erag.in/erag-logo-512.png', width: 512, height: 512 },
+}
 const searchConsoleVerification = 'OZHlBl5qnZRHEArDBmPQeDqrhUr0K32DjQDZ8YxrtuM'
 
 const escapeXml = (value: string): string => value
@@ -50,10 +57,8 @@ export default defineConfig({
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:site_name', content: 'ERAG Blog' }],
-    ['meta', { property: 'og:image', content: socialImage }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:creator', content: '@_eramitgupta' }],
-    ['meta', { name: 'twitter:image', content: socialImage }],
     ['meta', { name: 'google-site-verification', content: searchConsoleVerification }],
     ['link', { rel: 'icon', href: 'https://avatars.githubusercontent.com/u/72160684?v=4&size=64' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'ERAG Blog', href: `${siteUrl}/feed.xml` }],
@@ -124,6 +129,9 @@ export default defineConfig({
     const isIndex = page === 'index.md'
     const frontmatter = pageData.frontmatter
     const headline = frontmatter.headline || pageData.title || title
+    const image = typeof frontmatter.image === 'string' && frontmatter.image.startsWith('/')
+      ? `${siteUrl}${frontmatter.image}`
+      : socialImage
     const author = {
       '@type': 'Person',
       name: authorName,
@@ -140,7 +148,7 @@ export default defineConfig({
         url,
         inLanguage: 'en-US',
         author,
-        publisher: { '@type': 'Organization', name: 'ERAG', url: 'https://erag.in/' },
+        publisher,
       }
       : {
         '@context': 'https://schema.org',
@@ -148,11 +156,11 @@ export default defineConfig({
         headline,
         description,
         url,
-        image: socialImage,
+        image,
         inLanguage: 'en-US',
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         author,
-        publisher: { '@type': 'Organization', name: 'ERAG', url: 'https://erag.in/' },
+        publisher,
         ...(frontmatter.date ? { datePublished: new Date(frontmatter.date).toISOString() } : {}),
         ...(pageData.lastUpdated || frontmatter.date
           ? { dateModified: new Date(pageData.lastUpdated || frontmatter.date).toISOString() }
@@ -169,6 +177,8 @@ export default defineConfig({
       ['meta', { property: 'og:title', content: headline }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: image }],
+      ['meta', { name: 'twitter:image', content: image }],
       ['meta', { name: 'twitter:title', content: headline }],
       ['meta', { name: 'twitter:description', content: description }],
       ...(isIndex ? [] : [['meta', { property: 'article:author', content: authorName }]]),

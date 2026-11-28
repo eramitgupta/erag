@@ -208,7 +208,7 @@ Routes are typed too. Laravel Wayfinder generates a TypeScript function for ever
 
 ## A codebase you will still enjoy in a year
 
-Under the hood, the Laravel side is split into **modules**: Auth, Dashboard, Menu, RolePermission, Settings, Tenant and User. Each module keeps its own routes, controllers, validation, services and logic in one folder. When you want to understand how tenants work, you open one folder. When you add billing, you create a new module next to the others.
+Under the hood, the Laravel side is split into **modules**: Auth, Dashboard, Menu, RolePermission, Settings, Tenant and User. Each module keeps its own routes, controllers, validation, services and logic in one folder. When you want to understand how tenants work, you open one folder. When you add billing, you create a new module next to the others. The [multi-tenant CRUD tutorial](./laravel-saas-first-feature-tenant-crud.md) walks through adding a new module step by step.
 
 Controllers stay small. Validation lives in Data classes that also turn into TypeScript types for your Vue pages. That means when the backend changes, your editor tells you where the frontend must change.
 

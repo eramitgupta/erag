@@ -35,3 +35,5 @@ $result->toArray();
 ```
 
 Use this API for logs, admin tools, API diagnostics, or source-aware decisions.
+
+This result API is new in 5.x. If you are moving from the old `DisposableEmail` facade, read the [5.x upgrade guide](../upgrades/v5.html).

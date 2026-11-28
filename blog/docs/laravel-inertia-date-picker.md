@@ -294,7 +294,7 @@ If you convert time zones, bind an array with converted copies instead, such as 
 
 **The calendar looks unstyled.** The Tailwind `@source` line is missing or points to the wrong folder. Fix it and restart `npm run dev`.
 
-**The edit form shows an empty date.** Add a `date` or `datetime` cast. Without it, the raw database string doesn't match the picker's format.
+**The edit form shows an empty date.** Add a `date` or `datetime` cast. Without it, the raw database string doesn't match the picker's format. The [Laravel Inertia edit form guide](./laravel-inertia-edit-form.md) covers this and other prefill problems.
 
 **Editing an old record fails validation.** A `minDate(now())` limit also applies when editing. Only set it for new records, as `EventForm` does.
 

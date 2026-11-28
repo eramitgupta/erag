@@ -1,6 +1,6 @@
 ---
-title: "Find and Replace"
-description: "Find and replace editor text with match-case, whole-word, previous, next, replace-current, and replace-all controls."
+title: "Vue 3 Editor Find and Replace"
+description: "Turn on the find-replace plugin in the Vue 3 editor to search content, step through matches, and replace one or all without adding highlight markup."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Find & Replace
+# Find and replace in the Vue 3 editor
 
-The **Find & Replace** plugin (`find-replace`) provides in-document text search and batch replacement tools.
+Enable the `find-replace` plugin and the Vue 3 editor gets a dialog for searching and replacing text in the current document. Replacements are ordinary edits, so the updated HTML flows back through your `v-model` binding.
 
 ---
 
@@ -34,6 +34,27 @@ const editorConfig: EditorInit = {
     toolbar: 'undo redo | bold italic | removeformat',
 };
 ```
+
+Inside a single-file component it looks like this:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('<p>Search this draft.</p>');
+const editorConfig: EditorInit = {
+    plugins: ['history', 'formatting', 'find-replace'],
+    menubar: ['edit'],
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
+The [configuration reference](./configuration.html#plugins) explains how an explicit `plugins` array filters the other controls.
 
 ---
 
@@ -50,3 +71,5 @@ Navigate to **Edit → Find and replace** or press `Ctrl+F` / `Cmd+F` while the 
 7. **Replace All**: Replaces all matching occurrences and updates the document.
 
 Previous and Next use the browser selection to show the active match. The editor does not insert permanent highlight spans into the saved HTML.
+
+The shortcut also appears in the [keyboard shortcut table](./editing-experience.html#keyboard-shortcuts). Dividers and timestamps are switched on the same way, as shown in [horizontal rules and date-time](./horizontal-rules-and-datetime.html).

@@ -52,3 +52,5 @@ DatePicker::make('starts_on')->firstDayOfWeek(app()->getLocale() === 'en_US' ? 0
 ```
 
 The column headings follow that order automatically.
+
+The calendar is only one part of the component text. The [translations overview](/translations/) lists everything else a form shows.

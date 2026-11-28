@@ -21,7 +21,7 @@ head:
 
 # Composer
 
-`Erag\InertiaForms\Fields\Composer` is a message box like the one at the bottom of a chat. It grows as the user types, sends the form with Enter, can take file attachments, and offers ready-made replies as chips. Its value holds the message and the files together. Like every other field, it is built into the package with Tailwind CSS and needs no extra library.
+`Erag\InertiaForms\Fields\Composer` is a message box like the one at the bottom of a chat. It grows as the user types, sends the form with Enter, can take file attachments, and offers ready-made replies as chips. Its value holds the message and the files together. For a plain multi-line field that doesn't send on Enter, use [Textarea](/fields/textarea). Like every other field, it is built into the package with Tailwind CSS and needs no extra library.
 
 **When to use:** support replies, comments, chat messages, notes on a record, and any form whose main job is sending a short message, often with a file.
 

@@ -93,7 +93,7 @@ With `--force` the file is overwritten with the package defaults, and your `disk
 
 ## What it doesn't do
 
-It creates no migrations and no tables, and it doesn't scan or clean anything. The only file it writes is `config/orphan-files.php`.
+It creates no migrations and no tables, and it doesn't scan or clean anything (see [what the package does not do](../introduction.md#what-it-does-not-do)). The only file it writes is `config/orphan-files.php`.
 
 Laravel's own `php artisan vendor:publish --tag=orphan-files-config` creates the same file, but it skips the overwrite question and the next steps.
 

@@ -220,7 +220,7 @@ public function rules(): array
 }
 ```
 
-Because it is a normal Laravel validation rule, it works the same in Blade forms, Inertia apps with Vue or React, Livewire components and JSON APIs.
+Because it is a normal Laravel validation rule, it works the same in Blade forms, Inertia apps with Vue or React, Livewire components and JSON APIs. For the API case, see [Laravel API email validation with 422 JSON errors](./laravel-api-email-validation.md).
 
 ### 3. Load the full list and schedule updates
 

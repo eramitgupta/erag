@@ -126,7 +126,7 @@ const { __ } = reactLang()
 __('modules.tenant.index.title')
 ```
 
-One source of truth for every string, in Laravel and React.
+One source of truth for every string, in Laravel and React. It is one of several [free Laravel packages for Inertia apps](./laravel-inertia-packages.md) that I maintain.
 
 ## Problem 7: Updates that take everyone offline
 

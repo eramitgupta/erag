@@ -177,7 +177,7 @@ watch(
 );
 ```
 
-The `dir` line only matters once you add a right-to-left language, but it's cheap to have in place. In React, the same logic goes in a `useEffect` that depends on `usePage().props.locale`.
+The `dir` line only matters once you add a right-to-left language, but it's cheap to have in place. In React, the same logic goes in a `useEffect` that depends on `usePage().props.locale`. For the rest of a right-to-left layout, see [Laravel RTL support for Arabic and Urdu](./laravel-rtl-arabic-inertia.md).
 
 ## Step 5: validation messages are already handled
 
@@ -188,7 +188,7 @@ What you do need:
 - Run `php artisan lang:publish` so `lang/en/validation.php` exists, then create the matching file for every other locale.
 - Translate field names in the `attributes` array of each `validation.php`, otherwise you get "email फ़ील्ड आवश्यक है" with an English field name in the middle.
 
-You only need `syncLangFiles('validation')` if you want to show those lines client-side yourself. For server errors, don't bother.
+You only need `syncLangFiles('validation')` if you want to show those lines client-side yourself. For server errors, don't bother. For one language worked through end to end, see [Laravel validation messages in French](./laravel-french-translation.md).
 
 ## Organizing lang files as the app grows
 

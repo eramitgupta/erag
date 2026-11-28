@@ -138,7 +138,7 @@ A `duration` of `0` keeps the warning on screen until it's removed on the client
 
 ## What about validation errors?
 
-Validation failures don't go through flash messages in the same way. Laravel redirects back with an error bag, and Inertia exposes it as the `errors` prop and on `form.errors` when you use `useForm`. The package doesn't turn those into toasts, and I think that's correct. A field error belongs under the field, where it stays visible while the user fixes it.
+Validation failures don't go through flash messages in the same way. Laravel redirects back with an error bag, and Inertia exposes it as the `errors` prop and on `form.errors` when you use `useForm`. The package doesn't turn those into toasts, and I think that's correct. A field error belongs under the field, where it stays visible while the user fixes it. Errors that aren't validation failures, like a 403 or a 500, are a different case, covered in [Inertia v3 error handling with toasts](./inertia-error-handling-toasts.md).
 
 If you want a short summary toast as well, trigger it on the client when the request fails, and let the controller send the success toast:
 

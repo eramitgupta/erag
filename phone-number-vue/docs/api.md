@@ -1,6 +1,6 @@
 ---
-title: "usePhoneNumber API Reference"
-description: "Complete API reference for the usePhoneNumber Vue 3 composable — parameter options, reactive refs, formatted values, and event handlers."
+title: "usePhoneNumber Composable API for Vue 3"
+description: "Reference for the Vue 3 usePhoneNumber composable: a plain or Ref argument, the Ref and ComputedRef return values, and what handleInput accepts."
 head:
     - - meta
       - name: robots
@@ -16,39 +16,48 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs/api.md
 </div>
 
+# Vue Composable API Reference
 
-# API Reference
+`usePhoneNumber` in `@erag/phone-number-vue` accepts a plain options object or a `Ref` that holds one, and returns refs. In `<script setup>` you read them with `.value`. In the template, destructured refs are unwrapped for you, so `{{ callingCode }}` prints the string.
 
-## `usePhoneNumber(options?)`
+For a step-by-step guide rather than a reference, see [basic usage](./usage.html).
 
-The main composable export.
+## `usePhoneNumber(source?)`
 
 ```ts
 import { usePhoneNumber } from '@erag/phone-number-vue'
 
-const phone = usePhoneNumber(options?)
+function usePhoneNumber(
+  source?: PhoneNumberOptions | Ref<PhoneNumberOptions | undefined>
+): PhoneNumberHelpers
 ```
 
 ### Parameters
 
 | Parameter | Type | Default | Description |
 | --------- | ---- | ------- | ----------- |
-| `options` | `PhoneNumberOptions \| Ref<PhoneNumberOptions \| undefined>` | `phoneNumberData` | Optional. Pass a static options object or a reactive `Ref` to override country data, set default country, or pre-fill the phone number. |
+| `source` | `PhoneNumberOptions \| Ref<PhoneNumberOptions \| undefined>` | `phoneNumberData` | Optional. A plain object or a `Ref` with country data, the starting country and a starting phone value. |
 
 ### Options shape
 
 ```ts
 interface PhoneNumberOptions {
-  countries?: PhoneCountry[]    // Override country list
-  dialCodes?: PhoneDialCode[]   // Override dial-code list
-  countryCode?: string          // Default selected country ISO2 code (e.g. 'IN')
-  phone?: string                // Pre-fill phone number
+  countries?: PhoneCountry[]    // Country list; the bundled list is used when missing
+  dialCodes?: PhoneDialCode[]   // Dial-code list
+  countryCode?: string          // Starting country, for example 'IN'
+  phone?: string                // Starting phone value
 }
 ```
 
+How each option is read:
+
+- `countries` is read inside a `computed`, through `unref`. When you pass a `Ref` and assign it new data, the list and every value built on it update. See [custom data](./custom-data.html).
+- `countryCode` and `phone` are read once, when `usePhoneNumber` is called.
+- `dialCodes` is part of the accepted shape, but none of the returned refs are computed from it.
+
 ---
 
-## Return values
+## Returned refs
 
 ### `countryOptions`
 
@@ -56,7 +65,7 @@ interface PhoneNumberOptions {
 countryOptions: ComputedRef<PhoneCountry[]>
 ```
 
-Reactive list of all countries for rendering in a `<select>` or custom dropdown. Derived from the bundled data or your custom data.
+The country list for a `<select>` or custom dropdown: your `countries`, or the bundled list.
 
 ---
 
@@ -66,9 +75,9 @@ Reactive list of all countries for rendering in a `<select>` or custom dropdown.
 selectedCountry: WritableComputedRef<PhoneCountry | undefined>
 ```
 
-The currently selected country object. Use with `v-model` on a `<select>` where each option's `:value` is the full country object.
+The selected country record, or `undefined` when no record matches. Bind it with `v-model` on a `<select>` whose options use the full country object as `:value`.
 
-Setting `selectedCountry` updates the country key, which cascades to `callingCode`, `mask`, and validation.
+Setting it changes the country key, re-cuts `localPhone` for the new country, and so updates `callingCode`, `mask` and `isValid`.
 
 ---
 
@@ -78,9 +87,7 @@ Setting `selectedCountry` updates the country key, which cascades to `callingCod
 localPhone: Ref<string>
 ```
 
-The normalized local phone digits. Non-numeric characters are stripped. The value is truncated to the selected country's max length automatically.
-
-Bind with `v-model` on your phone input.
+The cleaned local digits: non-digits removed, a leading calling code removed, and cut to the country's maximum length. Bind it with `v-model` on the phone input, together with `@input="handleInput"`.
 
 ---
 
@@ -90,7 +97,7 @@ Bind with `v-model` on your phone input.
 callingCode: ComputedRef<string | null>
 ```
 
-The calling code for the selected country, for example `+91` for India or `+1` for the United States. Returns `null` if no match is found.
+The first entry of the selected country's `countryCodes` with a `+` in front, for example `+91` for India. `null` when the country is not found or has no codes.
 
 ---
 
@@ -100,7 +107,7 @@ The calling code for the selected country, for example `+91` for India or `+1` f
 mask: ComputedRef<string>
 ```
 
-A mask pattern string for the selected country, for example `XXXXX XXXXX` for India. Use it as a placeholder or display guide. No masking library is involved.
+A pattern where `#` is one digit, for example `+91 ##### #####` for India or `+61 ### ### ###` for Australia. It comes from length and grouping metadata bundled in the package, looked up by ISO2 code. It is meant for a placeholder or hint and is not applied to the input.
 
 ---
 
@@ -110,7 +117,7 @@ A mask pattern string for the selected country, for example `XXXXX XXXXX` for In
 isValid: ComputedRef<boolean>
 ```
 
-`true` when `localPhone` has a non-zero length that matches one of the selected country's allowed phone lengths. `false` otherwise.
+`true` when `localPhone` is not empty and its length is one of the selected country's allowed lengths. Useful for `:disabled` on a submit button or in a `watch`.
 
 ---
 
@@ -120,17 +127,23 @@ isValid: ComputedRef<boolean>
 handleInput: (value: PhoneInputValue) => boolean
 ```
 
-The unified input handler. Pass it directly to `@input` on your phone text field.
-
-**Accepted values:**
+The handler for the phone text field. Pass it to `@input`.
 
 | Input type | Behavior |
 | ---------- | -------- |
-| Native `InputEvent` | Reads `event.target.value`, normalizes digits, truncates, updates `localPhone` |
-| `string` | Normalizes and applies the string as the new phone value |
-| `PhoneCountry` object | Updates the selected country (use when handling country select changes) |
+| Native input `Event` | Reads `event.target.value`, cleans and cuts it, sets `localPhone`, and writes the cleaned digits back to the element |
+| `string` | Cleans and cuts the string and sets `localPhone` |
+| `PhoneCountry` object | Not a country switch. The object is read as text, so the digits are cleared. Use `selectedCountry` to change the country. |
 
-**Returns:** `boolean` — `true` if the resulting phone is valid, `false` otherwise.
+**Returns:** `boolean`, the validity of the new digits. `localPhone.value` is already updated when it returns.
+
+---
+
+## Allowed lengths and maximum length
+
+A country's allowed lengths come from the first of these fields that is set: `phone_lengths`, `phoneLengths`, `phone_length`, `phoneLength`, `phone_max_length`, `phoneMaxLength`. When none is set, the bundled metadata for the ISO2 code is used. The bundled country records set none of these fields, so with the default data the lengths always come from that metadata.
+
+The maximum length is the largest allowed length. A country with no lengths at all is capped at 15 digits minus its calling code digits, and `isValid` stays `false` for it.
 
 ---
 
@@ -138,8 +151,10 @@ The unified input handler. Pass it directly to `@input` on your phone text field
 
 ```ts
 import {
-  countries,        // PhoneCountry[]
-  dialCodes,        // PhoneDialCode[]
+  countries,        // PhoneCountry[], 246 records
+  dialCodes,        // PhoneDialCode[], 574 records
   phoneNumberData,  // { countries, dialCodes }
 } from '@erag/phone-number-vue'
 ```
+
+The ref types used above are spelled out on the [TypeScript types page](./types.html). For complete components, see the [examples](./examples.html).

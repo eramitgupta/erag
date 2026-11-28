@@ -542,7 +542,7 @@ You called `toast()` without a title. Pass the third argument, like `'Message se
 
 ### How do I create a contact form in Laravel?
 
-Add a GET route that shows the form and a POST route that validates and saves it. With Laravel Inertia Forms, the fields, rules and button live in one PHP class, and the page only renders it.
+Add a GET route that shows the form and a POST route that validates and saves it. With Laravel Inertia Forms, the fields, rules and button live in one PHP class, and the page only renders it. For structured feedback with ratings instead of free text, see [building a Laravel survey form](./laravel-survey-form-inertia.md).
 
 ### How do I send an email from a contact form in Laravel?
 

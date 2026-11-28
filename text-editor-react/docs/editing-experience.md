@@ -1,6 +1,6 @@
 ---
-title: "Editor Workflow and Responsive UI"
-description: "Understand history, clipboard, keyboard shortcuts, responsive toolbar and menus on desktop and mobile, dialogs, the status bar, printing, and resizing."
+title: "React Editor Shortcuts and Toolbar UI"
+description: "How the React editor handles undo, clipboard, keyboard shortcuts, the responsive toolbar on desktop and mobile, dialogs, word count, resizing and printing."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Editor workflow and responsive UI
+# Writing workflow and responsive UI in React
 
-The editor keeps common writing actions close to the content while preserving the active selection when a menu, toolbar control, or dialog is opened.
+The React `Editor` keeps everyday writing actions close to the text, and opening a menu, toolbar popover, or dialog does not lose the user's selection. Most of this page describes built-in behavior; the parts your code can call or listen to are the `undo()` and `redo()` ref methods and the `onResize` callback prop.
 
 ## Undo and redo
 
@@ -65,6 +65,8 @@ Browsers may reject programmatic clipboard reads unless the action follows a use
 
 Mention and merge-tag dropdowns handle `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Tab`, and `Escape`. Inside a table, `Tab` and `Shift+Tab` move between cells.
 
+The `Ctrl+F` dialog is explained in [find and replace](./find-and-replace.html), and `Ctrl+Shift+P` opens the dialog from [code, preview, and fullscreen](./code-and-preview.html).
+
 While the editor is read-only, only shortcuts for actions that do not change content (such as **Preview**) run. Other shortcuts are left to the browser, so `Ctrl+F` / `Cmd+F` opens the browser's own find bar instead of being blocked.
 
 ## Responsive toolbar and menus
@@ -96,6 +98,8 @@ Menubar dropdowns and toolbar popovers (text and background color, alignment, li
 Menus close on outside interaction or `Escape` and support arrow-key navigation. Active formatting uses selected states, while commands that cannot run are disabled.
 
 Toolbar icons use dedicated visual symbols for numbered lists, clear formatting, links, line height, checklists, and both indent directions. Dropdown groups show the currently relevant icon, including the active alignment icon.
+
+To restyle the toolbar rows and menus, see [CSS customization](./css-customization.html#toolbar-menubar-and-mention-spacing).
 
 ## Dialogs
 

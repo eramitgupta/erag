@@ -1,6 +1,6 @@
 ---
-title: "Media and Secure Embeds"
-description: "Insert HTML5 video, audio, poster images, and sanitized HTTPS iframe embeds using the dependency-free React rich text editor."
+title: "Video, Audio and Embeds in React"
+description: "Enable the media plugin in the React Editor to insert HTML5 video with poster and size options, audio, and sandboxed HTTPS iframe embeds from a URL."
 head:
     - - meta
       - name: robots
@@ -17,20 +17,29 @@ head:
 </div>
 
 
-# Media and secure embeds
+# Video, Audio and Embeds in the React Editor
 
-The `media` plugin inserts HTML5 video, audio, or a sanitized HTTPS iframe from a URL. It does not accept arbitrary embed markup or scripts.
+Add `media` to the `plugins` and `toolbar` values of the React `Editor` `init` prop to let users insert HTML5 video, audio, or a sandboxed HTTPS iframe from a URL. The dialog takes URLs only, never raw embed code or scripts, so what reaches `onChange` is plain `<video>`, `<audio>`, or `<iframe>` markup.
+
+Images have [their own upload flow](./image-upload.html), and ordinary hyperlinks are covered in [links and anchors](./links-and-anchors.html).
 
 ## Configuration
 
-```ts
-import type { EditorInit } from '@erag/text-editor-react';
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
 
 const editorConfig: EditorInit = {
     plugins: ['media'],
     menubar: ['insert'],
     toolbar: 'media',
 };
+
+export default function LessonEditor() {
+    const [content, setContent] = useState('');
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
 ```
 
 If you provide an explicit plugin array, include `media` or its toolbar and Insert-menu controls are filtered out.
@@ -41,7 +50,7 @@ Open **Insert → Media** or click the toolbar media button, then choose a type:
 
 - **Video** inserts `<video controls>` and accepts width, height, and an optional safe poster URL.
 - **Audio** inserts `<audio controls>` from a direct source URL.
-- **Secure embed** inserts an `<iframe>` only for an `https://` source, with a restrictive sandbox and an accessible title.
+- **Secure embed** inserts an `<iframe>` only for an `https://` source, with a restrictive sandbox and an accessible title. The blog post on [adding YouTube embeds to the editor](https://erag.in/blog/rich-text-editor-embed-youtube.html) covers getting the embed URL and allowing only trusted hosts in Laravel.
 
 ```html
 <video src="/media/demo.mp4" width="640" height="360" controls></video>
@@ -57,4 +66,4 @@ Open **Insert → Media** or click the toolbar media button, then choose a type:
 ></iframe>
 ```
 
-The media dialog accepts URLs, not pasted HTML. Unsafe protocols and non-HTTPS iframe sources are rejected. `relativeUrls: false` can be used when your application requires absolute media URLs.
+The media dialog accepts URLs, not pasted HTML. Unsafe protocols and non-HTTPS iframe sources are rejected; the [security guide](./security.html) lists what the sanitizer removes. `relativeUrls: false` can be used when your application requires absolute media URLs.

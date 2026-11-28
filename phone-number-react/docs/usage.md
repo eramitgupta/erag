@@ -1,6 +1,6 @@
 ---
-title: "Basic & Controlled Usage"
-description: "Implement international phone inputs in React components with country select dropdowns, live formatting, and real-time validation states."
+title: "Using usePhoneNumber in a React Component"
+description: "Wire usePhoneNumber to a controlled select and input in React: pass localPhone as value, handleInput as onChange, then set a default country or number."
 head:
     - - meta
       - name: robots
@@ -16,10 +16,11 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/usage.md
 </div>
 
+# Basic Usage in React
 
-# Basic Usage
+In React the phone field is a controlled input. `usePhoneNumber` owns the state, `phone.localPhone` goes into the input's `value` prop, and `phone.handleInput` goes into its `onChange`. When the hook updates its state, React re-renders the component and the input shows the cleaned digits.
 
-Call `usePhoneNumber` inside your component and wire the returned values to your JSX.
+If you have not added the package yet, see [installation](./installation.html) first.
 
 ## Minimal example
 
@@ -63,7 +64,7 @@ export function PhoneInput() {
       {/* Helpers */}
       <p>Calling code: {phone.callingCode}</p>
       <p>Mask: {phone.mask}</p>
-      <p>{phone.isValid ? '✅ Valid phone number' : '❌ Enter a valid phone number'}</p>
+      <p>{phone.isValid ? 'Valid phone number' : 'Enter a valid phone number'}</p>
     </div>
   )
 }
@@ -71,17 +72,38 @@ export function PhoneInput() {
 
 ## How `handleInput` works
 
-`handleInput` is the unified input handler. It accepts:
+`handleInput` is the one handler for both fields. It accepts:
 
-- A native `ChangeEvent<HTMLInputElement>` (from `onChange` on the phone input)
-- A plain `string` value
-- A `PhoneCountry` object (to update the selected country)
+- A `ChangeEvent<HTMLInputElement>` from the phone input's `onChange`
+- A plain `string`
+- A `PhoneCountry` object, which switches the selected country
 
-It strips non-numeric characters, truncates to the country's max length, updates `localPhone` state internally, and returns `true` if the new value is valid.
+For an event or a string, it removes non-digits, removes a leading calling code, cuts the digits to the country's maximum length, stores the result in state and returns `true` if the new value has a valid length. For an event it also writes the cleaned digits back to `event.target.value`.
+
+You can call it with a string yourself, for example to apply a pasted value:
+
+```ts
+phone.handleInput('+91 98765-43210') // localPhone becomes '9876543210' on the next render
+```
+
+### Reading the new value in the same handler
+
+React applies state updates on the next render, so `phone.localPhone` and `phone.isValid` still hold the old values right after you call `handleInput`. Inside the same handler, use the boolean that `handleInput` returns, or read `event.target.value`, which already holds the cleaned digits:
+
+```tsx
+function onPhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
+  const isNowValid = phone.handleInput(e)
+  const cleanedDigits = e.target.value
+
+  console.log(cleanedDigits, isNowValid)
+}
+```
+
+When you pass a country object, the returned boolean is worked out before the new country takes effect. Read `phone.isValid` on the next render instead.
 
 ## Handling the country select
 
-The country select needs to pass the full `PhoneCountry` object to `handleInput`. Find it from `countryOptions` using the selected ISO code:
+The select's `value` is the selected ISO code. On change, look up the matching `PhoneCountry` in `countryOptions` and pass the whole object to `handleInput`:
 
 ```tsx
 <select
@@ -96,20 +118,26 @@ The country select needs to pass the full `PhoneCountry` object to `handleInput`
 >
 ```
 
+Changing the country also re-cuts the current digits to the new country's maximum length.
+
 ## Default country
 
-The hook defaults to India (`IN`). To change the default, pass a `countryCode` option:
+The hook starts with India (`IN`). Pass `countryCode` to start somewhere else:
 
 ```ts
-const phone = usePhoneNumber({ countryCode: 'US' })
+const phone = usePhoneNumber({ countryCode: 'GB' })
 ```
 
 ## Pre-fill a phone number
 
-Pass a `phone` option to pre-populate the value:
+Pass `phone` to start with a value, for example when editing a saved profile:
 
 ```ts
 const phone = usePhoneNumber({ countryCode: 'IN', phone: '9876543210' })
 ```
 
-The value is normalized and truncated to the selected country's max length automatically.
+The value is cleaned and cut to the country's maximum length. Both `countryCode` and `phone` are used only for the first render, because they seed `useState`. Changing them later does not reset the field; give the component a new `key` if you need to start over.
+
+## Next steps
+
+The [examples page](./examples.html) shows complete forms, including one with Inertia. To load your own country list, read [custom data](./custom-data.html). Every option and return value is listed in the [API reference](./api.html).

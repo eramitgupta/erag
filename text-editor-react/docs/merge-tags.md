@@ -1,6 +1,6 @@
 ---
-title: "React Editor Merge Tags"
-description: "Configure dynamic merge tags with autocomplete, grouped sidebar insertion, atomic tokens, typed events, and safe backend replacement guidance."
+title: "Merge Tags in the React Editor"
+description: "Add double-brace merge tags to the React Editor with autocomplete, a grouped sidebar, onMergeTagSelect and onMergeTagRemove props, and safe replacement."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Merge Tags
+# Merge Tags in the React Editor
 
-Merge tags provide dynamic, interactive placeholders (such as `client.name` or `invoice.amount`) for document generation and email templates. Typing <code>&#123;&#123;</code> opens an autocomplete dropdown at the cursor caret, and enabling the feature unlocks a slide-out **Merge Tag** sidebar panel in the menubar.
+Merge tags are placeholders such as `client.name` or `invoice.amount` that your server fills in later, for example in emails or generated documents. In React you enable them through the `mergeTags` key of the `init` prop, and the `Editor` reports each insertion and removal through the `onMergeTagSelect` and `onMergeTagRemove` callback props. Typing <code>&#123;&#123;</code> opens an autocomplete list at the caret, and a **Merge tag** menubar entry opens a sidebar with every tag grouped by category.
+
+To insert ready-made blocks of text that contain these tags, combine them with [templates](./templates.html). For people rather than placeholders, use [mentions](./mentions.html).
 
 Merge tags are disabled by default. The trigger is fixed as <code>&#123;&#123;</code>; item values are normalized to the same double-braced form before display, insertion, and event emission.
 
@@ -31,22 +33,22 @@ Merge tags are disabled by default. The trigger is fixed as <code>&#123;&#123;</
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 8-11 4 2 1.5 5 2.5 2v4l-4 4-2-1.5-5-1.5-4-2Z"/><path d="M12 12 4 13"/><path d="M12 12l8-4"/></svg></div>
     <h3>Fixed Trigger</h3>
-    <p>Typing <code>&#123;&#123;</code> instantly opens a filtered popup menu at the cursor position.</p>
+    <p>In the React editor, typing <code>&#123;&#123;</code> opens a filtered list of your tags right at the caret.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="15" x2="15" y1="3" y2="21"/></svg></div>
     <h3>Grouped Slide-out Drawer</h3>
-    <p>A right slide-out panel categorizes merge tags by custom group names (e.g. <code>Client</code>, <code>Proposal</code>, <code>Billing</code>).</p>
+    <p>A panel that slides in from the right lists tags under the group names you set, such as <code>Client</code>, <code>Proposal</code>, or <code>Billing</code>.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></div>
     <h3>Atomic Token Chips</h3>
-    <p>Inserted tags render as non-editable inline tokens that delete cleanly as a single unit when pressing <code>Backspace</code> or <code>Delete</code>. A non-breaking space is added after each token unless a space already follows it.</p>
+    <p>Each inserted tag is one non-editable token, so <code>Backspace</code> or <code>Delete</code> removes it whole. A non-breaking space follows the token unless a space is already there.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h3>Safe HTML Storage</h3>
-    <p>Content is saved as structured HTML data attributes (<code>data-erag-merge-tag-value="client.name"</code>).</p>
+    <p>The HTML passed to <code>onChange</code> stores each tag in data attributes such as <code>data-erag-merge-tag-value</code>, ready for server-side replacement.</p>
   </div>
 </div>
 
@@ -112,7 +114,7 @@ The package does not invent merge tags. Supply at least one item for the menubar
 
 When `mergeTags.enabled` is `true`, a **Merge tag** menu option is added to the menubar. Clicking it opens a right slide-out sidebar drawer organized by category groups.
 
-If you specify an explicit `menubar` array in configuration, include `'merge-tags'`:
+If you specify an explicit `menubar` array in configuration, include `'merge-tags'` (see [menubar customization](./menubar-customization.html) for the other menu names):
 
 ```ts
 const editorConfig: EditorInit = {
@@ -223,4 +225,4 @@ foreach ($xpath->query('//span[@data-erag-merge-tag="true"]') as $node) {
 }
 ```
 
-Serialize the body children after replacement and pass the result through your server-side HTML sanitizer. Only replace values from an application allowlist. Do not treat a stored tag as executable code or as an arbitrary object path.
+Serialize the body children after replacement and pass the result through your server-side HTML sanitizer (the [security guide](./security.html) lists the attributes to allow). The [Laravel and Inertia guide](./laravel-integration.html) shows a full request flow from the React page to a Laravel controller. Only replace values from an application allowlist. Do not treat a stored tag as executable code or as an arbitrary object path.

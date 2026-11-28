@@ -25,8 +25,8 @@ Configure one or more URLs in `remote_url`, then run:
 php artisan erag:sync-disposable-email-list
 ```
 
-The command clears package caches, fetches each source, normalizes JSON or newline text, and writes sorted unique domains to `blacklist_file`.
+The command clears package caches, fetches each source, normalizes JSON or newline text, and writes sorted unique domains to `blacklist_file`, next to your [custom blacklist](./blacklist.html) files.
 
-Use `sync_timeout` to control the HTTP timeout. A source failure is reported without hiding successful sources.
+Use `sync_timeout` to control the HTTP timeout. A source failure is reported without hiding successful sources. If a sync keeps failing, see [Sync and Cache Help](../help/sync-cache.html).
 
 This command updates application storage, not the package's built-in source array.

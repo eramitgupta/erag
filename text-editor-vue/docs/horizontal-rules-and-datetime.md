@@ -1,6 +1,6 @@
 ---
-title: "Horizontal Rules and Date-Time"
-description: "Insert horizontal rules and current date or time values using configurable Intl.DateTimeFormat options generated at insertion time."
+title: "Vue 3 Editor Dividers and Date/Time"
+description: "Add horizontal rule dividers and date or time values to Vue 3 editor content, and choose the Insert menu formats with dateFormats and timeFormats in init."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Horizontal Rules & Date-Time
+# Insert dividers and dates in the Vue 3 editor
 
-Learn how to insert horizontal divider lines (`<hr>`) and current date/time stamps into your content.
+In the Vue 3 editor, the `horizontal-rule` plugin puts an `<hr>` divider at the caret and the `date-time` plugin inserts the current date or time from the Insert menu. Both are switched on through the `init` object you bind with `:init`.
 
 ---
 
@@ -72,3 +72,30 @@ const editorConfig: EditorInit = {
     ],
 };
 ```
+
+The same options in a single-file component:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const notes = shallowRef('');
+const editorConfig: EditorInit = {
+    toolbar: 'undo redo | bold italic | hr',
+    timeFormats: [
+        {
+            label: '12-hour time',
+            type: 'time',
+            options: { hour: 'numeric', minute: '2-digit', hour12: true },
+        },
+    ],
+};
+</script>
+
+<template>
+    <Editor v-model="notes" :init="editorConfig" />
+</template>
+```
+
+The [configuration reference](./configuration.html#formatting-choices) lists the defaults for both format lists.

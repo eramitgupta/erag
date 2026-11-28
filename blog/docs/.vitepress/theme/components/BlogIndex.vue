@@ -64,6 +64,85 @@ const visiblePosts = computed(() => {
     && (!search || `${post.headline} ${post.description} ${post.tags.join(' ')}`.toLowerCase().includes(search)))
 })
 
+type Topic = { id: string, title: string, intro: string, packages: string[] }
+
+/**
+ * Topic sections for the default "All articles" view. Posts are placed by their `package` frontmatter;
+ * posts without a package go to "SaaS starter kits", except the package overview, which opens the page.
+ */
+const topics: Topic[] = [
+  {
+    id: 'start-here',
+    title: 'Start here',
+    intro: 'A short tour of the free ERAG packages for Laravel and Inertia apps, with what each one is for.',
+    packages: [],
+  },
+  {
+    id: 'forms',
+    title: 'Forms',
+    intro: 'Define forms once in a PHP class and render them in Inertia pages: fields, validation, conditional logic, file uploads, edit screens and multi-step wizards.',
+    packages: ['laravel-inertia-forms'],
+  },
+  {
+    id: 'validation',
+    title: 'Email validation and spam sign-ups',
+    intro: 'Stop throwaway email addresses at registration, in APIs, Livewire and Filament, and decide where validation belongs so real users are not blocked.',
+    packages: ['laravel-disposable-email'],
+  },
+  {
+    id: 'translations',
+    title: 'Translations',
+    intro: 'Use Laravel lang files in Vue, React and Svelte pages: sharing translations through Inertia, plurals, locale switching, translated errors and language-specific guides.',
+    packages: ['laravel-lang-sync-inertia'],
+  },
+  {
+    id: 'toasts',
+    title: 'Toasts and dialogs',
+    intro: 'Show flash messages, API errors and confirmation dialogs as toasts, from a Laravel controller or straight from Vue and React code.',
+    packages: ['laravel-inertia-toast', 'vue-toastification'],
+  },
+  {
+    id: 'editors',
+    title: 'Rich text editors',
+    intro: 'Add a rich text editor to Vue 3, Nuxt, React or Next.js, then handle image uploads, mentions, merge tags, embeds and safe HTML on the Laravel side.',
+    packages: ['text-editor-vue', 'text-editor-react'],
+  },
+  {
+    id: 'phone-numbers',
+    title: 'Phone number input',
+    intro: 'Collect international phone numbers in Vue and React forms, store them in E.164 format and validate them again in Laravel.',
+    packages: ['phone-number-vue', 'phone-number-react'],
+  },
+  {
+    id: 'pwa',
+    title: 'Progressive web apps',
+    intro: 'Turn a Laravel app into an installable PWA: manifest, service worker, icons, splash screens, an install button and offline support on iPhone.',
+    packages: ['laravel-pwa'],
+  },
+  {
+    id: 'saas',
+    title: 'SaaS starter kits',
+    intro: 'Setting up a multi-tenant Laravel SaaS: choosing a starter kit, first setup, the first tenant feature, sign-up checks and onboarding.',
+    packages: [],
+  },
+]
+
+const overviewPostUrl = '/laravel-inertia-packages.html'
+
+const topicFor = (post: Post): string => {
+  if (post.url === overviewPostUrl) {
+    return 'start-here'
+  }
+
+  return topics.find((topic) => topic.packages.includes(post.package))?.id ?? 'saas'
+}
+
+const isBrowsingAll = computed(() => activeFilter.value.kind === 'all' && !query.value.trim())
+
+const groupedPosts = computed(() => topics
+  .map((topic) => ({ ...topic, posts: posts.filter((post) => topicFor(post) === topic.id) }))
+  .filter((topic) => topic.posts.length > 0))
+
 const packageName = (slug: string): string => packages[slug]?.name ?? ''
 const packageColor = (slug: string): string => packages[slug]?.color ?? '#a996ff'
 </script>
@@ -125,23 +204,54 @@ const packageColor = (slug: string): string => packages[slug]?.color ?? '#a996ff
           {{ visiblePosts.length }} {{ visiblePosts.length === 1 ? 'article' : 'articles' }}
         </p>
 
-        <a v-for="post in visiblePosts" :key="post.url" class="blog-row" :href="withBase(post.url)">
-          <div class="blog-row-tags">
-            <span class="post-chip">{{ post.category }}</span>
-            <span
-              v-if="post.package"
-              class="blog-card-package"
-              :style="{ '--chip-color': packageColor(post.package) }"
-            >{{ packageName(post.package) }}</span>
-          </div>
-          <h2>{{ post.headline }}</h2>
-          <p>{{ post.description }}</p>
-          <span class="blog-row-meta">
-            <time :datetime="post.date">{{ formatDate(post.date) }}</time> · {{ post.readingMinutes }} min read
-          </span>
-        </a>
+        <template v-if="isBrowsingAll">
+          <section
+            v-for="topic in groupedPosts"
+            :id="topic.id"
+            :key="topic.id"
+            class="blog-group"
+            :aria-labelledby="`${topic.id}-heading`"
+          >
+            <h2 :id="`${topic.id}-heading`" class="blog-group-title">{{ topic.title }}</h2>
+            <p class="blog-group-intro">{{ topic.intro }}</p>
 
-        <p v-if="!visiblePosts.length" class="blog-empty">No articles match your search.</p>
+            <a v-for="post in topic.posts" :key="post.url" class="blog-row" :href="withBase(post.url)">
+              <div class="blog-row-tags">
+                <span class="post-chip">{{ post.category }}</span>
+                <span
+                  v-if="post.package"
+                  class="blog-card-package"
+                  :style="{ '--chip-color': packageColor(post.package) }"
+                >{{ packageName(post.package) }}</span>
+              </div>
+              <h3>{{ post.headline }}</h3>
+              <p>{{ post.description }}</p>
+              <span class="blog-row-meta">
+                <time :datetime="post.date">{{ formatDate(post.date) }}</time> · {{ post.readingMinutes }} min read
+              </span>
+            </a>
+          </section>
+        </template>
+
+        <template v-else>
+          <a v-for="post in visiblePosts" :key="post.url" class="blog-row" :href="withBase(post.url)">
+            <div class="blog-row-tags">
+              <span class="post-chip">{{ post.category }}</span>
+              <span
+                v-if="post.package"
+                class="blog-card-package"
+                :style="{ '--chip-color': packageColor(post.package) }"
+              >{{ packageName(post.package) }}</span>
+            </div>
+            <h3>{{ post.headline }}</h3>
+            <p>{{ post.description }}</p>
+            <span class="blog-row-meta">
+              <time :datetime="post.date">{{ formatDate(post.date) }}</time> · {{ post.readingMinutes }} min read
+            </span>
+          </a>
+
+          <p v-if="!visiblePosts.length" class="blog-empty">No articles match your search.</p>
+        </template>
       </section>
     </div>
   </div>

@@ -1,6 +1,6 @@
 ---
-title: "Installation & Setup"
-description: "Install @erag/phone-number-react with npm, yarn, or pnpm. Fully compatible with React 18, React 19, Next.js, Remix, and Vite applications."
+title: "Install the React Phone Number Hook"
+description: "Install @erag/phone-number-react with npm, yarn or pnpm, check the React 18 or 19 peer dependency, and confirm the usePhoneNumber hook import works."
 head:
     - - meta
       - name: robots
@@ -16,10 +16,11 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/installation.md
 </div>
 
+# Installing Phone Number React
 
-# Installation
+`@erag/phone-number-react` lists React `^18.0.0 || ^19.0.0` as its only peer dependency and has no runtime dependencies of its own. The build marks React as external, so the hook runs on the same copy of React your app already uses.
 
-`@erag/phone-number-react` has a single peer dependency — React 18 or 19. No masking library, no extra runtime dependencies.
+If you are not sure this package is what you need, the [introduction](./introduction.html) explains what the hook does and does not do.
 
 ## Install the package
 
@@ -44,28 +45,39 @@ pnpm add @erag/phone-number-react
 | Requirement | Version |
 | ----------- | ------- |
 | React | `^18.0.0 \|\| ^19.0.0` |
-| Node.js | `>=22` |
-| TypeScript | `^5.0` (optional but recommended) |
+| TypeScript | Optional. Type declarations ship in the package. |
 
-## Verify the install
+The package is published as an ES module only. Its `exports` field has an `import` entry and no `require` entry.
 
-After installing, import the hook to confirm the package resolves correctly:
+## Check that it works
 
-```ts
+Render a small component that calls the hook. With the bundled data it should print `india +91`, the default country and its calling code (bundled country names are lowercase):
+
+```tsx
 import { usePhoneNumber } from '@erag/phone-number-react'
+
+export function PhoneInstallCheck() {
+  const phone = usePhoneNumber()
+
+  return (
+    <p>
+      {phone.selectedCountry?.name} {phone.callingCode}
+    </p>
+  )
+}
 ```
 
-If TypeScript resolves the types without errors, the install is complete.
+`usePhoneNumber` is a hook, so the usual rules of hooks apply: call it at the top level of a function component or of another custom hook, not inside a condition or loop.
 
 ## What is included
 
-The package ships with:
+The package exports:
 
-- `usePhoneNumber` — the main hook
-- `countries` — bundled country metadata array
-- `dialCodes` — bundled dial-code metadata array
-- `phoneNumberData` — combined default data object
-- Full TypeScript types for all exports
+- `usePhoneNumber`, the hook
+- `countries`, the bundled country records
+- `dialCodes`, the bundled dial-code records
+- `phoneNumberData`, an object holding both lists
+- TypeScript types for all of the above, described on the [types page](./types.html)
 
 ```ts
 import {
@@ -75,3 +87,7 @@ import {
   phoneNumberData,
 } from '@erag/phone-number-react'
 ```
+
+## Next step
+
+Go to [basic usage](./usage.html) to connect the hook to a controlled select and input, or open the [API reference](./api.html) for the full list of return values. The [Phone Number React home page](./) has a short summary of the whole package.

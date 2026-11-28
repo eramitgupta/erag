@@ -1,8 +1,8 @@
 ---
-title: "Examples & Live Demos"
+title: "React Text Editor Live Examples"
 sidebar: false
 aside: false
-description: "Explore live React rich text editor demos for mentions, merge tags, templates, image uploads, tables, and advanced editing."
+description: "Try nine live React editor demos with JSX source: useState content, custom toolbars, read-only mode, ref methods, mentions, merge tags and uploads."
 head:
     - - meta
       - name: robots
@@ -170,9 +170,9 @@ const demo9Config: EditorInit = {
 };
 </script>
 
-# Examples & Live Demos
+# React editor examples and live demos
 
-Switch between the **Live Preview** tab to test interactive editors directly in your browser and the **React Code** tab to view the complete code snippets.
+Each demo below mounts the real React `Editor` in this page. Try it in the **Live Preview** tab, then switch to **React Code** for a function component you can copy; every snippet keeps the HTML in `useState` and passes it through `value` and `onChange`. Setup steps are in [installation](./installation.html), and each prop used here is described in the [API reference](./api.html).
 
 ---
 
@@ -212,7 +212,7 @@ export default function App() {
 
 ## 2. Custom Toolbar & Menubar
 
-Minimal custom toolbar preset with top menubar disabled.
+A shorter toolbar string and `menubar: false`, passed to the component through `init`.
 
 <DemoTab title="2. Custom Toolbar Configuration">
 <template #preview>
@@ -251,7 +251,7 @@ export default function App() {
 
 ## 3. Readonly & Disabled Modes
 
-Dynamically toggle the editor between editable, readonly, and disabled states.
+Two checkboxes drive the `readOnly` and `disabled` props from React state.
 
 <DemoTab title="3. Readonly & Disabled Modes">
 <template #preview>
@@ -392,7 +392,7 @@ export default function App() {
 
 ## 5. Mentions (@) Autocomplete
 
-Type `@` in the editor to trigger team member autocomplete.
+Pass a `mentions` config with an `items` array, then type `@` to pick a team member.
 
 <DemoTab title="5. Mentions (@) Autocomplete">
 <template #preview>
@@ -451,7 +451,7 @@ export default function App() {
 
 ## 6. Merge Tags (<code>&#123;&#123;</code>) & Slide-out Drawer
 
-Type <code>&#123;&#123;</code> or open the **Merge Tags** sidebar drawer.
+Merge tags come from `init.mergeTags`; type <code>&#123;&#123;</code> or open the **Merge Tags** drawer to insert one.
 
 <DemoTab title="6. Merge Tags & Drawer">
 <template #preview>
@@ -500,7 +500,7 @@ export default function App() {
 
 ## 7. Templates Selection
 
-Select structured document templates from the top menu.
+Templates listed in `init.templates` show up under **Insert → Templates**.
 
 <DemoTab title="7. Templates Selection">
 <template #preview>
@@ -546,7 +546,7 @@ export default function App() {
 
 ## 8. Image Uploads & Progress
 
-Drag & drop or select images with simulated progress reporting.
+A simulated `imagesUploadHandler` reports progress while you drop or pick an image.
 
 <DemoTab title="8. Image Uploads with Progress">
 <template #preview>
@@ -599,7 +599,7 @@ export default function App() {
 
 ## 9. Enterprise All-in-One Suite
 
-Complete production-grade setup with all plugins, mentions, merge tags, templates, and full toolbar.
+One component with mentions, merge tags, templates, image upload, and the full toolbar turned on.
 
 <DemoTab title="9. Full Enterprise Suite">
 <template #preview>

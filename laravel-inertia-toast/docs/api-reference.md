@@ -122,3 +122,5 @@ The plugin option sets the default container position. A toast payload can still
 ### Toast never closes
 
 If the `duration` is `0`, the toast remains visible until removed manually.
+
+If none of these checks help, report the problem as described in [Contributing](./contributing.html).

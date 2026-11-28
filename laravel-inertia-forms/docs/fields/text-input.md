@@ -21,7 +21,7 @@ head:
 
 # Text Input
 
-`Erag\InertiaForms\Fields\TextInput` renders a single-line `<input>`. It covers text, email, password, number, URL, phone, and search inputs.
+`Erag\InertiaForms\Fields\TextInput` renders a single-line `<input>`. It covers text, email, password, number, URL, phone, and search inputs. For a URL that also needs link text or a new-tab choice, use [Link](/fields/link).
 
 **When to use:** names, emails, passwords, amounts, short answers.
 
@@ -59,7 +59,7 @@ A required name with a length limit, and an email input that also adds the `emai
 
 ### Advanced: contact details
 
-A two-column block with autocomplete hints for the browser, a `tel()` field that opens the number pad on phones, and a budget limited with `min()` / `max()`.
+A two-column block with autocomplete hints for the browser, a `tel()` field that opens the number pad on phones, and a budget limited with `min()` / `max()`. When an exact number matters less, a [Slider](/fields/slider) is quicker to use.
 
 <Example id="fields/text-input/contact">
 

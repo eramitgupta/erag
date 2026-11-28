@@ -48,7 +48,7 @@ Create a standard file upload input in your blade layout. The file key name **mu
 
 ## 3. Handle the Controller Action
 
-Call the `PWA::processLogo` method inside your controller. Pass the current request as the parameter:
+Call the `PWA::processLogo` method from the [PWA facade](./facade.html) inside your controller. Pass the current request as the parameter:
 
 ```php
 namespace App\Http\Controllers;

@@ -78,6 +78,8 @@ For each field, `data()` picks the first of these that applies:
 2. **The field's default** from `->default()`.
 3. **The field's empty value** (for example `''` for text, `null` for a combobox, `[]` for a checkbox group).
 
+This works for a [Hidden](/fields/hidden) field too, so IDs such as a parent comment can come from the bound data.
+
 ```php
 TextInput::make('title')->default('Untitled');
 

@@ -34,3 +34,5 @@ trashbox.io
 ```
 
 The package reads every `.txt` file and also normalizes `user@domain.tld` entries to their domain. Blank and invalid lines are ignored.
+
+Run the [package stats](./stats.html) command to confirm how many custom domains were loaded. For remote sources and the whitelist, see [Sync and Domain Lists](../sync-and-blacklist.html).

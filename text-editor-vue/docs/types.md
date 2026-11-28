@@ -1,6 +1,6 @@
 ---
-title: "TypeScript Types"
-description: "Browse all public TypeScript types exported by @erag/text-editor-vue with practical examples for editor, mentions, merge tags, templates, and images."
+title: "TypeScript Types for Vue 3 Editor"
+description: "Typed props, emits, and exposed methods for @erag/text-editor-vue: EditorProps, EditorEmits, EditorInstance for template refs, and feature types."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# TypeScript types
+# TypeScript Types for the Vue 3 Editor
 
-The package publishes declaration files with its ESM build. Import public types with `import type` so they do not become runtime imports.
+`@erag/text-editor-vue` publishes declaration files with its ESM build, so `<script setup lang="ts">` code gets typed props, emits, and exposed methods. `EditorProps` describes `modelValue` and the other props, `EditorEmits` lists every event, and `EditorInstance` types a template ref. Use `import type` for these names so they are removed at build time.
+
+You will see these types used on [using the Editor component](./usage.html), [mentions](./mentions.html), [merge tags](./merge-tags.html), and [templates](./templates.html).
 
 ```ts
 import type {
@@ -71,6 +73,30 @@ const props: EditorProps = {
 ```
 
 `EditorInit` is documented option by option in the [configuration reference](/configuration.html). `EditorInstance` and `EditorEmits` are documented in the [API reference](/api.html).
+
+A typed template ref and event handler in a single-file component:
+
+```vue
+<script setup lang="ts">
+import { shallowRef, useTemplateRef } from 'vue';
+import {
+    Editor,
+    type EditorInstance,
+    type MentionSelectEvent,
+} from '@erag/text-editor-vue';
+
+const content = shallowRef('');
+const editorRef = useTemplateRef<EditorInstance>('editorRef');
+
+function handleMentionSelect(event: MentionSelectEvent): void {
+    console.log(event.item.label, editorRef.value?.getText());
+}
+</script>
+
+<template>
+    <Editor ref="editorRef" v-model="content" @mention-select="handleMentionSelect" />
+</template>
+```
 
 ### `EditorMenuName`
 

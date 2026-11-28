@@ -18,6 +18,8 @@ head:
 
 # Troubleshooting
 
+For general questions about safety, memory and S3, see the [FAQ](./faq.md).
+
 ## A file I use shows up as an orphan
 
 Run explain on it:
@@ -28,7 +30,7 @@ php artisan orphan:explain avatars/jane.jpg
 
 If it says "Orphan", no source points to it. The usual causes:
 
-- The column isn't listed in `sources`, and the model doesn't use `HasStorageFiles`.
+- The column isn't listed in `sources`, and the model doesn't use [`HasStorageFiles`](./configuration/models.md).
 - The source has a `disk` that doesn't match the file's disk.
 - The column stores a URL from a CDN that isn't in `url_prefixes`.
 - The column stores the path in a format of its own. Write a [normalizer](./extending/normalizers.md) or a [custom extractor](./extending/extractors.md).

@@ -426,7 +426,7 @@ lang/en/passwords.php   ->  lang/hi/passwords.php
 ],
 ```
 
-`SetLocale` runs before Fortify and your controllers, so errors reach React already translated. The kit's `InputError` component shows them without changes. For more, see [keeping validation errors in sync with Inertia](./laravel-lang-sync-validation-errors.md).
+`SetLocale` runs before Fortify and your controllers, so errors reach React already translated. The kit's `InputError` component shows them without changes. For more, see [keeping validation errors in sync with Inertia](./laravel-lang-sync-validation-errors.md). For a complete Brazilian Portuguese example in React, see [Laravel pt_BR validation messages](./laravel-portuguese-brazil-translation.md).
 
 ## Step 9: Save the language on the user (optional)
 

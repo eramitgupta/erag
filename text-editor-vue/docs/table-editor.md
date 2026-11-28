@@ -1,6 +1,6 @@
 ---
-title: "Vue Table Editor"
-description: "Insert and edit HTML tables with a visual grid, table properties, row and column operations, cell actions, and keyboard navigation."
+title: "Tables in the Vue 3 Editor"
+description: "Build tables in the Vue 3 editor with the table toolbar keyword: grid insertion, row and column controls, merged and split cells, and property dialogs."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Table Editor
+# Tables in the Vue 3 Editor
 
-`@erag/text-editor-vue` includes complete table creation and editing tools built into the toolbar and menubar.
+`@erag/text-editor-vue` includes table tools that a Vue 3 app enables with the `table` toolbar keyword in its `:init` object. The Table menu and toolbar button cover inserting a grid, row and column operations, cell merging and splitting, and property dialogs, while the resulting `<table>` HTML stays in sync with `v-model`.
+
+You can show or hide the Table menu through [menubar customization](./menubar-customization.html).
 
 ---
 
@@ -58,6 +60,6 @@ When a table or table cell is focused inside the editor canvas, the Table menu u
 - **Cell Operations**: Cell properties, merge cells, and split cells.
 - **Table Properties**: Width, cell padding, borders, colors, and alignment through the properties dialog.
 
-Table-only actions remain disabled until the current selection is inside a table. Press `Tab` or `Shift+Tab` inside a cell to move forward or backward through table cells.
+Table-only actions remain disabled until the current selection is inside a table. Press `Tab` or `Shift+Tab` inside a cell to move forward or backward through table cells. In lists, those keys indent and outdent instead; see [lists and indentation](./lists-and-indentation.html).
 
 Table alignment is applied with table margins so left, center, and right remain visually distinct across editor widths. Cell properties separately support horizontal left/center/right alignment and vertical top/middle/bottom alignment.

@@ -123,14 +123,14 @@ export default defineConfig({
   themeConfig: {
     logoLink: `${siteBase}/`,
     nav: [
-      { text: 'Guide', link: '/index.html' },
+      { text: 'Guide', link: '/' },
       { text: 'Playground', link: '/playground.html' },
     ],
     sidebar: [
       {
         text: 'Getting Started',
         items: [
-          { text: 'Overview', link: '/index.html' },
+          { text: 'Overview', link: '/' },
           { text: 'Installation', link: '/installation.html' },
           { text: 'Features', link: '/features.html' },
           { text: 'Setup', link: '/setup.html' },

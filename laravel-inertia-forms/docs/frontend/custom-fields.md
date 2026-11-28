@@ -26,7 +26,7 @@ You can add your own field types. A custom field has two parts:
 1. a **PHP class** that extends `Erag\InertiaForms\Fields\Field`,
 2. a **frontend component** registered on `<Form>` through the `components` prop.
 
-This page builds a star rating field called `Rating`.
+This page builds a star rating field called `Rating`. To show its text in the user's language, see [Custom Components](/translations/custom-components).
 
 ## Live demo
 
@@ -360,3 +360,5 @@ Your replacement receives the same props as the original. Notes:
 - A `Blocks` replacement also renders `Repeater` fields, unless you register a separate `Repeater` component.
 - `Heading`, `Text`, `Html`, `Separator` and `Callout` are rendered without the label, help and error wrapper, and receive no useful `value`.
 - `Hidden` and `Submit` are handled by `<Form>` itself and can't be replaced through `components`. Use the form's children and a custom button if you need a different submit area.
+
+If you think a field belongs in the package itself, open an issue as described in [Contributing & Credits](/reference/contributing).

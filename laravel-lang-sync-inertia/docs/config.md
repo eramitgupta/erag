@@ -90,3 +90,5 @@ return [
     'output_lang' => resource_path('js/translations'),
 ];
 ```
+
+If you need an option that is not listed here, open an issue as described in [Contributing](./contributing.html).

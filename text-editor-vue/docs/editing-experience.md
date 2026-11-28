@@ -1,6 +1,6 @@
 ---
-title: "Editor Workflow and Responsive UI"
-description: "Understand history, clipboard handling, keyboard shortcuts, responsive toolbar overflow, status information, printing, and editor resizing."
+title: "Vue 3 Editor Workflow and Shortcuts"
+description: "Learn how undo, paste, keyboard shortcuts, toolbar overflow, the status bar, printing and the resize event behave in the Vue 3 rich text editor."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Editor workflow and responsive UI
+# Vue 3 editing workflow, shortcuts, and layout
 
-The editor keeps common writing actions close to the content while preserving the active selection when a menu, toolbar control, or dialog is opened.
+This page covers what users do inside the Vue 3 editor every day: undo, paste, shortcuts, the overflowing toolbar, the status bar, resizing, and printing. The selection is kept while a menu or dialog is open. From your component you can call the exposed `undo()` and `redo()` methods and listen for the `resize` event.
 
 ## Undo and redo
 
@@ -65,6 +65,8 @@ Browsers may reject programmatic clipboard reads unless the action follows a use
 
 Mention and merge-tag dropdowns handle `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Tab`, and `Escape`. Inside a table, `Tab` and `Shift+Tab` move between cells.
 
+For the dialogs behind two of these shortcuts, see [find and replace](./find-and-replace.html) and [code, preview, and fullscreen](./code-and-preview.html).
+
 ## Responsive toolbar and menus
 
 The toolbar measures its available width with `ResizeObserver`. Complete toolbar groups that no longer fit move behind the **More** (`…`) button instead of overflowing the editor. It recalculates when the editor or its parent changes size, so the behavior also works when a narrow editor is placed inside a wide desktop viewport.
@@ -81,6 +83,8 @@ The menubar responds to the editor container width rather than only the viewport
 Floating menus stay inside the viewport, flip when there is not enough room, close on outside interaction or `Escape`, and support arrow-key navigation. Active formatting uses selected states, while commands that cannot run are disabled.
 
 Toolbar icons use dedicated visual symbols for numbered lists, clear formatting, links, line height, checklists, and both indent directions. Dropdown groups show the currently relevant icon, including the active alignment icon.
+
+The classes used by the toolbar and menubar are listed in [CSS customization](./css-customization.html#toolbar-menubar-and-mention-spacing).
 
 ## Status bar and word count
 

@@ -48,7 +48,7 @@ Every referenced path is hashed and kept in a set while the run compares storage
 
 The temporary table is created on `connection` (`null` means your default connection). It's a real temporary table on MySQL, MariaDB, PostgreSQL, SQLite and SQL Server, so the database drops it on its own if the process dies. The package also drops it at the end of every run.
 
-If the database user isn't allowed to create temporary tables, `auto` mode stays in memory and logs a warning, and `database` mode stops with an error like this:
+If the database user isn't allowed to create temporary tables, `auto` mode stays in memory and logs a warning, and `database` mode stops with an error like this (see [Troubleshooting](../troubleshooting.md) for the fix):
 
 ```
 Could not create the temporary reference table on database connection [mysql]: SQLSTATE[42000]: ... Access denied for user 'app'@'localhost' ... Grant the database user permission to create temporary tables, or set "orphan-files.diff.driver" to "memory".
@@ -72,7 +72,7 @@ php artisan orphan:scan --queue
 php artisan orphan:clean --force --queue
 ```
 
-The jobs are `RunScanJob` and `CleanOrphansJob`, and each tries once. A queued clean needs `--force`, because a queued dry run would have no one to show its result to. To use a queued scan's report, listen for the `OrphanScanCompleted` event. `connection` and `name` pick the queue connection and queue name; `null` uses your defaults.
+The jobs are `RunScanJob` and `CleanOrphansJob`, and each tries once. A queued clean needs `--force`, because a queued dry run would have no one to show its result to. To use a queued scan's report, listen for the `OrphanScanCompleted` event. `connection` and `name` pick the queue connection and queue name; `null` uses your defaults. The same jobs can be dispatched from PHP, as shown in [Using it from code](../guides/code.md#queue-it).
 
 Long scans of big buckets can run longer than your worker's `--timeout`. Give the worker that runs these jobs a higher timeout.
 

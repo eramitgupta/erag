@@ -56,7 +56,7 @@ The class serializes to a plain JSON schema. The frontend package reads that sch
 - **22 field types**: text input, textarea, hidden, combobox (single, multiple, searchable, or loaded from the server), radio, checkbox, checkbox group, toggle, date (single, with time, or range), time, color, slider, file upload, tags input, key-value rows, slug, link, one-time code, chat-style composer, repeater, content blocks, and submit buttons with variants and intents.
 - **5 display helpers**: headings, text, trusted HTML, separators, and callouts between your fields.
 - **Multi-step wizards**: turn the fieldsets of any form into steps, each checked on the server before the user moves on.
-- **Components built in-house** with Tailwind CSS: the dropdowns, calendar, time picker, color panel and tags input don't rely on any third-party UI or editor library, and one accent color themes them all.
+- **Components built in-house** with Tailwind CSS: the dropdowns, calendar, time picker, [color panel](/fields/color-picker) and tags input don't rely on any third-party UI or editor library, and one accent color themes them all.
 - **Generated validation rules** based on how each field is configured.
 - **Conditional visibility** that runs the same way in the browser and on the server.
 - **Authorization** for the whole form, a fieldset, or a single field.
@@ -72,4 +72,4 @@ If a screen needs a very custom layout or heavy client-side logic, you can still
 
 ## Project status
 
-This is an independent open-source package under the MIT license. It supports **Laravel 13** and **Inertia 3** only. See [Requirements](/guide/requirements) for the full list.
+This is an independent open-source package under the MIT license. It supports **Laravel 13** and **Inertia 3** only. See [Requirements](/guide/requirements) for the full list. To report a bug or send a pull request, see [Contributing & Credits](/reference/contributing).

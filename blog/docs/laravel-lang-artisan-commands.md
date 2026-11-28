@@ -233,7 +233,7 @@ const { transChoice } = vueLang(); // or reactLang()
 transChoice('app.projects', 3); // Tienes 3 proyectos
 ```
 
-Plurals need one check per language. Without explicit conditions, the frontend helper uses the first form for 1 and the last form for every other number. That is right for English and Spanish. French and Hindi treat 0 as singular, and Russian and Arabic have more than two forms. When you add one of those, write explicit conditions such as `{0}`, `{1}` and `[2,*]` in its lines, or format the count in PHP with Laravel's `trans_choice()`, which knows each language's rules.
+Plurals need one check per language. Without explicit conditions, the frontend helper uses the first form for 1 and the last form for every other number. That is right for English and Spanish. French and Hindi treat 0 as singular, and Russian and Arabic have more than two forms. When you add one of those, write explicit conditions such as `{0}`, `{1}` and `[2,*]` in its lines, or format the count in PHP with Laravel's `trans_choice()`, which knows each language's rules. The [French validation messages guide](./laravel-french-translation.md) shows these plural fixes for `fr`.
 
 One more check for validation lines: German and Hindi start them with `:Attribute`. Laravel capitalizes that on the server, but `__()` only replaces keys you pass, so pass both `attribute` and `Attribute` when you build those messages in the browser.
 
@@ -412,7 +412,7 @@ Check three things. The session holds a code that exists as a folder, so `pt_BR`
 
 ### Old text appears after switching or updating
 
-Two caches can hold old text. Inertia's prefetch cache can serve a page prefetched before the switch, which `router.flushAll()` clears. Exported JSON files go stale after the PHP files change until you run `php artisan erag:generate-lang` again.
+Two caches can hold old text. Inertia's prefetch cache can serve a page prefetched before the switch, which `router.flushAll()` clears. Exported JSON files go stale after the PHP files change until you run `php artisan erag:generate-lang` again. For a workflow that keeps every locale in step, see [Laravel translation sync for Inertia](./laravel-lang-sync-locale-drift.md).
 
 ### `erag:generate-lang` says `Language base path not found`
 

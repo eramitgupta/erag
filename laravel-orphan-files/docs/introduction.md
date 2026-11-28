@@ -30,7 +30,7 @@ Deleting them by hand is risky because you have to know every column that might 
 2. It reads every column you list as a source (plain paths, JSON, rich text, full URLs).
 3. Files that nothing points to are orphans. It can report them, move them to a trash folder, or delete them.
 
-In the recording on the home page, 160 of 320 images on a MinIO bucket (593.1 MB) turn out to be orphans.
+In the recording on the [home page](./), 160 of 320 images on a MinIO bucket (593.1 MB) turn out to be orphans.
 
 ## What it does not do
 
@@ -38,6 +38,8 @@ In the recording on the home page, 160 of 320 images on a MinIO bucket (593.1 MB
 - It doesn't listen to model events. Saving or deleting a model never touches storage.
 - It has no migrations, no tables and no web UI. Everything is worked out when you run a command.
 - It only looks inside the disks and directories you list under `disks`. Anything else on the disk is left alone.
+
+The [FAQ](./faq.md) answers more questions like these, such as how soft-deleted rows and S3 deletes are handled.
 
 ## How a clean is kept safe
 

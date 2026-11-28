@@ -23,7 +23,7 @@ head:
 
 Your own field components can use the same translations, so a language switch updates them too.
 
-A [custom field](/frontend/custom-fields) can use the same strings, so it matches the built-in fields in every language. `useTranslate()` returns the `translate` function and re-renders the component when the translations change:
+A [custom field](/frontend/custom-fields) can use the same strings, so it matches the built-in fields in every language. `useTranslate()` returns the `translate` function and re-renders the component when the translations set with [`setTranslations()`](/translations/frontend) change:
 
 ::: code-group
 

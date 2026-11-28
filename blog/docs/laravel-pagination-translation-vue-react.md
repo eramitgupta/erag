@@ -693,7 +693,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-You keep one set of language files in Laravel, use the same keys as Blade, and load only the groups each page needs. Placeholders, plurals, nested folders, TypeScript types and JSON export are built in.
+You keep one set of language files in Laravel, use the same keys as Blade, and load only the groups each page needs. The same approach works for Save, Edit and Delete labels, which I cover in [translate buttons in Laravel Vue and React](./laravel-translate-buttons-vue-react.md). Placeholders, plurals, nested folders, TypeScript types and JSON export are built in.
 
 - Documentation: [Laravel Lang Sync Inertia docs](https://erag.in/laravel-lang-sync-inertia/), including the [Laravel setup](https://erag.in/laravel-lang-sync-inertia/laravel.html) and the [helper API](https://erag.in/laravel-lang-sync-inertia/api.html)
 - Source: [GitHub](https://github.com/eramitgupta/laravel-lang-sync-inertia)

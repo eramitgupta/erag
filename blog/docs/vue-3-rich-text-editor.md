@@ -227,7 +227,7 @@ It's also a single-user component bound to one HTML string. The docs don't descr
 
 ### Does it work with SSR?
 
-The component is SSR-safe during initialization. Browser-only features, including the sanitizer, need the DOM, so they only run on the client.
+The component is SSR-safe during initialization. Browser-only features, including the sanitizer, need the DOM, so they only run on the client. For a Nuxt app, the [Nuxt rich text editor guide](./nuxt-rich-text-editor.md) shows the setup.
 
 ### Does it support image uploads?
 

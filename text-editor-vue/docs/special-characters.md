@@ -1,6 +1,6 @@
 ---
-title: "Special Characters and Emoji"
-description: "Insert searchable special characters and emoji from categorized, keyboard-accessible dialogs in @erag/text-editor-vue."
+title: "Special Characters and Emoji in Vue 3"
+description: "Insert currency signs, math symbols, arrows, Greek letters, and emoji in the Vue 3 editor from two searchable Insert menu dialogs enabled through :init."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Special Characters
+# Special Characters and Emoji in Vue 3
 
-The **Special Characters** plugin (`special-character`) provides a searchable modal dialog for inserting mathematical symbols, currency signs, quotation marks, arrows, Greek letters, and extended Latin characters.
+For Vue 3 apps, `@erag/text-editor-vue` offers a categorized symbol dialog and an emoji picker under the Insert menu. Turn them on with `special-character` and `emoji` in the `plugins` list of your `:init` object. Each pick is placed at the saved caret position and becomes part of the bound `v-model` HTML.
+
+The Insert menu itself is configured in [menubar customization](./menubar-customization.html), and styling such as bold or colors is covered in [text formatting](./text-formatting.html).
 
 ---
 
@@ -27,12 +29,23 @@ The **Special Characters** plugin (`special-character`) provides a searchable mo
 
 Enable the `special-character` plugin:
 
-```ts
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('');
+
 const editorConfig: EditorInit = {
     plugins: ['special-character', 'emoji'],
     menubar: ['insert'],
     toolbar: 'undo redo | blocks | bold italic | removeformat',
 };
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
 ```
 
 ---

@@ -18,7 +18,7 @@ head:
 
 # Sources
 
-A source is a database column that can point to a stored file. Every file that a source points to is kept. Everything else in the configured folders is an orphan.
+A source is a database column that can point to a stored file. Every file that a source points to is kept. Everything else in the configured folders is an orphan. You can also declare these columns on the model itself with [the `HasStorageFiles` trait](./models.md).
 
 ```php
 'sources' => [
@@ -30,7 +30,7 @@ A source is a database column that can point to a stored file. Every file that a
 ```
 
 ::: warning A missing source looks like an orphan
-If you forget a column, the files it points to are reported as orphans. Before your first clean, check every place your code saves an upload and run [`orphan:explain`](../commands/explain.md) on a few files you know are in use.
+If you forget a column, the files it points to are reported as orphans. Before your first clean, check every place your code saves an upload and run [`orphan:explain`](../commands/explain.md) on a few files you know are in use. [Troubleshooting](../troubleshooting.md) lists the usual causes when a used file shows up as an orphan.
 :::
 
 ## Options

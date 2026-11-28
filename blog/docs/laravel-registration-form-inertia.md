@@ -288,7 +288,7 @@ Route::middleware('guest')->group(function () {
 });
 ```
 
-`throttle:6,1` allows six sign-up attempts per minute per IP. Then the controller, `app/Http/Controllers/Auth/RegisteredUserController.php`:
+`throttle:6,1` allows six sign-up attempts per minute per IP. For a named limiter with a friendlier response, see the [Laravel contact form tutorial](./laravel-contact-form-inertia.md). Then the controller, `app/Http/Controllers/Auth/RegisteredUserController.php`:
 
 ```php
 <?php

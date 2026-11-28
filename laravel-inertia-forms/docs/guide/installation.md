@@ -21,7 +21,7 @@ head:
 
 # Installation
 
-Installation has three steps: the Composer package, the npm package, and one line of CSS.
+Installation has three steps: the Composer package, the npm package, and one line of CSS. If you are new to the package, read the [Introduction](/guide/introduction) first.
 
 ## 1. Install the PHP package
 

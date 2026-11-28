@@ -101,6 +101,8 @@ Many names match, some don't, and a few Filament features have no equivalent. I 
 | `$this->form->getState()` | `#[Validate]` or `$form->validate($request)` | Returns the validated data. |
 | `Tabs`, `RichEditor`, `MarkdownEditor`, `CodeEditor` | None | Not available. |
 
+The [Laravel page builder tutorial](./laravel-inertia-page-builder.md) uses `Blocks` the way you would use Filament's `Builder`.
+
 ## How do I build a Filament-style form for Inertia?
 
 Let's build a support ticket form for the customer side of an app. It has a category select, fields that depend on the category, a repeater for bug steps, attachments and a submit button.

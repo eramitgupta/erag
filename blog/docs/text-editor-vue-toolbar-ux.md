@@ -19,7 +19,7 @@ This guide explains how I design a Vue 3 text editor around the content people a
 
 ## What should a Vue text editor include?
 
-There is no single best Vue text editor for every product. A drop-in rich text editor gives you a ready-made toolbar, menus and browser behavior. A headless Vue editor gives you more control over the interface but asks you to build the controls and interaction states yourself. A Markdown editor is a good fit when the stored format matters more than visual formatting.
+There is no single best Vue text editor for every product. A drop-in rich text editor gives you a ready-made toolbar, menus and browser behavior. A headless Vue editor gives you more control over the interface but asks you to build the controls and interaction states yourself. A Markdown editor is a good fit when the stored format matters more than visual formatting. If you're choosing one for a Nuxt app, [Nuxt rich text editors compared](./nuxt-rich-text-editor.md) walks through the options.
 
 For most admin panels, comments and article forms, start with the smallest rich text feature set that solves the writing job:
 

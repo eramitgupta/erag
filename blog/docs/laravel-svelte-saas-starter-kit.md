@@ -124,7 +124,7 @@ Reusable behavior, such as permission checks, the confirm dialog and layout stat
 
 The kit includes its own `Common*` form components on top of **shadcn-svelte and Bits UI**: inputs, password fields with a show and hide toggle, textareas, selects, radios, checkboxes, labels, error messages, buttons with a loading spinner, tooltips and a global confirm dialog.
 
-Labels can show a required star, a translated "Optional" tag and a hint. Errors appear in an accessible alert and disappear when there is nothing to show. `CommonButtonRow` gives edit forms a tidy **Save / Discard bar**. Validation messages come back from Laravel already translated.
+Labels can show a required star, a translated "Optional" tag and a hint. Errors appear in an accessible alert and disappear when there is nothing to show. `CommonButtonRow` gives edit forms a tidy **Save / Discard bar**. Validation messages come back from Laravel already translated. If you're new to forms with runes, [Laravel Inertia Svelte 5 forms](./laravel-inertia-svelte-forms.md) covers `useForm`, `bind:value` and validation errors.
 
 ### Familiar Svelte tooling
 

@@ -150,3 +150,5 @@ That is why Laravel flash toasts appear automatically after redirects and later 
 - Use Laravel `toast()` for redirect-based success and error messages.
 - Use `useToast()` for purely client-side actions.
 - Use `useConfirmation()` before destructive requests, then let Laravel return the final success toast.
+
+To see these patterns running side by side, open the [live demo](./demo.html).

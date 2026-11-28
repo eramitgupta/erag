@@ -1,6 +1,6 @@
 ---
-title: "Custom Countries & Dial Codes"
-description: "Customize country lists, calling codes, and formatting masks in @erag/phone-number-react using static JSON datasets or remote API fetches."
+title: "Custom Country Data in Phone Number React"
+description: "Replace the bundled country list in the React usePhoneNumber hook with your own records, including data loaded in useEffect and held in useState."
 head:
     - - meta
       - name: robots
@@ -16,14 +16,17 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/custom-data.md
 </div>
 
+# Custom Country Data for the React Hook
 
-# Custom Data
+`usePhoneNumber` reads `options.countries` on every render. In React that means you can keep a country list in component state, replace it with `setState`, and the hook uses the new list on the next render. When `countries` is missing, the hook falls back to the 246 countries bundled with `@erag/phone-number-react`.
 
-By default, `usePhoneNumber` uses the bundled country and dial-code metadata. You can override it by passing a custom data object.
+The full option list is in the [API reference](./api.html), and the record fields are typed on the [types page](./types.html).
 
 ## Passing a static object
 
-```ts
+Define the data outside the component so the same array is used on every render:
+
+```tsx
 import { usePhoneNumber, type PhoneNumberSharedData } from '@erag/phone-number-react'
 
 const customData: PhoneNumberSharedData = {
@@ -46,32 +49,27 @@ const customData: PhoneNumberSharedData = {
   dialCodes: [],
 }
 
-const phone = usePhoneNumber(customData)
+export function PhoneField() {
+  const phone = usePhoneNumber(customData)
+
+  return <input value={phone.localPhone} onChange={phone.handleInput} />
+}
 ```
 
-## Fetching data on mount
+## Limiting the bundled list
 
-Use `useState` and `useEffect` to load countries from an API:
+You can also filter the exported `countries` array and pass the result:
 
 ```tsx
-import { useState, useEffect } from 'react'
-import { usePhoneNumber, type PhoneNumberSharedData } from '@erag/phone-number-react'
+import { countries, usePhoneNumber } from '@erag/phone-number-react'
 
-export function PhoneWithApiData() {
-  const [data, setData] = useState<PhoneNumberSharedData>({
-    countries: [],
-    dialCodes: [],
-  })
+const allowedCountries = countries.filter((country) =>
+  ['IN', 'GB', 'CA'].includes(country.isoCode2 ?? '')
+)
 
-  useEffect(() => {
-    fetch('/api/phone-countries')
-      .then((res) => res.json())
-      .then(setData)
-  }, [])
+export function LimitedPhoneField() {
+  const phone = usePhoneNumber({ countries: allowedCountries })
 
-  const phone = usePhoneNumber(data)
-
-  // When data updates, countryOptions re-renders automatically
   return (
     <select
       value={phone.selectedCountry?.isoCode2 ?? ''}
@@ -91,9 +89,56 @@ export function PhoneWithApiData() {
 }
 ```
 
+## Loading data with `useEffect`
+
+Keep the data in `useState` and fill it after mount:
+
+```tsx
+import { useState, useEffect } from 'react'
+import { usePhoneNumber, type PhoneNumberSharedData } from '@erag/phone-number-react'
+
+export function PhoneWithApiData() {
+  const [data, setData] = useState<PhoneNumberSharedData>({
+    countries: [],
+    dialCodes: [],
+  })
+
+  useEffect(() => {
+    fetch('/api/phone-countries')
+      .then((res) => res.json())
+      .then(setData)
+  }, [])
+
+  const phone = usePhoneNumber(data)
+
+  // After setData runs, the next render gets the loaded countries
+  return (
+    <select
+      value={phone.selectedCountry?.isoCode2 ?? ''}
+      onChange={(e) =>
+        phone.handleInput(
+          phone.countryOptions.find((c) => (c.isoCode2 ?? c.key) === e.target.value) ?? ''
+        )
+      }
+    >
+      {phone.countryOptions.map((c) => (
+        <option key={c.key} value={c.isoCode2 ?? c.key}>
+          {c.isoCode2} — {c.name}
+        </option>
+      ))}
+    </select>
+  )
+}
+```
+
+Two things to know about loaded data in React:
+
+- `countryCode` and `phone` are read only on the first render. If the loaded object contains them, they do not change the selected country or the digits after mount.
+- The selected country is looked up by `key`, `name`, `isoCode2`, `isoCode3`, `iso2` or `iso3`, ignoring case. The default `IN` matches as soon as a record with `isoCode2: 'IN'` or `key: 'in'` arrives.
+
 ## Country data shape
 
-Each country object supports both snake_case and camelCase field names:
+Each record can use snake_case or camelCase length fields:
 
 ```ts
 {
@@ -108,8 +153,12 @@ Each country object supports both snake_case and camelCase field names:
 }
 ```
 
+Only the first length field that is set is used, in this order: `phone_lengths`, `phoneLengths`, `phone_length`, `phoneLength`, `phone_max_length`, `phoneMaxLength`. If none is set, the bundled metadata for the ISO2 code supplies the lengths. The digit groups in `mask` always come from that bundled metadata, so they do not change when you set your own lengths.
+
+`callingCode` is the first entry of `countryCodes` with a `+` in front.
+
 ::: tip Multiple lengths
-Some countries allow multiple valid phone lengths. Use the array form:
+Some countries allow more than one valid length. Use the array form:
 
 ```ts
 phone_lengths: [7, 8, 10]
@@ -118,12 +167,14 @@ phone_lengths: [7, 8, 10]
 
 ## Accessing bundled data
 
-The bundled data is exported directly if you need it for merging or debugging:
+The bundled data is exported for merging or debugging:
 
 ```ts
 import { countries, dialCodes, phoneNumberData } from '@erag/phone-number-react'
 
-console.log(countries.length)    // ~250 countries
-console.log(dialCodes.length)    // dial code records
+console.log(countries.length)    // 246
+console.log(dialCodes.length)    // 574
 console.log(phoneNumberData)     // { countries, dialCodes }
 ```
+
+The [examples page](./examples.html) has a complete form that loads countries from an API, and [basic usage](./usage.html) covers the default country and pre-filled values.

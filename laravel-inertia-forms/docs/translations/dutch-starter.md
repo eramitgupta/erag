@@ -23,7 +23,7 @@ head:
 
 A complete translation file with every key. Copy it, rename it to your language and translate the values.
 
-All 130 keys translated to Dutch. Copy it to `resources/js/lang/inertia-forms/nl.ts`, adjust the wording, and use it as the template for other languages.
+All 130 keys translated to Dutch. Copy it to `resources/js/lang/inertia-forms/nl.ts`, adjust the wording, and use it as the template for other languages. [Switching Language](/translations/switching-language#locale-files-in-your-frontend) shows how to load one file per locale, and the Laravel side has its own file under [Laravel Messages](/translations/laravel).
 
 ::: details resources/js/lang/inertia-forms/nl.ts
 

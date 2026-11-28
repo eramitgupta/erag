@@ -175,15 +175,15 @@ export default defineConfig({
         nav: [
             { text: 'Guide', link: '/introduction.html' },
             { text: 'Examples', link: '/examples.html' },
-            { text: 'Features', link: '/index.html#features' },
-            { text: 'Live Demo', link: '/index.html#live-demo' },
+            { text: 'Features', link: '/#features' },
+            { text: 'Live Demo', link: '/#live-demo' },
             { text: 'API Reference', link: '/api.html' },
         ],
         sidebar: [
             {
                 text: 'Getting Started',
                 items: [
-                    { text: 'Overview', link: '/index.html' },
+                    { text: 'Overview', link: '/' },
                     { text: 'Introduction', link: '/introduction.html' },
                     { text: 'Installation', link: '/installation.html' },
                     { text: 'Configuration', link: '/configuration.html' },

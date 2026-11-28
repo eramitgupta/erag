@@ -21,7 +21,7 @@ head:
 
 # Contributing & Credits
 
-Contributions, issues, and pull requests are welcome.
+Bug reports, new field ideas and pull requests for Laravel Inertia Forms are welcome. This page lists who maintains the package and how to send a change.
 
 ## Maintainers
 

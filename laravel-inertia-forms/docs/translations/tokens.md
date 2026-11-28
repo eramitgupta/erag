@@ -87,7 +87,7 @@ setTranslations({
 
 Keep every slot token, written in lower case. If you drop one, that element is not shown. A function value works here too, as long as it returns the slot tokens in the text.
 
-Under the hood, the components call `translateParts(key, slots)`, which you can use in your own components. It returns text pieces and `{ slot }` markers in the translated order:
+Under the hood, the components call `translateParts(key, slots)`, which you can use in your [own components](/translations/custom-components). It returns text pieces and `{ slot }` markers in the translated order:
 
 ```ts
 translateParts('composer_hint', ['enter', 'newline']);

@@ -39,4 +39,4 @@ $validated = $request->validate([
 return response()->json($validated);
 ```
 
-Laravel automatically returns the appropriate validation response for failed API requests.
+Laravel automatically returns the appropriate validation response for failed API requests. To check an address without a validator, see the other options in [Validation and Runtime](../validation-and-runtime.html).

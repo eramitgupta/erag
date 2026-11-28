@@ -22,3 +22,5 @@ head:
 - [Validation help](./help/validation.html)
 - [Sync and cache help](./help/sync-cache.html)
 - [Setup and Blade help](./help/setup-blade.html)
+
+Found a bug that these pages do not cover? See the [contributing guide](./maintainers/contributing.html) before opening a pull request.

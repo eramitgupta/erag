@@ -489,7 +489,7 @@ export default function UserFormPage({ form }: { form: FormSchema }) {
 }
 ```
 
-One page serves both actions, with labels, errors and the processing state included. The [admin CRUD form builder guide](./laravel-inertia-form-builder-admin-crud.md) builds on this with fieldsets, permissions and tests.
+One page serves both actions, with labels, errors and the processing state included. The [admin CRUD form builder guide](./laravel-inertia-form-builder-admin-crud.md) builds on this with fieldsets, permissions and tests. The same `bind()` call also fills a single-record form from a plain array, like a [settings page stored in the database](./laravel-settings-page-inertia.md).
 
 ### Want a "new password" box on the edit screen?
 

@@ -1,6 +1,6 @@
 ---
-title: "TypeScript Types"
-description: "Browse all public TypeScript types exported by @erag/text-editor-react with practical examples for editor, mentions, merge tags, templates, and images."
+title: "TypeScript Types for React Editor"
+description: "Reference for the TypeScript types exported by @erag/text-editor-react: EditorProps, EditorEvents callbacks, EditorSlots render props, and EditorInstance."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# TypeScript types
+# TypeScript Types for the React Editor
 
-The package publishes declaration files with its ESM build. Import public types with `import type` so they do not become runtime imports.
+`@erag/text-editor-react` ships declaration files with its ESM build, so props, callback props, render props, and the `ref` instance are all typed. `EditorProps` combines `EditorEvents` and `EditorSlots`, and `EditorInstance` is the type to pass to `useRef`. Import these names with `import type` (or inline `type` imports) so they stay out of your runtime bundle.
+
+Most of these types appear in context on [using the Editor component](./usage.html), [mentions](./mentions.html), [merge tags](./merge-tags.html), and [templates](./templates.html).
 
 ```ts
 import type {
@@ -104,6 +106,23 @@ interface EditorEvents {
 ```
 
 DOM callbacks receive native browser events, not React synthetic events.
+
+A typed ref and a typed callback together:
+
+```tsx
+import { useRef } from 'react';
+import { Editor, type EditorInstance, type EditorProps } from '@erag/text-editor-react';
+
+const handleChange: EditorProps['onChange'] = (html) => console.log(html);
+
+export function TypedEditor() {
+    const editorRef = useRef<EditorInstance>(null);
+
+    return (
+        <Editor ref={editorRef} defaultValue="<p>Hello</p>" onChange={handleChange} />
+    );
+}
+```
 
 ### `EditorSlots`
 

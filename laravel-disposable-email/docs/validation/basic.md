@@ -34,3 +34,5 @@ The string form works too:
 ```
 
 `disposable_email` checks the domain against built-in and custom lists. Keep Laravel's `email` rule when you also want normal format validation, or use the package's [RFC / DNS modes](../advanced/rfc-dns.html).
+
+For every validation and runtime option in one place, see [Validation and Runtime](../validation-and-runtime.html).

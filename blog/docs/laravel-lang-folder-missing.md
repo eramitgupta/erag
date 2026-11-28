@@ -419,7 +419,7 @@ In the project root, next to `app` and `config`, as `lang/`. It only appears aft
 
 ### Does lang:publish add other languages?
 
-No, it only publishes English. Create `lang/es`, `lang/fr` and so on yourself, or use `php artisan lang:add` if you installed laravel-lang/lang. Laravel Lang Sync Inertia picks up any language folder automatically.
+No, it only publishes English. Create `lang/es`, `lang/fr` and so on yourself, or use `php artisan lang:add` if you installed laravel-lang/lang. Laravel Lang Sync Inertia picks up any language folder automatically. To show a language added this way in your pages, see [using php artisan lang:add with Vue and React](./laravel-lang-artisan-commands.md).
 
 ### Do I need lang:publish to use Laravel Lang Sync Inertia?
 

@@ -95,7 +95,7 @@ export default function ArticleEditor() {
 }
 ```
 
-The component is SSR-safe during initialization. What doesn't run on the server is the sanitizer, since it needs browser DOM APIs. That's one more reason to sanitize on your backend, which I cover in [storing rich text safely](./sanitize-rich-text-html-laravel.md).
+The component is SSR-safe during initialization. What doesn't run on the server is the sanitizer, since it needs browser DOM APIs. That's one more reason to sanitize on your backend, which I cover in [storing rich text safely](./sanitize-rich-text-html-laravel.md). For a full App Router example with a Server Action, see [setting up a Next.js rich text editor](./nextjs-rich-text-editor.md).
 
 ## Using it with Laravel and Inertia
 

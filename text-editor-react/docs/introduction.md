@@ -1,6 +1,6 @@
 ---
-title: "Introduction & Architecture"
-description: "Learn what @erag/text-editor-react provides, how its controlled HTML model works, and which native browser APIs and editing features it uses."
+title: "React Rich Text Editor Overview"
+description: "What @erag/text-editor-react includes, how the Editor component keeps HTML in sync with value and onChange, and which browser APIs and limits apply."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Introduction
+# Overview of the React rich text editor
 
-`@erag/text-editor-react` is a dependency-free rich text editor component for React 18 and React 19. The package uses React function components, hooks, and native browser editing APIs instead of wrapping another editor framework. React and React DOM are its only peer dependencies.
+`@erag/text-editor-react` gives React 18 and React 19 apps one `Editor` component for rich text. You keep the HTML in your own state with `value` and `onChange`, or start from `defaultValue` and let the editor manage it. Configuration goes through a typed `init` prop, and a `ref` gives you methods such as `insertHtml()` and `getText()`. The package is built from function components, hooks, and native browser editing APIs rather than another editor framework, and React and React DOM are its only peer dependencies.
 
 ## What it includes
 
@@ -89,3 +89,5 @@ The component is SSR-safe during initialization, but browser-only utilities cann
 ## Next steps
 
 Start with [installation](/installation.html), continue to [basic usage](/usage.html), and review the [editor workflow and responsive UI](/editing-experience.html). Use the [configuration reference](/configuration.html) for the complete option list.
+
+To see the component running, open the [live examples](./examples.html). If you want to work on the package itself, read the [contributing guide](./contributing.html).

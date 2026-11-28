@@ -226,6 +226,6 @@ An internal tool, an invite-only beta or an app where everyone signs in with com
 
 ## Where to go next
 
-Pick the two items that hurt most today. For most SaaS apps that's burner emails and phone format, since both create bad data you have to clean up later. Then add toasts and translations as the product grows.
+Pick the two items that hurt most today. For most SaaS apps that's burner emails and phone format, since both create bad data you have to clean up later. Then add toasts and translations as the product grows. Once people can sign up, the [Laravel SaaS onboarding guide](./saas-onboarding-laravel-inertia.md) covers what happens next.
 
 If you'd rather start a new project from a kit than assemble the auth pieces yourself, I also build [SaaS Laravel](https://saas-laravel.com/), a starter kit for this kind of app. Either way, the checklist above applies to any Laravel signup form.

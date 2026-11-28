@@ -1,6 +1,6 @@
 ---
-title: "Introduction & Features"
-description: "Learn how @erag/phone-number-vue provides headless phone input logic, automatic country detection, formatting masks, and input validation."
+title: "What the Vue 3 Phone Number Composable Does"
+description: "Overview of @erag/phone-number-vue: the refs and computed values the usePhoneNumber composable returns, when it suits a Vue 3 form, and its limits."
 head:
     - - meta
       - name: robots
@@ -16,52 +16,59 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs/introduction.md
 </div>
 
+# Introduction to Phone Number Vue
 
-# Introduction
+`@erag/phone-number-vue` is a Vue 3 composable built on the Composition API. Call `usePhoneNumber()` in `<script setup>` and you get refs back: `localPhone` is a writable `Ref<string>`, `selectedCountry` is a writable computed ref, and `callingCode`, `mask` and `isValid` are computed from those two. Change either one and everything that depends on it updates on its own.
 
-`@erag/phone-number-vue` is a headless Vue 3 composable that handles the full state management for a country-aware phone number input field.
+Because `localPhone` and `selectedCountry` are writable, you can bind them with `v-model` in the template. On the phone field you also add `@input="handleInput"`, which cleans each value and cuts it to the selected country's length. The [package home](./) shows a minimal component you can copy.
 
-It is designed for projects that already have their own UI components and just need the logic layer — no stylesheet, no component markup, no masking dependency.
+## What the composable returns
 
-## What the composable does
+| Name | Vue type | What it holds |
+| ---- | -------- | ------------- |
+| `selectedCountry` | `WritableComputedRef` | The selected country. It starts as India (`IN`) unless you pass `countryCode`. |
+| `localPhone` | `Ref<string>` | The local digits, with non-digits and a leading calling code removed, cut to the country's maximum length. |
+| `callingCode` | `ComputedRef` | The calling code, for example `+91`. |
+| `mask` | `ComputedRef` | A pattern such as `+91 ##### #####` for India or `+1 (###) ###-####` for Canada. |
+| `isValid` | `ComputedRef` | `true` when the digit count matches one of the country's allowed lengths. |
+| `countryOptions` | `ComputedRef` | The country list. The bundled list has 246 countries. |
+| `handleInput` | function | The input handler for the phone field. |
 
-- Tracks which country is selected, defaulting to India (`IN`)
-- Strips non-numeric characters from input as the user types
-- Truncates the phone number to the selected country's max length automatically
-- Returns the calling code for the selected country (for example `+91`)
-- Returns a mask pattern string (for example `XXXXX XXXXX`) without a masking library
-- Validates the current phone length against the selected country's allowed lengths
-- Provides a complete list of countries for use in a `<select>` or custom dropdown
+## When it is a good fit
 
-## When to use it
+Use `@erag/phone-number-vue` when:
 
-Use `@erag/phone-number-vue` when you:
+- Your Vue app already has input and select components, and you want to drive them with `v-model`.
+- You want extra digits for the chosen country dropped while the user types, without a masking library.
+- You want validation based on the chosen country's lengths, available as a computed you can watch or bind to `:disabled`.
+- You want typed refs in TypeScript. Declarations ship with the package.
 
-- Already have a design system or UI components and want phone logic that fits inside them
-- Need country-aware input without installing a heavy phone masking library
-- Want validation tied to the selected country's actual phone lengths
-- Work in a TypeScript project and want full type safety for phone state
+## When to pick something else
 
-## When not to use it
+The composable has no template, no styles and no flag images. If you want a finished phone input component, this is not one. The check is length only; it cannot tell whether a number is assigned or reachable.
 
-This package is a logic-only composable. It does not render any UI. If you need a fully styled, pre-built phone input component with flags and dropdowns, you may need a different package.
-
-## How it fits into a Vue project
-
-The composable plugs into a standard Vue `<script setup>` component:
+## In a single-file component
 
 ```vue
 <script setup lang="ts">
 import { usePhoneNumber } from '@erag/phone-number-vue'
 
-const { selectedCountry, countryOptions, localPhone, callingCode, mask, isValid, handleInput } =
-    usePhoneNumber()
+const { localPhone, mask, isValid, handleInput } = usePhoneNumber()
 </script>
+
+<template>
+  <div>
+    <input v-model="localPhone" @input="handleInput" :placeholder="mask" />
+    <small v-if="localPhone && !isValid">Check the number length</small>
+  </div>
+</template>
 ```
 
-From there you wire the returned values into your own template — a native `<select>`, a custom dropdown, or any component that accepts a `v-model` or event handler.
+Destructuring keeps each ref a top-level binding, so the template unwraps it and you write `localPhone`, not `localPhone.value`.
 
-The composable is reactive. When the selected country changes, the calling code, mask, phone lengths, and validation all update automatically.
+## Reactive data source
+
+The first argument can be a plain object or a `Ref`. The country list is a `computed` over that argument, so assigning new data to the ref updates `countryOptions` and every value built from it. `countryCode` and `phone` are read once, when `usePhoneNumber` is called. The [custom data page](./custom-data.html) shows this with data loaded in `onMounted`.
 
 ## Package details
 
@@ -74,3 +81,7 @@ The composable is reactive. When the selected country changes, the calling code,
 | Module format   | ESM                                          |
 | License         | MIT                                          |
 | Repository      | [github.com/eramitgupta/phone-number-vue](https://github.com/eramitgupta/phone-number-vue) |
+
+## Where to go next
+
+[Install the package](./installation.html), then follow [basic usage](./usage.html) to bind it in a form. Each ref is described in the [API reference](./api.html). To report a bug or propose a change, read the [contributing guide](./contributing.html).

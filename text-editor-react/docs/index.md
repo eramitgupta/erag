@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Text Editor React - Dependency-Free WYSIWYG Editor for React"
+title: "Text Editor React - WYSIWYG Editor for React 18 and 19"
 titleTemplate: false
-description: "Build a dependency-free React rich text editor with TypeScript, mentions, merge tags, templates, images, tables, and HTML tools."
+description: "A dependency-free WYSIWYG editor for React 18 and 19: one typed Editor component with value and onChange, ref methods, mentions, tables and image uploads."
 head:
     - - meta
       - name: robots

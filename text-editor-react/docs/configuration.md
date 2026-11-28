@@ -1,6 +1,6 @@
 ---
-title: "Editor Configuration"
-description: "Explore every EditorInit option for layout, toolbar, menubar, formatting, plugins, uploads, security, mentions, merge tags, and templates."
+title: "Configure the React Editor with init"
+description: "All EditorInit options for the React Editor init prop: layout, toolbar, menubar, plugins, uploads and sanitizing, plus a useMemo example."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Configuration reference
+# Configuring the React editor through `init`
 
-Pass a partial `EditorInit` object through the `init` prop. Missing properties use package defaults, arrays replace default arrays, and the supplied object is never mutated. Changes are detected structurally (function values are ignored for change detection), so inline objects and values derived with `useMemo` are both supported.
+The React `Editor` takes its whole configuration through one `init` prop typed as `EditorInit`. Pass only what you want to change: missing properties fall back to package defaults, arrays replace the default arrays, and your object is never mutated. The component compares `init` structurally (function values are ignored for that check), so you can write it inline in JSX or build it with `useMemo` from component state, as below.
 
 ```tsx
 import { useMemo, useState } from 'react';
@@ -99,6 +99,8 @@ const init: EditorInit = {
 };
 ```
 
+The date and time formats feed the **Insert → Date/time** menu described in [horizontal rules and date-time](./horizontal-rules-and-datetime.html).
+
 ## Plugins
 
 `plugins` defaults to every supported plugin. An explicit array filters controls that are marked as plugin-backed, including links, images, media, tables, source code, preview, fullscreen, find and replace, special characters, emoji, anchors, date-time, merge tags, and templates.
@@ -110,6 +112,8 @@ const init: EditorInit = {
     toolbar: 'undo redo | bold italic | bullist numlist | link',
 };
 ```
+
+Each feature page, such as [find and replace](./find-and-replace.html) or [code, preview, and fullscreen](./code-and-preview.html), shows the plugin names it needs.
 
 Feature names are listed in [`EditorPluginName`](/types.html#editorpluginname). A plugin-backed toolbar item still needs its plugin in the array; adding its toolbar keyword alone does not bypass filtering. Core history, formatting, and list controls are selected directly through `toolbar` and `menubar` in the current release, while their plugin names remain valid configuration values.
 

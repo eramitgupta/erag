@@ -1,6 +1,6 @@
 ---
-title: "Contributing and Development"
-description: "Set up the @erag/text-editor-vue repository, run formatting, linting, TypeScript checks, Vite builds, and the package publishing workflow."
+title: "Develop the Vue 3 Editor Package"
+description: "Set up a local copy of the Vue 3 editor repository, then format, lint, type-check and build it with the npm scripts that run before each package release."
 head:
     - - meta
       - name: robots
@@ -17,11 +17,13 @@ head:
 </div>
 
 
-# Contributing & Development
+# Contributing to @erag/text-editor-vue
 
-Thank you for contributing to `@erag/text-editor-vue`! This guide explains how to set up the development environment, run linters, check types, and build the project.
+Thanks for helping improve `@erag/text-editor-vue`. The editor is built from Vue 3 single-file components and Composition API composables written in TypeScript, and this guide shows how to clone it, check formatting and types, and build it locally. To use the editor rather than change it, see [installation](./installation.html) and the [introduction](./introduction.html).
 
 Local development, builds, and publishing require Node.js 24 or newer. Vue is a peer dependency, and the package intentionally has no runtime dependencies.
+
+The `src/` directory is organized into `types`, `commands`, `composables`, `config`, `constants`, `utils`, and `components`.
 
 ---
 

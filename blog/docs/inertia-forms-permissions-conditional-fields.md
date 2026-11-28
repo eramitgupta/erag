@@ -189,7 +189,7 @@ Suppose an administrator selects `scheduled`, enters a date and then switches ba
 1. Keep the date in the browser so switching back restores the draft value.
 2. Clear it immediately because a draft should not carry scheduling data.
 
-Choose based on the domain. For a small form, preserving the value can feel friendly. For a financial or publishing workflow, clearing hidden values avoids accidental reuse. The package’s visibility behavior and `clearWhenHidden()` option let you make that choice explicit.
+Choose based on the domain. For a small form, preserving the value can feel friendly. For a financial or publishing workflow, clearing hidden values avoids accidental reuse. The package’s visibility behavior and `clearWhenHidden()` option let you make that choice explicit. The [Laravel survey form tutorial](./laravel-survey-form-inertia.md) uses `clearWhenHidden()` for a follow-up question that only shows after a low rating.
 
 The server should still normalize the final record. If a post is saved as `draft`, set `publish_at` to `null` even if an old value exists in the database. Conditional UI does not automatically clean up historical data.
 
@@ -222,7 +222,7 @@ public function edit(Request $request, BillingSettings $settings): Response
 }
 ```
 
-Field-level authorization is useful when a user can access the screen but only some controls. Form-level authorization is clearer when the entire action is restricted. Configure the package to throw on an unauthorized form if an empty schema would be misleading. In both cases, keep the policy on the route so a direct request cannot bypass the page.
+Field-level authorization is useful when a user can access the screen but only some controls. Form-level authorization is clearer when the entire action is restricted. Configure the package to throw on an unauthorized form if an empty schema would be misleading. In both cases, keep the policy on the route so a direct request cannot bypass the page. An admin-only [Laravel settings page](./laravel-settings-page-inertia.md) is a typical example of a form that is authorized as a whole.
 
 ## Test authorized and unauthorized behavior
 

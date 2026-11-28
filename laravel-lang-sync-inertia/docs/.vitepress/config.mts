@@ -201,7 +201,7 @@ export default defineConfig({
     },
 
     themeConfig: {
-        logoLink: `${siteBase}/index.html`,
+        logoLink: `${siteBase}/`,
 
         nav: [
             {
@@ -212,7 +212,7 @@ export default defineConfig({
         ],
 
         sidebar: [
-            { text: 'Overview', link: '/index.html' },
+            { text: 'Overview', link: '/' },
             { text: 'Introduction', link: '/introduction.html' },
             { text: 'Installation', link: '/installation.html' },
             { text: 'Config', link: '/config.html' },

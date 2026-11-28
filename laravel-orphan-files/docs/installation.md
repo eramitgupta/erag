@@ -25,7 +25,7 @@ head:
 | 12.x | 8.2, 8.3, 8.4 |
 | 13.x | 8.3, 8.4 |
 
-S3, MinIO, RustFS and other S3-compatible disks also need `league/flysystem-aws-s3-v3`, covered [below](#s3-minio-and-rustfs).
+S3, MinIO, RustFS and other S3-compatible disks also need `league/flysystem-aws-s3-v3`, covered [below](#s3-minio-and-rustfs). For what the package does and doesn't do, read the [introduction](./introduction.md) first.
 
 ## Install the package
 

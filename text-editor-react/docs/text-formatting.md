@@ -1,6 +1,6 @@
 ---
-title: "Rich Text Formatting"
-description: "Configure headings, fonts, sizes, bold, italic, underline, colors, alignment, change case, and clear-formatting controls in the React editor."
+title: "Text Formatting in the React Editor"
+description: "Set up headings, fonts, sizes, colors, alignment, line height, change case, and clear formatting in the React Editor by listing keywords in init.toolbar."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Text Formatting
+# Text Formatting in the React Editor
 
-`@erag/text-editor-react` uses native browser editing commands for standard rich-text formatting and Range/Selection APIs for selection-aware editor interactions. Standard commands currently use `document.execCommand` for broad contenteditable behavior and native undo integration.
+Formatting in the React `Editor` is controlled by the keywords you put in the `toolbar` string of the `init` prop: headings, font family and size, bold and italic, colors, alignment, line height, change case, and clear formatting. Standard commands run on `document.execCommand` with Range and Selection APIs, so they join the browser's native undo history, and the formatted HTML comes back through `onChange`.
+
+Lists and indentation have their own page, [lists and indentation](./lists-and-indentation.html). To insert symbols or emoji, see [special characters](./special-characters.html), and for hyperlinks see [links and anchors](./links-and-anchors.html).
 
 ---
 
@@ -27,7 +29,10 @@ head:
 
 Include any of the following formatting keywords in your `init.toolbar` string:
 
-```ts
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
+
 const editorConfig: EditorInit = {
     toolbar:
         'undo redo | blocks fontfamily fontsize | ' +
@@ -36,6 +41,12 @@ const editorConfig: EditorInit = {
         'lineheight alignment | ' +
         'removeformat',
 };
+
+export default function StyledEditor() {
+    const [content, setContent] = useState('<h2>Release notes</h2>');
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
 ```
 
 ---

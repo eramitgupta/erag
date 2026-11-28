@@ -75,6 +75,8 @@ When you call `syncLangFiles('auth')` in your controller:
 3. The frontend helper reads from `page.props.lang` and resolves keys like `auth.greeting`.
 4. Placeholders like `:name` and `{name}` are replaced at runtime with the values you pass.
 
+The [introduction](./introduction.html#how-it-works) shows the same pipeline step by step.
+
 When you call `syncLangFiles('admin.auth')`, the same flow reads `lang/{locale}/admin/auth.php` and frontend helpers resolve the full nested key path, such as `admin.auth.name`.
 
 ## `__(key, replaces?)`

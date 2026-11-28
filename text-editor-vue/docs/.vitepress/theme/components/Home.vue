@@ -64,14 +64,17 @@ const heroEditorConfig: EditorInit = {
                         Editor <span class="text-gradient">for Vue 3</span>
                     </h1>
                     <p class="hero-subtitle">
-                        Build powerful editors with zero runtime dependencies.
-                        Supports Mentions, Merge Tags, Templates, Tables, Image
-                        Upload & Resizing, HTML Editing, TypeScript, and Native
-                        Browser APIs.
+                        A Vue 3.5+ editor component you bind with
+                        <code>v-model</code>. Configure it with reactive
+                        options, listen to typed events, customize mentions
+                        with slots, and call exposed methods from
+                        <code>&lt;script setup&gt;</code>.
                     </p>
                     <p class="hero-description">
-                        @erag/text-editor-vue is built from scratch with native
-                        browser APIs. No TinyMCE, CKEditor, or Quill.
+                        @erag/text-editor-vue has Vue as its only peer
+                        dependency, starts safely during server rendering, and
+                        is written with native browser APIs. No TinyMCE,
+                        CKEditor, or Quill.
                     </p>
                     <div class="hero-actions">
                         <a

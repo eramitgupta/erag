@@ -1,6 +1,6 @@
 ---
-title: "Menubar Customization"
-description: "Configure, reorder, hide, and dynamically update File, Edit, View, Insert, Format, Tools, Table, Help, merge-tag, and template menus."
+title: "React Editor Menubar Options"
+description: "Pick, reorder, or hide the React Editor menubar with the menubar key in init, and toggle it at runtime from component state with useState and useMemo."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Menubar Customization
+# Customizing the Menubar in React
 
-The top menubar provides desktop-style application menus: **File**, **Edit**, **View**, **Insert**, **Merge tag**, **Templates**, **Format**, **Tools**, **Table**, and **Help**. You can reorder menus, select specific menus to display, or toggle visibility dynamically.
+The React `Editor` can show a desktop-style menubar with **File**, **Edit**, **View**, **Insert**, **Merge tag**, **Templates**, **Format**, **Tools**, **Table**, and **Help** menus. You control it with the `menubar` key of the `init` prop: `true` shows every menu, an array of `EditorMenuName` values picks and orders them, and `false` hides the bar. Because `init` is compared structurally, a value derived from `useState` can switch the menubar on and off while the page is running.
 
 ---
 
@@ -69,6 +69,8 @@ const noMenubarConfig: EditorInit = {
 | **Tools**     | `'tools'`             | **Source code** and detailed **Word count** statistics.                                                                                         |
 | **Table**     | `'table'`             | Insert/properties/delete plus context-sensitive cell, row, and column operations.                                                               |
 | **Help**      | `'help'`              | Keyboard shortcuts and the About dialog.                                                                                                        |
+
+Several Insert items have their own guides: [links and anchors](./links-and-anchors.html), [media and embeds](./media-and-embeds.html), [tables](./table-editor.html), and [special characters and emoji](./special-characters.html). The **Merge tag** and **Templates** menus are set up on the [merge tags](./merge-tags.html) and [templates](./templates.html) pages.
 
 ---
 
@@ -147,7 +149,7 @@ The first dropdown level displays an icon for each action or category. Nested su
 
 ## Reactive Menubar Toggle
 
-Toggle menubar visibility dynamically using React state and `useMemo`:
+Toggle menubar visibility dynamically using React state and `useMemo`. The same pattern works for any other `init` value, as shown in [using the Editor component](./usage.html):
 
 ```tsx
 import { useMemo, useState } from 'react';

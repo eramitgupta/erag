@@ -1,7 +1,7 @@
 ---
 title: These Credentials Do Not Match Our Records (Laravel)
 headline: 'Translate "These credentials do not match our records" and Other Laravel Auth Messages'
-description: 'Translate "These credentials do not match our records" and other Laravel auth messages, then use them in Inertia Vue or React pages with syncLangFiles and __().'
+description: 'Translate “These credentials do not match our records” and other Laravel auth messages, then use them in Inertia Vue or React pages with syncLangFiles and __().'
 date: 2026-10-25
 package: laravel-lang-sync-inertia
 category: Tutorial
@@ -520,7 +520,7 @@ It is the `failed` key in `lang/en/auth.php`. If your project has no `lang` fold
 
 ### How do I translate Laravel auth messages into Spanish?
 
-Create `lang/es/auth.php` and `lang/es/passwords.php` with the same keys, and set the locale to `es` with `App::setLocale()` in a middleware. Fortify then returns "Estas credenciales no coinciden con nuestros registros." for a failed login.
+Create `lang/es/auth.php` and `lang/es/passwords.php` with the same keys, and set the locale to `es` with `App::setLocale()` in a middleware. Fortify then returns "Estas credenciales no coinciden con nuestros registros." for a failed login. For Spanish validation messages and button text as well, see [Laravel validation messages in Spanish](./laravel-spanish-translation.md).
 
 ### How do I use auth.failed in Vue or React?
 
@@ -532,7 +532,7 @@ Translate the `throttle` line in each language's `auth.php`; it supports `:secon
 
 ### Do I need frontend translations for Fortify messages?
 
-Not for Fortify's own errors and `status` flashes; they arrive translated. You need Laravel Lang Sync Inertia for text your components build themselves, like the countdown, the status comparison or your own labels.
+Not for Fortify's own errors and `status` flashes; they arrive translated. You need Laravel Lang Sync Inertia for text your components build themselves, like the countdown, the status comparison or your own labels. Button labels work the same way, as shown in [translating buttons in Laravel Vue and React apps](./laravel-translate-buttons-vue-react.md).
 
 ### Can I export the auth messages to JSON instead?
 

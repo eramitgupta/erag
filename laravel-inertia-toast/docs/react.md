@@ -159,7 +159,7 @@ export default function PostsIndex() {
 
 ### End-to-end example from the demo page
 
-This is the same pattern used in the React demo:
+This is the same pattern used in the React [demo](./demo.html):
 
 ```tsx
 import { router } from '@inertiajs/react';

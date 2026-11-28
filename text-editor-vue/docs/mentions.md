@@ -1,6 +1,6 @@
 ---
-title: "Vue Editor Mentions"
-description: "Add accessible @mention autocomplete with static or async items, avatars, keyboard navigation, custom slots, caching, and typed events."
+title: "@Mentions in the Vue 3 Editor"
+description: "Set up @mention suggestions in Vue 3 with static or async items in :init, listen for mention-select and mention-remove, and restyle rows with named slots."
 head:
     - - meta
       - name: robots
@@ -17,11 +17,13 @@ head:
 </div>
 
 
-# Mentions (`@`)
+# @Mentions in the Vue 3 Editor
 
-Mentions enable quick inline user suggestions when typing `@`. As users type, a debounced autocomplete dropdown appears at the cursor location. Selecting a user inserts a non-editable chip element complete with an accessible hover user card.
+In Vue 3, mentions are configured on the `mentions` key of the object bound to `:init`. Typing `@` opens a suggestion list fed by an array or an async function, picks are reported through the `mention-search`, `mention-select`, and `mention-remove` events, and named slots such as `#mention-item` let you change how each row and state looks.
 
-Mentions are disabled by default. Enable them with `mentions: true` or with an object whose `enabled` value is `true`. The trigger is always `@` and is not configurable.
+As users type, a debounced autocomplete dropdown appears at the cursor location. Selecting a user inserts a non-editable chip element complete with an accessible hover user card.
+
+Mentions are disabled by default. Enable them with `mentions: true` or with an object whose `enabled` value is `true`. The trigger is always `@` and is not configurable. If you need placeholders that the server replaces later, use [merge tags](./merge-tags.html) instead.
 
 ---
 
@@ -31,22 +33,22 @@ Mentions are disabled by default. Enable them with `mentions: true` or with an o
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div>
     <h3>Fixed @ Trigger</h3>
-    <p>Typing <code>@</code> opens an autocomplete dropdown at the current cursor position.</p>
+    <p>In the Vue editor, <code>@</code> is the fixed trigger. Typing it opens a suggestion list next to the cursor.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
     <h3>Debounced Async Fetching</h3>
-    <p>Automatically debounces network requests (200ms default) and injects <code>AbortSignal</code> to cancel stale requests when users type rapidly.</p>
+    <p>Set <code>items</code> to an async function. Searches are debounced (200ms by default) and every call receives an <code>AbortSignal</code> for dropping stale requests.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
     <h3>Session Caching</h3>
-    <p>Identical search queries within the active editor session are cached locally to minimize backend server load.</p>
+    <p>The same query is not fetched twice in one editor session; earlier results are served from a local cache.</p>
   </div>
   <div class="feature-card">
     <div class="fc-icon-large"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="14" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg></div>
     <h3>Keyboard Navigation</h3>
-    <p>Use <code>Up</code> / <code>Down</code> arrows to navigate suggestions, <code>Enter</code> or <code>Tab</code> to insert, and <code>Esc</code> to dismiss.</p>
+    <p>Move with the <code>Up</code> / <code>Down</code> arrows, insert with <code>Enter</code> or <code>Tab</code>, and dismiss the list with <code>Esc</code>.</p>
   </div>
 </div>
 
@@ -297,4 +299,4 @@ Inserted mentions render as non-editable inline chips:
 >
 ```
 
-When `value` is absent, `data-erag-mention-value` is omitted. Pressing Backspace immediately after a mention or Delete immediately before it removes the complete chip and keeps the removal undoable.
+When `value` is absent, `data-erag-mention-value` is omitted. Your server sanitizer should allow these attributes; the list is on the [security and sanitization](./security.html) page. Pressing Backspace immediately after a mention or Delete immediately before it removes the complete chip and keeps the removal undoable.

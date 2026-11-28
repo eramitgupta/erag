@@ -19,7 +19,7 @@ I built `@erag/vue-toastification` for the space in between. It does Vue 3 toast
 
 ## Is this the right package for your app?
 
-Quick check before you install anything. `@erag/vue-toastification` is a standalone Vue 3 library. It doesn't know about any backend, so it fits a Vite single-page app, a Vue frontend on top of any API, or a Vue widget inside a server-rendered site.
+Quick check before you install anything. `@erag/vue-toastification` is a standalone Vue 3 library. It doesn't know about any backend, so it fits a Vite single-page app, a Vue frontend on top of any API, or a Vue widget inside a server-rendered site. If you're coming from the original `vue-toastification` package, see [Vue Toastification in Vue 3: install, fix or migrate](./vue-toastification-vue-3-migration.md).
 
 If your app is Laravel with Inertia, use Laravel Inertia Toast instead. It's a different package with a PHP half, so a `toast()` call in a controller shows up after a redirect. I cover it in [toast notifications in Laravel Inertia apps](./laravel-inertia-toast-notifications.md).
 
@@ -150,7 +150,7 @@ const applyNotificationPreference = (position: ToastPosition) => {
 
 ## Put toast calls in a composable, not every component
 
-Once a few components save data, the same `try`/`catch` plus toast pattern shows up everywhere. Since `useToast()` is a regular composable, you can call it inside your own composables and keep the messages in one place.
+Once a few components save data, the same `try`/`catch` plus toast pattern shows up everywhere. Since `useToast()` is a regular composable, you can call it inside your own composables and keep the messages in one place. The same works in store actions, as shown in [Pinia toast notifications in Vue 3](./vue-pinia-toast-notifications.md).
 
 Here's `src/composables/useSaveProject.ts`:
 

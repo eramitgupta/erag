@@ -23,7 +23,7 @@ Trigger non-blocking toast notifications inside your Vue 3 components using the 
 
 ## Basic Usage
 
-Import `useToast` and call the helper methods corresponding to the four default alert states:
+Import `useToast` and call the helper methods corresponding to the four default alert states. Each type gets its own icon, as described in [Toast Specifics](./features.html#toast-specifics):
 
 ```vue
 <script setup lang="ts">

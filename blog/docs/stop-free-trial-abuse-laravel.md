@@ -176,4 +176,4 @@ Same if a trial costs you close to nothing. Some products are happy to let peopl
 
 Start with the soft version: allow sign-ups, gate the trial with `Disposable::email()`, and log matches for a couple of weeks. Then decide if you need to block at the form. Add the domains you catch to your own `.txt` file and let the scheduler handle the rest.
 
-If you're reviewing the whole sign-up page while you're at it, the [Laravel SaaS sign-up checklist](./laravel-saas-signup-checklist.md) covers phone fields, feedback and translated messages too.
+If you're reviewing the whole sign-up page while you're at it, the [Laravel SaaS sign-up checklist](./laravel-saas-signup-checklist.md) covers phone fields, feedback and translated messages too. For the steps after a real user signs up, see the [SaaS onboarding guide for Laravel Inertia apps](./saas-onboarding-laravel-inertia.md).

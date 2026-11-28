@@ -143,3 +143,5 @@ If toasts are not showing, check these:
 - the matching package stylesheet is imported
 - the request ends with an Inertia response or redirect
 - your app is bootstrapped through the standard Inertia entry file
+
+If the setup still does not work, open an issue with the details listed in the [contributing guide](./contributing.html).

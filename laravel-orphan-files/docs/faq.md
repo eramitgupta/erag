@@ -36,7 +36,7 @@ Yes. Global scopes are ignored, so a soft-deleted row still counts as a referenc
 
 ## Does saving or deleting a model remove files?
 
-No. The `HasStorageFiles` trait only declares which columns hold files. Files are only removed by `orphan:clean --force`.
+No. The [`HasStorageFiles` trait](./configuration/models.md) only declares which columns hold files. Files are only removed by `orphan:clean --force`.
 
 ## How are S3 files deleted?
 
@@ -52,7 +52,7 @@ Yes. A disk's `root` and a scoped disk's `prefix` are used when matching URLs an
 
 ## Is there a web UI?
 
-No. It's command line only, with a facade for use from code.
+No. It's command line only, with a [facade for use from code](./guides/code.md).
 
 ## Which Laravel and PHP versions are supported?
 

@@ -23,7 +23,7 @@ head:
 
 `Erag\InertiaForms\Fields\KeyValue` renders a small table of **key / value** rows. Users can add rows, remove them, and change their order with the drag handle or the up and down buttons. Like every other field, it is built into the package with Tailwind CSS and needs no extra library.
 
-**When to use:** invoice or order metadata, HTTP headers, environment variables, feature settings, or any list of named values that users define themselves.
+**When to use:** invoice or order metadata, HTTP headers, environment variables, feature settings, or any list of named values that users define themselves. For a plain list of words without keys, use [Tags Input](/fields/tags-input).
 
 ```php
 use Erag\InertiaForms\Fields\KeyValue;

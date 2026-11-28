@@ -127,7 +127,7 @@ export default defineConfig({
       {
         text: 'Getting Started',
         items: [
-          { text: 'Overview', link: '/index.html' },
+          { text: 'Overview', link: '/' },
           { text: 'Introduction', link: '/introduction.html' },
           { text: 'Installation', link: '/installation.html' },
         ],

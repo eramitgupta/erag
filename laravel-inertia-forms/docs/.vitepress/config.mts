@@ -282,7 +282,7 @@ export default defineConfig({
 
     themeConfig: {
         logo: { src: '/logo.svg', alt: 'Laravel Inertia Forms logo', width: 28, height: 28 },
-        logoLink: `${siteBase}/index.html`,
+        logoLink: `${siteBase}/`,
 
         nav: [
             { text: 'Icons', link: '/icons.html', activeMatch: '^/icons' },
@@ -295,7 +295,7 @@ export default defineConfig({
         ],
 
         sidebar: [
-            { text: 'Overview', link: '/index.html' },
+            { text: 'Overview', link: '/' },
             { text: 'Live Demo', link: '/demo.html' },
             { text: 'Icons', link: '/icons.html' },
             {
@@ -391,7 +391,7 @@ export default defineConfig({
                 text: 'Translations',
                 collapsed: false,
                 items: [
-                    { text: 'Overview', link: '/translations/index.html' },
+                    { text: 'Overview', link: '/translations/' },
                     { text: 'Laravel Messages', link: '/translations/laravel.html' },
                     { text: 'Frontend Setup', link: '/translations/frontend.html' },
                     { text: 'Tokens & Functions', link: '/translations/tokens.html' },

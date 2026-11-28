@@ -113,7 +113,7 @@ DatePicker::make('due_on')->months(2);
 
 ### `firstDayOfWeek(int $day)`
 
-The weekday the calendar rows start on: `0` for Sunday (the default), `1` for Monday, up to `6` for Saturday.
+The weekday the calendar rows start on: `0` for Sunday (the default), `1` for Monday, up to `6` for Saturday. Month and weekday names are translated separately, as shown in [Calendar & Dates](/translations/calendar).
 
 ```php
 DatePicker::make('starts_on')->firstDayOfWeek(1);

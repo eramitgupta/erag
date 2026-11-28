@@ -1,6 +1,6 @@
 ---
-title: "Contributing and Development"
-description: "Set up the @erag/text-editor-react repository, run formatting, linting, TypeScript checks, Vite builds, and the package publishing workflow."
+title: "Contributing to Text Editor React"
+description: "Work on the @erag/text-editor-react source: clone the repository, use Node.js 24, and run the lint, typecheck and Vite build scripts before release."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Contributing & Development
+# Contributing to the React editor package
 
-Thank you for contributing to `@erag/text-editor-react`! This guide explains how to set up the development environment, run linters, check types, and build the project.
+Thanks for helping improve `@erag/text-editor-react`. This page explains how to clone the repository, which npm scripts format, lint, and type-check the React source, and how the ESM build is produced. If you only want to use the editor in an app, start with [installation](./installation.html) and the [introduction](./introduction.html) instead.
 
 Local development, builds, and publishing require Node.js 24 or newer. React and React DOM are peer dependencies, and the package intentionally has no runtime dependencies.
 

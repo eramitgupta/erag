@@ -248,7 +248,7 @@ These run without HTTP, so they're fast. Pair them with one feature test that po
 - **Forms people come back to later.** Step checks save nothing, so closing the tab loses the answers. If users need to finish tomorrow, you need your own draft storage, and probably separate endpoints per step.
 - **Steps that depend on the record being edited.** Because the endpoint rebuilds the form without arguments, per-record steps don't fit this model.
 
-For sign-ups, onboarding, checkout and application forms filled in one sitting, it works well and keeps all the logic in one class.
+For sign-ups, onboarding, checkout and application forms filled in one sitting, it works well and keeps all the logic in one class. A long [survey form with ratings and an NPS score](./laravel-survey-form-inertia.md) can be split into steps the same way.
 
 ## Where to go next
 

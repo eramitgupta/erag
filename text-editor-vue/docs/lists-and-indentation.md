@@ -1,6 +1,6 @@
 ---
-title: "Lists, Checklists, and Indentation"
-description: "Create styled bulleted and numbered lists, interactive checklists, and nested content with indent and outdent controls."
+title: "Lists and Checklists in Vue 3 Editor"
+description: "Give Vue 3 users styled bullet and number lists, checklists that keep their state in v-model HTML, nested items, and indent controls set via :init."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Lists, Checklists & Indentation
+# Lists, Checklists and Indentation in Vue 3
 
-`@erag/text-editor-vue` supports styled bulleted lists (`<ul>`), styled numbered lists (`<ol>`), interactive checklists, nested lists, and multi-level paragraph indentation.
+With `@erag/text-editor-vue`, list controls are toolbar keywords passed through `:init`. They give Vue 3 users bulleted and numbered lists with marker styles, checklists, nesting, and indent and outdent. Because checkbox state is written into the markup, the HTML in your `v-model` ref keeps track of which items are checked.
+
+Headings, fonts, colors, and alignment live on a separate page: [text formatting](./text-formatting.html).
 
 ---
 
@@ -27,11 +29,22 @@ head:
 
 Add list and indentation controls to your `init.toolbar`:
 
-```ts
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('<ul><li>First item</li></ul>');
+
 const editorConfig: EditorInit = {
     toolbar:
         'undo redo | blocks | bullist numlist checklist outdent indent | removeformat',
 };
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
 ```
 
 ---
@@ -47,6 +60,8 @@ const editorConfig: EditorInit = {
 | **Decrease Indent** | `outdent`       | Decreases indentation depth or exits list | `Shift+Tab` (inside list) |
 
 The Decrease Indent and Increase Indent buttons use matching filled format-indent icons. The arrow points left for decrease and right for increase.
+
+In a table cell, `Tab` and `Shift+Tab` move between cells rather than changing indentation, as described in the [table editor](./table-editor.html) guide.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: "React Table Editor"
-description: "Insert and edit HTML tables with a visual grid, table properties, row and column operations, cell actions, and keyboard navigation."
+title: "Tables in the React Editor"
+description: "Insert and edit tables in the React Editor: a grid picker sized by tableGridSize, row and column tools, merge and split cells, and table properties."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Table Editor
+# Tables in the React Editor
 
-`@erag/text-editor-react` includes complete table creation and editing tools built into the toolbar and menubar.
+Tables in the React `Editor` are built in: add `table` to the toolbar string in `init` and users can insert a grid, add or remove rows and columns, merge and split cells, and edit table and cell properties. The size of the insert grid comes from `tableGridSize`, and the finished `<table>` markup is passed to `onChange` like any other content.
+
+The Table menu entries are also listed in [menubar customization](./menubar-customization.html).
 
 ---
 
@@ -57,6 +59,6 @@ When a table or table cell is focused inside the editor canvas, the Table menu u
 - **Cell Operations**: Cell properties, merge cells, and split cells. **Merge cells** from the Table menu joins the current cell with the next cell in the row: the content of both is kept (separated by a line break when both have text) and the column span is added up. Nothing happens when there is no next cell.
 - **Table Properties**: Width, cell padding, borders, colors, and alignment through the properties dialog. The dialog opens with the table's current values.
 
-Table-only actions remain disabled until the current selection is inside a table. Press `Tab` or `Shift+Tab` inside a cell to move forward or backward through table cells.
+Table-only actions remain disabled until the current selection is inside a table. Press `Tab` or `Shift+Tab` inside a cell to move forward or backward through table cells. Outside a table, the same keys change list depth, as described in [lists and indentation](./lists-and-indentation.html).
 
 Table alignment is applied with table margins so left, center, and right remain visually distinct across editor widths. Cell properties separately support horizontal left/center/right alignment and vertical top/middle/bottom alignment.

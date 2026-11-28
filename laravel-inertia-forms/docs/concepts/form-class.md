@@ -21,7 +21,7 @@ head:
 
 # Form Class
 
-Every form is a class that extends `Erag\InertiaForms\Form` and implements one method: `fields()`.
+Every form is a class that extends `Erag\InertiaForms\Form` and implements one method: `fields()`. The [Introduction](/guide/introduction#how-it-fits-together) shows where the class sits between your controller and `<Form>`.
 
 ```php
 use Erag\InertiaForms\Fields\Submit;

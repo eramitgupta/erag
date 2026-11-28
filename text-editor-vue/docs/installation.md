@@ -1,6 +1,6 @@
 ---
-title: "Installation & Setup Guide"
-description: "Install @erag/text-editor-vue, configure its Vue peer dependency, import the editor stylesheet, and review its Node.js build requirements."
+title: "Installing the Vue 3 Text Editor"
+description: "Install @erag/text-editor-vue with npm, pnpm or yarn, meet the Vue 3.5+ peer requirement, and load its stylesheet from main.ts or a script setup SFC."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Installation
+# Installing @erag/text-editor-vue in Vue 3
 
-You can install `@erag/text-editor-vue` using your preferred package manager.
+Getting `@erag/text-editor-vue` into a Vue 3 project takes three steps: install the package, import its stylesheet, and import `Editor` into the single-file component where you bind content with `v-model`. New to the package? The [introduction](./introduction.html) covers how it works before you start.
 
 ## Install Package
 
@@ -58,7 +58,7 @@ node --version
 # v24.0.0 or newer
 ```
 
-Node.js is not used by the editor at browser runtime.
+Node.js is not used by the editor at browser runtime. You need Node.js 24 only to work on the package source; see the [contributing guide](./contributing.html).
 
 ---
 
@@ -83,6 +83,22 @@ import '@erag/text-editor-vue/style.css';
 </script>
 ```
 
+A first component only needs a ref bound with `v-model`:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor } from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
+
+const content = shallowRef('<p>Hello</p>');
+</script>
+
+<template>
+    <Editor v-model="content" />
+</template>
+```
+
 ---
 
 ## CSS reset compatibility
@@ -90,6 +106,8 @@ import '@erag/text-editor-vue/style.css';
 If your application uses a CSS reset, list markers inside standard lists (`<ul>`, `<ol>`) might normally be hidden.
 
 `@erag/text-editor-vue` includes scoped marker and indentation styles inside `.erag-editor`, ensuring list items and numbers render cleanly without conflicts.
+
+With the editor on the page, continue with the [examples](./examples.html) or look up props and events in the [API reference](./api.html).
 
 ::: tip Related guide
 [Nuxt rich text editor](https://erag.in/blog/nuxt-rich-text-editor.html) sets the editor up in Nuxt with `<ClientOnly>`, `v-model` and a server route that sanitizes the HTML.

@@ -1,6 +1,6 @@
 ---
-title: "usePhoneNumber API Reference"
-description: "Complete API reference for the usePhoneNumber React hook — parameters, returned states, formatted strings, and handleInput handlers."
+title: "usePhoneNumber Hook API for React"
+description: "Reference for the React usePhoneNumber hook: the options argument, each plain return value, and how handleInput treats events, strings and countries."
 head:
     - - meta
       - name: robots
@@ -16,35 +16,42 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs/api.md
 </div>
 
+# React Hook API Reference
 
-# API Reference
+`usePhoneNumber` from `@erag/phone-number-react` takes one optional options object and returns plain values plus one handler. None of the returned values is a ref or an observable. Each render gives you a new object, and you read `phone.localPhone` or `phone.isValid` straight in your JSX.
+
+For a walkthrough instead of a reference, see [basic usage](./usage.html).
 
 ## `usePhoneNumber(options?)`
-
-The main hook export.
 
 ```ts
 import { usePhoneNumber } from '@erag/phone-number-react'
 
-const phone = usePhoneNumber(options?)
+function usePhoneNumber(options?: PhoneNumberOptions): PhoneNumberHelpers
 ```
 
 ### Parameters
 
 | Parameter | Type | Default | Description |
 | --------- | ---- | ------- | ----------- |
-| `options` | `PhoneNumberOptions` | `phoneNumberData` | Optional. Pass a data object to override country data, set the default country, or pre-fill the phone number. |
+| `options` | `PhoneNumberOptions` | `phoneNumberData` | Optional. Country data, the starting country, and a starting phone value. |
 
 ### Options shape
 
 ```ts
 interface PhoneNumberOptions {
-  countries?: PhoneCountry[]    // Override country list
-  dialCodes?: PhoneDialCode[]   // Override dial-code list
-  countryCode?: string          // Default selected country ISO2 code (e.g. 'IN')
-  phone?: string                // Pre-fill phone number
+  countries?: PhoneCountry[]    // Country list; the bundled list is used when missing
+  dialCodes?: PhoneDialCode[]   // Dial-code list
+  countryCode?: string          // Starting country, for example 'IN'
+  phone?: string                // Starting phone value
 }
 ```
+
+How the hook reads each option:
+
+- `countries` is read on every render, so a new array from state is picked up on the next render. See [custom data](./custom-data.html).
+- `countryCode` and `phone` seed `useState` and are only used on the first render.
+- `dialCodes` is part of the accepted shape, but none of the returned values are computed from it.
 
 ---
 
@@ -56,7 +63,7 @@ interface PhoneNumberOptions {
 countryOptions: PhoneCountry[]
 ```
 
-List of all countries for rendering in a `<select>` or custom dropdown. Derived from bundled data or your custom data.
+The country list to render in a `<select>` or a custom dropdown. It is the `countries` array you passed, or the bundled list.
 
 ---
 
@@ -66,7 +73,7 @@ List of all countries for rendering in a `<select>` or custom dropdown. Derived 
 selectedCountry: PhoneCountry | undefined
 ```
 
-The currently selected country object. Use `selectedCountry?.isoCode2` as the `value` on a controlled `<select>`.
+The selected country record, or `undefined` when no record matches the current key. Use `selectedCountry?.isoCode2` as the `value` of a controlled `<select>`.
 
 ---
 
@@ -76,9 +83,7 @@ The currently selected country object. Use `selectedCountry?.isoCode2` as the `v
 localPhone: string
 ```
 
-The normalized local phone digits. Non-numeric characters are stripped and the value is truncated to the selected country's max length.
-
-Use as the controlled `value` on your phone `<input>`.
+The cleaned local digits: non-digits removed, a leading calling code removed, and cut to the country's maximum length. Use it as the controlled `value` of your phone `<input>`.
 
 ---
 
@@ -88,7 +93,7 @@ Use as the controlled `value` on your phone `<input>`.
 callingCode: string | null
 ```
 
-The calling code for the selected country, for example `+91` for India or `+1` for the United States. Returns `null` if no match is found.
+The first entry of the selected country's `countryCodes`, with a `+` in front, for example `+91` for India. It is `null` when the country is not found or has no codes.
 
 ---
 
@@ -98,7 +103,7 @@ The calling code for the selected country, for example `+91` for India or `+1` f
 mask: string
 ```
 
-A mask pattern string for the selected country, for example `XXXXX XXXXX` for India. Use it as an input `placeholder`. No masking library is involved.
+A pattern where `#` stands for a digit, for example `+91 ##### #####` for India or `+44 ##### #####` for the United Kingdom. It is built from metadata bundled in the package, keyed by the country's ISO2 code. Use it as a `placeholder` or a hint. The hook does not apply it to the input.
 
 ---
 
@@ -108,7 +113,7 @@ A mask pattern string for the selected country, for example `XXXXX XXXXX` for In
 isValid: boolean
 ```
 
-`true` when `localPhone` has a non-zero length that matches one of the selected country's allowed phone lengths. `false` otherwise.
+`true` when `localPhone` is not empty and its length is one of the selected country's allowed lengths. `false` otherwise.
 
 ---
 
@@ -118,24 +123,24 @@ isValid: boolean
 handleInput: (value: PhoneInputValue) => boolean
 ```
 
-The unified input handler.
-
-**Accepted values:**
+The handler for both the phone input and the country select.
 
 | Input type | Behavior |
 | ---------- | -------- |
-| `ChangeEvent<HTMLInputElement>` | Reads `event.target.value`, normalizes, truncates, updates `localPhone` |
-| `string` | Normalizes and applies the string as the new phone value |
-| `PhoneCountry` object | Updates the selected country |
+| `ChangeEvent<HTMLInputElement>` | Reads `event.target.value`, cleans and cuts it, stores it, and writes the cleaned digits back to `event.target.value` |
+| `string` | Cleans and cuts the string and stores it |
+| `PhoneCountry` object | Switches the selected country and re-cuts the current digits for it |
 
-**Returns:** `boolean` — `true` if the resulting phone is valid, `false` otherwise.
+**Returns:** `boolean`. For an event or a string, it is the validity of the new digits. For a country object, it is worked out before the switch, so read `isValid` on the next render.
 
-**Usage on phone input:**
+On the phone input:
+
 ```tsx
 <input value={phone.localPhone} onChange={phone.handleInput} />
 ```
 
-**Usage on country select:**
+On the country select:
+
 ```tsx
 onChange={(e) =>
   phone.handleInput(
@@ -146,12 +151,22 @@ onChange={(e) =>
 
 ---
 
+## Allowed lengths and maximum length
+
+The allowed lengths come from the first of these fields that is set on the country record: `phone_lengths`, `phoneLengths`, `phone_length`, `phoneLength`, `phone_max_length`, `phoneMaxLength`. If none is set, the bundled metadata for the country's ISO2 code is used. The bundled country records do not set any of these fields, so with the default data every length comes from that metadata.
+
+The maximum length is the largest allowed length. If a country has no lengths at all, input is capped at 15 digits minus the calling code digits, and `isValid` stays `false`.
+
+---
+
 ## Exported data
 
 ```ts
 import {
-  countries,        // PhoneCountry[]
-  dialCodes,        // PhoneDialCode[]
+  countries,        // PhoneCountry[], 246 records
+  dialCodes,        // PhoneDialCode[], 574 records
   phoneNumberData,  // { countries, dialCodes }
 } from '@erag/phone-number-react'
 ```
+
+The types behind every signature on this page are described on the [TypeScript types page](./types.html). For full components, see the [examples](./examples.html).

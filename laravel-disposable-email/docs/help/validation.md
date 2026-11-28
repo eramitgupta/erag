@@ -27,3 +27,5 @@ If a disposable address passes:
 - Use `Disposable::check($email)->toArray()` to inspect the match source.
 
 If RFC/DNS validation fails, verify the selected mode, network DNS access, and PHP `intl` for `dns` or `spoof`.
+
+If syncing or clearing the cache does not help, see [Sync and Cache Help](./sync-cache.html). Other common problems are listed on the [troubleshooting](../troubleshooting.html) page.

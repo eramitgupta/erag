@@ -18,7 +18,7 @@ head:
 
 # Disks and Directories
 
-`disks` decides where the package looks. Nothing outside these locations is scanned, trashed or deleted.
+`disks` decides where the package looks. Nothing outside these locations is scanned, trashed or deleted. A fresh config from [`orphan:install`](../commands/install.md) has an empty `disks` list, so nothing is scanned until you add one.
 
 ```php
 'disks' => [

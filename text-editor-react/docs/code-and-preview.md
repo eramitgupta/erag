@@ -1,6 +1,6 @@
 ---
-title: "Code, Preview and Fullscreen"
-description: "Edit sanitized HTML source, preview and print editor content, and use native or fallback fullscreen editing modes in React."
+title: "React Editor HTML Source and Preview"
+description: "Open the HTML source dialog, sanitized preview and fullscreen mode in the React editor from the toolbar or from a ref with openSourceCode and openPreview."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,29 @@ head:
 </div>
 
 
-# Code, Preview & Fullscreen
+# HTML source, preview, and fullscreen in React
 
-`@erag/text-editor-react` includes tools for HTML source code editing, live sanitized previewing, and distraction-free fullscreen writing.
+The React editor has three plugins for checking and focusing on output: `code` opens the HTML source, `preview` shows a sanitized read-only view, and `fullscreen` expands the editor across the viewport. Users reach them from the toolbar and menus, and your own buttons can open the dialogs through the editor `ref`:
+
+```tsx
+import { useRef } from 'react';
+import { Editor, type EditorInstance } from '@erag/text-editor-react';
+
+export default function ReviewableEditor() {
+    const editor = useRef<EditorInstance>(null);
+
+    return (
+        <>
+            <button type="button" onClick={() => editor.current?.openPreview()}>
+                Preview
+            </button>
+            <Editor ref={editor} defaultValue="<p>Draft</p>" />
+        </>
+    );
+}
+```
+
+All ref methods are listed in the [API reference](./api.html).
 
 ---
 
@@ -77,7 +97,7 @@ Programmatic invocation:
 editor.current?.openPreview();
 ```
 
-You can also choose **File → Print** without opening Preview. The editor creates a temporary print-only portal, calls the browser print dialog, and cleans the portal afterward so the surrounding application page is not part of the printed document.
+You can also choose **File → Print** without opening Preview. The editor creates a temporary print-only portal, calls the browser print dialog, and cleans the portal afterward so the surrounding application page is not part of the printed document. Printing is also covered with the other everyday actions in [editor workflow and responsive UI](./editing-experience.html).
 
 ---
 

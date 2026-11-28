@@ -1,6 +1,6 @@
 ---
-title: "Installation & Setup"
-description: "Install @erag/phone-number-vue using npm, yarn, or pnpm. Lightweight, zero dependencies, and built specifically for Vue 3 Composition API."
+title: "Install the Vue 3 Phone Number Composable"
+description: "Add @erag/phone-number-vue to a Vue 3 project with npm, yarn or pnpm, check the vue ^3.0.0 peer dependency, and try the composable in a script setup SFC."
 head:
     - - meta
       - name: robots
@@ -16,10 +16,11 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs/installation.md
 </div>
 
+# Installing Phone Number Vue
 
-# Installation
+`@erag/phone-number-vue` has one peer dependency, `vue` at `^3.0.0`, and no runtime dependencies. The composable imports `ref`, `computed` and `unref` from your project's own copy of Vue; the package build keeps `vue` external instead of bundling it.
 
-`@erag/phone-number-vue` has a single peer dependency — Vue 3. No masking library, no extra runtime dependencies.
+To find out first whether the composable fits your project, read the [introduction](./introduction.html).
 
 ## Install the package
 
@@ -44,28 +45,37 @@ pnpm add @erag/phone-number-vue
 | Requirement | Version  |
 | ----------- | -------- |
 | Vue          | `^3.0.0` |
-| Node.js      | `>=16`   |
-| TypeScript   | `^5.0` (optional but recommended) |
+| TypeScript   | Optional. Type declarations ship in the package. |
 
-## Verify the install
+The package is published as an ES module only. Its `exports` field has an `import` entry and no `require` entry.
 
-After installing, import the composable to confirm the package resolves correctly:
+## Try it in a component
 
-```ts
+Drop this single-file component into a page. With the bundled data it should print `india +91`, the default country and its calling code (bundled country names are lowercase):
+
+```vue
+<script setup lang="ts">
 import { usePhoneNumber } from '@erag/phone-number-vue'
+
+const { selectedCountry, callingCode } = usePhoneNumber()
+</script>
+
+<template>
+  <p>{{ selectedCountry?.name }} {{ callingCode }}</p>
+</template>
 ```
 
-If TypeScript resolves the types without errors, the install is complete.
+Call `usePhoneNumber` from `<script setup>`, a `setup()` function, or your own composable, the same places you would use `ref` and `computed`.
 
 ## What is included
 
-The package ships with:
+The package exports:
 
-- `usePhoneNumber` — the main composable
-- `countries` — bundled country metadata array
-- `dialCodes` — bundled dial-code metadata array
-- `phoneNumberData` — combined default data object
-- Full TypeScript types for all exports
+- `usePhoneNumber`, the composable
+- `countries`, the bundled country records
+- `dialCodes`, the bundled dial-code records
+- `phoneNumberData`, an object holding both lists
+- TypeScript types, including the Vue ref types of the return value, listed on the [types page](./types.html)
 
 ```ts
 import {
@@ -75,3 +85,7 @@ import {
   phoneNumberData,
 } from '@erag/phone-number-vue'
 ```
+
+## Next step
+
+Continue with [basic usage](./usage.html) to bind the refs with `v-model`, or see the [API reference](./api.html) for every return value. The [Phone Number Vue home page](./) has a short summary of the package.

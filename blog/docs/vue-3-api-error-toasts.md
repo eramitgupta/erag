@@ -406,7 +406,7 @@ No. `fetch` resolves for any HTTP response, including 404 and 500, and sets `res
 
 ### Can I call useToast() outside a Vue component?
 
-With `@erag/vue-toastification`, yes. It keeps its toasts in one shared list inside the package, so you can call it in plain `.ts` files, stores and helpers. The plugin still has to be registered in `main.ts`.
+With `@erag/vue-toastification`, yes. It keeps its toasts in one shared list inside the package, so you can call it in plain `.ts` files, stores and helpers. The plugin still has to be registered in `main.ts`. The [Pinia toast notifications guide](./vue-pinia-toast-notifications.md) shows this inside store actions.
 
 ### Should validation errors be shown in a toast?
 

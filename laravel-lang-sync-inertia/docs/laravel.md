@@ -257,6 +257,8 @@ When you call `syncLangFiles('messages')`:
 3. Your frontend helper reads from `page.props.lang`.
 4. Keys like `messages.greeting.name` resolve automatically.
 
+For the bigger picture of how translations move from Laravel to your components, see the [introduction](./introduction.html).
+
 ## Locale-based loading
 
 The package uses Laravel's current locale, so this structure works out of the box:

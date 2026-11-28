@@ -1,6 +1,6 @@
 ---
-title: "Basic & Reactive Usage"
-description: "Learn how to bind usePhoneNumber with custom country select dropdowns, input elements, validation indicators, and v-model forms in Vue 3."
+title: "Binding usePhoneNumber with v-model in Vue 3"
+description: "Bind the Vue usePhoneNumber composable with v-model: selectedCountry on the select, localPhone with @input handleInput on the field, plus starting options."
 head:
     - - meta
       - name: robots
@@ -16,10 +16,11 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs/usage.md
 </div>
 
+# Basic Usage in Vue 3
 
-# Basic Usage
+In a Vue 3 single-file component you destructure the composable in `<script setup>` and bind its refs in the template. `v-model="selectedCountry"` drives the country select, `v-model="localPhone"` together with `@input="handleInput"` drives the phone field, and `callingCode`, `mask` and `isValid` re-compute whenever either of them changes.
 
-Import `usePhoneNumber` and destructure the values you need in your `<script setup>` block.
+Install the package first if you have not: see [installation](./installation.html).
 
 ## Minimal example
 
@@ -65,24 +66,37 @@ const {
     <!-- Helpers -->
     <p>Calling code: {{ callingCode }}</p>
     <p>Mask: {{ mask }}</p>
-    <p>{{ isValid ? '✅ Valid phone number' : '❌ Enter a valid phone number' }}</p>
+    <p>{{ isValid ? 'Valid phone number' : 'Enter a valid phone number' }}</p>
   </div>
 </template>
 ```
 
-## How `handleInput` works
+## What `handleInput` does
 
-Pass `@input="handleInput"` on the phone text field. `handleInput` accepts:
+`v-model` alone would store whatever the user types. `@input="handleInput"` runs on the same event and replaces it with the cleaned value. `handleInput` accepts:
 
-- A native `InputEvent` (from `@input`)
-- A plain `string` value
-- A `PhoneCountry` object (to update the selected country)
+- A native input `Event` (from `@input`)
+- A plain `string`
 
-It strips non-numeric characters, truncates to the country's max length, updates `localPhone`, and returns `true` if the new value is valid.
+It removes non-digits, removes a leading calling code, cuts the digits to the country's maximum length, sets `localPhone`, writes the cleaned digits back to the input element, and returns `true` if the new value has a valid length.
+
+The update is synchronous. Right after `handleInput` returns, `localPhone.value` and `isValid.value` already hold the new state:
+
+```ts
+function onPaste(text: string) {
+  handleInput(text)              // e.g. '+91 98765-43210'
+  console.log(localPhone.value)  // '9876543210'
+  console.log(isValid.value)     // true
+}
+```
+
+::: warning Country changes go through selectedCountry
+In the Vue composable, `handleInput` always treats its argument as phone input. Passing it a country object does not switch the country; it clears the digits. Change the country through `selectedCountry` instead.
+:::
 
 ## How `selectedCountry` works
 
-`selectedCountry` is a `WritableComputedRef`. Binding it with `v-model` on a `<select>` where each `<option>` has `:value="country"` (the full country object) allows the composable to automatically update the calling code, mask, and validation when the selection changes.
+`selectedCountry` is a `WritableComputedRef`. Bind it with `v-model` on a `<select>` whose options use the full country object as `:value`:
 
 ```vue
 <select v-model="selectedCountry">
@@ -92,20 +106,42 @@ It strips non-numeric characters, truncates to the country's max length, updates
 </select>
 ```
 
-## Default country
-
-The composable defaults to India (`IN`). To change the default, pass a `countryCode` option:
+Setting it updates the internal country key, re-cuts the current digits for the new country, and so updates `callingCode`, `mask` and `isValid`. You can also set it from code:
 
 ```ts
-const phone = usePhoneNumber({ countryCode: 'US' })
+selectedCountry.value = countryOptions.value.find((c) => c.isoCode2 === 'GB')
+```
+
+## Reacting to changes
+
+The return values are ordinary Vue refs, so `watch` and `computed` work on them:
+
+```ts
+import { watch } from 'vue'
+
+watch(isValid, (valid) => {
+  console.log(valid ? 'Number looks complete' : 'Number is incomplete')
+})
+```
+
+## Default country
+
+The composable starts with India (`IN`). Pass `countryCode` to start elsewhere:
+
+```ts
+const phone = usePhoneNumber({ countryCode: 'GB' })
 ```
 
 ## Pre-fill a phone number
 
-Pass a `phone` option to pre-populate `localPhone`:
+Pass `phone` to start `localPhone` with a value, for example a saved number:
 
 ```ts
 const phone = usePhoneNumber({ countryCode: 'IN', phone: '9876543210' })
 ```
 
-The value is normalized and truncated to the selected country's max length automatically.
+The value is cleaned and cut to the country's maximum length. `countryCode` and `phone` are read once, when `usePhoneNumber` runs.
+
+## Next steps
+
+See complete forms, including one with Inertia, on the [examples page](./examples.html). To use your own country list or a ref filled from an API, read [custom data](./custom-data.html). Every ref and its type is in the [API reference](./api.html).

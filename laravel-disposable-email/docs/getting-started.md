@@ -59,4 +59,6 @@ If you need manual registration on Laravel 10, add the provider to `config/app.p
 php artisan erag:install-disposable-email
 ```
 
-This command publishes `config/disposable-email.php`, clears the package cache, and gets the package ready for custom domain management.
+This command publishes `config/disposable-email.php`, clears the package cache, and gets the package ready for custom domain management. If the installer or provider registration fails, see [Setup and Blade Help](./help/setup-blade.html).
+
+Upgrading from an older release? Follow the [5.x upgrade guide](./upgrades/v5.html) to move to the current facade.

@@ -60,6 +60,8 @@ class SignupForm extends Form
 }
 ```
 
+The workspace URL is a [Slug](/fields/slug) made from the `workspace` field, and the code is an [OTP Input](/fields/otp-input).
+
 The controller and the page don't change: pass `SignupForm::make()` to Inertia, render `<Form>`, and validate with `#[Validate]` as usual.
 
 Try it on the **Onboarding wizard** form in the [Live Demo](/demo).

@@ -223,7 +223,7 @@ A dialog that says "Are you sure?" with **OK** and **Cancel** trains people to c
 
 ## A confirm dialog is not authorization
 
-This one is easy to forget. The modal is a UX step; it stops accidental clicks, not deliberate requests. Anyone can send `DELETE /posts/5` without ever seeing your button. That's why the controller above calls `Gate::authorize('delete', $post)` before deleting. Keep your policies and validation on the server no matter what the frontend asks.
+This one is easy to forget. The modal is a UX step; it stops accidental clicks, not deliberate requests. Anyone can send `DELETE /posts/5` without ever seeing your button. That's why the controller above calls `Gate::authorize('delete', $post)` before deleting. When that check fails, the 403 can be shown as a toast, as in [Inertia v3 error handling with toasts](./inertia-error-handling-toasts.md). Keep your policies and validation on the server no matter what the frontend asks.
 
 ## Custom icon and styling
 

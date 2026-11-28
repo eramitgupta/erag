@@ -28,6 +28,8 @@ Detailed walkthrough of key features included in `@erag/vue-toastification`.
 - **Apple-style animations**: Smooth CSS-based keyframes transition popups, slide-ins, and gap-filling changes dynamically.
 - **TypeScript First-class**: Complete autocomplete support for positions, durations, modal configurations, and type checks.
 - **Zero third-party dependencies**: Lightweight, high-performance module layout optimized for production bundles.
+
+Vue 3 is the only peer dependency. See [Installation](./installation.html) to add the package.
 - **Scoped CSS prefixes**: Scoped using `erag-` class namespaces to prevent framework interference.
 
 ---

@@ -63,14 +63,17 @@ const heroEditorConfig: EditorInit = {
                         Editor <span class="text-gradient">for React</span>
                     </h1>
                     <p class="hero-subtitle">
-                        Build powerful editors with zero runtime dependencies.
-                        Supports Mentions, Merge Tags, Templates, Tables, Image
-                        Upload & Resizing, HTML Editing, TypeScript, and Native
-                        Browser APIs.
+                        One <code>&lt;Editor&gt;</code> component for React 18
+                        and 19. Use it controlled with <code>value</code> and
+                        <code>onChange</code>, or uncontrolled with
+                        <code>defaultValue</code>, and call editor methods
+                        through a typed <code>ref</code>.
                     </p>
                     <p class="hero-description">
-                        @erag/text-editor-react is built from scratch with native
-                        browser APIs. No TinyMCE, CKEditor, or Quill.
+                        @erag/text-editor-react has no runtime dependencies
+                        besides React and React DOM, renders safely on the
+                        server for Next.js and Inertia, and is written with
+                        native browser APIs. No TinyMCE, CKEditor, or Quill.
                     </p>
                     <div class="hero-actions">
                         <a

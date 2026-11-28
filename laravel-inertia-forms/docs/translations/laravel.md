@@ -21,7 +21,7 @@ head:
 
 # Laravel Messages
 
-The package writes a few validation messages and attribute names itself. They live in a language file you can publish and translate per locale.
+The package writes a few validation messages and attribute names itself. They live in a language file you can publish and translate per locale. The [translations overview](/translations/) shows how this file fits next to the frontend text.
 
 ## Publish the language file
 
@@ -45,7 +45,7 @@ The namespace is `inertia-forms`, so the package reads its keys as `inertia-form
 
 ## Override example
 
-A complete Dutch file. Copy it to `lang/vendor/inertia-forms/nl/inertia-forms.php`:
+A complete Dutch file. Copy it to `lang/vendor/inertia-forms/nl/inertia-forms.php` (the matching frontend text is in the [Dutch starter file](/translations/dutch-starter)):
 
 ```php
 <?php

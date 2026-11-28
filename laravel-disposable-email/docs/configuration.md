@@ -60,7 +60,7 @@ This sets the timeout, in seconds, for HTTP requests made by the sync command (`
 
 ### `cache_enabled`
 
-This enables caching for the compiled disposable domain list.
+This enables caching for the compiled disposable domain list. See [Caching](./advanced/cache.html) for when to clear it.
 
 ### `cache_ttl`
 
@@ -84,7 +84,7 @@ This controls whether blocked parent domains also block subdomains.
 'block_subdomains' => true,
 ```
 
-When enabled, blocking `tempmail.com` also blocks `mail.tempmail.com`.
+When enabled, blocking `tempmail.com` also blocks `mail.tempmail.com`. See [Subdomain Blocking](./domains/subdomains.html) for details.
 
 ## Example configuration
 

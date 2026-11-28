@@ -21,7 +21,7 @@ head:
 
 # Quick Start
 
-In this guide you build a "Create user" form: a PHP class, two routes, and one page.
+In this guide you build a "Create user" form: a PHP class, two routes, and one page. The [Introduction](/guide/introduction) explains how these parts fit together.
 
 ## 1. Generate a form class
 

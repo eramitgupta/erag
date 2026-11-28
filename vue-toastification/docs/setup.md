@@ -19,7 +19,7 @@ head:
 
 # Application Setup
 
-Register the `@erag/vue-toastification` plugin in your application entry file.
+Register the `@erag/vue-toastification` plugin in your application entry file. If you have not added the package yet, start with [Installation](./installation.html).
 
 ## Registering the Plugin
 

@@ -1,6 +1,6 @@
 ---
-title: "React Editor Templates"
-description: "Provide searchable, grouped HTML templates through EditorInit, preview sanitized content, insert at the caret, and handle typed template events."
+title: "Content Templates in React Editor"
+description: "Give React users grouped, searchable HTML templates through init.templates, preview each one before insert, and handle inserts with onTemplateInsert."
 head:
     - - meta
       - name: robots
@@ -17,18 +17,20 @@ head:
 </div>
 
 
-# Templates
+# Content Templates in the React Editor
 
-The **Templates** feature allows users to insert predefined HTML snippets—such as quick email replies, proposal headers, meeting notes, and document structures—directly into the editor canvas at the active cursor position.
+Templates are reusable HTML snippets, such as quick email replies, proposal headers, or meeting notes, that users insert at the caret. In React you supply them as an `EditorTemplateItem[]` array on the `templates` key of the `init` prop, and the `onTemplateInsert` callback prop tells your component which template was used.
+
+Template content can include [merge tags](./merge-tags.html) such as <code>&#123;&#123;client.name&#125;&#125;</code>. The [Laravel and Inertia guide](./laravel-integration.html) shows how to replace them on the server right after a template is inserted.
 
 ---
 
 ## Key Highlights
 
-- 📋 **Preset Boilerplates**: Pre-load structured HTML templates for quick insertion.
-- 🔍 **Instant Search & Category Tabs**: Search templates by title or description, and filter by custom group names.
-- 👁️ **Live Preview Modal**: Preview sanitized template HTML rendering before inserting.
-- 🎯 **Caret Insertion**: Inserts template content precisely at the user's saved selection cursor.
+- 📋 **Your own snippets**: Pass any number of HTML templates in `init.templates.items`; nothing is bundled.
+- 🔍 **Search and group tabs**: Users find a template by its label or description and narrow the list by `group`.
+- 👁️ **Preview first**: The dialog shows the sanitized HTML before anything is added to the document.
+- 🎯 **Inserted at the caret**: Content goes where the cursor was, and `onChange` receives the updated HTML.
 
 ---
 
@@ -99,7 +101,7 @@ No starter templates are bundled. The Templates menu appears only when the featu
 
 ## Interactive Template Modal Dialog
 
-Enabling templates adds a dynamic top-level **Templates** menubar entry when configured items exist. If `menubar` is an explicit array, include `'templates'` at the desired position.
+Enabling templates adds a dynamic top-level **Templates** menubar entry when configured items exist. If `menubar` is an explicit array, include `'templates'` at the desired position (see [menubar customization](./menubar-customization.html)).
 
 Opening the modal presents:
 

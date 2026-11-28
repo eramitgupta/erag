@@ -14,7 +14,7 @@ image: /images/laravel-french-translation.jpg
 
 ![French registration form with Laravel validation messages in French and a vueLang() call from Laravel Lang Sync Inertia](/images/laravel-french-translation.jpg)
 
-To get Laravel validation messages in French, run `composer require laravel-lang/common` and `php artisan lang:add fr`, then set `APP_LOCALE=fr` in `.env`. An empty first name now fails with "Le champ prénom est obligatoire." instead of "The first name field is required." To show the same French text in Inertia Vue or React pages, call `syncLangFiles()` from Laravel Lang Sync Inertia and read each line with `__()`.
+French doesn't fit into message templates as easily as English. "De" turns into "d'" before a vowel, zero takes the singular, and "!" and "?" get a space in front of them. Laravel handles most of this once you install French with `composer require laravel-lang/common` and `php artisan lang:add fr` and set `APP_LOCALE=fr`: an empty first name then fails with "Le champ prénom est obligatoire." instead of "The first name field is required." This guide fixes the lines that still read wrong, then shares them with Inertia Vue and React pages through `syncLangFiles()` from Laravel Lang Sync Inertia.
 
 Install both packages first:
 
@@ -53,6 +53,8 @@ APP_FAKER_LOCALE=fr_FR
 ```
 
 Use `fr`, not `fr_FR` or `fr-FR`. Laravel treats the locale as a folder name, so `APP_LOCALE=fr` reads `lang/fr/validation.php`. laravel-lang/lang ships French in a single `fr` folder, with no separate Canadian, Belgian or Swiss versions. Faker is the exception: it has no plain `fr`, so it needs `fr_FR`.
+
+One `fr` folder serves France, Belgium, Switzerland and Quebec well enough for interface text. The main difference you may want to handle is vocabulary: Quebec's language office recommends "courriel" where France says "e-mail". If that matters to your Canadian users, create a complete `lang/fr_CA` folder and add `fr_CA` to your supported locales. Copy every group into it, because neither Laravel nor `syncLangFiles()` falls back from `fr_CA` to `fr`.
 
 The fallback only helps on the server. When a line is missing from `lang/fr`, Laravel falls back to English. `syncLangFiles()` has no fallback: it reads the folder for the active locale and nothing else, so a missing French group means raw keys in your Vue page.
 
@@ -510,7 +512,7 @@ The first test sends a Canadian browser header and still gets `fr`. The second f
 
 ## Common problems and fixes
 
-### Labels show `validation.attributes.last_name`
+### Labels show `validation.attributes.last_name` after `lang:add fr`
 
 The French `attributes` array is missing that key. Either you installed only laravel-lang/lang, which has no field names, or the page never called `syncLangFiles('validation')`. Check `lang/en/validation.php` too; the frontend has no fallback.
 
@@ -526,28 +528,32 @@ French puts a space before `!`, `?`, `:` and `;`, and the laravel-lang lines use
 
 `Intl` and Laravel's `Number::currency(1234.5, in: 'EUR', locale: 'fr')` both use a narrow no-break space (U+202F) between thousands and a no-break space (U+00A0) before `€`. Compare with `"1\u{202F}234,50\u{00A0}€"`.
 
-### Labels are French but errors are English
+### A test for "S'inscrire" fails although the page looks right
 
-`syncLangFiles()` ran before `App::setLocale()`, or a later middleware set the locale back to `en`. The [translation drift guide](./laravel-lang-sync-locale-drift.md) explains why the locale should be decided on the server, once, before anything is synced.
+French text often mixes two apostrophes: the straight `'` (U+0027) and the typographic `’` (U+2019). They look almost the same on screen but are different characters, so `->where('lang.workshops.register', "S'inscrire")` fails if the lang file says `S’inscrire`. Pick one apostrophe for all your French files and use the same one in tests. The same goes for the no-break spaces before `!` and `?`.
+
+### Dates read "Mardi 1 Décembre 2026"
+
+Someone put Tailwind's `capitalize` class on the date, which capitalizes every word. French writes day and month names in lowercase, so only the first letter of the sentence should change. Use `first-letter:uppercase`, as in the Vue page above, to get "Mardi 1 décembre 2026".
 
 ## Frequently asked questions
 
-### Why are my validation messages still in English after setting the locale?
+### I ran `lang:add fr`, so why are the messages still in English?
 
 Check four things, in this order:
 
 1. **Cached config.** After `php artisan config:cache`, Laravel ignores `.env` changes. Run `php artisan config:clear`, then `php artisan config:show app.locale` should print `fr`.
 2. **`APP_LOCALE` vs `app.locale`.** `APP_LOCALE` only works if `config/app.php` reads it with `'locale' => env('APP_LOCALE', 'en')`. Older apps sometimes hard-code `'locale' => 'en'`.
 3. **The folder.** Laravel looks for `lang/fr/validation.php`. If it's missing, or named `fr_FR`, every line silently falls back to `APP_FALLBACK_LOCALE`, which is English.
-4. **Timing.** A form request validates before your controller method runs, so `App::setLocale('fr')` inside the controller is too late. Set the locale in middleware.
+4. **Timing.** A form request validates before your controller method runs, so `App::setLocale('fr')` inside the controller is too late. Set the locale in middleware. The [translation drift guide](./laravel-lang-sync-locale-drift.md) explains why the locale should be decided on the server, once, before anything is synced.
 
 ### Should I use fr or fr_FR as the Laravel locale?
 
 Use `fr`. laravel-lang/lang ships one `fr` folder, and `syncLangFiles()` reads the folder named after the locale. `fr_FR` would find nothing and share empty groups. Only Faker needs `fr_FR`.
 
-### How do I use Laravel's French validation messages in Vue or React?
+### Can I put the article into French field names, like "l'adresse e-mail"?
 
-Call `syncLangFiles('validation')` in the controller after the locale is set, then read lines with `__()` from `vueLang()` or `reactLang()`. Errors from a failed submit already arrive in French. The [validation errors guide](./laravel-lang-sync-validation-errors.md) covers custom messages in more depth.
+No. Most laravel-lang lines start with "Le champ :attribute", so an article in the name gives "Le champ l'adresse e-mail est obligatoire." Keep the `attributes` values bare ("adresse e-mail", "nom de famille") and override the few rules that need an article, per field, in your own group file as shown above. In Vue or React, read those lines with `__()` after `syncLangFiles('validation')`; the [validation errors guide](./laravel-lang-sync-validation-errors.md) covers custom messages in more depth.
 
 ### Why do some French lines say "e-mail" and others "email"?
 

@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Form Input Examples"
-description: "Explore practical Vue 3 phone input examples with Tailwind CSS, Inertia.js forms, reactive validation messages, and country dropdown flags."
+title: "Vue 3 Phone Input Examples with usePhoneNumber"
+description: "Vue 3 SFC examples for usePhoneNumber: a computed full number on submit, an Inertia useForm profile form, ref-based API data and a Tailwind styled field."
 head:
     - - meta
       - name: robots
@@ -16,12 +16,15 @@ head:
   Are you an LLM? You can read better optimized documentation at https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs/examples.md
 </div>
 
+# Vue 3 Phone Field Examples
 
-# Examples
+Every example on this page is a Vue 3 single-file component written with `<script setup lang="ts">`. The composable's refs are bound with `v-model`, and where the full international number is needed it is a `computed` or a `watch` over `callingCode` and `localPhone`, so it never falls out of step with the field.
+
+If you are new to the composable, start with [basic usage](./usage.html). Each ref used below is described in the [API reference](./api.html).
 
 ## Form submission with full phone
 
-Combine `callingCode` and `localPhone` to build the full international phone number on submit:
+A `computed` joins `callingCode` and `localPhone` into the international number:
 
 ```vue
 <script setup lang="ts">
@@ -40,7 +43,7 @@ const fullPhone = computed(() =>
 function submit() {
   if (!isValid.value) return
   console.log('Submitting:', fullPhone.value)
-  // e.g. axios.post('/api/register', { phone: fullPhone.value })
+  // e.g. fetch('/api/register', { method: 'POST', body: JSON.stringify({ phone: fullPhone.value }) })
 }
 </script>
 
@@ -68,12 +71,13 @@ function submit() {
 </template>
 ```
 
-## With Inertia.js form
+## With Inertia.js (`@inertiajs/vue3`)
 
-Use `useForm` from `@inertiajs/vue3` and update the form field inside `handleInput`:
+The package does not depend on Inertia. Keep the phone state in the composable and copy the full number into the Inertia form with a `watch`. Watching both `callingCode` and `localPhone` means `form.phone` also updates when only the country changes:
 
 ```vue
 <script setup lang="ts">
+import { watch } from 'vue'
 import { useForm } from '@inertiajs/vue3'
 import { usePhoneNumber } from '@erag/phone-number-vue'
 
@@ -82,10 +86,9 @@ const form = useForm({ phone: '' })
 const { selectedCountry, countryOptions, localPhone, callingCode, isValid, handleInput } =
   usePhoneNumber()
 
-function onPhoneInput(event: Event) {
-  handleInput(event)
-  form.phone = callingCode.value + localPhone.value
-}
+watch([callingCode, localPhone], ([code, digits]) => {
+  form.phone = `${code ?? ''}${digits}`
+})
 
 function submit() {
   form.post('/profile/update')
@@ -102,7 +105,7 @@ function submit() {
 
     <input
       v-model="localPhone"
-      @input="onPhoneInput"
+      @input="handleInput"
       inputmode="numeric"
       placeholder="Phone number"
     />
@@ -114,9 +117,11 @@ function submit() {
 </template>
 ```
 
+`isValid` only checks length in the browser. `form.errors.phone` shows whatever error your Laravel validation returns for the `phone` field.
+
 ## Reactive ref as data source
 
-Pass a `ref` to override bundled data dynamically (e.g. loaded from an API):
+Pass a `ref` to replace the bundled data, for example with countries from an API. The [custom data page](./custom-data.html) explains which options stay reactive.
 
 ```vue
 <script setup lang="ts">
@@ -135,7 +140,7 @@ onMounted(async () => {
 </script>
 ```
 
-When `customData` updates, `countryOptions` and all dependent computed values update reactively.
+When `customData` is assigned, `countryOptions` and the computed values built on it update.
 
 ## Styled with Tailwind CSS
 
@@ -172,11 +177,13 @@ const { selectedCountry, countryOptions, localPhone, callingCode, mask, isValid,
     </div>
 
     <p class="text-xs text-gray-400">
-      {{ callingCode }} · {{ isValid ? '✅ Valid' : 'Enter a valid number' }}
+      {{ callingCode }} · {{ isValid ? 'Valid' : 'Enter a valid number' }}
     </p>
   </div>
 </template>
 ```
+
+To build a typed wrapper composable around these refs, see the [TypeScript types page](./types.html).
 
 ::: tip Related guide
 [VeeValidate phone number validation in Vue 3](https://erag.in/blog/vee-validate-phone-number-vue.html) connects `usePhoneNumber` to VeeValidate with Zod or Yup.

@@ -51,7 +51,7 @@ A 0 to 100 slider that starts at 40. The current value is shown next to it.
 
 ### Advanced: project brief
 
-Several sliders in a two-column fieldset. The last one hides its number with `showValue(false)`, since only the rough position matters.
+Several sliders in a two-column [fieldset](/concepts/fieldsets). The last one hides its number with `showValue(false)`, since only the rough position matters.
 
 <Example id="fields/slider/preferences">
 

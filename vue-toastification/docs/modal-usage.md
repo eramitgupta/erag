@@ -25,7 +25,7 @@ Trigger interactive, promise-based confirmation dialog overlays using the `useMo
 
 Unlike traditional modal dialog frameworks that require template markup registration or reactive state handlers, `@erag/vue-toastification` confirmation dialogs return a **Promise** that resolves to `true` (Confirmed) or `false` (Cancelled).
 
-This allows you to pause code execution using `await` directly inside your business logic!
+This allows you to pause code execution using `await` directly inside your business logic! The backdrop blur, button variants and mobile sizing are listed under [modal features](./features.html#modal-specifics).
 
 ## Destructive Actions (Danger Modals)
 

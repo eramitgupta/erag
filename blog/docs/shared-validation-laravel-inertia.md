@@ -203,7 +203,7 @@ public function update(Request $request, Ticket $ticket): RedirectResponse
 
 Either way, a failure throws Laravel's `ValidationException`. Laravel redirects back, Inertia passes the errors along, and `<Form>` shows the first error under each field and scrolls to the first one. If the whole form is unauthorized, validation throws an `AuthorizationException` (403) instead.
 
-A few display details you'd otherwise build by hand: errors for array items, like `tags.0`, are shown under the parent `tags` field, and a field's errors clear as soon as the user changes it. The first invalid field also gets focus, which matters more than it sounds on a long form with the error below the fold.
+A few display details you'd otherwise build by hand: errors for array items, like `tags.0`, are shown under the parent `tags` field, and a field's errors clear as soon as the user changes it. The first invalid field also gets focus, which matters more than it sounds on a long form with the error below the fold. The [Laravel tags input tutorial](./laravel-tags-input-inertia.md) validates a `tags` array like this end to end.
 
 After validating, `validated('order_number')` reads one value and `validated('address.city', 'N/A')` reads a nested one with a default.
 

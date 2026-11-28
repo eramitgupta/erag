@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Modern Text Editor Vue - Dependency-Free WYSIWYG Editor for Vue 3"
+title: "Text Editor Vue - Vue 3 Rich Text Editor with v-model"
 titleTemplate: false
-description: "Build a dependency-free Vue 3 rich text editor with TypeScript, mentions, merge tags, templates, images, tables, and HTML tools."
+description: "Add a dependency-free rich text editor to Vue 3 with v-model. It has typed props, events, slots and methods, plus merge tags, templates and HTML tools."
 head:
     - - meta
       - name: robots

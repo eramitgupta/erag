@@ -21,7 +21,7 @@ head:
 
 # Frontend Setup
 
-The text the components render in the browser (buttons, placeholders, empty states, screen reader labels) is translated with `setTranslations()`. Vue, React and Svelte share the same API.
+The text the components render in the browser (buttons, placeholders, empty states, screen reader labels) is translated with `setTranslations()`. Vue, React and Svelte share the same API. The [translations overview](/translations/) explains which text is translated here and which comes from Laravel.
 
 ## Set them once in the app entry
 
@@ -125,7 +125,7 @@ setTranslations(nl);
 
 ## Merging and calling it again
 
-`setTranslations()` merges what you pass over what is already set. Keys you leave out keep their current text, which starts as the English default. You can call it as often as you like: every rendered form updates right away, without a reload or remount.
+`setTranslations()` merges what you pass over what is already set. Keys you leave out keep their current text, which starts as the English default. You can call it as often as you like: every rendered form updates right away, without a reload or remount. [Switching Language](/translations/switching-language) uses this to follow the user's locale.
 
 ```ts
 setTranslations({ action_clear: 'Wissen' });

@@ -757,7 +757,7 @@ Generate it with `URL::signedRoute()` and put it in the footer. Also add `List-U
 
 ### How do I stop bots from spamming my subscribe form?
 
-Use a named rate limiter by IP and by email, as shown above, and add a honeypot field. Double opt-in means a bot that gets through still never becomes an active subscriber.
+Use a named rate limiter by IP and by email, as shown above, and add a honeypot field like the one in the [Laravel contact form tutorial](./laravel-contact-form-inertia.md). Double opt-in means a bot that gets through still never becomes an active subscriber.
 
 ### Does the disposable email check slow down the form?
 

@@ -352,7 +352,7 @@ protected function tagIds(): Attribute
 }
 ```
 
-Now `bind($order)` finds `tag_ids` and the right chips are selected when the page opens.
+Now `bind($order)` finds `tag_ids` and the right chips are selected when the page opens. If users should type new tags freely instead of picking from a list, see the [Laravel tags input tutorial](./laravel-tags-input-inertia.md).
 
 ## Keyboard and accessibility
 

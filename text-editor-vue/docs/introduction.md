@@ -1,6 +1,6 @@
 ---
-title: "Introduction & Architecture"
-description: "Learn what @erag/text-editor-vue provides, how its controlled HTML model works, and which native browser APIs and editing features it uses."
+title: "Introduction to the Vue 3 Editor"
+description: "A Vue 3 Composition API rich text editor bound with v-model, with typed events and slots, native browser editing, and no runtime dependencies."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Introduction
+# Introduction to the Vue 3 text editor
 
-`@erag/text-editor-vue` is a dependency-free rich text editor component for Vue 3. The package uses Vue's Composition API and native browser editing APIs instead of wrapping another editor framework. Vue is its only peer dependency.
+`@erag/text-editor-vue` is a rich text editor for Vue 3 that you drop into a `<script setup>` component and bind with `v-model`. It is written with the Composition API on top of native browser editing APIs, so it does not wrap a separate editor engine, and Vue is its only peer dependency. Options go through a reactive `init` prop, and its props, emitted events, slots, and exposed methods all come with TypeScript types.
 
 ## What it includes
 
@@ -91,3 +91,5 @@ The component is SSR-safe during initialization, but browser-only utilities cann
 ## Next steps
 
 Start with [installation](/installation.html), continue to [basic usage](/usage.html), and review the [editor workflow and responsive UI](/editing-experience.html). Use the [configuration reference](/configuration.html) for the complete option list.
+
+Working demos with copyable SFC code are on the [examples page](./examples.html), and the [contributing guide](./contributing.html) covers building the package from source.

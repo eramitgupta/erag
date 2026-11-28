@@ -20,7 +20,7 @@ head:
 
 ## What it does
 
-It lists the files in the folders you configured, checks your database for rows that point to them, and prints a summary per disk. A file that no row points to is an orphan.
+It lists the files in the [folders you configured](../configuration/disks.md), checks your database for rows that point to them, and prints a summary per disk. A file that no row points to is an orphan.
 
 ## When to use it
 
@@ -32,7 +32,7 @@ Before your first clean, to see how many orphans you have and whether the number
 
 ## Example
 
-The output on this page, and on the other command pages, comes from a real test run on two disks: `s3` (a MinIO bucket) with the folder `uploads/orphan-test/`, and `public` with the folder `orphan-test/`. A table called `orphan_test_items` has a `file_path` column with a plain path and a `gallery` column with JSON like `[{"path": "orphan-test/gallery/g1.jpg"}]`. Each folder held the same 11 files:
+The output on this page, and on the other command pages, comes from a real test run on two disks: `s3` (a MinIO bucket) with the folder `uploads/orphan-test/`, and `public` with the folder `orphan-test/`. A table called `orphan_test_items` has a `file_path` column with a plain path and a `gallery` column with JSON like `[{"path": "orphan-test/gallery/g1.jpg"}]`. Each folder held the same 11 files (the [home page](../) shows a recording of a larger run):
 
 | Files | Why they are there | What should happen |
 | --- | --- | --- |

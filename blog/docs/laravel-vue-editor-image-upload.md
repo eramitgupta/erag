@@ -292,4 +292,4 @@ Yes. Uploads cover the files, not the markup. The `src` of an image is user inpu
 
 ## Where to go next
 
-Wire the backend first and test it with a plain `curl` or a Pest test, then pick Option 1 if you're on Inertia or Option 2 if you're not. The [image upload docs](https://erag.in/text-editor-vue/image-upload.html) have the full option table, and [the Vue 3 editor tutorial](./vue-3-rich-text-editor.md) covers toolbars if you want to hide the image button on some screens.
+Wire the backend first and test it with a plain `curl` or a Pest test, then pick Option 1 if you're on Inertia or Option 2 if you're not. On Nuxt, Option 2 can post to a server route like the one in the [Nuxt rich text editor guide](./nuxt-rich-text-editor.md). The [image upload docs](https://erag.in/text-editor-vue/image-upload.html) have the full option table, and [the Vue 3 editor tutorial](./vue-3-rich-text-editor.md) covers toolbars if you want to hide the image button on some screens.

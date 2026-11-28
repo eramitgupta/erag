@@ -14,7 +14,7 @@ image: /images/laravel-spanish-translation.jpg
 
 ![Spanish sign-up form with translated validation errors and a vueLang() call from Laravel Lang Sync Inertia](/images/laravel-spanish-translation.jpg)
 
-To run Laravel in Spanish, set `APP_LOCALE=es` and put Spanish language files in `lang/es`, for example the ones from laravel-lang/lang. Laravel then answers an empty email field with "El campo correo electrónico es obligatorio." instead of "The email field is required." To show the same Spanish text in Inertia Vue pages, install Laravel Lang Sync Inertia, call `syncLangFiles()` after the locale is set, and read any line with `__()` in your components.
+One `lang/es` folder is enough to run Laravel in Spanish for readers in Spain, Mexico, Argentina and the rest of Latin America. Set `APP_LOCALE=es`, add Spanish files such as the ones from laravel-lang/lang, and an empty email field fails with "El campo correo electrónico es obligatorio." instead of "The email field is required." Laravel Lang Sync Inertia hands those same lines to your Inertia Vue pages: call `syncLangFiles()` once the locale is set, then print any line with `__()`.
 
 Install it first, so you can follow along:
 
@@ -26,7 +26,7 @@ php artisan erag:install-lang
 
 Laravel Lang Sync Inertia has more than 50,000 installs on Packagist. `erag:install-lang` publishes `config/inertia-lang.php`, which tells the package where your `lang` folder is.
 
-This guide builds an appointment booking form with Laravel 13, Inertia v3 and Vue 3.5. Every Spanish line in it is copied from real Laravel language files, so it's exactly what your users will see.
+This guide builds an appointment booking form with Laravel 13, Inertia v3 and Vue 3.5. Every Spanish line in it is copied from real Laravel language files, so it's exactly what your users will see. Along the way it handles what Spanish adds on top of English: accented field names like "teléfono", dates written as "25 de octubre de 2026", and number formats that differ between Spain and Mexico.
 
 ## The short version
 
@@ -547,25 +547,39 @@ The first test sends a Mexican browser header and still gets `es`. The second fr
 
 ## Which Spanish locale code should syncLangFiles() use?
 
-Use `es`. Files from laravel-lang/lang come in a single `es` folder, with no `es_ES` or `es_MX` version.
+Use `es`. Files from laravel-lang/lang come in a single `es` folder, with no `es_ES` or `es_MX` version, and their formal Spanish reads naturally in Spain and in Latin America.
 
-Don't set the locale to `es_MX` and hope for the best. `syncLangFiles()` would read `lang/es_MX`, find nothing and share empty groups. Laravel itself would skip `es` too and fall back to English.
+The regional tags browsers send, like `es-MX` for Mexico or `es-419` for Latin America as a whole, must not reach `App::setLocale()` as they are. With `es_MX` as the locale, `syncLangFiles()` reads `lang/es_MX`, finds nothing and shares empty groups, and Laravel's own lookup goes straight to `APP_FALLBACK_LOCALE` without trying `es`. The `getPreferredLanguage(self::SUPPORTED)` call in the middleware already turns all of those tags into `es`.
 
-Keep `es` for text and use the region only for formatting. A store in Mexico can pass `es-MX` to `Intl.NumberFormat` to get `$1,234.50`. In Spain, `es-ES` with euros gives `1234,50 €`, with no thousands dot on four-digit amounts. That's the browser's Spanish rule, not a bug.
+Keep `es` for text and use the region only for formatting, where Spain and Mexico really differ:
+
+```ts
+const price = (tag: string, currency: string) =>
+    new Intl.NumberFormat(tag, { style: 'currency', currency }).format(1234.5);
+
+price('es-ES', 'EUR'); // 1234,50 €
+price('es-MX', 'MXN'); // $1,234.50
+```
+
+Spain uses a decimal comma and puts the euro sign after the amount. Four-digit amounts get no thousands dot in `es-ES`, which is the CLDR rule for Spanish, not a bug: `12345.5` prints as `12.345,50 €`. Mexico uses a decimal point and a comma for thousands. Dates read the same in both, day first: `dateStyle: 'long'` gives "25 de octubre de 2026".
 
 ## Common problems and fixes
 
-### The page shows `validation.attributes.email` instead of a word
+### Visitors from Mexico or Argentina see English
 
-The frontend returns the key when it can't find a line. Either this page never called `syncLangFiles('validation')`, or `lang/es/validation.php` has no `attributes` entry for that field. Remember there's no frontend fallback to English.
+Something passed the browser's region straight into `App::setLocale()`, for example a hand-written parser for the `Accept-Language` header, so the locale became `es_MX` or `es_AR`. Neither folder exists. Let `getPreferredLanguage(SetLocale::SUPPORTED)` choose the code, as the middleware above does, or keep only the language part of the tag before setting it.
 
-### Labels are English but errors are Spanish
+### Vue labels stay English while the errors are Spanish
 
-`syncLangFiles()` ran before `App::setLocale()`, for example in a service provider or at the top of `routes/web.php`. It loaded the English file and kept it for the rest of the request. Move the call into the middleware, after the locale is set, or into the controller.
+`syncLangFiles()` ran before `App::setLocale()`, for example in a service provider or at the top of `routes/web.php`. It loaded the English group and keeps it for the rest of the request, while the validator, which reads the locale later, still answered in Spanish. Move the call into the middleware, after the locale is set, or into the controller.
 
-### Everything is still English
+### "teléfono" shows up as "tel�fono" or "telÃ©fono"
 
-Run `php artisan config:show app.locale`. If it doesn't print `es`, clear the config cache. Then check that `lang/es` exists and that no other middleware calls `App::setLocale('en')` later.
+The two look alike but have different causes. A `�` means a lang file was saved as Windows-1252 or ISO-8859-1 instead of UTF-8; re-save it as UTF-8 in your editor. `Ã©` means UTF-8 text was read as Latin-1 somewhere, usually old database tables or a connection that doesn't use `utf8mb4`. Laravel's MySQL connection uses `utf8mb4` by default in `config/database.php`, so check tables created before that.
+
+### Names starting with "Á" or "Ñ" sort after "Z"
+
+JavaScript's default `sort()` compares character codes, so "Álvarez" and "Ñíguez" land after "Zamora". Sort with Spanish rules instead: `names.sort(new Intl.Collator('es').compare)`. It treats "á" like "a" and puts "ñ" between "n" and "o", the way Spanish dictionaries do.
 
 ### "Siguiente &raquo;" shows up literally
 
@@ -573,41 +587,33 @@ The Spanish `pagination.php` writes its arrows as HTML entities: "Siguiente &raq
 
 ### Strings from `lang/es.json` don't show up in Vue
 
-The package reads PHP group files only, not `lang/es.json`. Those JSON strings still work on the server and in emails. For page text, use a group file like `lang/es/actions.php`.
-
-### Exported translations don't appear
-
-`erag:generate-lang` and the automatic merge both read the paths in `config/inertia-lang.php`. Run `php artisan erag:install-lang` first if that file is missing, then export again.
+`lang:add es` also creates `lang/es.json`, but the package reads PHP group files only. Those JSON strings still work on the server and in emails. For page text, use a group file like `lang/es/actions.php`.
 
 ## Frequently asked questions
 
-### How do I use Laravel's Spanish validation messages in Vue?
+### Is one `es` folder enough for Spain and Latin America?
 
-Install Laravel Lang Sync Inertia, call `syncLangFiles('validation')` in the controller after the locale is set, and read lines with `__()` from `vueLang()`. Errors from a failed form submit already arrive in Spanish, so you only use `__()` for labels and other page text. The [validation errors guide](./laravel-lang-sync-validation-errors.md) covers custom messages too.
+For interface text, usually yes. Some everyday words do change: Spain says "móvil" and "ordenador", most of Latin America says "celular" and "computadora". Check your own lines for words like these. If a market needs its own wording, create a complete `lang/es_MX` folder and add `es_MX` to `SetLocale::SUPPORTED`. Copy every group into it, because neither Laravel nor `syncLangFiles()` falls back from `es_MX` to `es`.
+
+### Should Spanish messages use "tú" or "usted"?
+
+The laravel-lang lines use "usted", as in "Le hemos enviado por correo electrónico el enlace para restablecer su contraseña." Many consumer apps prefer "tú" ("Te hemos enviado…"). In Argentina and Uruguay people speak with "vos", but "tú" and "usted" are both understood in writing. Any choice works; mixing them on one screen is what reads badly. If you pick "tú", override the `auth.php` and `passwords.php` lines your pages show and write your own groups in the same voice.
+
+### Do I have to translate `form.errors` in Vue?
+
+No. The validator runs on the server with the Spanish locale, so `form.errors.phone` already holds "El campo teléfono debe tener entre 9 y 15 dígitos." Use `__()` only for text Vue writes itself: labels, buttons, hints. The [validation errors guide](./laravel-lang-sync-validation-errors.md) covers custom messages too.
 
 ### Does Laravel include Spanish translations?
 
 No. Laravel ships English files only, and `php artisan lang:publish` copies just those. You add `lang/es` yourself, either by writing the files or by installing a translation package that provides them.
 
-### Why do my Vue labels show keys after switching to Spanish?
+### Why does "0 citas" use the plural form?
 
-The Spanish file for that group is missing or lacks the key. The package has no fallback locale on the frontend, so every group you sync must exist in every language you support.
-
-### Do I need a separate JSON file for Vue?
-
-No. `syncLangFiles()` shares your PHP group files through Inertia props. `php artisan erag:generate-lang` is optional and builds JSON from the same PHP files, so there's still one source.
-
-### Do Spanish plurals work with transChoice()?
-
-Yes. Laravel's server rules use one form for 1 and another for every other number in Spanish. The frontend `transChoice()` does the same when no `{n}` or `[a,b]` condition matches. Add a `{0}` form if zero needs its own wording.
+Because Spanish uses the plural for zero: "0 citas", "1 cita", "2 citas". Laravel's `trans_choice()` picks the first form only for 1 in Spanish, and the frontend `transChoice()` does the same when a line has no `{n}` or `[a,b]` conditions, so a plain `':count cita|:count citas'` matches on both sides. If zero deserves its own sentence, give every form a condition: `'{0} No hay citas|{1} :count cita|[2,*] :count citas'`. Mixing one `{0}` form with unconditioned forms makes both sides pick the wrong line for 1.
 
 ### Can I use the same Spanish files with React or Svelte?
 
 Yes. Call `syncLangFiles()` exactly the same way on the Laravel side, then use `reactLang()` from `@erag/lang-sync-inertia/react` or `svelteLang()` from `@erag/lang-sync-inertia/svelte`. All three return `__`, `trans`, `transChoice` and `trans_choice`.
-
-### Does this work with Laravel 13 and Inertia v3?
-
-Yes. The PHP package supports Laravel 8 to 13 with inertia-laravel 1 to 3, and the npm helper supports Inertia v2 and v3. Everything in this guide was written against Laravel 13, Inertia v3 and Vue 3.5.
 
 ## Install Laravel Lang Sync Inertia
 

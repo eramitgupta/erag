@@ -21,7 +21,7 @@ head:
 
 # Hidden
 
-`Erag\InertiaForms\Fields\Hidden` adds a value to the form data without rendering anything.
+`Erag\InertiaForms\Fields\Hidden` adds a value to the form data without rendering anything. To show text without sending a value, use the [display helpers](/fields/display) instead.
 
 **When to use:** carrying a value through the form that the user doesn't edit, like a referral source, a step number, or a parent ID.
 

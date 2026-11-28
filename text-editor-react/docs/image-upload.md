@@ -1,6 +1,6 @@
 ---
-title: "Image Upload, Resize and Removal"
-description: "Upload, paste, insert, resize, align, and remove editor images with native Fetch, custom handlers, progress, validation, and server callbacks."
+title: "React Editor Image Upload and Resize"
+description: "Upload, paste, resize and delete images in the React editor with imagesUploadHandler or imagesUploadUrl, progress reporting, and an onImageRemove callback."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Image uploads, resizing, and removal
+# Image uploads in the React editor
 
-The image control opens a compact upload card at the saved caret position. A user can choose or drop a file into that card, paste an image when enabled, or insert a safe URL. File uploads happen only when your application supplies `imagesUploadHandler` or `imagesUploadUrl`.
+Images in the React editor go through a compact upload card that opens at the saved caret position. Users can choose or drop a file into it, paste an image when pasting is enabled, or insert a safe URL. File uploads only run once your app adds `imagesUploadHandler` or `imagesUploadUrl` to `init`, and deletions are reported back through the `onImageRemove` callback prop.
 
 ## Configuration
 
@@ -38,7 +38,7 @@ const editorConfig: EditorInit = {
 };
 ```
 
-The editor validates MIME type and file size before upload. Generated object URLs are revoked by the package. A failed upload leaves the upload card visible with an error and does not insert a broken image.
+The editor validates MIME type and file size before upload. Generated object URLs are revoked by the package. A failed upload leaves the upload card visible with an error and does not insert a broken image. Every image option is also listed in the [configuration reference](./configuration.html#images-and-uploads).
 
 ## Custom upload handler
 
@@ -154,7 +154,7 @@ function handleImageRemove(image: ImageDeleteInfo): void {
 />
 ```
 
-The `onImageRemove` callback is called once, after successful editor removal. The payload contains `src`, `alt`, rendered `width`, and rendered `height`.
+The `onImageRemove` callback is called once, after successful editor removal. The payload contains `src`, `alt`, rendered `width`, and rendered `height`. The other callback props are described in the [API reference](./api.html).
 
 ## Paste behavior
 

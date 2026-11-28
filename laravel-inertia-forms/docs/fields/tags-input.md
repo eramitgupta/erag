@@ -21,7 +21,7 @@ head:
 
 # Tags Input
 
-`Erag\InertiaForms\Fields\TagsInput` lets users type their own short values and collect them as tags (chips) inside the field. The value is a list of strings. Like every other field, it is built into the package with Tailwind CSS and needs no extra library.
+`Erag\InertiaForms\Fields\TagsInput` lets users type their own short values and collect them as tags (chips) inside the field. The value is a list of strings. For named pairs instead of single words, use [Key Value](/fields/key-value). Like every other field, it is built into the package with Tailwind CSS and needs no extra library.
 
 **When to use:** keywords, skills, labels, email aliases, or any list of free-form words. When users must choose from a fixed list, use [Combobox](/fields/combobox) with `multiple()` or [CheckboxGroup](/fields/checkbox-group) instead.
 

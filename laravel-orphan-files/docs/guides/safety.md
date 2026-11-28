@@ -18,7 +18,7 @@ head:
 
 # Running It Safely
 
-The package deletes files, so every default leans towards keeping a file when in doubt. This page collects the checks in one place.
+The package deletes files, so every default leans towards keeping a file when in doubt. This page collects the checks in one place. The [introduction](../introduction.md#how-a-clean-is-kept-safe) has a short summary.
 
 ## Before the first clean
 
@@ -49,7 +49,7 @@ Without `--disk`, `orphan:restore` looks in the trash of every configured disk. 
 
 ## The grace period
 
-Files modified less than 24 hours before the database was read are skipped. That covers uploads whose row isn't saved yet: a file stored in step one of a form, or by a job that hasn't finished. Because the age is counted from when the database was read, an upload that arrives during a long clean is also safe.
+Files modified less than 24 hours before the database was read are skipped. That covers uploads whose row isn't saved yet: a file stored in step one of a form, or by a job that hasn't finished. Because the age is counted from when the database was read, an upload that arrives during a long clean is also safe. To change it, see [Exclusions and Grace Period](../configuration/filters.md#grace-period).
 
 ## The safety limit
 

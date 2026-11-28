@@ -1,6 +1,6 @@
 ---
-title: "Horizontal Rules and Date-Time"
-description: "Insert horizontal rules and current date or time values using configurable Intl.DateTimeFormat options generated at insertion time."
+title: "Dividers and Date/Time in React"
+description: "Insert horizontal rule dividers and current date or time stamps in the React editor, and set dateFormats and timeFormats with Intl.DateTimeFormat options."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Horizontal Rules & Date-Time
+# Horizontal rules and date/time stamps in React
 
-Learn how to insert horizontal divider lines (`<hr>`) and current date/time stamps into your content.
+Two small plugins in the React editor handle section breaks and timestamps. `horizontal-rule` adds the `hr` toolbar button, and `date-time` adds **Insert → Date/time**. The formats on offer come from the `dateFormats` and `timeFormats` lists in the `init` prop, written as standard `Intl.DateTimeFormat` options.
 
 ---
 
@@ -72,3 +72,29 @@ const editorConfig: EditorInit = {
     ],
 };
 ```
+
+In a component, pass the formats through `init` with the rest of your config:
+
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
+
+const editorConfig: EditorInit = {
+    toolbar: 'undo redo | bold italic | hr',
+    timeFormats: [
+        {
+            label: '12-hour time',
+            type: 'time',
+            options: { hour: 'numeric', minute: '2-digit', hour12: true },
+        },
+    ],
+};
+
+export default function MeetingNotes() {
+    const [notes, setNotes] = useState('');
+
+    return <Editor value={notes} onChange={setNotes} init={editorConfig} />;
+}
+```
+
+All formatting lists, including these two, are in the [configuration reference](./configuration.html#formatting-choices).

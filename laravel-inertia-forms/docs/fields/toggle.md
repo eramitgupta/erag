@@ -61,7 +61,7 @@ The text next to the switch changes with its state.
 
 ### Advanced: privacy settings
 
-The account switch stores `active` / `paused` instead of a boolean. The email switch only appears while the public profile is on, using `visibleWhen()`.
+The account switch stores `active` / `paused` instead of a boolean. The email switch only appears while the public profile is on, using `visibleWhen()`. Every condition you can write is listed in [Visibility Operators](/reference/visibility-operators).
 
 <Example id="fields/toggle/privacy-settings">
 

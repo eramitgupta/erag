@@ -1,6 +1,6 @@
 ---
-title: "Image Upload, Resize and Removal"
-description: "Upload, paste, insert, resize, align, and remove editor images with native Fetch, custom handlers, progress, validation, and server callbacks."
+title: "Vue 3 Editor Image Uploads"
+description: "Handle Vue 3 editor image uploads with a custom handler or the built-in Fetch uploader, validate type and size, resize images, and listen for image-remove."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Image uploads, resizing, and removal
+# Uploading and resizing images in Vue 3
 
-The image control opens a compact upload card at the saved caret position. A user can choose or drop a file into that card, paste an image when enabled, or insert a safe URL. File uploads happen only when your application supplies `imagesUploadHandler` or `imagesUploadUrl`.
+The Vue 3 editor opens a small image card at the saved caret position. From there a user can pick or drop a file, paste an image if pasting is allowed, or insert a safe URL. Files are uploaded only after you add `imagesUploadHandler` or `imagesUploadUrl` to the `init` object, and the component emits `image-remove` once an image has been taken out of the content.
 
 ## Configuration
 
@@ -38,7 +38,7 @@ const editorConfig: EditorInit = {
 };
 ```
 
-The editor validates MIME type and file size before upload. Generated object URLs are revoked by the package. A failed upload leaves the upload card visible with an error and does not insert a broken image.
+The editor validates MIME type and file size before upload. Generated object URLs are revoked by the package. A failed upload leaves the upload card visible with an error and does not insert a broken image. The same options appear in the [configuration reference](./configuration.html#images-and-uploads).
 
 ## Custom upload handler
 
@@ -153,7 +153,7 @@ function handleImageRemove(image: ImageDeleteInfo): void {
 />
 ```
 
-The event is emitted once, after successful editor removal. The payload contains `src`, `alt`, rendered `width`, and rendered `height`.
+The event is emitted once, after successful editor removal. The payload contains `src`, `alt`, rendered `width`, and rendered `height`. See the [API reference](./api.html) for the other events.
 
 ## Paste behavior
 

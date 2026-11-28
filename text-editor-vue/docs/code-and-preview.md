@@ -1,6 +1,6 @@
 ---
-title: "Code, Preview and Fullscreen"
-description: "Edit sanitized HTML source, preview and print editor content, and use native or fallback fullscreen editing modes in Vue 3."
+title: "Vue 3 Editor Source Code and Preview"
+description: "Use the Vue 3 editor code, preview and fullscreen plugins, keep the source dialog read-only, and open dialogs from a template ref with openSourceCode()."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,30 @@ head:
 </div>
 
 
-# Code, Preview & Fullscreen
+# Source code, preview, and fullscreen for Vue 3
 
-`@erag/text-editor-vue` includes tools for HTML source code editing, live sanitized previewing, and distraction-free fullscreen writing.
+Three plugins in the Vue 3 editor help users check what they wrote: `code` for the raw HTML, `preview` for a sanitized read-only view, and `fullscreen` for distraction-free editing. Besides the toolbar and menus, a template ref lets your component open the dialogs itself:
+
+```vue
+<script setup lang="ts">
+import { shallowRef, useTemplateRef } from 'vue';
+import { Editor, type EditorInstance } from '@erag/text-editor-vue';
+
+const content = shallowRef('<p>Draft</p>');
+const editor = useTemplateRef<EditorInstance>('editor');
+
+function showPreview(): void {
+    editor.value?.openPreview();
+}
+</script>
+
+<template>
+    <button type="button" @click="showPreview">Preview</button>
+    <Editor ref="editor" v-model="content" />
+</template>
+```
+
+The full list of exposed methods is in the [API reference](./api.html).
 
 ---
 
@@ -77,7 +98,7 @@ Programmatic invocation:
 editor.value?.openPreview();
 ```
 
-You can also choose **File → Print** without opening Preview. The editor creates a temporary print-only portal, calls the browser print dialog, and cleans the portal afterward so the surrounding application page is not part of the printed document.
+You can also choose **File → Print** without opening Preview. The editor creates a temporary print-only portal, calls the browser print dialog, and cleans the portal afterward so the surrounding application page is not part of the printed document. The [editor workflow page](./editing-experience.html) describes printing alongside undo, paste, and resizing.
 
 ---
 

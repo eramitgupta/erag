@@ -1,6 +1,6 @@
 ---
-title: "Links and Anchors"
-description: "Insert, edit, validate, and remove safe links, configure new-window behavior, and add generated bookmark anchors in the React editor."
+title: "Links and Anchors in React Editor"
+description: "Let React users insert, edit, and unlink safe hyperlinks and add bookmark anchors by enabling the link and anchor plugins in the Editor init prop."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Links & Anchors
+# Links and Anchors in the React Editor
 
-`@erag/text-editor-react` provides interactive dialog modals for inserting, editing, and managing hyperlinks and internal page anchors.
+Put `link` and `anchor` in the `plugins` list of the `init` prop and the React `Editor` gets a link dialog plus an Insert-menu anchor action. The dialog inserts, edits, and removes hyperlinks; an anchor adds a bookmark element with a generated ID that other links can point to. Each change reaches your component state through `onChange` as plain `<a>` markup.
+
+Video, audio, and iframe URLs are handled by a separate dialog, described in [media and embeds](./media-and-embeds.html).
 
 ---
 
@@ -35,6 +37,21 @@ const editorConfig: EditorInit = {
 };
 ```
 
+Pass that object to the component as usual:
+
+```tsx
+import { useState } from 'react';
+import { Editor } from '@erag/text-editor-react';
+
+export default function ArticleEditor() {
+    const [content, setContent] = useState(
+        '<p>Read the <a href="https://example.com">guide</a>.</p>',
+    );
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
+```
+
 ---
 
 ## Link Insertion & Edit Dialog
@@ -45,6 +62,8 @@ Clicking the **Link** icon in the toolbar or navigating to **Insert → Link** o
 2. **Text to Display**: Text label inserted inside `<a href="...">Text</a>`.
 3. **Title Attribute**: Accessibility tooltip title attribute. When it is left empty, no `title` attribute is written.
 4. **Open in New Tab (`target="_blank"`)**: Adds `target="_blank"` and `rel="noopener noreferrer"` for external links.
+
+Unsafe URL protocols are rejected; the [security page](./security.html) explains what the sanitizer keeps and removes.
 
 ### Modifying Existing Links
 

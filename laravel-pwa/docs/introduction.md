@@ -31,10 +31,12 @@ A Progressive Web App (PWA) is a website that looks and behaves as if it is a na
 
 - **PWA Manifest Auto-generation**: Compiles a standards-compliant web manifest file using settings defined in `config/pwa.php`.
 - **Easy Service Worker Registration**: Registers service workers automatically using a simple Blade template directive.
-- **Dynamic Configuration Updates**: Modify branding name, shortcuts, icons, and theme colors on the fly using the `PWA` Facade API.
+- **Dynamic Configuration Updates**: Modify branding name, shortcuts, icons, and theme colors on the fly using the [`PWA` Facade API](./facade.html).
 - **Built-in Logo Processor**: Controller-ready helper functions to upload, check, and compile PNG logos.
 - **Install Flow Management**: Add "Add to Home Screen" prompt banners seamlessly.
 - **Ecosystem Compatibility**: Works with standard Blade views, Livewire apps, Inertia Vue, or React frontends.
+
+Found a bug or want to suggest a feature? Read the [contributing guide](./contributing.html).
 
 ---
 

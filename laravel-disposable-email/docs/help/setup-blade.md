@@ -27,4 +27,6 @@ php artisan erag:install-disposable-email
 
 If discovery is disabled, register `EragLaravelDisposableEmail\LaravelDisposableEmailServiceProvider` in your Laravel provider configuration.
 
-For Blade, pass a non-empty full email to `@disposableEmail`. The conditional checks disposable status only; request validation remains responsible for accepting or rejecting submitted input.
+For Blade, pass a non-empty full email to the [`@disposableEmail` conditional](../runtime/blade.html). The conditional checks disposable status only; request validation remains responsible for accepting or rejecting submitted input.
+
+For validation, sync, and cache issues, see the [troubleshooting](../troubleshooting.html) overview.

@@ -29,7 +29,7 @@ The package supports:
 - Vue 3 with `@inertiajs/core` and `@inertiajs/vue3` at `^2.0` or `^3.0`
 - React 18 or 19 with `@inertiajs/react` at `^2.0` or `^3.0`
 
-One naming note, because people mix these up. This is a Laravel + Inertia package with a PHP half and a JavaScript half. If you have a standalone Vue 3 app with no Laravel backend, you want its sibling `@erag/vue-toastification` instead, which I cover in [toast notifications in Vue 3](./vue-3-toast-notifications.md).
+One naming note, because people mix these up. This is a Laravel + Inertia package with a PHP half and a JavaScript half. If you have a standalone Vue 3 app with no Laravel backend, you want its sibling `@erag/vue-toastification` instead, which I cover in [toast notifications in Vue 3](./vue-3-toast-notifications.md). For my other free packages, see [Laravel packages for Inertia apps](./laravel-inertia-packages.md).
 
 ## Step 1: Install the Laravel package
 
@@ -264,6 +264,6 @@ A few honest cases where I'd skip it:
 
 ## Where to go next
 
-If your controllers already use `->with('message', ...)`, you may not need to rewrite them. The package reads those keys too, and [turning Laravel flash messages into Inertia toasts](./laravel-flash-messages-inertia-toasts.md) explains how.
+If your controllers already use `->with('message', ...)`, you may not need to rewrite them. The package reads those keys too, and [turning Laravel flash messages into Inertia toasts](./laravel-flash-messages-inertia-toasts.md) explains how. For 403, 419 and 500 responses, see [handling Inertia v3 errors with toasts](./inertia-error-handling-toasts.md) instead of the default error modal.
 
 For everything on the PHP side, the [Laravel usage docs](https://erag.in/laravel-inertia-toast/laravel.html) list the helper, the facade and the supported flash keys. To change colours or widths, the [styling guide](https://erag.in/laravel-inertia-toast/styling.html) lists every `erag-` class you can override.

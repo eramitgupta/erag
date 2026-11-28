@@ -38,7 +38,7 @@ By the end, your Laravel Vue starter kit will:
 - Support **placeholders** like "Welcome back, :name!" and **plurals** like "You have 3 projects"
 - Keep every word in **Laravel's lang files**, the single source of truth for your whole app
 
-We use Spanish (`es`) in the examples, but the steps are the same for Hindi, French, German, Arabic or any other language.
+We use Spanish (`es`) in the examples, but the steps are the same for Hindi, French, German, Arabic or any other language. For a right-to-left language like Arabic, also read [adding RTL support to a Laravel Inertia app](./laravel-rtl-arabic-inertia.md).
 
 ## Why use Laravel's lang files for your Vue pages?
 

@@ -120,7 +120,7 @@ return [
 ## Not translated on purpose
 
 - **The required `*` marker.** A symbol, hidden from screen readers.
-- **Format examples:** the Time Picker placeholder `--:--` / `--:--:--` and the Color Picker hex placeholder `#000000`.
+- **Format examples:** the Time Picker placeholder `--:--` / `--:--:--` and the [Color Picker](/fields/color-picker) hex placeholder `#000000`.
 - **Punctuation:** the `…` of an open date range end and the ` · ` / `, ` separators in the File Upload hint. Translate `date_range` to change how a range is laid out.
 - **Data:** file type names from `accept()` (like `PDF, DOCX`), block menu icons, and the hex value used as a swatch label.
 - **Your own copy:** labels, help, placeholders, options, fieldset legends and other text sent by Laravel. Translate it with `__()` in PHP.

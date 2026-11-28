@@ -23,7 +23,7 @@ head:
 
 `Erag\InertiaForms\Fields\Combobox` renders a dropdown list for one value or, with `multiple()`, several. The dropdown is built into the package with Tailwind CSS instead of using the browser's `<select>`, so it can show option descriptions, a check mark on selected options, removable chips, and a search box, and it looks the same in every browser.
 
-**When to use:** picking one or more values from a list. Use `searchable()` once the list gets long.
+**When to use:** picking one or more values from a list. Use `searchable()` once the list gets long. If users should type free-form values, use [Tags Input](/fields/tags-input).
 
 ::: tip `Select` still works
 `Erag\InertiaForms\Fields\Select` is an alias of `Combobox`, so existing forms keep working without changes. Both serialize with the component name `Combobox`. The rest of this page uses `Combobox`.

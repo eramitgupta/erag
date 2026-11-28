@@ -20,7 +20,7 @@ head:
 
 A filter can keep an orphan that would otherwise be cleaned. The built-in grace period and the size and extension rules work the same way. Write your own for rules that depend on your app.
 
-Exclusions are different: `exclude_paths` and `exclude_patterns` skip a file before the scan counts it, so an excluded file is never an orphan and never shows up as Protected. A filter only sees files the scan counts.
+[Exclusions](../configuration/filters.md#exclusions) are different: `exclude_paths` and `exclude_patterns` skip a file before the scan counts it, so an excluded file is never an orphan and never shows up as Protected. A filter only sees files the scan counts.
 
 ## Example: keep files of archived tenants
 

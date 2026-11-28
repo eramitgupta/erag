@@ -1,6 +1,6 @@
 ---
-title: "API Reference & Props"
-description: "Reference Editor props, callback props, render props, ref methods, runtime exports, and payload contracts for @erag/text-editor-react."
+title: "React Editor Props, Ref and Callbacks"
+description: "Every prop of the React Editor component: value, defaultValue, readOnly, onChange and other callback props, render props, and EditorInstance ref methods."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# API reference
+# React API reference: props, callbacks, and ref
 
-This page describes the public surface of `@erag/text-editor-react`. The examples use React 18/19 function components, TypeScript, and the package's published types.
+`@erag/text-editor-react` exports one `Editor` component, built with `forwardRef`. You control it with props and callback props, add your own UI through `ReactNode` render props, and call it directly through a typed `useRef<EditorInstance>`. All examples are React 18/19 function components in TypeScript. Options for the `init` prop are listed in the [configuration reference](./configuration.html), and working demos are on the [examples page](./examples.html).
 
 ## Runtime exports
 
@@ -152,6 +152,8 @@ export default function Composer() {
 | `openSourceCode()`  | `void`                | Opens the source-code dialog.                          |
 | `openPreview()`     | `void`                | Opens the preview dialog.                              |
 | `getRootElement()`  | `HTMLElement \| null` | Returns the editable root, not the outer editor shell. |
+
+`openSourceCode()` and `openPreview()` open the same dialogs described in [code, preview, and fullscreen](./code-and-preview.html).
 
 ## Render props (`EditorSlots`)
 

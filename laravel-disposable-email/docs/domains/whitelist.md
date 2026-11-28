@@ -28,3 +28,5 @@ Add trusted domains to `config/disposable-email.php`:
 ```
 
 Whitelist matches take precedence over built-in and custom disposable lists. They do not bypass explicitly requested RFC, filter, spoof, or DNS validation.
+
+Subdomains of a whitelisted domain follow the [subdomain blocking](./subdomains.html) setting. The [package stats](./stats.html) table shows how many whitelist domains are loaded.

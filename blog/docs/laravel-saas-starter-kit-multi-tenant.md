@@ -44,7 +44,7 @@ Most starter kits give you a login page and a dashboard with a "You're logged in
 
 When you install SaaS Laravel and run the seeders, you sign in to a central admin app that already does the things a real SaaS needs. You can create a tenant, give it a subdomain, invite its admin, manage its users and roles, switch its sign-in options, change its language and put it into maintenance. All of that works end to end, across both the central app and the tenant workspace.
 
-That changes what your first day looks like. Instead of wiring up authentication, you open the codebase, read how one module is built and start adding the feature your customers will pay for.
+That changes what your first day looks like. Instead of wiring up authentication, you open the codebase, read how one module is built and start adding the feature your customers will pay for. The [SaaS starter kit setup guide](./laravel-saas-starter-kit-setup.md) gets you from clone to first tenant.
 
 Let's go through the pieces one at a time.
 
@@ -52,7 +52,7 @@ Let's go through the pieces one at a time.
 
 Multi-tenancy is the part most teams underestimate, and the part that is most painful to change later.
 
-There are two common approaches. In a single-database setup, every table has a `tenant_id` column and every query must remember to filter by it. Forget the filter once, in one report or one export, and one customer sees another customer's data. In a database-per-tenant setup, each customer's data lives in its own database, and the application switches connections based on who is making the request.
+There are two common approaches. In a single-database setup, every table has a `tenant_id` column and every query must remember to filter by it. Forget the filter once, in one report or one export, and one customer sees another customer's data. In a database-per-tenant setup, each customer's data lives in its own database, and the application switches connections based on who is making the request. The [Laravel multi-tenant CRUD tutorial](./laravel-saas-first-feature-tenant-crud.md) builds a feature both ways.
 
 SaaS Laravel uses the second approach, built on stancl/tenancy in multi-database mode. Each tenant is identified by its subdomain:
 

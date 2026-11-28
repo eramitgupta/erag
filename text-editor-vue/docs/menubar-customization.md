@@ -1,6 +1,6 @@
 ---
-title: "Menubar Customization"
-description: "Configure, reorder, hide, and reactively update File, Edit, View, Insert, Format, Tools, Table, Help, merge-tag, and template menus."
+title: "Vue 3 Editor Menubar Options"
+description: "Show all Vue 3 editor menus, choose and order them with EditorMenuName values, or hide the bar, and switch it reactively with a computed :init object."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Menubar Customization
+# Customizing the Menubar in Vue 3
 
-The top menubar provides desktop-style application menus: **File**, **Edit**, **View**, **Insert**, **Merge tag**, **Templates**, **Format**, **Tools**, **Table**, and **Help**. You can reorder menus, select specific menus to display, or toggle visibility dynamically.
+`@erag/text-editor-vue` renders an optional desktop-style menubar with File, Edit, View, Insert, Merge tag, Templates, Format, Tools, Table, and Help menus. Set `menubar` in the object bound to `:init` to show every menu, a chosen list in your own order, or none at all. Build that object with `computed` and the bar updates whenever the reactive state behind it changes.
 
 ---
 
@@ -69,6 +69,8 @@ const noMenubarConfig: EditorInit = {
 | **Tools**     | `'tools'`             | **Source code** and detailed **Word count** statistics.                                                                                         |
 | **Table**     | `'table'`             | Insert/properties/delete plus context-sensitive cell, row, and column operations.                                                               |
 | **Help**      | `'help'`              | Keyboard shortcuts and the About dialog.                                                                                                        |
+
+The Insert menu items are explained in more detail in [links and anchors](./links-and-anchors.html), [media and embeds](./media-and-embeds.html), [the table editor](./table-editor.html), and [special characters and emoji](./special-characters.html). See [merge tags](./merge-tags.html) and [templates](./templates.html) for the two feature menus.
 
 ---
 
@@ -145,7 +147,7 @@ The first dropdown level displays an icon for each action or category. Nested su
 
 ## Reactive Menubar Toggle
 
-Toggle menubar visibility dynamically using Vue reactive state (matching `Dashboard.vue`):
+Toggle menubar visibility dynamically using Vue reactive state (matching `Dashboard.vue`). [Using the Editor component](./usage.html) applies the same `computed` approach to other options:
 
 ```vue
 <script setup lang="ts">

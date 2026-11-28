@@ -44,6 +44,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so VitePress lastUpdated, dateModified and sitemap lastmod use each file's real commit date.
+          fetch-depth: 0
 
       - name: Checkout vue-toastification library
         uses: actions/checkout@v4
@@ -97,6 +100,9 @@ jobs:
           npm run build --prefix laravel-inertia-forms
           npm run build --prefix laravel-orphan-files
           npm run build --prefix blog
+
+      - name: Sync sitemap lastmod from git
+        run: npm run sitemap:lastmod
 
       - name: Prepare Pages artifact
         run: |

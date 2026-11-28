@@ -25,8 +25,10 @@ For sync failures, verify `remote_url`, `sync_timeout`, network access, and writ
 php artisan erag:sync-disposable-email-list
 ```
 
-Custom files must use a `.txt` extension and contain one domain per line. Clear stale cached results after manual changes:
+Custom files must use a `.txt` extension and contain one domain per line. Clear stale [cached results](../advanced/cache.html) after manual changes:
 
 ```bash
 php artisan cache:clear
 ```
+
+For validation or setup problems, go back to [Troubleshooting](../troubleshooting.html).

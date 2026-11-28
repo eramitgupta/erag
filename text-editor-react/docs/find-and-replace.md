@@ -1,6 +1,6 @@
 ---
-title: "Find and Replace"
-description: "Find and replace editor text with match-case, whole-word, previous, next, replace-current, and replace-all controls."
+title: "Find and Replace in the React Editor"
+description: "Search and replace text in the React rich text editor with match case, whole word, next, previous and replace all, opened with Ctrl+F or the Edit menu."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Find & Replace
+# Find and replace text in the React editor
 
-The **Find & Replace** plugin (`find-replace`) provides in-document text search and batch replacement tools.
+The `find-replace` plugin adds a search and replace dialog to the React `Editor`. Users open it from the Edit menu or with `Ctrl+F` / `Cmd+F` while the editor has focus. A replacement is a normal edit, so the new HTML reaches your `onChange` handler the same way typed text does.
 
 ---
 
@@ -34,6 +34,26 @@ const editorConfig: EditorInit = {
     toolbar: 'undo redo | bold italic | removeformat',
 };
 ```
+
+In a component, pass the config through `init`:
+
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
+
+const editorConfig: EditorInit = {
+    plugins: ['history', 'formatting', 'find-replace'],
+    menubar: ['edit'],
+};
+
+export default function SearchableEditor() {
+    const [content, setContent] = useState('<p>Search this draft.</p>');
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
+```
+
+An explicit `plugins` array filters other plugin-backed controls, as explained in the [configuration reference](./configuration.html#plugins).
 
 ---
 
@@ -50,3 +70,5 @@ Navigate to **Edit → Find and replace** or press `Ctrl+F` / `Cmd+F` while the 
 7. **Replace All**: Replaces all matching occurrences and updates the document.
 
 Previous and Next use the browser selection to show the active match. The editor does not insert permanent highlight spans into the saved HTML.
+
+`Ctrl+F` is listed with the other [keyboard shortcuts](./editing-experience.html#keyboard-shortcuts). For other insert tools enabled the same way, see [horizontal rules and date-time](./horizontal-rules-and-datetime.html).

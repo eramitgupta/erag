@@ -24,7 +24,7 @@ It finds the same cleanable files as [`orphan:scan`](./scan.md) and gets rid of 
 
 ## When to use it
 
-Once a scan and a few [`orphan:explain`](./explain.md) checks look right. Run it without `--force` first and read the list. Then run it again with `--force`, by hand or on a [schedule](../guides/scheduling.md).
+Once a scan and a few [`orphan:explain`](./explain.md) checks look right. Run it without `--force` first and read the list. Then run it again with `--force`, by hand or on a [schedule](../guides/scheduling.md). To run a clean from a job or controller, see [Using it from code](../guides/code.md#clean).
 
 ::: warning Does it change anything?
 - **Without `--force`: read-only.** It lists the files it would clean and changes nothing.
@@ -191,7 +191,7 @@ A clean stops before touching anything when:
 - `--mode` is not `trash` or `delete`,
 - `--queue` is used without `--force`.
 
-The message says what to fix.
+The message says what to fix, and [Troubleshooting](../troubleshooting.md) covers the common ones.
 
 Files that can't be moved once the clean has started, for example because of a permission error, are listed in a table with their error at the end. The other files are still moved, and the command exits with code 1.
 

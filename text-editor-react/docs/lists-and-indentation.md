@@ -1,6 +1,6 @@
 ---
-title: "Lists, Checklists, and Indentation"
-description: "Create styled bulleted and numbered lists, interactive checklists, and nested content with indent and outdent controls."
+title: "Lists and Checklists in React Editor"
+description: "Add bulleted, numbered, and checklist lists with indent and outdent to the React Editor through the init toolbar string, with clean list HTML output."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Lists, Checklists & Indentation
+# Lists, Checklists and Indentation in React
 
-`@erag/text-editor-react` supports styled bulleted lists (`<ul>`), styled numbered lists (`<ol>`), interactive checklists, nested lists, and multi-level paragraph indentation.
+The React `Editor` builds bulleted lists (`<ul>`), numbered lists (`<ol>`), checklists, nested lists, and paragraph indentation from toolbar keywords you set in the `init` prop. Checked boxes are stored in the HTML itself, so the string you receive from `onChange` already holds the checklist state when you save it.
+
+Other inline and block styles, such as headings, fonts, and alignment, are covered in [text formatting](./text-formatting.html).
 
 ---
 
@@ -27,11 +29,20 @@ head:
 
 Add list and indentation controls to your `init.toolbar`:
 
-```ts
+```tsx
+import { useState } from 'react';
+import { Editor, type EditorInit } from '@erag/text-editor-react';
+
 const editorConfig: EditorInit = {
     toolbar:
         'undo redo | blocks | bullist numlist checklist outdent indent | removeformat',
 };
+
+export default function TaskNotes() {
+    const [content, setContent] = useState('<ul><li>First item</li></ul>');
+
+    return <Editor value={content} onChange={setContent} init={editorConfig} />;
+}
 ```
 
 ---
@@ -47,6 +58,8 @@ const editorConfig: EditorInit = {
 | **Decrease Indent** | `outdent`       | Decreases indentation depth or exits list | `Shift+Tab` (inside list) |
 
 The Decrease Indent and Increase Indent buttons use matching filled format-indent icons. The arrow points left for decrease and right for increase.
+
+Inside a table cell, `Tab` and `Shift+Tab` move between cells instead; see the [table editor](./table-editor.html).
 
 ---
 

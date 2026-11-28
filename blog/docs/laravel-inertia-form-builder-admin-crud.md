@@ -244,7 +244,7 @@ Copying starts quickly and becomes two sources of truth. Use one form class with
 
 ### Passing every model attribute to the browser
 
-A form is a user interface, not a database dump. Expose only fields an authorized person needs to edit.
+A form is a user interface, not a database dump. Expose only fields an authorized person needs to edit. The [Laravel Inertia edit form guide](./laravel-inertia-edit-form.md) shows what leaks when you pass the whole model as a prop.
 
 ### Assuming `bind()` saves the model
 

@@ -49,7 +49,7 @@ This guide uses the official Laravel Svelte starter kit (`laravel/svelte-starter
 
 Your interface text goes in a normal Laravel PHP language file. Laravel Lang Sync Inertia loads PHP group files like `lang/es/app.php`, the same files Blade and your controllers use. There is no second JSON copy to keep in sync.
 
-New Laravel 13 apps have no `lang` folder, so create these files yourself. If your language files come from laravel-lang/lang, keep them: `lang/es/validation.php` and `lang/es/auth.php` work with this setup as they are.
+New Laravel 13 apps have no `lang` folder, so create these files yourself. If your language files come from laravel-lang/lang, keep them: `lang/es/validation.php` and `lang/es/auth.php` work with this setup as they are. The steps in [showing a language added with lang:add](./laravel-lang-artisan-commands.md) apply to Svelte too.
 
 ```php
 <?php
@@ -469,7 +469,7 @@ Put it in the sidebar footer in `AppSidebar.svelte`, next to `<NavUser />`, and 
 
 ## Translated validation errors in Svelte
 
-Validation messages are created by Laravel on the server, so Svelte only has to show them. The kit's login form already passes `errors.email` to `<InputError />`, and that keeps working without changes.
+Validation messages are created by Laravel on the server, so Svelte only has to show them. The kit's login form already passes `errors.email` to `<InputError />`, and that keeps working without changes. For your own forms, see [Laravel Inertia Svelte 5 forms with validation](./laravel-inertia-svelte-forms.md).
 
 What makes them Spanish is the locale. Because `SetLocale` runs in the `web` group, Fortify's login and registration routes see `es` before they validate, and Laravel builds each message from `lang/es/validation.php` and `lang/es/auth.php`. The Spanish validation file says `'required' => 'El campo :attribute es obligatorio.'`. Add a friendly field name at the bottom of the same file:
 

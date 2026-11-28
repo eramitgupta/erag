@@ -17,7 +17,7 @@ React text editor autosave does not need a complicated collaboration system. It 
 
 Whether you use a rich text editor, a Markdown editor or a headless React editor with custom controls, the draft problem is the same. Text must remain visible while a request is in flight, older requests must not overwrite newer work and a disconnected browser needs a safe recovery path.
 
-This article builds that flow around `@erag/text-editor-react`. It covers controlled content, debounced requests, stale revisions, network failures, browser recovery and the security decisions that come with storing HTML.
+This article builds that flow around `@erag/text-editor-react`. It covers controlled content, debounced requests, stale revisions, network failures, browser recovery and the security decisions that come with storing HTML. If your app runs on Next.js, start with [picking and setting up a Next.js rich text editor](./nextjs-rich-text-editor.md).
 
 ## Keep the React editor controlled
 

@@ -28,7 +28,7 @@ Common cases:
 - discarding changes
 - publishing or submitting something important
 
-The modal API is promise-based, so the code stays simple and linear.
+The modal API is promise-based, so the code stays simple and linear. You can try the delete confirmation on the [demo page](./demo.html).
 
 ## Basic example
 

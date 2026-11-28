@@ -63,7 +63,7 @@ head:
 
 ## Quick Showcase & Code Examples
 
-Get up and running with `@erag/vue-toastification` in seconds. Check out the core code structures below to see how to initialize, notify, and await modal decisions.
+Get up and running with `@erag/vue-toastification` in seconds. Check out the core code structures below to see how to initialize, notify, and await modal decisions. The [installation guide](./installation.html) has the npm, yarn and pnpm commands.
 
 ::: code-group
 ```typescript [1. Global Registration]
@@ -100,7 +100,7 @@ const confirmed = await modal.confirm({
 ## Frequently Asked Questions
 
 ::: details Why use this package over standard vue-toastification libraries?
-Unlike other heavy notification libraries, `@erag/vue-toastification` combines both non-blocking toasts and interactive promise-based modal dialogs in a single lightweight package with zero external dependencies and complete typescript integration.
+Unlike other heavy notification libraries, `@erag/vue-toastification` combines both non-blocking toasts and interactive promise-based modal dialogs in a single lightweight package with zero external dependencies and complete typescript integration. See the full list of [package features](./features.html).
 :::
 
 ::: details How does the Promise-based modal system function?

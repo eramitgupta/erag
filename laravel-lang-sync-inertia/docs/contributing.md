@@ -19,7 +19,7 @@ head:
 
 # Contributing
 
-Contributions, issues, and pull requests are welcome.
+Issues and pull requests for Laravel Lang Sync Inertia are welcome, whether they fix a translation loading bug, improve a frontend helper or correct these docs. The Laravel package and the docs live in the repositories below.
 
 ## Repositories
 

@@ -27,7 +27,7 @@ composer require erag/laravel-orphan-files
 php artisan orphan:install
 ```
 
-`orphan:install` creates `config/orphan-files.php` and prints the next steps. If the file already exists, it asks before replacing it, and the default answer keeps yours. The [installation page](./installation.md) covers S3 and the requirements.
+[`orphan:install`](./commands/install.md) creates `config/orphan-files.php` and prints the next steps. If the file already exists, it asks before replacing it, and the default answer keeps yours. The [installation page](./installation.md) covers S3 and the requirements.
 
 **Check:** `config/orphan-files.php` exists.
 
@@ -41,7 +41,7 @@ In `config/orphan-files.php`, list the disks and the folders that hold uploads:
 ],
 ```
 
-Only these folders are ever scanned or cleaned.
+Only these folders are ever scanned or cleaned. [Disks and Directories](./configuration/disks.md) explains whole-disk scans and how to narrow a single run.
 
 **Check:** the folders are as narrow as you can make them. Don't list a disk root that also holds exports, logs or cache files.
 
@@ -106,7 +106,7 @@ php artisan orphan:clean --force
 
 The files move to `.orphan-trash/public/{today's date}/` with their original paths. Nothing is deleted yet.
 
-**Check:** the number of files moved matches the dry run.
+**Check:** the number of files moved matches the dry run. The [orphan:clean page](./commands/clean.md) covers `--limit`, delete mode and the safety limit.
 
 ## 8. Check your app
 

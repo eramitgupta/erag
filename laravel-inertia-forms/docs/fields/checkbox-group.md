@@ -23,7 +23,7 @@ head:
 
 `Erag\InertiaForms\Fields\CheckboxGroup` renders a list of checkboxes and stores the checked option values as an array. When any option has a description, options are drawn as cards. With `buttons()`, the options become toggle pills.
 
-**When to use:** picking several values from a short list, where a multi-select would hide the choices.
+**When to use:** picking several values from a short list, where a multi-select would hide the choices. When users type their own values instead, use [Tags Input](/fields/tags-input).
 
 ```php
 use Erag\InertiaForms\Fields\CheckboxGroup;

@@ -232,7 +232,7 @@ function search(): void {
 </template>
 ```
 
-With the Spanish files, the buttons read "Buscar", "Editar" and "Borrar", and the links read "« Anterior" and "Siguiente »". An empty search shows "El campo correo electrónico es obligatorio." before any request is sent. The keys are the same ones you would use in Blade, and there is no JSON file to keep in sync.
+With the Spanish files, the buttons read "Buscar", "Editar" and "Borrar", and the links read "« Anterior" and "Siguiente »". An empty search shows "El campo correo electrónico es obligatorio." before any request is sent. The keys are the same ones you would use in Blade, and there is no JSON file to keep in sync. For the full `es` setup, see [Laravel validation messages in Spanish](./laravel-spanish-translation.md).
 
 Two details in this page:
 
@@ -505,7 +505,7 @@ Pass both `attribute` and `Attribute` to `__()`. The frontend helper doesn't cap
 
 ### Brazilian Portuguese shows keys or English
 
-The locale code must match the folder name exactly. `App::setLocale('pt-BR')` reads `lang/pt-BR/`, but the folder is `lang/pt_BR/`. Use `pt_BR` everywhere, including `SetLocale::SUPPORTED`.
+The locale code must match the folder name exactly. `App::setLocale('pt-BR')` reads `lang/pt-BR/`, but the folder is `lang/pt_BR/`. Use `pt_BR` everywhere, including `SetLocale::SUPPORTED`. The [Laravel pt_BR guide](./laravel-portuguese-brazil-translation.md) walks through Brazilian Portuguese from start to finish.
 
 ### Strings from `lang/es.json` never appear
 

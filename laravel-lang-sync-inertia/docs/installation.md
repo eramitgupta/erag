@@ -24,6 +24,8 @@ Install the package in two parts:
 - `erag/laravel-lang-sync-inertia` for the Laravel backend
 - `@erag/lang-sync-inertia` for Vue, React, or Svelte frontend usage
 
+If you want to see how the two parts work together first, read the [introduction](./introduction.html).
+
 ## Backend package
 
 ::: code-group
@@ -59,3 +61,5 @@ Once installation is complete:
 1. Create or update your language files in `lang/{locale}`.
 2. Call `syncLangFiles()` before returning your Inertia response.
 3. Use `vueLang()`, `reactLang()`, or `svelteLang()` to read translations on the frontend.
+
+To work on the package itself, see [Contributing](./contributing.html).

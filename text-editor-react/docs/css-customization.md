@@ -1,6 +1,6 @@
 ---
-title: "CSS Customization"
-description: "Customize the editor with package-scoped erag- classes and --erag- CSS variables for light and dark surfaces, mentions, merge tags, images, dialogs, and states."
+title: "Style the React Editor with CSS"
+description: "Theme the React editor with erag- classes and --erag- CSS variables, switch dark mode with html.dark or data-theme, and restyle portal dialogs."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# CSS Customization & Variables
+# Styling the React editor with CSS variables
 
-All stylesheet classes and CSS custom variables in `@erag/text-editor-react` use the **`erag-`** prefix (`.erag-*` and `--erag-*`).
+The React editor gets its look from one stylesheet, `@erag/text-editor-react/style.css`, and every class and custom property in it uses the **`erag-`** prefix (`.erag-*` and `--erag-*`). Use the `className` prop to add your own class to the outer `.erag-editor` shell, then override variables or rules from your application CSS. The stylesheet itself is imported during [installation](./installation.html).
 
 You can inspect any component element using browser DevTools (**Inspect Element**) to discover its exact `.erag-*` class name or `--erag-*` custom property, and override it directly in your application CSS.
 
@@ -170,6 +170,8 @@ Load your override stylesheet after `@erag/text-editor-react/style.css`. Avoid `
 ---
 
 ## Toolbar, menubar, and mention spacing
+
+The behavior behind these classes is described in [editor workflow and responsive UI](./editing-experience.html#responsive-toolbar-and-menus).
 
 Responsive toolbar overflow is rendered as `.erag-toolbar__overflow-row`, a full-width second toolbar row below the primary controls. Hidden groups keep the standard `.erag-toolbar__overflow-group`, `.erag-toolbar__button`, and `.erag-toolbar__select` classes.
 

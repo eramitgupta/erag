@@ -1,6 +1,6 @@
 ---
-title: "Vue Editor Usage"
-description: "Use the Editor component with Vue 3 v-model, reactive configuration, custom toolbars, disabled and readonly modes, and typed instance methods."
+title: "Using the Vue 3 Editor Component"
+description: "Bind the Vue 3 Editor with v-model in script setup, drive init from ref or computed, toggle disabled or readonly, and call methods via a template ref."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Basic & Reactive Usage
+# Using the Editor Component in Vue 3
 
-Learn how to use `<Editor />` in your Vue 3 application with standard `v-model` binding, custom toolbar presets, menubar options, disabled/readonly modes, and programmatic methods.
+In a Vue 3 single-file component, `<Editor />` from `@erag/text-editor-vue` binds its HTML with `v-model`. Inside `<script setup>` you hold the content in a `shallowRef`, pass options through `:init`, and reach the exposed methods with `useTemplateRef`. This page walks through each of these, along with toolbar and menubar presets and the `disabled` and `readonly` props.
+
+For a full Inertia page that saves this HTML in Laravel, see the [Laravel and Inertia guide](./laravel-integration.html). The prop, event, and instance types used below are listed on the [TypeScript types](./types.html) page.
 
 ---
 
@@ -85,7 +87,7 @@ const minimalConfig: EditorInit = {
 
 ### Full Custom Toolbar
 
-You can separate groups using `|` or pass specific control names:
+You can separate groups using `|` or pass specific control names. Each keyword is described in [text formatting](./text-formatting.html) and [lists and indentation](./lists-and-indentation.html):
 
 ```ts
 const fullConfig: EditorInit = {
@@ -108,7 +110,7 @@ const fullConfig: EditorInit = {
 
 ## Menubar Configuration
 
-Customized menubar entries can be array-defined or hidden entirely:
+Customized menubar entries can be array-defined or hidden entirely. The full list of menu names is in [menubar customization](./menubar-customization.html):
 
 ```vue
 <!-- Explicit menubar options -->

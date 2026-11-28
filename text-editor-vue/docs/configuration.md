@@ -1,6 +1,6 @@
 ---
-title: "Editor Configuration"
-description: "Explore every EditorInit option for layout, toolbar, menubar, formatting, plugins, uploads, security, mentions, merge tags, and templates."
+title: "Vue 3 Editor init Options"
+description: "EditorInit options for the Vue 3 editor, passed as a plain, reactive or computed init prop: toolbar, menubar, plugins, image uploads and security."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,9 @@ head:
 </div>
 
 
-# Configuration reference
+# Vue 3 editor configuration with a reactive `init`
 
-Pass a partial `EditorInit` object through the `init` prop. Missing properties use package defaults, arrays replace default arrays, and the supplied object is never mutated. Reactive `ref`, `reactive`, or `computed` values are supported.
+In Vue 3 you pass a partial `EditorInit` object to the `:init` prop. It can be a plain object, a `ref`, a `reactive` object, or a `computed` value, and the editor normalizes it again when that source changes. Missing properties use package defaults, arrays replace the default arrays, and your object is never mutated.
 
 ```vue
 <script setup lang="ts">
@@ -97,6 +97,8 @@ const init: EditorInit = {
 };
 ```
 
+These date and time entries appear in the **Insert → Date/time** menu, covered in [horizontal rules and date-time](./horizontal-rules-and-datetime.html).
+
 ## Plugins
 
 `plugins` defaults to every supported plugin. An explicit array filters controls that are marked as plugin-backed, including links, images, media, tables, source code, preview, fullscreen, find and replace, special characters, emoji, anchors, date-time, merge tags, and templates.
@@ -108,6 +110,8 @@ const init: EditorInit = {
     toolbar: 'undo redo | bold italic | bullist numlist | link',
 };
 ```
+
+The [find and replace](./find-and-replace.html) and [code, preview, and fullscreen](./code-and-preview.html) pages show which plugin names each feature needs.
 
 Feature names are listed in [`EditorPluginName`](/types.html#editorpluginname). A plugin-backed toolbar item still needs its plugin in the array; adding its toolbar keyword alone does not bypass filtering. Core history, formatting, and list controls are selected directly through `toolbar` and `menubar` in the current release, while their plugin names remain valid configuration values.
 

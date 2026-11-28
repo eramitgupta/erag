@@ -49,7 +49,7 @@ npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
-**2. Put the component text in a Laravel language file.** Use the keys from the [key reference](/translations/keys) and keep the `:name` tokens as they are:
+**2. Put the component text in a Laravel language file.** Use the keys from the [key reference](/translations/keys) and keep the [`:name` tokens](/translations/tokens) as they are:
 
 ```php
 // lang/nl/forms-ui.php

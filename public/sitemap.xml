@@ -3,1158 +3,1158 @@
 
   <url>
        <loc>https://erag.in/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-28T10:11:36+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
   <url>
        <loc>https://erag.in/privacy-policy.html</loc>
-       <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-01T23:39:17+00:00</lastmod>
        <priority>0.5000</priority>
   </url>
   <url>
        <loc>https://erag.in/terms-and-conditions.html</loc>
-       <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-01T23:39:17+00:00</lastmod>
        <priority>0.5000</priority>
   </url>
   <url>
        <loc>https://erag.in/refund-policy.html</loc>
-       <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-01T23:39:17+00:00</lastmod>
        <priority>0.5000</priority>
   </url>
   <url>
        <loc>https://erag.in/contact.html</loc>
-       <lastmod>2026-09-15T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-01T23:39:17+00:00</lastmod>
        <priority>0.5000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-28T10:11:36+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-06T18:46:15+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/introduction.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/getting-started.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/validation-and-runtime.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/advanced/rfc-dns.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/configuration.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/sync-and-blacklist.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/troubleshooting.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/demo.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/laravel.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/vue.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/react.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/introduction.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/api.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/examples.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/api.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/examples.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/configuration.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/directives.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/playground.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/examples.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/api.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/validation/basic.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/validation/form-request.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/validation/rule-object.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/validation/manual-api.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/runtime/checks.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/runtime/result.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/runtime/blade.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/domains/sync.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/domains/blacklist.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/domains/whitelist.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/domains/subdomains.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/domains/stats.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/advanced/cache.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/advanced/schedule.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/maintainers/contributing.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/help/validation.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/help/sync-cache.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/help/setup-blade.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-disposable-email/upgrades/v5.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/modal-usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/styling.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/api-reference.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-toast/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/installation.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/config.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/laravel.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/exporting.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/vue.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/react.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/svelte.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/api.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-lang-sync-inertia/contributing.html</loc>
-       <lastmod>2026-09-01T18:58:25+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/custom-data.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/types.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-vue/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/custom-data.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/types.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/phone-number-react/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/install-prompt.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/facade.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/logo-upload.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/frameworks.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-pwa/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/features.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/setup.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/toast-usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/modal-usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/styling.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/vue-toastification/api.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/configuration.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/laravel-integration.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/editing-experience.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/menubar-customization.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/text-formatting.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/lists-and-indentation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/links-and-anchors.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/media-and-embeds.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/table-editor.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/mentions.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/merge-tags.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/templates.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/image-upload.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/special-characters.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/code-and-preview.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/find-and-replace.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/horizontal-rules-and-datetime.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/css-customization.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/types.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/security.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-vue/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-22T20:00:50+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/examples.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/api.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/configuration.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/laravel-integration.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/usage.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/editing-experience.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:21:13+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/menubar-customization.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/text-formatting.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/lists-and-indentation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/links-and-anchors.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/media-and-embeds.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/table-editor.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/mentions.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/merge-tags.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/templates.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/image-upload.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/special-characters.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/code-and-preview.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/find-and-replace.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/horizontal-rules-and-datetime.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/css-customization.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/types.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-27T09:41:06+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/security.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:31+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/changelog.html</loc>
-       <lastmod>2026-10-08T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-07T19:15:47+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/text-editor-react/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-01T23:39:17+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-28T10:11:36+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/authorization.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/fieldsets.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/form-class.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/model-binding.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/validation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/visibility.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/checkbox-group.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/checkbox.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/color-picker.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/date-picker.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/file-upload.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/hidden.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/radio.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/combobox.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/slider.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/submit.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/text-input.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/textarea.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/time-picker.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/tags-input.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/key-value.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:19:52+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/blocks.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/repeater.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/link.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/slug.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/otp-input.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/composer.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/display.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/concepts/wizard.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/demo.html</loc>
-       <lastmod>2026-09-27T12:00:00+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/icons.html</loc>
-       <lastmod>2026-09-28T12:00:00+00:00</lastmod>
+       <lastmod>2026-10-02T17:15:09+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/fields/toggle.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/frontend/custom-fields.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/frontend/form-component.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/frontend/standalone.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/frontend/styling.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/laravel.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/frontend.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/tokens.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/calendar.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/switching-language.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/custom-components.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/keys.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/translations/dutch-starter.html</loc>
-       <lastmod>2026-11-14T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/guide/installation.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-02T17:05:12+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/guide/introduction.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/guide/quick-start.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/guide/requirements.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/reference/artisan-config.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/reference/contributing.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-10-08T18:36:19+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/reference/schema.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-11-13T18:58:08+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-inertia-forms/reference/visibility-operators.html</loc>
-       <lastmod>2026-09-01T19:00:41+00:00</lastmod>
+       <lastmod>2026-09-28T17:00:38+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:54:12+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/clean.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/explain.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:40:17+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/install.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/purge-trash.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/restore.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/commands/scan.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/cleanup.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/disks.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/filters.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:40:17+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/models.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/performance.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:40:17+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/sources.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/configuration/urls.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/extending/extractors.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/extending/filters.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:40:17+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/extending/normalizers.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/faq.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/guides/code.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/guides/safety.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/guides/scheduling.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/installation.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-18T16:46:55+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/introduction.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/quick-start.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/laravel-orphan-files/troubleshooting.html</loc>
-       <lastmod>2026-11-18T16:53:45+00:00</lastmod>
+       <lastmod>2026-11-19T18:58:30+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <!-- blog:start -->
   <url>
        <loc>https://erag.in/blog/</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/block-disposable-emails-laravel.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/confirmation-dialogs-laravel-inertia.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/disposable-email-false-positives-laravel.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/disposable-email-validation-policy.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/email-templates-merge-tags-react.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/filament-block-disposable-emails.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/filament-block-disposable-emails.jpg</image:loc>
@@ -1162,7 +1162,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/filament-style-forms-inertia.html</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/filament-style-forms-inertia.jpg</image:loc>
@@ -1170,12 +1170,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/headless-phone-input-vs-component-libraries.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/inertia-error-handling-toasts.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/inertia-error-handling-toasts.jpg</image:loc>
@@ -1183,7 +1183,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/inertia-form-component-vs-form-builder.html</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/inertia-form-component-vs-form-builder.jpg</image:loc>
@@ -1191,12 +1191,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/inertia-forms-permissions-conditional-fields.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-api-email-validation.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-api-email-validation.jpg</image:loc>
@@ -1204,7 +1204,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-auth-messages-translation.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-auth-messages-translation.jpg</image:loc>
@@ -1212,7 +1212,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-blog-rich-text-editor.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-blog-rich-text-editor.jpg</image:loc>
@@ -1220,7 +1220,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-contact-form-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-contact-form-inertia.jpg</image:loc>
@@ -1228,22 +1228,22 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-disposable-email-package.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-12T17:28:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-email-validation-rfc-dns.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-flash-messages-inertia-toasts.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-french-translation.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-13T20:37:06+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-french-translation.jpg</image:loc>
@@ -1251,7 +1251,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-crud-toast-notifications.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-crud-toast-notifications.jpg</image:loc>
@@ -1259,7 +1259,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-date-picker.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-date-picker.jpg</image:loc>
@@ -1267,7 +1267,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-dynamic-form-fields.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-dynamic-form-fields.jpg</image:loc>
@@ -1275,7 +1275,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-edit-form.html</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-edit-form.jpg</image:loc>
@@ -1283,7 +1283,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-file-upload.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-file-upload.jpg</image:loc>
@@ -1291,12 +1291,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-form-builder-admin-crud.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-form-builders-compared.html</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-form-builders-compared.jpg</image:loc>
@@ -1304,12 +1304,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-forms-php-class.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:43+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-packages.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-packages.jpg</image:loc>
@@ -1317,7 +1317,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-page-builder.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-page-builder.jpg</image:loc>
@@ -1325,7 +1325,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-pwa.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-pwa.jpg</image:loc>
@@ -1333,7 +1333,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-searchable-select.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-searchable-select.jpg</image:loc>
@@ -1341,7 +1341,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-svelte-forms.html</loc>
-       <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-18T17:33:44+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-inertia-svelte-forms.jpg</image:loc>
@@ -1349,12 +1349,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-inertia-toast-notifications.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-artisan-commands.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-lang-artisan-commands.jpg</image:loc>
@@ -1362,12 +1362,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-files-frontend-json.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-folder-missing.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-lang-folder-missing.jpg</image:loc>
@@ -1375,7 +1375,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-inertia-vue-react.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-lang-inertia-vue-react.jpg</image:loc>
@@ -1383,17 +1383,17 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-sync-locale-drift.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-lang-sync-validation-errors.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-livewire-saas-starter-kit.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-livewire-saas-starter-kit.jpg</image:loc>
@@ -1401,7 +1401,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-newsletter-waitlist-signup.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-newsletter-waitlist-signup.jpg</image:loc>
@@ -1409,7 +1409,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-otp-verification-inertia.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-otp-verification-inertia.jpg</image:loc>
@@ -1417,7 +1417,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-pagination-translation-vue-react.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-pagination-translation-vue-react.jpg</image:loc>
@@ -1425,7 +1425,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-phone-number-validation.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-phone-number-validation.jpg</image:loc>
@@ -1433,7 +1433,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-portuguese-brazil-translation.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-portuguese-brazil-translation.jpg</image:loc>
@@ -1441,7 +1441,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-prevent-spam-registrations.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-prevent-spam-registrations.jpg</image:loc>
@@ -1449,7 +1449,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-pwa-icons-splash-screen.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-pwa-icons-splash-screen.jpg</image:loc>
@@ -1457,12 +1457,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-pwa-install-button.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-pwa-iphone-offline.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-pwa-iphone-offline.jpg</image:loc>
@@ -1470,7 +1470,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-react-crud-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-react-crud-inertia.jpg</image:loc>
@@ -1478,12 +1478,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-react-saas-starter-kit.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-12T17:28:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-registration-form-inertia.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-registration-form-inertia.jpg</image:loc>
@@ -1491,7 +1491,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-rtl-arabic-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-rtl-arabic-inertia.jpg</image:loc>
@@ -1499,7 +1499,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-saas-first-feature-tenant-crud.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-saas-first-feature-tenant-crud.jpg</image:loc>
@@ -1507,17 +1507,17 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-saas-signup-checklist.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-saas-starter-kit-multi-tenant.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-12T17:28:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-saas-starter-kit-pricing.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-saas-starter-kit-pricing.jpg</image:loc>
@@ -1525,7 +1525,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-saas-starter-kit-setup.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-saas-starter-kit-setup.jpg</image:loc>
@@ -1533,7 +1533,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-settings-page-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-settings-page-inertia.jpg</image:loc>
@@ -1541,7 +1541,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-slug-generator.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-slug-generator.jpg</image:loc>
@@ -1549,7 +1549,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-spanish-translation.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-spanish-translation.jpg</image:loc>
@@ -1557,7 +1557,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-starter-kit-block-disposable-emails.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-starter-kit-block-disposable-emails.jpg</image:loc>
@@ -1565,7 +1565,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-starter-kit-react-translations.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-starter-kit-react-translations.jpg</image:loc>
@@ -1573,7 +1573,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-starter-kit-vs-saas-starter-kit.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-starter-kit-vs-saas-starter-kit.jpg</image:loc>
@@ -1581,12 +1581,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-starter-kit-vue-translations.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-survey-form-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-survey-form-inertia.jpg</image:loc>
@@ -1594,12 +1594,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-svelte-saas-starter-kit.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-12T17:28:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-svelte-translations-inertia.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-svelte-translations-inertia.jpg</image:loc>
@@ -1607,7 +1607,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-tags-input-inertia.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-tags-input-inertia.jpg</image:loc>
@@ -1615,7 +1615,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-translate-buttons-vue-react.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-translate-buttons-vue-react.jpg</image:loc>
@@ -1623,7 +1623,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-translated-error-pages-inertia.html</loc>
-       <lastmod>2026-10-25T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-25T18:40:16+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-translated-error-pages-inertia.jpg</image:loc>
@@ -1631,22 +1631,22 @@
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-translations-inertia-vue-react.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-vue-editor-image-upload.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-vue-saas-starter-kit.html</loc>
-       <lastmod>2026-10-12T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-12T17:28:06+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/laravel-whatsapp-number-input.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/laravel-whatsapp-number-input.jpg</image:loc>
@@ -1654,7 +1654,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/livewire-disposable-email-validation.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/livewire-disposable-email-validation.jpg</image:loc>
@@ -1662,22 +1662,22 @@
   </url>
   <url>
        <loc>https://erag.in/blog/mentions-merge-tags-vue-editor.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/multi-step-form-wizard-laravel-inertia.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/multilingual-laravel-inertia-app.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/nextjs-rich-text-editor.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/nextjs-rich-text-editor.jpg</image:loc>
@@ -1685,7 +1685,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/nuxt-rich-text-editor.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:21:05+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/nuxt-rich-text-editor.jpg</image:loc>
@@ -1693,22 +1693,22 @@
   </url>
   <url>
        <loc>https://erag.in/blog/phone-number-formats-e164-web-forms.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/promise-confirm-modal-vue-3.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/pwa-manifest-service-worker-laravel.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/pwa-not-installable-laravel.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/pwa-not-installable-laravel.jpg</image:loc>
@@ -1716,7 +1716,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/react-hook-form-phone-number-validation.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/react-hook-form-phone-number-validation.jpg</image:loc>
@@ -1724,17 +1724,17 @@
   </url>
   <url>
        <loc>https://erag.in/blog/react-phone-input-tailwind.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/react-phone-number-input-hook.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/react-rich-text-editor-image-upload.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/react-rich-text-editor-image-upload.jpg</image:loc>
@@ -1742,12 +1742,12 @@
   </url>
   <url>
        <loc>https://erag.in/blog/react-rich-text-editor-wysiwyg.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/rich-text-editor-embed-youtube.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/rich-text-editor-embed-youtube.jpg</image:loc>
@@ -1755,52 +1755,52 @@
   </url>
   <url>
        <loc>https://erag.in/blog/saas-onboarding-laravel-inertia.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/sanitize-rich-text-html-laravel.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/shared-validation-laravel-inertia.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/stop-free-trial-abuse-laravel.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/text-editor-react-draft-recovery.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/text-editor-vue-toolbar-ux.html</loc>
-       <lastmod>2026-10-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-11T14:31:32+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/toast-notification-ux-best-practices.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/turn-laravel-app-into-pwa.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/validate-phone-numbers-vue.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/vee-validate-phone-number-vue.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/vee-validate-phone-number-vue.jpg</image:loc>
@@ -1808,7 +1808,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/vue-3-api-error-toasts.html</loc>
-       <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-20T18:10:42+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/vue-3-api-error-toasts.jpg</image:loc>
@@ -1816,22 +1816,22 @@
   </url>
   <url>
        <loc>https://erag.in/blog/vue-3-phone-number-input.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/vue-3-rich-text-editor.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/vue-3-toast-notifications.html</loc>
-       <lastmod>2026-09-29T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-06T18:34:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://erag.in/blog/vue-pinia-toast-notifications.html</loc>
-       <lastmod>2026-10-23T00:00:00+00:00</lastmod>
+       <lastmod>2026-10-23T18:16:26+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/vue-pinia-toast-notifications.jpg</image:loc>
@@ -1839,7 +1839,7 @@
   </url>
   <url>
        <loc>https://erag.in/blog/vue-toastification-vue-3-migration.html</loc>
-       <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+       <lastmod>2026-11-11T17:15:46+00:00</lastmod>
        <priority>0.6400</priority>
        <image:image>
             <image:loc>https://erag.in/blog/images/vue-toastification-vue-3-migration.jpg</image:loc>

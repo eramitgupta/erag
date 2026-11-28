@@ -233,7 +233,7 @@ $this->get('/workspaces/create')
     );
 ```
 
-The exact assertion depends on your test setup, but the idea is valuable: a forgotten `syncLangFiles()` call should fail in development instead of appearing as a raw key in production.
+The exact assertion depends on your test setup, but the idea is valuable: a forgotten `syncLangFiles()` call should fail in development instead of appearing as a raw key in production. For a wider workflow that catches missing keys and stale exports, see [Laravel translation sync for Inertia](./laravel-lang-sync-locale-drift.md).
 
 ## Avoid shipping a huge translation payload
 

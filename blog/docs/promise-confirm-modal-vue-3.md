@@ -68,7 +68,7 @@ That gives you the ergonomics of `window.confirm()`, one line that returns a boo
 
 ## Set up @erag/vue-toastification
 
-The modal ships in the same package as the toasts, so the setup is one plugin registration in `main.ts`. If you haven't done that yet, the [Vue 3 toast notifications tutorial](./vue-3-toast-notifications.md) covers it step by step, or follow the [setup guide](https://erag.in/vue-toastification/setup.html). Registering the plugin is all the modal needs.
+The modal ships in the same package as the toasts, so the setup is one plugin registration in `main.ts`. If you haven't done that yet, the [Vue 3 toast notifications tutorial](./vue-3-toast-notifications.md) covers it step by step, or follow the [setup guide](https://erag.in/vue-toastification/setup.html). Registering the plugin is all the modal needs. If you're replacing the original `vue-toastification`, the [Vue 3 migration guide](./vue-toastification-vue-3-migration.md) covers the switch.
 
 The composable is exported as `useModal()`. The docs also mention `useConfirmation()` as another name for it. I use `useModal()` below.
 

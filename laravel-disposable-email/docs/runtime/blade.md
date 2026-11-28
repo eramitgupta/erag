@@ -30,3 +30,5 @@ Use `@disposableEmail` for presentation branching:
 ```
 
 The conditional checks disposable-domain status. It does not replace request validation; validate input with `disposable_email` before saving it.
+
+If the conditional does not behave as expected, see [Setup and Blade Help](../help/setup-blade.html).

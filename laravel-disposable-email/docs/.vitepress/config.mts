@@ -220,7 +220,7 @@ export default defineConfig({
     return headElements
   },
   themeConfig: {
-    logoLink: `${siteBase}/index.html`,
+    logoLink: `${siteBase}/`,
     nav: [
       { text: 'Get started', link: '/introduction.html' },
       {
@@ -233,7 +233,7 @@ export default defineConfig({
       {
         text: 'Docs',
         items: [
-          { text: 'Overview', link: '/index.html' },
+          { text: 'Overview', link: '/' },
           { text: 'Introduction', link: '/introduction.html' },
           { text: 'Installation', link: '/getting-started.html' },
           { text: 'Config', link: '/configuration.html' }

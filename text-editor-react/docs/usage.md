@@ -1,6 +1,6 @@
 ---
-title: "React Editor Usage"
-description: "Use the React Editor as a controlled or uncontrolled component with dynamic configuration, custom toolbars, disabled and read-only modes, and ref methods."
+title: "Using the React Editor Component"
+description: "Render the React Editor as a controlled or uncontrolled input, derive init from state, switch disabled or readOnly, and call methods through a ref."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,11 @@ head:
 </div>
 
 
-# Basic & Dynamic Usage
+# Using the Editor Component in React
 
-Learn how to use `<Editor />` in your React application as a controlled component with `value` and `onChange`, with custom toolbar presets, menubar options, disabled/read-only modes, and programmatic methods.
+In React, `<Editor />` from `@erag/text-editor-react` behaves like a form input. Keep the HTML in `useState` and pass it through `value` and `onChange`, or give it a `defaultValue` and read the HTML later. This page covers both patterns, toolbar and menubar presets, the `disabled` and `readOnly` props, config that follows component state, and the methods you can call through a `ref`.
+
+For a complete Inertia page that posts this HTML to Laravel, see the [Laravel and Inertia guide](./laravel-integration.html). Every prop, callback, and ref type used below is listed on the [TypeScript types](./types.html) page.
 
 ---
 
@@ -90,7 +92,7 @@ export default function CommentBox() {
 
 ### Full Custom Toolbar
 
-You can separate groups using `|` or pass specific control names:
+You can separate groups using `|` or pass specific control names. What each keyword does is explained in [text formatting](./text-formatting.html) and [lists and indentation](./lists-and-indentation.html):
 
 ```ts
 const fullConfig: EditorInit = {
@@ -113,7 +115,7 @@ const fullConfig: EditorInit = {
 
 ## Menubar Configuration
 
-Customized menubar entries can be array-defined or hidden entirely:
+Customized menubar entries can be array-defined or hidden entirely. All menu names are listed in [menubar customization](./menubar-customization.html):
 
 ```tsx
 {/* Explicit menubar options */}
