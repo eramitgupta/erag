@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /laravel-rust-disposable-email/
+
+User-agent: GPTBot
+Allow: /laravel-rust-disposable-email/
+
+User-agent: ClaudeBot
+Allow: /laravel-rust-disposable-email/
+
+User-agent: PerplexityBot
+Allow: /laravel-rust-disposable-email/
+
+User-agent: Google-Extended
+Allow: /laravel-rust-disposable-email/
+
+User-agent: Applebot-Extended
+Allow: /laravel-rust-disposable-email/
+
+Sitemap: https://erag.in/laravel-rust-disposable-email/sitemap.xml

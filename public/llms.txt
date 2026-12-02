@@ -11,6 +11,7 @@ ERAG stands for Engineer, Research, Advance, Grow. Each package below links to i
 - [Laravel Lang Sync Inertia](https://erag.in/laravel-lang-sync-inertia/): Composer package `erag/laravel-lang-sync-inertia` with the npm helper `@erag/lang-sync-inertia`. Shares Laravel lang files with Inertia pages via `syncLangFiles()` and reads them in Vue, React and Svelte with `__()`, `trans()` and `transChoice()`.
 - [Laravel Inertia Forms](https://erag.in/laravel-inertia-forms/): Composer package `erag/inertia-forms` with `@erag/inertia-forms-vue`, `@erag/inertia-forms-react` and `@erag/inertia-forms-svelte`. Define forms in PHP and render them with one `<Form>` component, with validation rules from the fields, conditional fields and file uploads.
 - [Laravel Orphan Files](https://erag.in/laravel-orphan-files/): Composer package `erag/laravel-orphan-files`. Finds uploaded files on Laravel disks (local, public, S3 and S3-compatible) that no database row references and moves them to a restorable trash, using `orphan:scan`, `orphan:clean`, `orphan:restore` and related Artisan commands.
+- [Laravel Disposable Email for Rust](https://erag.in/laravel-rust-disposable-email/): Rust crate `laravel-rust-disposable-email` for Laravel for Rust, installed with `cargo add laravel-rust-disposable-email` and imported as `erag_disposable`. Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications. Checks run locally, with no external API. Provides the `disposable_email()` validation rule, the `Disposable` facade, and the `erag:sync-disposable-email-list` and `disposable:stats` commands.
 - [Laravel PWA](https://erag.in/laravel-pwa/): Composer package `erag/laravel-pwa`. Turns a Laravel app into a Progressive Web App with a manifest, service worker, offline page, install prompt and logo upload. Set up with `php artisan erag:install-pwa` and the `@PwaHead` and `@RegisterServiceWorkerScript` Blade directives.
 - [Phone Number Vue](https://erag.in/phone-number-vue/): npm package `@erag/phone-number-vue`. Headless Vue 3 composable `usePhoneNumber` for country selection, calling codes, input masks and phone length validation.
 - [Phone Number React](https://erag.in/phone-number-react/): npm package `@erag/phone-number-react`. Headless React 18 and 19 hook `usePhoneNumber` for country selection, calling codes, input masks and phone length validation.
@@ -25,6 +26,7 @@ ERAG stands for Engineer, Research, Advance, Grow. Each package below links to i
 - Laravel Lang Sync Inertia: https://github.com/eramitgupta/laravel-lang-sync-inertia (npm helper: https://github.com/eramitgupta/lang-sync-inertia)
 - Laravel Inertia Forms: https://github.com/eramitgupta/laravel-Inertia-forms
 - Laravel Orphan Files: https://github.com/eramitgupta/laravel-orphan-files
+- Laravel Disposable Email for Rust: https://github.com/eramitgupta/laravel-rust-disposable-email (crates.io: https://crates.io/crates/laravel-rust-disposable-email)
 - Laravel PWA: https://github.com/eramitgupta/laravel-pwa
 - Phone Number Vue: https://github.com/eramitgupta/phone-number-vue
 - Phone Number React: https://github.com/eramitgupta/phone-number-react

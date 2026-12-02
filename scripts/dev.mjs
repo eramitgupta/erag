@@ -83,6 +83,12 @@ const apps = [
     port: 5186
   },
   {
+    name: 'laravel-rust-disposable-email',
+    prefix: '/laravel-rust-disposable-email',
+    cwd: join(rootDir, 'laravel-rust-disposable-email'),
+    port: 5187
+  },
+  {
     name: 'blog',
     prefix: '/blog',
     cwd: join(rootDir, 'blog'),

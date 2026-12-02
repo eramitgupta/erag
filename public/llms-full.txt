@@ -372,3 +372,22 @@ All packages are MIT licensed. Each package also has its own `llms.txt` at `http
   php artisan orphan:explain {path}       # why a file is kept or orphaned
   ```
   Always run a scan or dry run first. `--force`, `--mode=delete` and `orphan:purge-trash` remove or move files.
+
+---
+
+## 12. Laravel Disposable Email for Rust
+- **URL**: https://erag.in/laravel-rust-disposable-email/
+- **Repository**: https://github.com/eramitgupta/laravel-rust-disposable-email
+- **Crate**: `laravel-rust-disposable-email` (crates.io: https://crates.io/crates/laravel-rust-disposable-email, docs.rs: https://docs.rs/laravel-rust-disposable-email), imported as `erag_disposable`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1.
+- **Description**: Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications. Checks run locally, with no external API.
+- **Install**:
+  ```sh
+  cargo add laravel-rust-disposable-email
+  laravel erag:sync-disposable-email-list
+  ```
+- **Register the service provider** in `src/app.rs`:
+  ```rust
+  providers.add(erag_disposable::DisposableEmailServiceProvider);
+  ```
+- **Validation**: `#[validate(bail, required, email, disposable_email())]`
+- **Commands**: `laravel erag:sync-disposable-email-list`, `laravel disposable:stats`

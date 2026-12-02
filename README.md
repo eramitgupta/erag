@@ -18,6 +18,7 @@ Main documentation workspace for ERAG open source packages.
 - `text-editor-react/` - VitePress docs for Text Editor React.
 - `laravel-inertia-forms/` - VitePress docs for Laravel Inertia Forms.
 - `laravel-orphan-files/` - VitePress docs for Laravel Orphan Files.
+- `laravel-rust-disposable-email/` - VitePress docs for Laravel Disposable Email for Rust.
 
 ## Local Setup
 
@@ -41,6 +42,7 @@ cd ../text-editor-vue && npm install
 cd ../text-editor-react && npm install
 cd ../laravel-inertia-forms && npm install
 cd ../laravel-orphan-files && npm install
+cd ../laravel-rust-disposable-email && npm install
 cd ..
 ```
 

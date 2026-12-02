@@ -1101,6 +1101,61 @@
        <lastmod>2026-11-28T10:56:40+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/introduction.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/installation.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/configuration.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/validation.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/checking-in-code.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/commands.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/custom-lists.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/scheduling.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/testing.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-disposable-email/troubleshooting.html</loc>
+       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
   <!-- blog:start -->
   <url>
        <loc>https://erag.in/blog/</loc>

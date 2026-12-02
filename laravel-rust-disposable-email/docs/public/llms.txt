@@ -1,0 +1,69 @@
+# Laravel Disposable Email for Rust (laravel-rust-disposable-email)
+
+> Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications. Checks run locally, with no external API.
+
+## Core Information
+- **Crate**: `laravel-rust-disposable-email`, imported as `erag_disposable`
+- **Documentation**: https://erag.in/laravel-rust-disposable-email/
+- **Repository**: https://github.com/eramitgupta/laravel-rust-disposable-email
+- **crates.io**: https://crates.io/crates/laravel-rust-disposable-email
+- **docs.rs**: https://docs.rs/laravel-rust-disposable-email
+- **Author**: Er Amit Gupta (https://erag.in/)
+- **License**: MIT
+- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1
+
+## Installation
+```sh
+cargo add laravel-rust-disposable-email
+```
+
+Register the service provider in `src/app.rs`:
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(erag_disposable::DisposableEmailServiceProvider);
+        })
+}
+```
+
+Then download the maintained list:
+```sh
+laravel erag:sync-disposable-email-list
+```
+
+## Usage
+```rust
+use erag_disposable::disposable_email;
+use laravel::prelude::*;
+
+#[laravel::input]
+#[validate(anyone)]
+pub struct Register {
+    #[transform(lowercase)]
+    #[validate(bail, required, email, disposable_email())]
+    pub email: String,
+}
+
+pub async fn store(Valid(input): Valid<Register>) -> String {
+    format!("Welcome, {}!", input.email)
+}
+```
+
+---
+
+## Documentation Sitemap
+- [Overview](https://erag.in/laravel-rust-disposable-email/): Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications.
+- [Introduction](https://erag.in/laravel-rust-disposable-email/introduction.html): Disposable email services hand out inboxes that live for minutes. People use them to claim a free trial twice, skip email verification, or flood a sign-up form.
+- [Installation](https://erag.in/laravel-rust-disposable-email/installation.html): Add the crate with cargo add, register the service provider in src/app.rs, sync the domain list and schedule the sync.
+- [Configuration](https://erag.in/laravel-rust-disposable-email/configuration.html): The package works with zero configuration: register the service provider and every setting has its default.
+- [Validation](https://erag.in/laravel-rust-disposable-email/validation.html): The validation rule is how most applications use the package.
+- [Checking emails in code](https://erag.in/laravel-rust-disposable-email/checking-in-code.html): The validation rule is the normal way to reject disposable addresses, and most applications need nothing else.
+- [Commands](https://erag.in/laravel-rust-disposable-email/commands.html): The service provider registers two commands. Run them with the laravel CLI from your application's folder.
+- [Custom lists](https://erag.in/laravel-rust-disposable-email/custom-lists.html): Let domains through with the whitelist, block more domains with your own list files, and choose whether listed domains also block their subdomains.
+- [Scheduling the sync](https://erag.in/laravel-rust-disposable-email/scheduling.html): The sync command downloads the newest disposable domains. The blocklist grows every day, so run the command on a schedule instead of by hand.
+- [Testing](https://erag.in/laravel-rust-disposable-email/testing.html): Test the routes that use the rule like any other validation, with the framework's test client and #[laravel::test].
+- [Troubleshooting](https://erag.in/laravel-rust-disposable-email/troubleshooting.html): Before the first sync, only the built-in list is used, and disposable:stats shows Last synced: never. That's not an error: checks still run.
