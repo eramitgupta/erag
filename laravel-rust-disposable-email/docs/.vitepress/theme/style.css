@@ -2349,165 +2349,613 @@ body {
 }
 
 /* ==========================================================================
-   SUPPORT THE PROJECT / GITHUB NAVBAR PILL BUTTON
+   Section palette: warm near-black (dark) and warm off-white (light), one
+   background for the landing page, the sidebar, the content and the "On this
+   page" column. Copper is the only accent. Values match RustHome.vue; every
+   text colour passes WCAG AA on the background.
    ========================================================================== */
+:root {
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
 
-/* Completely hide any default external link icon for the GitHub/Support nav link */
-a.VPNavBarMenuLink[href*="github.com"] [class*="vpi-"],
-a.VPNavBarMenuLink[href*="github.com"] [class*="arrow"],
-a.VPNavBarMenuLink[href*="github.com"] [class*="icon"],
-a.VPNavBarMenuLink[href*="github.com"] .link-icon,
-a.VPNavBarMenuLink[href*="github.com"] svg,
-.VPNavBarMenu a[href*="github.com"] [class*="vpi-"],
-.VPNavBarMenu a[href*="github.com"] [class*="arrow"],
-.VPNavBarMenu a[href*="github.com"] [class*="icon"],
-.VPNavBarMenu a[href*="github.com"] .link-icon,
-.VPNavBarMenu a[href*="github.com"] svg,
-.VPNavScreen a[href*="github.com"] [class*="vpi-"],
-.VPNavScreen a[href*="github.com"] [class*="arrow"],
-.VPNavScreen a[href*="github.com"] [class*="icon"],
-.VPNavScreen a[href*="github.com"] .link-icon,
-.VPNavScreen a[href*="github.com"] svg {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: 0 !important;
-  pointer-events: none !important;
+  --vp-c-bg: #f7f4ee;
+  --vp-c-bg-alt: #f7f4ee;
+  --vp-c-bg-elv: #f7f4ee;
+  --vp-c-bg-soft: #f7f4ee;
+  --vp-c-border: #e2dccf;
+  --vp-c-divider: #e2dccf;
+  --vp-c-gutter: #e2dccf;
+  --rd-border-strong: #cfc6b6;
+  --vp-c-text-1: #1d1a16;   /* 15.8:1 */
+  --vp-c-text-2: #544c42;   /* 7.7:1 */
+  --vp-c-text-3: #6c6358;   /* 5.4:1 */
+
+  --vp-c-brand-1: #a2451a;  /* 5.6:1 */
+  --vp-c-brand-2: #8c3a14;  /* 7.1:1 */
+  --vp-c-brand-3: #a2451a;
+  --vp-c-brand-soft: rgba(162, 69, 26, 0.1);
+  --vp-c-tip-1: #a2451a;
+  --vp-c-tip-2: #8c3a14;
+  --vp-c-tip-3: #a2451a;
+  --vp-c-tip-soft: rgba(162, 69, 26, 0.08);
+  --vp-c-default-1: #544c42;
+  --vp-c-default-2: #6c6358;
+  --vp-c-default-3: #8a8175;
+  --vp-c-default-soft: rgba(120, 104, 84, 0.1);
+
+  --doc-border: #e2dccf;
+  --doc-surface-1: #f7f4ee;
+  --doc-surface-2: #f7f4ee;
+  --doc-surface-3: #f7f4ee;
+  --doc-shadow: none;
+
+  --vp-code-block-bg: #f7f4ee;
+  --vp-code-block-color: #2a2621;
+  --vp-code-lang-color: #6c6358;
+  --vp-code-copy-code-bg: #f7f4ee;
+  --vp-code-copy-code-hover-bg: #f7f4ee;
+  --vp-code-copy-code-border-color: #e2dccf;
+  --vp-code-copy-code-hover-border-color: #cfc6b6;
+  --rd-code-number: #726a5e; /* 4.9:1 */
+  --rd-copper-line: rgba(162, 69, 26, 0.75);
 }
 
-/* Style the navbar link as a sleek pill button */
-a.VPNavBarMenuLink[href*="github.com"],
-.VPNavBarMenu a[href*="github.com"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
-  height: 36px !important;
-  padding: 0 16px !important;
-  margin: auto 8px !important;
-  border-radius: 9999px !important;
-  background: rgba(196, 90, 30, 0.08) !important;
-  border: 1px solid rgba(196, 90, 30, 0.28) !important;
-  color: var(--vp-c-brand-1, #b4501a) !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-  text-decoration: none !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 2px 8px rgba(196, 90, 30, 0.08) !important;
-  white-space: nowrap !important;
+.dark {
+  --vp-c-bg: #14120f;
+  --vp-c-bg-alt: #14120f;
+  --vp-c-bg-elv: #14120f;
+  --vp-c-bg-soft: #14120f;
+  --vp-c-border: #2b2721;
+  --vp-c-divider: #2b2721;
+  --vp-c-gutter: #2b2721;
+  --rd-border-strong: #3f382f;
+  --vp-c-text-1: #f2ede5;   /* 16.0:1 */
+  --vp-c-text-2: #b8afa2;   /* 8.6:1 */
+  --vp-c-text-3: #968c7f;   /* 5.7:1 */
+
+  --vp-c-brand-1: #e59a65;  /* 8.1:1 */
+  --vp-c-brand-2: #eeb489;  /* 10.4:1 */
+  --vp-c-brand-3: #a2451a;
+  --vp-c-brand-soft: rgba(229, 154, 101, 0.12);
+  --vp-c-tip-1: #e59a65;
+  --vp-c-tip-2: #eeb489;
+  --vp-c-tip-3: #a2451a;
+  --vp-c-tip-soft: rgba(229, 154, 101, 0.08);
+  --vp-c-default-1: #b8afa2;
+  --vp-c-default-2: #968c7f;
+  --vp-c-default-3: #6f675c;
+  --vp-c-default-soft: rgba(160, 144, 124, 0.12);
+
+  --doc-border: #2b2721;
+  --doc-surface-1: #14120f;
+  --doc-surface-2: #14120f;
+  --doc-surface-3: #14120f;
+  --doc-shadow: none;
+
+  --vp-code-block-bg: #14120f;
+  --vp-code-block-color: #e4ddd2;
+  --vp-code-lang-color: #968c7f;
+  --vp-code-copy-code-bg: #14120f;
+  --vp-code-copy-code-hover-bg: #14120f;
+  --vp-code-copy-code-border-color: #2b2721;
+  --vp-code-copy-code-hover-border-color: #3f382f;
+  --rd-code-number: #8a8175; /* 4.9:1 */
+  --rd-copper-line: rgba(229, 154, 101, 0.7);
 }
 
-/* GitHub icon via CSS mask */
-a.VPNavBarMenuLink[href*="github.com"]::before,
-.VPNavBarMenu a[href*="github.com"]::before {
-  content: '';
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  background-color: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z'/%3E%3C/svg%3E") no-repeat center / contain;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z'/%3E%3C/svg%3E") no-repeat center / contain;
-  flex-shrink: 0;
+body,
+.dark body {
+  background: var(--vp-c-bg);
 }
 
-a.VPNavBarMenuLink[href*="github.com"]:hover,
-.VPNavBarMenu a[href*="github.com"]:hover {
-  background: rgba(196, 90, 30, 0.14) !important;
-  border-color: rgba(196, 90, 30, 0.45) !important;
-  color: var(--vp-c-brand-1, #b4501a) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 14px rgba(196, 90, 30, 0.16) !important;
+.VPNav,
+.dark .VPNav {
+  background: var(--vp-c-bg) !important;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBar,
+.VPNavBar .content,
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .content,
+.VPNavBar.has-sidebar .content-body,
+.VPLocalNav {
+  background: var(--vp-c-bg) !important;
+}
+
+.VPNavBar .divider-line {
+  background: transparent !important;
+}
+
+.VPSidebar,
+.dark .VPSidebar {
+  background: var(--vp-c-bg);
+  backdrop-filter: none;
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.VPDoc .aside,
+.VPDocAside {
+  background: transparent;
+}
+
+.VPDocAside .content {
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+/* "On this page": the active section is marked by a copper dot on the column's line. */
+.VPDocAsideOutline .outline-marker {
+  left: -3.5px;
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+}
+
+.VPDocAsideOutline .content {
+  border-left-color: var(--vp-c-divider);
+}
+
+/* Callouts: a line on the left instead of a tinted box. */
+.vp-doc .custom-block,
+.dark .vp-doc .custom-block {
+  border: 0;
+  border-left: 2px solid var(--vp-c-divider);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 2px 0 2px 18px;
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--vp-c-warning-1);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--vp-c-danger-1);
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vp-doc :not(pre) > code,
+.dark .vp-doc :not(pre) > code {
+  background: rgba(127, 110, 90, 0.12);
+  color: var(--vp-c-text-1);
 }
 
 /* ==========================================================================
-   ANIMATED STAR STYLING & KEYFRAMES
+   Code panels, the same as on the landing page: a thin border, a copper hairline
+   on top, a header with the language or file, line numbers, and long lines that
+   wrap under their own code so nothing is cut off.
    ========================================================================== */
-
-.nav-star {
-  display: inline-block !important;
-  transform-origin: center center !important;
-  animation: nav-star-pulse 2.2s ease-in-out infinite !important;
-  margin-left: 3px !important;
-  line-height: 1 !important;
-  vertical-align: middle !important;
-  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.7));
+.vp-doc div[class*='language-'],
+.dark .vp-doc div[class*='language-'] {
+  --rd-head: 38px;
+  --rd-gutter: 48px;
+  --rd-indent-scale: 1;
+  position: relative;
+  margin: 20px 0;
+  padding-top: var(--rd-head);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  box-shadow: none;
+  overflow: hidden;
 }
 
-@keyframes nav-star-pulse {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5));
-  }
-  25% {
-    transform: scale(1.22) rotate(-12deg);
-    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
-  }
+/* The header: a copper hairline that fades out, and the divider under the label. */
+.vp-doc div[class*='language-']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rd-head);
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: linear-gradient(90deg, var(--rd-copper-line), transparent 42%) top / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+.vp-doc div[class*='language-'] > span.lang,
+.vp-doc div[class*='language-']:hover > span.lang,
+.vp-doc div[class*='language-'] > button.copy:focus + span.lang {
+  top: 0;
+  right: auto;
+  left: 16px;
+  height: var(--rd-head);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0;
+  font-weight: 400;
+  line-height: var(--rd-head);
+  color: var(--vp-code-lang-color) !important;
+  opacity: 1;
+}
+
+/* Header labels in words: the file kind, not the highlighter's language id. */
+.vp-doc div[class*='language-'] > span.lang::after {
+  content: 'Code';
+  font-size: 12px;
+}
+.vp-doc div.language-rust > span.lang::after { content: 'Rust'; }
+.vp-doc div.language-toml > span.lang::after { content: 'Cargo.toml'; }
+.vp-doc div.language-ini > span.lang::after { content: '.env'; }
+.vp-doc div.language-sh > span.lang::after { content: 'Terminal'; }
+.vp-doc div.language-text > span.lang::after { content: 'Output'; }
+.vp-doc div.language-diff > span.lang::after { content: 'Diff'; }
+.vp-doc div.language-cron > span.lang::after { content: 'crontab'; }
+.vp-doc div.language-tsx > span.lang::after { content: 'resources/js/Pages/Register.tsx'; }
+
+.vp-doc div[class*='language-'] > button.copy,
+.dark .vp-doc div[class*='language-'] > button.copy {
+  top: 5px;
+  right: 6px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: transparent var(--vp-icon-copy) center / 15px no-repeat;
+  opacity: 1;
+  transition: border-color 300ms ease-out;
+}
+
+.vp-doc div[class*='language-'] > button.copy:hover,
+.dark .vp-doc div[class*='language-'] > button.copy:hover {
+  border-color: var(--rd-border-strong);
+  background-color: transparent;
+}
+
+.vp-doc div[class*='language-'] > button.copy:not(.copied)::after {
+  content: none;
+}
+
+.vp-doc div[class*='language-'] > button.copy.copied,
+.dark .vp-doc div[class*='language-'] > button.copy.copied {
+  background-image: none;
+  border-color: var(--vp-c-divider);
+}
+
+.vp-doc div[class*='language-'] pre {
+  padding: 14px 0;
+  overflow-x: auto;
+}
+
+.vp-doc div[class*='language-'] code,
+.vp-doc :not(pre) > code {
+  font-variant-ligatures: none;
+}
+
+.vp-doc div[class*='language-'] code {
+  width: auto;
+  min-width: 0;
+  padding: 0 16px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  counter-reset: rd-line;
+}
+
+/* Each line: its number in the gutter, and wrapped text 4 characters in from where its code starts. */
+.vp-doc div[class*='language-'] code .line {
+  position: relative;
+  display: block;
+  min-height: 1.7em;
+  padding-left: calc(var(--rd-gutter) + (var(--indent, 0) * var(--rd-indent-scale) + 4) * 1ch);
+  text-indent: calc((var(--indent, 0) * var(--rd-indent-scale) + 4) * -1ch);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-increment: rd-line;
+}
+
+.vp-doc div[class*='language-'] code .line::before {
+  content: counter(rd-line);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  text-align: right;
+  text-indent: 0;
+  color: var(--rd-code-number) !important;
+  user-select: none;
+}
+
+.vp-doc div[class*='language-'] code .nb {
+  white-space: nowrap;
+}
+
+.vp-doc div[class*='language-'] code .line .indent {
+  letter-spacing: calc((var(--rd-indent-scale) - 1) * 1ch);
+}
+
+/* Box-drawn tables keep their columns and scroll sideways on narrow screens. */
+.vp-doc div[class*='language-'] pre.is-drawn code {
+  width: max-content;
+  min-width: 100%;
+}
+
+.vp-doc div[class*='language-'] pre.is-drawn code .line {
+  padding-left: var(--rd-gutter);
+  text-indent: 0;
+  white-space: pre;
+}
+
+/* One cursor blinks at a time: at the end of the code block nearest the middle of the screen. */
+.vp-doc div[class*='language-'].rd-current code .line:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--vp-c-text-3);
+  animation: rd-blink 1.1s steps(1) infinite;
+}
+
+@keyframes rd-blink {
   50% {
-    transform: scale(0.95) rotate(0deg);
-    filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.4));
-  }
-  75% {
-    transform: scale(1.26) rotate(14deg);
-    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 1));
+    opacity: 0;
   }
 }
 
-a.VPNavBarMenuLink[href*="github.com"]:hover .nav-star,
-.VPNavBarMenu a[href*="github.com"]:hover .nav-star {
-  animation: nav-star-spin 0.65s ease-in-out infinite alternate !important;
-}
-
-@keyframes nav-star-spin {
-  0% {
-    transform: scale(1.15) rotate(-15deg);
-    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8));
+/* Phones: half the indentation and a shorter gutter, so a wrapped line keeps its width. */
+@media (max-width: 640px) {
+  .vp-doc div[class*='language-'],
+  .dark .vp-doc div[class*='language-'] {
+    --rd-gutter: 38px;
+    --rd-indent-scale: 0.5;
   }
-  100% {
-    transform: scale(1.42) rotate(22deg);
-    filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1));
+
+  .vp-doc div[class*='language-'] code {
+    font-size: 12px;
+    padding-right: 12px;
+  }
+
+  .vp-doc div[class*='language-'] code .line::before {
+    width: 26px;
   }
 }
 
-/* Dark mode support */
-.dark a.VPNavBarMenuLink[href*="github.com"],
-.dark .VPNavBarMenu a[href*="github.com"] {
-  background: rgba(196, 90, 30, 0.16) !important;
-  border-color: rgba(242, 166, 110, 0.35) !important;
-  color: #f2a66e !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+/* ==========================================================================
+   Navbar title as a logotype: the envelope-and-shield mark, the name in a
+   medium weight, and "for Rust" as a small mono tag. No line under it.
+   ========================================================================== */
+.VPNavBar .VPNavBarTitle .title,
+.VPNavBar .VPNavBarTitle.has-sidebar .title {
+  gap: 10px;
+  border-bottom: 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
 }
 
-.dark a.VPNavBarMenuLink[href*="github.com"]:hover,
-.dark .VPNavBarMenu a[href*="github.com"]:hover {
-  background: rgba(196, 90, 30, 0.26) !important;
-  border-color: rgba(242, 166, 110, 0.6) !important;
-  color: #ffb499 !important;
-  box-shadow: 0 4px 18px rgba(196, 90, 30, 0.25) !important;
+.VPNavBarTitle .logo {
+  width: 26px;
+  height: 26px;
+  margin-right: 0;
 }
 
-/* Mobile Nav Screen Menu */
+.rd-title-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--rd-border-strong);
+  border-radius: 4px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.VPNavBarTitle .title:focus {
+  outline: none;
+}
+
+.VPNavBarTitle .title:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -6px;
+  border-radius: 8px;
+}
+
+/* Guide pages: the title is wider than the sidebar, so the search and links start after it.
+   On wide screens the theme centres the layout and moves the title right; the search moves with it. */
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .content {
+    padding-left: calc(var(--vp-sidebar-width) + 48px) !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .content {
+    padding-left: calc(max(0px, (100vw - var(--vp-layout-max-width)) / 2) + var(--vp-sidebar-width) + 48px) !important;
+  }
+}
+
+/* Phones: the mark and the name; the tag would crowd the search and menu buttons. */
+@media (max-width: 419px) {
+  .VPNavBar .VPNavBarTitle .title {
+    font-size: 15.5px;
+  }
+
+  .rd-title-tag {
+    display: none;
+  }
+}
+
+/* Sidebar: no line beside the items; the copper dot marks the current page. */
+.VPSidebarItem .items,
+.VPSidebarItem.level-0 > .items {
+  border-left: 0;
+}
+
+/* Footer colours: the "live" dot and the large word at the bottom of the landing page. */
+:root {
+  --rd-live: #4c7346;
+  --rd-word: #ddd5c7;
+}
+
+.dark {
+  --rd-live: #a9c3a0;
+  --rd-word: #2f2a24;
+}
+
+/* ==========================================================================
+   Navbar: "Support the Project" is a quiet outline button with a small star.
+   Copper appears only on hover.
+   ========================================================================== */
+.VPNavBarMenu a[href*="github.com"] [class*="vpi-"],
+.VPNavScreen a[href*="github.com"] [class*="vpi-"] {
+  display: none !important;
+}
+
+.VPNavBarMenu a[href*="github.com"],
 .VPNavScreen a[href*="github.com"] {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  padding: 10px 18px !important;
-  margin: 12px 16px !important;
-  border-radius: 9999px !important;
-  background: rgba(196, 90, 30, 0.1) !important;
-  border: 1px solid rgba(196, 90, 30, 0.28) !important;
-  color: var(--vp-c-brand-1, #b4501a) !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: auto 0 auto 12px;
+  padding: 0 12px !important;
+  border: 1px solid var(--rd-border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-text-1) !important;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 300ms ease-out, color 300ms ease-out;
+}
+
+.VPNavBarMenu a[href*="github.com"]::before,
+.VPNavScreen a[href*="github.com"]::before {
+  content: '';
+  flex: none;
+  width: 13px;
+  height: 13px;
+  background-color: var(--vp-c-text-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17.02l-5.38 2.83 1.03-6L3.3 9.6l6-.9L12 3.2z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17.02l-5.38 2.83 1.03-6L3.3 9.6l6-.9L12 3.2z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color 300ms ease-out, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.VPNavBarMenu a[href*="github.com"]:hover,
+.VPNavBarMenu a[href*="github.com"]:focus-visible,
+.VPNavScreen a[href*="github.com"]:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPNavBarMenu a[href*="github.com"]:hover::before,
+.VPNavBarMenu a[href*="github.com"]:focus-visible::before,
+.VPNavScreen a[href*="github.com"]:hover::before {
+  background-color: var(--vp-c-brand-1);
+  transform: rotate(72deg);
+}
+
+.VPNavScreen a[href*="github.com"] {
+  margin: 16px 0 0;
 }
 
 /* Keep README badges, linked images inside one paragraph, on one line. */
 .vp-doc p > a > img {
   display: inline-block;
   margin-right: 4px;
+}
+
+/* Tablet widths: the long site title and three nav items don't fit the bar. Keep the main links;
+   crates.io stays one tap away in the landing page's status row and the mobile menu. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .VPNavBarMenu a[href*="crates.io"] {
+    display: none !important;
+  }
+
+  .VPNavBarSearch .DocSearch-Button-Placeholder,
+  .VPNavBarSearch .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+/* Tables: lines between rows, no tinted bands. A table wider than the text column scrolls
+   inside its own box instead of widening the page. */
+.vp-doc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: transparent;
+  white-space: normal;
+}
+
+.vp-doc th,
+.vp-doc tr:nth-child(2n),
+.dark .vp-doc th,
+.dark .vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+.vp-doc th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc tr + tr td,
+.vp-doc tbody tr:first-child td {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* Guide headings use the landing page's three sizes. */
+.vp-doc h1,
+.dark .vp-doc h1 {
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc h2,
+.dark .vp-doc h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc h3,
+.dark .vp-doc h3 {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--vp-c-text-1);
+}
+
+/* Sidebar group titles: the landing page's mono labels. */
+.VPSidebarItem.level-0 > .item > .text {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc div[class*='language-'].rd-current code .line:last-child::after {
+    animation: none;
+  }
+
+  .VPNavBarMenu a[href*="github.com"]::before {
+    transition: none;
+  }
 }

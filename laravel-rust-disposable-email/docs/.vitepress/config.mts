@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { codeThemes, panelLines } from './code-panels'
 
 const siteOrigin = 'https://erag.in'
 const siteBase = '/laravel-rust-disposable-email'
@@ -12,7 +13,6 @@ const siteName = 'Laravel Disposable Email for Rust'
 const repository = 'https://github.com/eramitgupta/laravel-rust-disposable-email'
 const crateName = 'laravel-rust-disposable-email'
 const cratesIo = `https://crates.io/crates/${crateName}`
-const docsRs = `https://docs.rs/${crateName}`
 const socialImage = `${siteOrigin}/og-image-erag.png`
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const rawMarkdownBase = `https://raw.githubusercontent.com/eramitgupta/erag/main/${siteFolder}/docs/`
@@ -96,6 +96,10 @@ export default defineConfig({
     'Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications. Checks run locally, with no external API.',
   cleanUrls: false,
   lastUpdated: true,
+  markdown: {
+    theme: codeThemes,
+    codeTransformers: [panelLines],
+  },
   sitemap: {
     hostname: siteOrigin,
     transformItems: (items) => items
@@ -106,7 +110,10 @@ export default defineConfig({
       })),
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#b4501a' }],
+    ['meta', { name: 'theme-color', content: '#14120f' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap' }],
     ['meta', { name: 'author', content: 'Er Amit Gupta' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
     ['meta', { name: 'googlebot', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
@@ -241,13 +248,14 @@ export default defineConfig({
     return headElements
   },
   themeConfig: {
+    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: '' },
+    siteTitle: 'Laravel Disposable Email <span class="rd-title-tag">for Rust</span>',
     logoLink: `${siteBase}/`,
     nav: [
       { text: 'Get started', link: '/introduction.html' },
       { text: 'crates.io', link: cratesIo },
-      { text: 'docs.rs', link: docsRs },
       {
-        text: 'Support the Project <span class="nav-star">⭐</span>',
+        text: 'Support the Project',
         link: repository,
         noIcon: true
       },
@@ -290,9 +298,6 @@ export default defineConfig({
     docFooter: {
       prev: 'Previous',
       next: 'Next'
-    },
-    footer: {
-      message: 'MIT License © <a href="https://github.com/eramitgupta">eramitgupta</a>',
     }
   }
 })

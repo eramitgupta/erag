@@ -1,34 +1,114 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { createHeroScene } from './hero-scene'
+import { createWordArt } from './word-art'
+import SiteFooter from './SiteFooter.vue'
 
 const repository = 'https://github.com/eramitgupta/laravel-rust-disposable-email'
+const blocklist = 'https://github.com/eramitgupta/disposable-email'
 const crate = 'laravel-rust-disposable-email'
+const installCommand = `cargo add ${crate}`
+const githubPath = 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z'
 
-const badges = [
-  {
-    alt: 'CI',
-    src: `https://img.shields.io/github/actions/workflow/status/eramitgupta/${crate}/ci.yml?branch=main&label=CI`,
-    href: `${repository}/actions/workflows/ci.yml`,
-  },
-  {
-    alt: 'crates.io',
-    src: `https://img.shields.io/crates/v/${crate}`,
-    href: `https://crates.io/crates/${crate}`,
-  },
-  {
-    alt: 'docs.rs',
-    src: `https://img.shields.io/docsrs/${crate}`,
-    href: `https://docs.rs/${crate}`,
-  },
-  {
-    alt: 'License: MIT',
-    src: 'https://img.shields.io/badge/license-MIT-blue.svg',
-    href: `${repository}/blob/main/LICENSE.md`,
-  },
+/* ---------- Status row: today's values, refreshed from the same sources as the badges ---------- */
+
+const status = ref({ ci: 'CI passing', version: 'v0.1.0' })
+
+const refreshStatus = async () => {
+  const read = async (url: string) => {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(String(response.status))
+    return (await response.json()) as { message?: string }
+  }
+  try {
+    const [ci, version] = await Promise.all([
+      read(`https://img.shields.io/github/actions/workflow/status/eramitgupta/${crate}/ci.yml.json?branch=main`),
+      read(`https://img.shields.io/crates/v/${crate}.json`),
+    ])
+    if (ci.message) status.value.ci = `CI ${ci.message}`
+    if (version.message) status.value.version = version.message
+  } catch {
+    // Keep the values in the HTML.
+  }
+}
+
+/* ---------- Numbers ---------- */
+
+const stats = [
+  { target: 3759, text: '3,759', label: 'built-in domains', fill: 0.025 },
+  { target: 149000, text: '149,000+', label: 'synced domains', fill: 1 },
+  { target: 0, text: '0', label: 'external API calls', fill: 0 },
 ]
+// The real values are in the HTML; the count-up starts from zero only once the row scrolls in.
+const statTexts = ref(stats.map((stat) => stat.text))
+const barsIn = ref(true)
 
-const providerCode = `use laravel::Application;
+/* ---------- Code panels ---------- */
+
+type PanelKind = 'rust' | 'toml' | 'env' | 'terminal'
+type Panel = { id: string; file: string; kind: PanelKind; code: string; copy?: string; highlight?: number }
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const rustKeywords = new Set([
+  'use', 'pub', 'fn', 'struct', 'async', 'await', 'let', 'mod', 'impl', 'for', 'in', 'return', 'self',
+  'crate', 'mut', 'move', 'if', 'else', 'match', 'const', 'static', 'where', 'type', 'as', 'true', 'false',
+])
+
+const highlightRust = (line: string) => {
+  const token = /(\/\/.*$)|(#!?\[[^\]]*\])|("(?:\\.|[^"\\])*")|([A-Za-z_][A-Za-z0-9_]*!?)|(\s+)|([\s\S])/g
+  let html = ''
+  let match: RegExpExecArray | null
+  while ((match = token.exec(line))) {
+    const [text, comment, attribute, string, word] = match
+    if (comment) html += `<span class="t-c">${escapeHtml(text)}</span>`
+    else if (attribute) html += `<span class="t-a">${escapeHtml(text)}</span>`
+    else if (string) html += `<span class="t-s">${escapeHtml(text)}</span>`
+    else if (word) {
+      const next = line.slice(token.lastIndex).trimStart()[0]
+      if (rustKeywords.has(word)) html += `<span class="t-k">${word}</span>`
+      else if (word.endsWith('!') || next === '(') html += `<span class="t-f">${word}</span>`
+      else if (/^[A-Z]/.test(word)) html += `<span class="t-t">${word}</span>`
+      else html += word
+    } else html += escapeHtml(text)
+  }
+  return html
+}
+
+const highlightLine = (panel: Panel, line: string) => {
+  switch (panel.kind) {
+    case 'rust':
+      return highlightRust(line)
+    case 'toml':
+      if (/^\[.*\]$/.test(line)) return `<span class="t-t">${escapeHtml(line)}</span>`
+      return escapeHtml(line).replace(/^([\w-]+)( = )(".*")$/, '<span class="t-k">$1</span>$2<span class="t-s">$3</span>')
+    case 'env':
+      return escapeHtml(line).replace(/^(\w+)=(.*)$/, '<span class="t-k">$1</span>=<span class="t-s">$2</span>')
+    case 'terminal':
+      if (line.startsWith('$ ')) return `<span class="t-p">$</span> ${escapeHtml(line.slice(2))}`
+      if (line.startsWith('Sync complete')) return `<span class="t-ok">${escapeHtml(line)}</span>`
+      return `<span class="t-o">${escapeHtml(line)}</span>`
+  }
+}
+
+// Every example is the one in the README or on its guide page, shown once.
+const quickStart: { title: string; text: string; link: string; panel: Panel }[] = [
+  {
+    title: 'Add the crate',
+    text: 'cargo add puts it in Cargo.toml. The library is imported as erag_disposable.',
+    link: '/installation.html#adding-the-dependency',
+    panel: { id: 'cargo', file: 'Cargo.toml', kind: 'toml', code: '[dependencies]\nlaravel-rust-disposable-email = "0.1"' },
+  },
+  {
+    title: 'Register the service provider',
+    text: "Add the provider in your application's Application::configure(). It reads the settings and registers the commands.",
+    link: '/installation.html#registering-the-service-provider',
+    panel: {
+      id: 'provider',
+      file: 'src/app.rs',
+      kind: 'rust',
+      code: `use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
 pub fn configure() -> ApplicationBuilder {
@@ -36,43 +116,38 @@ pub fn configure() -> ApplicationBuilder {
         .with_providers(|providers| {
             providers.add(erag_disposable::DisposableEmailServiceProvider);
         })
-}`
-
-const providerHtml = `<span class="t-k">use</span> laravel::<span class="t-t">Application</span>;
-<span class="t-k">use</span> laravel::foundation::<span class="t-t">ApplicationBuilder</span>;
-
-<span class="t-k">pub fn</span> <span class="t-f">configure</span>() -&gt; <span class="t-t">ApplicationBuilder</span> {
-    <span class="t-t">Application</span>::<span class="t-f">configure</span>()
-        .<span class="t-f">with_providers</span>(|providers| {
-            providers.<span class="t-f">add</span>(erag_disposable::<span class="t-t">DisposableEmailServiceProvider</span>);
-        })
-}`
-
-const steps = [
-  {
-    title: 'Add the crate',
-    text: 'Add the package to your application.',
-    code: `cargo add ${crate}`,
-    html: `<span class="t-p">$</span> cargo add ${crate}`,
-    file: 'Terminal',
-  },
-  {
-    title: 'Register the service provider',
-    text: 'Add the provider in your application\'s Application::configure(), in src/app.rs.',
-    code: providerCode,
-    html: providerHtml,
-    file: 'src/app.rs',
+}`,
+    },
   },
   {
     title: 'Sync the domain list',
-    text: 'Download the maintained list, which grows every day.',
-    code: 'laravel erag:sync-disposable-email-list',
-    html: '<span class="t-p">$</span> laravel erag:sync-disposable-email-list',
-    file: 'Terminal',
+    text: 'The built-in list works right away. Download the maintained list, which grows every day.',
+    link: '/commands.html#syncing-the-domain-list',
+    panel: { id: 'sync', file: 'Terminal', kind: 'terminal', code: '$ laravel erag:sync-disposable-email-list', copy: 'laravel erag:sync-disposable-email-list' },
   },
 ]
 
-const validationCode = `use erag_disposable::disposable_email;
+type Row = { title: string; text: string; link: string; linkText: string; panel: Panel }
+type Section = { id: string; nav: string; title: string; intro: string; rows: Row[] }
+
+const featureSections: Section[] = [
+  {
+    id: 'validation',
+    nav: 'Validation',
+    title: 'One rule on your input.',
+    intro: 'Rules are attributes on the input struct, and the package’s rule is a function call: disposable_email().',
+    rows: [
+      {
+        title: 'The disposable_email() rule',
+        text: 'A disposable address never reaches the handler: the user gets “The email belongs to an unauthorized email provider.”',
+        link: '/validation.html',
+        linkText: 'Validation guide',
+        panel: {
+          id: 'register',
+          file: 'src/http/requests/register.rs',
+          kind: 'rust',
+          highlight: 7,
+          code: `use erag_disposable::disposable_email;
 use laravel::prelude::*;
 
 #[laravel::input]
@@ -81,69 +156,210 @@ pub struct Register {
     #[transform(lowercase)]
     #[validate(bail, required, email, disposable_email())]
     pub email: String,
-}`
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'sync',
+    nav: 'Sync',
+    title: 'Sync the maintained list.',
+    intro: 'The Disposable Email Blocklist is rebuilt every day and holds about 149,000 domains.',
+    rows: [
+      {
+        title: 'Only new domains are added',
+        text: "When the remote list has nothing new, the file isn't touched. Existing lines are kept exactly as written.",
+        link: '/commands.html#syncing-the-domain-list',
+        linkText: 'Commands guide',
+        panel: {
+          id: 'resync',
+          file: 'Terminal',
+          kind: 'terminal',
+          copy: 'laravel erag:sync-disposable-email-list',
+          code: `$ laravel erag:sync-disposable-email-list
+Fetching: https://raw.githubusercontent.com/eramitgupta/disposable-email/main/disposable_email.txt
+No new domains found in [https://raw.githubusercontent.com/eramitgupta/disposable-email/main/disposable_email.txt]. ./storage/app/blacklist_file/disposable_email.txt is already up to date.
 
-const validationLines = [
-  '<span class="t-k">use</span> erag_disposable::disposable_email;',
-  '<span class="t-k">use</span> laravel::prelude::*;',
-  '',
-  '<span class="t-a">#[laravel::input]</span>',
-  '<span class="t-a">#[validate(anyone)]</span>',
-  '<span class="t-k">pub struct</span> <span class="t-t">Register</span> {',
-  '    <span class="t-a">#[transform(lowercase)]</span>',
-  '    <span class="t-a">#[validate(bail, required, email, </span><span class="t-hl">disposable_email()</span><span class="t-a">)]</span>',
-  '    <span class="t-k">pub</span> email: <span class="t-t">String</span>,',
-  '}',
+Sync complete. Synced: 1. Failed: 0.`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'configuration',
+    nav: 'Configuration',
+    title: 'Configure it in code or .env.',
+    intro: 'The package works with zero configuration. Change only what you need.',
+    rows: [
+      {
+        title: 'Change settings in code',
+        text: "Take the package's section with section_mut inside with_config. The settings you don't touch keep their .env values and defaults.",
+        link: '/configuration.html#changing-settings-in-code',
+        linkText: 'Configuration guide',
+        panel: {
+          id: 'setup',
+          file: 'src/app.rs',
+          kind: 'rust',
+          code: `use erag_disposable::Config;
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(erag_disposable::DisposableEmailServiceProvider);
+        })
+        .with_config(|config, _| {
+            let disposable = config.section_mut::<Config>();
+            disposable.block_subdomains = false;
+            disposable.whitelist.push("partner.com".into());
+        })
+}`,
+        },
+      },
+      {
+        title: 'Or with environment variables',
+        text: 'The service provider reads the DISPOSABLE_EMAIL_* variables when the application starts. Every one is optional.',
+        link: '/configuration.html#environment-variables',
+        linkText: 'Environment variables',
+        panel: {
+          id: 'env',
+          file: '.env',
+          kind: 'env',
+          code: `DISPOSABLE_EMAIL_SYNC_TIMEOUT=60
+DISPOSABLE_EMAIL_BLOCK_SUBDOMAINS=true
+DISPOSABLE_EMAIL_CACHE_ENABLED=true
+DISPOSABLE_EMAIL_CACHE_TTL=3600`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'scheduling',
+    nav: 'Scheduling',
+    title: 'Schedule the sync.',
+    intro: "The framework's task scheduler runs it with one cron entry on your server; the package needs no extra setup.",
+    rows: [
+      {
+        title: 'Every day at midnight UTC',
+        text: 'Add one line to the schedule function. schedule.command runs the sync in its own process.',
+        link: '/scheduling.html',
+        linkText: 'Scheduling guide',
+        panel: {
+          id: 'schedule',
+          file: 'src/console/mod.rs',
+          kind: 'rust',
+          code: `use laravel::schedule::{self, Schedule};
+
+#[schedule::tasks]
+fn schedule(schedule: &mut Schedule) {
+    schedule.command("erag:sync-disposable-email-list").daily();
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'testing',
+    nav: 'Testing',
+    title: 'Test it like any validation.',
+    intro: "Test the routes that use the rule with the framework's test client and #[laravel::test].",
+    rows: [
+      {
+        title: 'A rejected form',
+        text: 'A browser form that fails redirects back with the errors. assert_invalid checks which fields have errors.',
+        link: '/testing.html',
+        linkText: 'Testing guide',
+        panel: {
+          id: 'test',
+          file: 'tests/register.rs',
+          kind: 'rust',
+          code: `use laravel::testing::prelude::*;
+
+#[laravel::test]
+async fn disposable_emails_are_rejected(app: Application) {
+    app.post("/register")
+        .from("/register")
+        .form([("email", "someone@mailinator.com")])
+        .await
+        .assert_redirect_back_with_errors(&["email"])
+        .assert_invalid(&["email"])
+        .assert_invalid_messages(&[("email", "belongs to an unauthorized email provider")])
+        .assert_session_has_input("email", "someone@mailinator.com");
+}`,
+        },
+      },
+    ],
+  },
 ]
-const highlightedLine = 7
 
-// The example output on the commands page.
-const statsOutput = `┌──────────────────────────┬─────────────────────┐
-│ Metric                   ┆ Value               │
-╞══════════════════════════╪═════════════════════╡
-│ Built-in domains         ┆ 3,759               │
-│ Custom blacklist domains ┆ 149,011             │
-│ Total domains            ┆ 149,017             │
-│ Whitelist domains        ┆ 0                   │
-│ Remote sources           ┆ 1                   │
-│ Cache enabled            ┆ no                  │
-│ Cache TTL                ┆ 60                  │
-│ Block subdomains         ┆ yes                 │
-│ Last synced              ┆ 2026-12-01 19:45:41 │
-└──────────────────────────┴─────────────────────┘`
+const allPanels = [...quickStart.map((step) => step.panel), ...featureSections.flatMap((section) => section.rows.map((row) => row.panel))]
+const rendered = Object.fromEntries(
+  allPanels.map((panel) => [
+    panel.id,
+    panel.code.split('\n').map((line) => {
+      const indent = panel.kind === 'terminal' ? 0 : line.length - line.trimStart().length
+      // Long lines may break after :: and . in code, and after / in URLs, before anywhere else.
+      // Only the text between tags gets break hints, never the tags themselves.
+      const html = highlightLine(panel, line.slice(indent)).replace(/(<[^>]+>)|([^<]+)/g, (_, tag, text) =>
+        tag ?? text
+          .replace(/::/g, '<span class="nb">::</span><wbr>')
+          .replace(/([a-z)\]])\.([a-z_])/g, '$1.<wbr>$2')
+          .replace(/\/(?=[\w-])/g, '/<wbr>')
+      )
+      return { indent, html }
+    }),
+  ])
+)
 
-const features = [
+/* ---------- How a check works ---------- */
+
+const flow = [
+  { label: 'Email', note: 'Trimmed and lowercased' },
+  { label: 'Domain extracted', note: 'After the first @' },
+  { label: 'Whitelist', note: 'A match passes' },
+  { label: 'Built-in list', note: '3,759 entries' },
+  { label: 'Synced list', note: 'The .txt files' },
+  { label: 'Subdomain check', note: 'Parents down to two labels' },
+  { label: 'Allowed or blocked', note: 'Fails with the rule’s message', last: true },
+]
+
+/* ---------- FAQ ---------- */
+
+const faqs = [
   {
-    icon: 'shield',
-    title: 'Runs on your server',
-    text: 'Checks run on your server against local lists. No email address is sent to an outside API, and no API key is needed.',
+    q: 'Does it call an external API?',
+    a: 'No. Checks run on your server against local lists. No email address is sent to an outside API, and no API key is needed.',
   },
   {
-    icon: 'box',
-    title: 'Built-in list',
-    text: 'The package ships with a built-in list: 3,759 entries (3,751 unique domains). It works the moment you install the package, with nothing to download.',
+    q: 'How often should I sync the list?',
+    a: 'The blocklist grows every day, so run the sync on a schedule. daily() in src/console/mod.rs runs it every day at midnight UTC.',
   },
   {
-    icon: 'sync',
-    title: 'Daily synced list',
-    text: 'The Disposable Email Blocklist is rebuilt every day and holds about 149,000 domains. erag:sync-disposable-email-list downloads it and adds the new domains each time it runs.',
+    q: 'Which cache store should I use?',
+    a: 'memory is fine for local development and tests. In production use database or redis, so a sync applies to every process at once. failover keeps checks working on the memory store while the database is unavailable.',
   },
   {
-    icon: 'file',
-    title: 'Your own lists',
-    text: 'Every .txt file in the list folder is read, so you can add your own files next to the synced one.',
+    q: 'Does it work before the first sync?',
+    a: "Yes. Before the first sync, only the built-in list of 3,759 entries is used. That's not an error: checks still run.",
   },
   {
-    icon: 'check',
-    title: 'Whitelist first',
-    text: 'The whitelist sits above both lists: a whitelisted domain always passes.',
-  },
-  {
-    icon: 'layers',
-    title: 'Subdomain blocking',
-    text: 'With subdomain blocking, which is on by default, inbox.mailinator.com also matches mailinator.com.',
+    q: 'Which Laravel Rust versions are supported?',
+    a: 'A Laravel for Rust application on laravel-rust 0.1, with Rust 1.99 or newer.',
   },
 ]
+
+const sectionNav = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'quick-start', label: 'Quick start' },
+  { id: 'how-it-works', label: 'How it works' },
+  ...featureSections.map((section) => ({ id: section.id, label: section.nav })),
+  { id: 'faq', label: 'FAQ' },
+]
+const activeSection = ref('overview')
+
+/* ---------- Copy ---------- */
 
 const copied = ref<string | null>(null)
 
@@ -169,740 +385,1529 @@ const copy = async (key: string, text: string) => {
     copied.value = null
   }
 }
+
+/* ---------- Motion ---------- */
+
+const root = ref<HTMLElement | null>(null)
+const sceneCanvas = ref<HTMLCanvasElement | null>(null)
+const artCanvas = ref<HTMLCanvasElement | null>(null)
+const navList = ref<HTMLElement | null>(null)
+const flowList = ref<HTMLElement | null>(null)
+const dotY = ref(0)
+const dotReady = ref(false)
+const flowRun = ref(false)
+const flowDistance = ref({ x: 0, y: 0 })
+
+const timers = new Set<ReturnType<typeof setTimeout>>()
+const observers: IntersectionObserver[] = []
+const cleanups: (() => void)[] = []
+let disposed = false
+
+// Still frames for reduced motion: an address mid-flash at the shield, and the art at rest.
+const SCENE_STILL = 9.6
+const ART_STILL = 2
+
+const later = (ms: number, run: () => void) => {
+  const timer = setTimeout(() => {
+    timers.delete(timer)
+    run()
+  }, ms)
+  timers.add(timer)
+}
+
+const onceVisible = (elements: Element[], enter: (element: Element) => void, threshold = 0.12) => {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target)
+        enter(entry.target)
+      }
+    }
+  }, { threshold })
+  elements.forEach((element) => observer.observe(element))
+  observers.push(observer)
+}
+
+const countUp = () => {
+  const start = performance.now()
+  const duration = 900
+  const step = (now: number) => {
+    if (disposed) return
+    const progress = Math.min((now - start) / duration, 1)
+    const eased = 1 - (1 - progress) ** 3
+    statTexts.value = stats.map((stat) =>
+      progress >= 1 ? stat.text : Math.round(stat.target * eased).toLocaleString('en-US') + (stat.text.endsWith('+') ? '+' : '')
+    )
+    if (progress < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+  // A background tab may pause animation frames: the real values always win.
+  later(duration + 150, () => (statTexts.value = stats.map((stat) => stat.text)))
+}
+
+/* The copper dot in the section nav slides to the active item. */
+const placeDot = () => {
+  const link = navList.value?.querySelector<HTMLElement>(`a[href="#rh-${activeSection.value}"]`)
+  if (!link) return
+  dotY.value = link.offsetTop + link.offsetHeight / 2 - 3
+  dotReady.value = true
+}
+
+watch(activeSection, () => nextTick(placeDot))
+
+const watchSections = () => {
+  const sections = sectionNav.map((item) => document.getElementById(`rh-${item.id}`)).filter(Boolean) as HTMLElement[]
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) activeSection.value = entry.target.id.replace(/^rh-/, '')
+    }
+  }, { rootMargin: '-30% 0px -60% 0px' })
+  sections.forEach((section) => observer.observe(section))
+  observers.push(observer)
+}
+
+/* One cursor blinks at a time: in the command or code panel nearest the middle of the screen. */
+const caretAt = ref('install')
+
+const watchCarets = () => {
+  if (!root.value) return
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) caretAt.value = (entry.target as HTMLElement).dataset.caret ?? caretAt.value
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' })
+  root.value.querySelectorAll('[data-caret]').forEach((element) => observer.observe(element))
+  observers.push(observer)
+}
+
+/* A copper dot travels along the check's steps once, the first time they scroll into view. */
+const measureFlow = () => {
+  const dots = flowList.value?.querySelectorAll<HTMLElement>('.rh-flow-dot')
+  if (!dots?.length) return
+  const first = dots[0].getBoundingClientRect()
+  const last = dots[dots.length - 1].getBoundingClientRect()
+  flowDistance.value = { x: last.left - first.left, y: last.top - first.top }
+}
+
+/* Colours for the canvases come from the same custom properties as the page, per theme. */
+const cssValue = (name: string) => (root.value ? getComputedStyle(root.value).getPropertyValue(name).trim() : '')
+const scenePalette = () => ({
+  text: cssValue('--rh-text') || '#f2ede5',
+  muted: cssValue('--rh-scene-ink') || '#968c7f',
+  line: cssValue('--rh-scene-line') || '#34302a',
+  accent: cssValue('--rh-accent') || '#e59a65',
+  pass: cssValue('--rh-pass') || '#a9c3a0',
+  bg: cssValue('--rh-bg') || '#14120f',
+  glow: Number(cssValue('--rh-glow')) || 0.2,
+})
+const artPalette = () => ({
+  text: cssValue('--rh-text') || '#f2ede5',
+  muted: cssValue('--rh-scene-ink') || '#968c7f',
+  accent: cssValue('--rh-accent') || '#e59a65',
+  glow: Number(cssValue('--rh-glow')) || 0.2,
+})
+
+const startArtwork = (reduced: boolean) => {
+  if (!sceneCanvas.value || !artCanvas.value) return
+  const scene = createHeroScene(sceneCanvas.value, scenePalette)
+  const art = createWordArt(artCanvas.value, artPalette)
+  const visible = new Map<Element, boolean>()
+  const sceneTime = () => (reduced ? SCENE_STILL : scene.time)
+  const artTime = () => (reduced ? ART_STILL : art.time)
+
+  // Loops run only while on screen and while the tab is visible.
+  const sync = () => {
+    const hidden = document.visibilityState === 'hidden'
+    for (const [canvas, player] of [[sceneCanvas.value, scene], [artCanvas.value, art]] as const) {
+      if (!canvas) continue
+      if (!reduced && !hidden && visible.get(canvas)) player.play()
+      else player.pause()
+    }
+  }
+
+  if (reduced) {
+    scene.draw(SCENE_STILL)
+    art.draw(ART_STILL)
+  } else {
+    scene.draw(0)
+    art.draw(0)
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) visible.set(entry.target, entry.isIntersecting)
+    sync()
+  })
+  observer.observe(sceneCanvas.value)
+  observer.observe(artCanvas.value)
+  observers.push(observer)
+
+  // A theme switch only changes the colours: the loops keep their time.
+  const themeWatcher = new MutationObserver(() => {
+    scene.repaint(sceneTime())
+    art.repaint(artTime())
+  })
+  themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+
+  const resizeWatcher = new ResizeObserver(() => {
+    scene.resize(sceneTime())
+    art.resize(artTime())
+    measureFlow()
+    placeDot()
+  })
+  resizeWatcher.observe(sceneCanvas.value)
+  resizeWatcher.observe(artCanvas.value)
+
+  const onScroll = () => scene.setScroll(window.scrollY)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  document.addEventListener('visibilitychange', sync)
+
+  cleanups.push(() => {
+    scene.pause()
+    art.pause()
+    themeWatcher.disconnect()
+    resizeWatcher.disconnect()
+    window.removeEventListener('scroll', onScroll)
+    document.removeEventListener('visibilitychange', sync)
+  })
+}
+
+onMounted(() => {
+  refreshStatus()
+  watchSections()
+  watchCarets()
+  placeDot()
+  measureFlow()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  startArtwork(reduced)
+  if (!root.value || reduced) {
+    flowRun.value = true
+    return
+  }
+
+  const fold = window.innerHeight
+  const blocks = [...root.value.querySelectorAll<HTMLElement>('[data-reveal]')].filter((block) => block.getBoundingClientRect().top > fold)
+  blocks.forEach((block) => block.classList.add('rh-hidden'))
+  onceVisible(blocks, (block) => block.classList.remove('rh-hidden'))
+
+  const numbers = root.value.querySelector('.rh-numbers')
+  if (numbers && numbers.getBoundingClientRect().top > fold) {
+    statTexts.value = stats.map((stat) => (stat.target === 0 ? stat.text : stat.text.endsWith('+') ? '0+' : '0'))
+    barsIn.value = false
+    onceVisible([numbers], () => {
+      barsIn.value = true
+      countUp()
+    }, 0.35)
+  }
+
+  if (flowList.value) {
+    onceVisible([flowList.value], () => {
+      measureFlow()
+      flowRun.value = true
+    }, 0.5)
+  }
+})
+
+onBeforeUnmount(() => {
+  disposed = true
+  timers.forEach((timer) => clearTimeout(timer))
+  observers.forEach((observer) => observer.disconnect())
+  cleanups.forEach((cleanup) => cleanup())
+})
 </script>
 
 <template>
-  <div class="rh">
-    <header class="rh-hero">
-      <div class="rh-glow" aria-hidden="true"></div>
-      <div class="rh-hero-grid">
-        <div class="rh-hero-copy">
-          <span class="rh-label">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>
-            Laravel Rust
-          </span>
-          <h1 class="rh-title">Laravel Disposable Email <span>for Rust</span></h1>
-          <p class="rh-lead">
-            Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications.
+  <div ref="root" class="rh">
+    <!-- Hero -->
+    <div class="rh-frame">
+      <section class="rh-hero" aria-labelledby="rh-title">
+        <div class="rh-hero-text">
+          <p class="rh-eyebrow rh-rise">{{ crate }}</p>
+          <h1 id="rh-title" class="rh-rise" style="--rh-step: 1">Disposable email protection for Laravel Rust.</h1>
+          <p class="rh-hero-lead rh-rise" style="--rh-step: 2">
+            Detect and block temporary, disposable and throwaway email addresses.
+            Every check runs on your server against local lists, with no external API.
           </p>
-          <ul class="rh-badges" aria-label="Project status">
-            <li v-for="badge in badges" :key="badge.alt">
-              <a :href="badge.href" target="_blank" rel="noopener"><img :src="badge.src" :alt="badge.alt" height="20" loading="lazy" /></a>
-            </li>
-          </ul>
-          <div class="rh-actions">
-            <a class="rh-btn rh-btn-primary" :href="withBase('/introduction.html')">
-              Get started
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
-            <a class="rh-btn rh-btn-secondary" :href="repository" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="rh-gh"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+          <div class="rh-hero-actions rh-rise" style="--rh-step: 3">
+            <a class="rh-button" :href="withBase('/introduction.html')">Get started <span aria-hidden="true">›</span></a>
+            <a class="rh-textlink" :href="repository" target="_blank" rel="noopener">
+              <svg class="rh-icon is-filled" viewBox="0 0 24 24" aria-hidden="true"><path :d="githubPath" /></svg>
               GitHub
             </a>
           </div>
         </div>
+        <div class="rh-install rh-rise" style="--rh-step: 4" data-caret="install" :class="{ 'is-current': caretAt === 'install' }">
+          <code><span class="rh-install-prompt" aria-hidden="true">$</span> {{ installCommand }}<span class="rh-caret" aria-hidden="true"></span></code>
+          <button
+            type="button"
+            class="rh-copy"
+            :class="{ 'is-copied': copied === 'install' }"
+            :aria-label="copied === 'install' ? 'Copied' : 'Copy the install command'"
+            @click="copy('install', installCommand)"
+          ></button>
+        </div>
+      </section>
+    </div>
 
-        <div class="rh-hero-card">
-          <div class="rh-code rh-code-hero">
-            <div class="rh-code-head">
-              <span class="rh-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="rh-code-file">Terminal</span>
-            </div>
-            <pre><code><span class="t-p">$</span> laravel disposable:stats
-{{ statsOutput }}</code></pre>
+    <!-- Scene: envelopes pass through a copper shield -->
+    <figure class="rh-scene rh-rise" style="--rh-step: 4">
+      <canvas
+        ref="sceneCanvas"
+        class="rh-scene-canvas"
+        role="img"
+        aria-label="Envelopes flow through a copper shield. Addresses at gmail.com and company.com pass through; addresses at mailinator.com, yopmail.com and tempmail.com stop at the shield and fade out."
+      ></canvas>
+    </figure>
+
+    <!-- Status: its lines run the full width, like the scene's -->
+    <div class="rh-statusband">
+      <div class="rh-frame">
+        <ul class="rh-status" aria-label="Project status">
+          <li>
+            <a :href="`${repository}/actions/workflows/ci.yml`" target="_blank" rel="noopener">
+              <svg class="rh-icon is-filled" viewBox="0 0 24 24" aria-hidden="true"><path :d="githubPath" /></svg>
+              {{ status.ci }}
+            </a>
+          </li>
+          <li>
+            <a :href="`https://crates.io/crates/${crate}`" target="_blank" rel="noopener">
+              <svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="M3 8l9 5 9-5M12 13v8" /></svg>
+              {{ status.version }}
+            </a>
+          </li>
+          <li>
+            <a :href="`${repository}/blob/main/LICENSE.md`" target="_blank" rel="noopener">
+              <svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0L6 7ZM18 7l-3 7a3 3 0 0 0 6 0l-3-7Z" /></svg>
+              MIT
+            </a>
+          </li>
+          <li>
+            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.1</a>
+          </li>
+          <li class="rh-status-sibling">
+            <a href="/laravel-disposable-email/" target="_self">Also for Laravel <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rh-frame">
+      <!-- Body: sticky section nav and the sections -->
+      <div class="rh-body">
+        <nav class="rh-sectionnav" aria-label="On this page">
+          <div ref="navList" class="rh-sectionnav-inner">
+            <ul>
+              <li v-for="(item, index) in sectionNav" :key="item.id">
+                <a
+                  :href="`#rh-${item.id}`"
+                  :class="{ 'is-active': activeSection === item.id }"
+                  :aria-current="activeSection === item.id ? 'true' : undefined"
+                ><span class="rh-index">{{ String(index + 1).padStart(2, '0') }}</span>{{ item.label }}</a>
+              </li>
+            </ul>
+            <span class="rh-navdot" :class="{ 'is-ready': dotReady }" :style="{ transform: `translate3d(0, ${dotY}px, 0)` }" aria-hidden="true"></span>
           </div>
+        </nav>
+
+        <div class="rh-content">
+          <!-- Overview -->
+          <section id="rh-overview" class="rh-section" aria-labelledby="rh-overview-title" data-reveal>
+            <p class="rh-eyebrow"><span class="rh-index">01</span>Overview</p>
+            <h2 id="rh-overview-title">Local lists. <span class="rh-muted">No external calls.</span></h2>
+            <p class="rh-intro">The package checks the domain part of an email address against lists of known disposable providers, on your own server.</p>
+            <div class="rh-numbers">
+              <div v-for="(stat, index) in stats" :key="stat.label" class="rh-number">
+                <span class="rh-number-value">{{ statTexts[index] }}</span>
+                <span class="rh-number-label">{{ stat.label }}</span>
+                <span class="rh-bar" aria-hidden="true">
+                  <span class="rh-bar-fill" :class="{ 'is-accent': index === 1, 'is-in': barsIn }" :style="{ '--rh-fill': Math.max(stat.fill, stat.target ? 0.015 : 0) }"></span>
+                </span>
+                <span v-if="index === 1" class="rh-number-note">
+                  Updated daily
+                  <a :href="blocklist" target="_blank" rel="noopener" aria-label="The Disposable Email Blocklist on GitHub">
+                    <svg class="rh-icon is-filled" viewBox="0 0 24 24" aria-hidden="true"><path :d="githubPath" /></svg>
+                  </a>
+                </span>
+                <span v-else class="rh-number-note">{{ index === 0 ? 'Ships with the crate' : 'Checks run locally' }}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quick start -->
+          <section id="rh-quick-start" class="rh-section" aria-labelledby="rh-quick-start-title" data-reveal>
+            <p class="rh-eyebrow"><span class="rh-index">02</span>Quick start</p>
+            <h2 id="rh-quick-start-title">Up and running in three steps.</h2>
+            <p class="rh-intro">Add the crate, register the provider, then sync the list.</p>
+            <ol class="rh-rows">
+              <li v-for="(step, index) in quickStart" :key="step.title" class="rh-row">
+                <div class="rh-row-text">
+                  <span class="rh-step">Step {{ index + 1 }}</span>
+                  <h3>{{ step.title }}</h3>
+                  <p>{{ step.text }}</p>
+                  <a class="rh-more" :href="withBase(step.link)">Read more <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="rh-panel" :data-caret="step.panel.id" :class="{ 'is-current': caretAt === step.panel.id }">
+                  <div class="rh-panel-head">
+                    <span class="rh-panel-file">{{ step.panel.file }}</span>
+                    <button
+                      type="button"
+                      class="rh-copy"
+                      :class="{ 'is-copied': copied === step.panel.id }"
+                      :aria-label="copied === step.panel.id ? 'Copied' : `Copy: ${step.title}`"
+                      @click="copy(step.panel.id, step.panel.copy ?? step.panel.code)"
+                    ></button>
+                  </div>
+                  <pre class="rh-panel-body"><code><span v-for="(line, lineIndex) in rendered[step.panel.id]" :key="lineIndex" class="rh-ln"><span class="rh-ln-no" aria-hidden="true">{{ lineIndex + 1 }}</span><span class="rh-ln-code" :style="{ '--indent': line.indent }"><span v-html="line.html || ' '"></span><span v-if="lineIndex === rendered[step.panel.id].length - 1" class="rh-caret" aria-hidden="true"></span></span></span></code></pre>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- How a check works -->
+          <section id="rh-how-it-works" class="rh-section" aria-labelledby="rh-how-title" data-reveal>
+            <p class="rh-eyebrow"><span class="rh-index">03</span>How it works</p>
+            <h2 id="rh-how-title">How a check works.</h2>
+            <p class="rh-intro">On each check, the package builds one list: the built-in domains first, then every domain in the .txt files. The whitelist sits above both.</p>
+            <div
+              ref="flowList"
+              class="rh-flow"
+              :class="{ 'is-run': flowRun }"
+              :style="{ '--rh-run-x': `${flowDistance.x}px`, '--rh-run-y': `${flowDistance.y}px` }"
+            >
+              <ol class="rh-flow-steps">
+              <li v-for="(step, index) in flow" :key="step.label" class="rh-flow-step" :class="{ 'is-last': step.last }" :style="{ '--rh-i': index }">
+                <span class="rh-flow-dot" aria-hidden="true"></span>
+                <span class="rh-flow-label">
+                  <template v-if="step.last">Allowed or <span class="rh-accent">blocked</span></template>
+                  <template v-else>{{ step.label }}</template>
+                </span>
+                <span class="rh-flow-note">{{ step.note }}</span>
+              </li>
+              </ol>
+              <span class="rh-flow-runner" aria-hidden="true"></span>
+            </div>
+          </section>
+
+          <!-- Feature sections -->
+          <section
+            v-for="(section, sectionIndex) in featureSections"
+            :id="`rh-${section.id}`"
+            :key="section.id"
+            class="rh-section"
+            :aria-labelledby="`rh-${section.id}-title`"
+            data-reveal
+          >
+            <p class="rh-eyebrow"><span class="rh-index">{{ String(sectionIndex + 4).padStart(2, '0') }}</span>{{ section.nav }}</p>
+            <h2 :id="`rh-${section.id}-title`">{{ section.title }}</h2>
+            <p class="rh-intro">{{ section.intro }}</p>
+            <div class="rh-rows">
+              <div v-for="row in section.rows" :key="row.panel.id" class="rh-row">
+                <div class="rh-row-text">
+                  <h3>{{ row.title }}</h3>
+                  <p>{{ row.text }}</p>
+                  <a class="rh-more" :href="withBase(row.link)">{{ row.linkText }} <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="rh-panel" :data-caret="row.panel.id" :class="{ 'is-current': caretAt === row.panel.id }">
+                  <div class="rh-panel-head">
+                    <span class="rh-panel-file">{{ row.panel.file }}</span>
+                    <button
+                      type="button"
+                      class="rh-copy"
+                      :class="{ 'is-copied': copied === row.panel.id }"
+                      :aria-label="copied === row.panel.id ? 'Copied' : `Copy: ${row.title}`"
+                      @click="copy(row.panel.id, row.panel.copy ?? row.panel.code)"
+                    ></button>
+                  </div>
+                  <pre class="rh-panel-body"><code><span v-for="(line, lineIndex) in rendered[row.panel.id]" :key="lineIndex" class="rh-ln" :class="{ 'is-hl': row.panel.highlight === lineIndex }"><span class="rh-ln-no" aria-hidden="true">{{ lineIndex + 1 }}</span><span class="rh-ln-code" :style="{ '--indent': line.indent }"><span v-html="line.html || ' '"></span><span v-if="lineIndex === rendered[row.panel.id].length - 1" class="rh-caret" aria-hidden="true"></span></span></span></code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section id="rh-faq" class="rh-section" aria-labelledby="rh-faq-title" data-reveal>
+            <p class="rh-eyebrow"><span class="rh-index">{{ String(sectionNav.length).padStart(2, '0') }}</span>FAQ</p>
+            <h2 id="rh-faq-title">Questions.</h2>
+            <div class="rh-faq">
+              <details v-for="item in faqs" :key="item.q">
+                <summary>
+                  <span>{{ item.q }}</span>
+                  <svg class="rh-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </summary>
+                <p>{{ item.a }}</p>
+              </details>
+            </div>
+          </section>
         </div>
       </div>
-    </header>
 
-    <section class="rh-requirements" aria-labelledby="rh-requirements-title">
-      <h2 id="rh-requirements-title" class="rh-strip-title">Requirements</h2>
-      <ul>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 14h3" /></svg>
-          <span>A <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Laravel for Rust application</a> on <code>laravel-rust</code> 0.1</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>
-          <span>Rust 1.99 or newer</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="rh-section" aria-labelledby="rh-quick-start">
-      <div class="rh-section-head">
-        <span class="rh-kicker">Quick start</span>
-        <h2 id="rh-quick-start">Up and running in three steps</h2>
-      </div>
-      <ol class="rh-steps">
-        <li v-for="(step, index) in steps" :key="step.title" class="rh-step">
-          <div class="rh-step-head">
-            <span class="rh-step-num" aria-hidden="true">{{ index + 1 }}</span>
-            <div>
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.text }}</p>
-            </div>
-          </div>
-          <div class="rh-code">
-            <div class="rh-code-head">
-              <span class="rh-code-file">{{ step.file }}</span>
-              <button
-                type="button"
-                class="rh-copy"
-                :aria-label="`Copy: ${step.title}`"
-                @click="copy(`step-${index}`, step.code)"
-              >
-                {{ copied === `step-${index}` ? 'Copied' : 'Copy' }}
-              </button>
-            </div>
-            <pre><code v-html="step.html"></code></pre>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="rh-section rh-validation" aria-labelledby="rh-validation-title">
-      <div class="rh-validation-copy">
-        <span class="rh-kicker">Validation</span>
-        <h2 id="rh-validation-title">One rule on your input</h2>
-        <p>
-          Add the <code>disposable_email()</code> rule to your input. A disposable address never reaches the handler: the user gets
-          <q>The email belongs to an unauthorized email provider.</q>
-        </p>
-        <div class="rh-rule">
-          <code>#[validate(bail, required, email, disposable_email())]</code>
-          <button type="button" class="rh-copy" aria-label="Copy the validation attribute" @click="copy('rule', '#[validate(bail, required, email, disposable_email())]')">
-            {{ copied === 'rule' ? 'Copied' : 'Copy' }}
-          </button>
+      <!-- Closing -->
+      <section class="rh-closing" aria-labelledby="rh-closing-title" data-reveal>
+        <div class="rh-closing-text">
+          <h2 id="rh-closing-title" class="rh-display">Keep fake signups out.</h2>
+          <a class="rh-button" :href="withBase('/introduction.html')">Get started <span aria-hidden="true">›</span></a>
         </div>
-        <a class="rh-text-link" :href="withBase('/validation.html')">Read the validation guide <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="rh-code">
-        <div class="rh-code-head">
-          <span class="rh-code-file">Rust</span>
-          <button type="button" class="rh-copy" aria-label="Copy the validation example" @click="copy('validation', validationCode)">
-            {{ copied === 'validation' ? 'Copied' : 'Copy' }}
-          </button>
-        </div>
-        <pre><code><template v-for="(line, index) in validationLines" :key="index"><span class="rh-line" :class="{ 'is-highlighted': index === highlightedLine }" v-html="line || ' '"></span>
-</template></code></pre>
-      </div>
-    </section>
+        <canvas
+          ref="artCanvas"
+          class="rh-wordart"
+          role="img"
+          aria-label="Text art: an envelope written in disposable domain names, with a shield over its corner written in the word blocked."
+        ></canvas>
+      </section>
+    </div>
 
-    <section class="rh-section" aria-labelledby="rh-features">
-      <div class="rh-section-head">
-        <span class="rh-kicker">Features</span>
-        <h2 id="rh-features">What the package does</h2>
-      </div>
-      <ul class="rh-features">
-        <li v-for="feature in features" :key="feature.title" class="rh-feature">
-          <span class="rh-feature-icon" aria-hidden="true">
-            <svg v-if="feature.icon === 'shield'" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m9 12 2 2 4-4" /></svg>
-            <svg v-else-if="feature.icon === 'box'" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="M3 8l9 5 9-5M12 13v8" /></svg>
-            <svg v-else-if="feature.icon === 'sync'" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16" /><path d="M20 20v-4h-4" /></svg>
-            <svg v-else-if="feature.icon === 'file'" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
-            <svg v-else-if="feature.icon === 'check'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
-            <svg v-else viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
-          </span>
-          <h3>{{ feature.title }}</h3>
-          <p>{{ feature.text }}</p>
-        </li>
-      </ul>
-      <a class="rh-text-link" :href="withBase('/introduction.html')">Read the introduction <span aria-hidden="true">→</span></a>
-    </section>
+    <SiteFooter />
   </div>
 </template>
 
 <style scoped>
+/* ---------- Palette: the same values as the section's guide pages (theme/style.css) ---------- */
 .rh {
-  /* Colours for this page only. Each text pair meets WCAG AA (4.5:1) in its mode. */
-  --rh-accent: #a3410e;          /* 6.0:1 on the light page */
-  --rh-accent-solid: #b4501a;    /* white text on it: 5.1:1 */
-  --rh-accent-solid-2: #9c4413;  /* white text on it: 6.5:1 */
-  --rh-accent-soft: rgba(196, 90, 30, 0.12);
-  --rh-accent-border: rgba(196, 90, 30, 0.28);
-  --rh-surface: #ffffff;
-  --rh-surface-2: #fbf8f5;
-  --rh-border: rgba(95, 114, 140, 0.16);
-  --rh-text: var(--vp-c-text-1);
-  --rh-muted: var(--vp-c-text-2);
-  --rh-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-  --rh-code-bg: #0f1623;
-  --rh-code-head: #151e2d;
-  --rh-code-text: #e6e9ef;
-  --rh-glow: radial-gradient(circle at 18% 20%, rgba(196, 90, 30, 0.16), transparent 42%),
-    radial-gradient(circle at 85% 10%, rgba(222, 165, 132, 0.22), transparent 38%);
+  --rh-bg: #f7f4ee;
+  --rh-line: #e2dccf;
+  --rh-text: #1d1a16;      /* 15.8:1 */
+  --rh-text-2: #544c42;    /* 7.7:1 */
+  --rh-text-3: #6c6358;    /* 5.4:1 */
+  --rh-accent: #a2451a;    /* 5.6:1 */
+  --rh-pass: #4c7346;      /* 5.0:1 */
+  --rh-button-bg: #1d1a16;
+  --rh-button-text: #f7f4ee;
+  /* The artwork: darker ink and a softer copper glow than in dark mode. */
+  --rh-scene-ink: #6c6358;
+  --rh-scene-line: #d3cbbb;
+  --rh-glow: 0.1;
 
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 24px 96px;
+  --tk-base: #2a2621;      /* 13.6:1 */
+  --tk-k: #6a3d9c;         /* 6.9:1 */
+  --tk-t: #7a5200;         /* 6.3:1 */
+  --tk-f: #2b5a8a;         /* 6.5:1 */
+  --tk-s: #3e6a30;         /* 5.8:1 */
+  --tk-a: #6c6358;         /* 5.4:1 */
+  --tk-no: #726a5e;        /* 4.9:1 */
+  --tk-hl: rgba(162, 69, 26, 0.07);
+  --rh-copper-line: rgba(162, 69, 26, 0.75);
+
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--rh-text);
+  background: var(--rh-bg);
 }
 
 .dark .rh {
-  --rh-accent: #f2a66e;          /* 9.4:1 or more on the dark page */
-  --rh-accent-soft: rgba(196, 90, 30, 0.18);
-  --rh-accent-border: rgba(242, 166, 110, 0.28);
-  --rh-surface: #0d0d0f;
-  --rh-surface-2: #121214;
-  --rh-border: rgba(148, 163, 184, 0.16);
-  --rh-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-  --rh-code-bg: #0f1623;
-  --rh-code-head: #151e2d;
-  --rh-glow: radial-gradient(circle at 18% 20%, rgba(196, 90, 30, 0.22), transparent 42%),
-    radial-gradient(circle at 85% 10%, rgba(242, 166, 110, 0.12), transparent 38%);
+  --rh-bg: #14120f;
+  --rh-line: #2b2721;
+  --rh-text: #f2ede5;      /* 16.0:1 */
+  --rh-text-2: #b8afa2;    /* 8.6:1 */
+  --rh-text-3: #968c7f;    /* 5.7:1 */
+  --rh-accent: #e59a65;    /* 8.1:1 */
+  --rh-pass: #a9c3a0;      /* 9.8:1 */
+  --rh-button-bg: #f2ede5;
+  --rh-button-text: #14120f;
+  --rh-scene-ink: #968c7f;
+  --rh-scene-line: #302b25;
+  --rh-glow: 0.2;
+
+  --tk-base: #e4ddd2;      /* 13.9:1 */
+  --tk-k: #c3a9dd;         /* 8.9:1 */
+  --tk-t: #dcc38c;         /* 10.9:1 */
+  --tk-f: #a0bfdc;         /* 9.8:1 */
+  --tk-s: #adc69e;         /* 10.1:1 */
+  --tk-a: #968c7f;         /* 5.7:1 */
+  --tk-no: #8a8175;        /* 4.9:1 */
+  --tk-hl: rgba(229, 154, 101, 0.08);
+  --rh-copper-line: rgba(229, 154, 101, 0.7);
 }
 
-/* Hero */
-.rh-hero {
-  position: relative;
-  padding: 72px 0 40px;
+:global(.VPHome) {
+  margin-bottom: 0 !important;
 }
 
-.rh-glow {
-  position: absolute;
-  inset: 0 -24px;
-  background: var(--rh-glow);
-  pointer-events: none;
-  z-index: 0;
+/* ---------- One content width ---------- */
+.rh-frame {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
-.rh-hero-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-}
-
-.rh-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--rh-accent-border);
-  background: var(--rh-accent-soft);
-  color: var(--rh-accent);
-  font-size: 13px;
+/* ---------- Type: three heading sizes (36, 22, 15), mono for labels and numbers ---------- */
+.rh h1,
+.rh .rh-display {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.12;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.025em;
+  color: var(--rh-text);
+  text-wrap: balance;
 }
 
-.rh-label svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.rh-title {
-  margin: 20px 0 16px;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.08;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+.rh h2 {
+  margin: 0;
+  max-width: 640px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--rh-text);
 }
 
-.rh-title span {
-  color: var(--rh-accent);
+.rh h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--rh-text);
 }
 
-.rh-lead {
-  margin: 0 0 22px;
+.rh-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-text-3);
+}
+
+.rh-index {
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--rh-text-3);
+}
+
+.rh-muted {
+  color: var(--rh-text-3);
+}
+
+.rh-intro {
+  max-width: 600px;
+  margin: 12px 0 0;
+  color: var(--rh-text-2);
+}
+
+/* ---------- Hero ---------- */
+.rh-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: end;
+  padding: 96px 0 56px;
+}
+
+.rh-hero h1 {
   max-width: 560px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--rh-muted);
 }
 
-.rh-badges {
+.rh-hero-lead {
+  max-width: 560px;
+  margin: 20px 0 28px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--rh-text-2);
+  text-wrap: pretty;
+}
+
+.rh-hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 28px;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: 24px;
 }
 
-.rh-badges a {
-  display: inline-flex;
-}
-
-.rh-badges img {
-  display: block;
-  height: 20px;
-}
-
-.rh-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.rh-btn {
+.rh-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--rh-button-text);
+  background: var(--rh-button-bg);
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.rh-btn svg {
-  width: 18px;
-  height: 18px;
+.rh-button:hover {
+  transform: translateY(-1px);
+}
+
+.rh-textlink,
+.rh-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rh-text);
+  text-decoration: none;
+}
+
+.rh-textlink:hover,
+.rh-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rh-more span,
+.rh-button span {
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rh-more:hover span,
+.rh-button:hover span {
+  transform: translateX(3px);
+}
+
+.rh-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.rh-btn .rh-gh {
+.rh-icon.is-filled {
   fill: currentColor;
   stroke: none;
 }
 
-.rh-btn-primary {
-  color: #ffffff;
-  background-color: var(--rh-accent-solid-2);
-  background-image: linear-gradient(135deg, var(--rh-accent-solid) 0%, var(--rh-accent-solid-2) 100%);
-  box-shadow: 0 8px 22px rgba(180, 80, 26, 0.28);
-}
-
-.rh-btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(180, 80, 26, 0.34);
-}
-
-.rh-btn-secondary {
-  color: var(--rh-text);
-  background: var(--rh-surface);
-  border: 1px solid var(--rh-border);
-}
-
-.rh-btn-secondary:hover {
-  border-color: var(--rh-accent-border);
-  color: var(--rh-accent);
-}
-
-.rh-btn:focus-visible,
-.rh-copy:focus-visible,
-.rh a:focus-visible {
-  outline: 2px solid var(--rh-accent);
-  outline-offset: 2px;
-}
-
-/* Code panels */
-.rh-code {
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: var(--rh-code-bg);
-  box-shadow: var(--rh-shadow);
-}
-
-.rh-code-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  background: var(--rh-code-head);
-  border-bottom: 1px solid rgba(242, 166, 110, 0.22);
-}
-
-.rh-code-file {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  color: #f2a66e; /* 8.9:1 on the code header */
-}
-
-.rh-dots {
+/* The install command: a slim pill, not a window. */
+.rh-install {
   display: inline-flex;
-  gap: 6px;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 5px 5px 16px;
+  border: 1px solid var(--rh-line);
+  border-radius: 999px;
 }
 
-.rh-dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.rh-code.rh-code-hero pre {
-  font-size: 12.5px;
-  line-height: 1.55;
-}
-
-.rh-code pre {
-  margin: 0;
-  padding: 16px 18px;
-  overflow-x: auto;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--rh-code-text);
-}
-
-.rh-code code {
-  font-family: inherit;
-  color: inherit;
-  background: none;
+.rh-install code {
   padding: 0;
+  font-variant-ligatures: none;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  color: var(--rh-text);
+  white-space: nowrap;
+  background: none;
 }
 
-.rh-line {
-  display: inline-block;
-  min-width: 100%;
-  padding: 0 18px;
-  margin: 0 -18px;
+.rh-install-prompt {
+  color: var(--rh-text-3);
 }
 
-.rh-line.is-highlighted {
-  background: rgba(196, 90, 30, 0.16);
-  box-shadow: inset 3px 0 0 #f2a66e;
+.rh-install .rh-copy {
+  border-radius: 999px;
 }
 
-.rh-code :deep(.t-k) { color: #f2a66e; }   /* 9.0:1 */
-.rh-code :deep(.t-t) { color: #ffd68a; }   /* 13.1:1 */
-.rh-code :deep(.t-f) { color: #9ecbff; }   /* 10.7:1 */
-.rh-code :deep(.t-a) { color: #9aa7bb; }   /* 7.4:1 */
-.rh-code :deep(.t-p) { color: #9aa7bb; }
-.rh-code :deep(.t-hl) {
-  color: #ffffff;
-  font-weight: 700;
-  border-bottom: 2px solid #f2a66e;
-}
-
+/* Copy buttons: the same icon button as the guide pages' code blocks. */
 .rh-copy {
+  position: relative;
   flex: none;
-  padding: 4px 10px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rh-line);
   border-radius: 6px;
-  border: 1px solid rgba(242, 166, 110, 0.3);
-  background: rgba(196, 90, 30, 0.16);
-  color: #fbe3d0;
-  font-size: 12px;
-  font-weight: 600;
+  background: transparent var(--vp-icon-copy) center / 15px no-repeat;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: border-color 300ms ease-out;
 }
 
 .rh-copy:hover {
-  background: rgba(196, 90, 30, 0.3);
+  border-color: var(--rh-text-3);
 }
 
-/* Requirements */
-.rh-requirements {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 28px;
-  margin: 8px 0 0;
-  padding: 16px 22px;
-  border-radius: 14px;
-  border: 1px solid var(--rh-border);
-  background: var(--rh-surface-2);
+.rh-copy.is-copied {
+  background-image: none;
 }
 
-.rh-strip-title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rh-accent);
-}
-
-.rh-requirements ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rh-requirements li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
+.rh-copy.is-copied::after {
+  content: '✓';
+  font-size: 14px;
   color: var(--rh-text);
+  animation: rh-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.rh-requirements svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: var(--rh-accent);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rh-requirements a,
-.rh-text-link {
-  color: var(--rh-accent);
+.rh-copy.is-copied::before {
+  content: 'Copied';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--rh-accent-border);
-  text-underline-offset: 3px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--rh-bg);
+  background: var(--rh-text);
+  transform: translateY(-50%);
+  animation: rh-label-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.rh-requirements a:hover,
-.rh-text-link:hover {
-  text-decoration-color: currentColor;
+@keyframes rh-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
-.rh :not(pre) > code {
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.88em;
-  color: var(--rh-text);
-  background: var(--rh-accent-soft);
+@keyframes rh-label-in {
+  from {
+    opacity: 0;
+    transform: translate(6px, -50%);
+  }
 }
 
-/* Sections */
-.rh-section {
-  margin-top: 88px;
-}
-
-.rh-section-head {
-  margin-bottom: 28px;
-}
-
-.rh-kicker {
+.rh-caret {
   display: inline-block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rh-accent);
+  width: 0.55em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--rh-text-3);
+  visibility: hidden;
 }
 
-.rh-section h2 {
+/* Only the current panel shows its cursor. */
+.is-current .rh-caret {
+  visibility: visible;
+  animation: rh-blink 1.1s steps(1) infinite;
+}
+
+@keyframes rh-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Scene ---------- */
+.rh-scene {
   margin: 0;
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  border-top: 1px solid var(--rh-line);
+  border-bottom: 1px solid var(--rh-line);
+}
+
+.rh-scene-canvas {
+  display: block;
+  width: 100%;
+  height: 300px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+/* ---------- Status row ---------- */
+.rh-statusband {
+  border-bottom: 1px solid var(--rh-line);
+}
+
+.rh-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+}
+
+.rh-status a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--rh-text-2);
+  text-decoration: none;
+  transition: color 300ms ease-out;
+}
+
+.rh-status a:hover {
   color: var(--rh-text);
 }
 
-/* Quick start */
-.rh-steps {
+/* The link to the sibling package sits at the end of the row. */
+.rh-status-sibling {
+  margin-left: auto;
+}
+
+.rh-status-sibling a span {
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rh-status-sibling a:hover span {
+  transform: translateX(3px);
+}
+
+/* ---------- Body: sticky section nav and content ---------- */
+.rh-body {
   display: grid;
-  gap: 18px;
+  grid-template-columns: 184px minmax(0, 1fr);
+}
+
+.rh-sectionnav {
+  border-right: 1px solid var(--rh-line);
+}
+
+.rh-sectionnav-inner {
+  position: sticky;
+  top: calc(var(--vp-nav-height) + 40px);
+  padding: 72px 0;
+}
+
+.rh-sectionnav ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.rh-sectionnav li + li {
+  margin-top: 4px;
+}
+
+.rh-sectionnav a {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0 3px 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rh-text-3);
+  text-decoration: none;
+  transition: color 300ms ease-out;
+}
+
+.rh-sectionnav a .rh-index {
+  font-size: 11.5px;
+  line-height: 19.5px;
+}
+
+.rh-sectionnav a:hover,
+.rh-sectionnav a.is-active {
+  color: var(--rh-text);
+}
+
+/* The copper dot rides on the column's right-hand line. */
+.rh-navdot {
+  position: absolute;
+  top: 0;
+  right: -3.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rh-accent);
+  opacity: 0;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease-out;
+}
+
+.rh-navdot.is-ready {
+  opacity: 1;
+}
+
+/* The content column is closed by a line on each side: the nav's on the left, this one on the right. */
+.rh-content {
+  min-width: 0;
+  border-right: 1px solid var(--rh-line);
+}
+
+/* ---------- Sections ---------- */
+.rh-section {
+  padding: 72px 48px;
+  border-bottom: 1px solid var(--rh-line);
+  scroll-margin-top: var(--vp-nav-height);
+}
+
+/* ---------- Numbers ---------- */
+.rh-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+  border-top: 1px solid var(--rh-line);
+}
+
+.rh-number {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 24px 0 0;
+}
+
+.rh-number + .rh-number {
+  padding-left: 24px;
+  border-left: 1px solid var(--rh-line);
+}
+
+.rh-number-value {
+  font-family: var(--vp-font-family-mono);
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rh-text);
+}
+
+.rh-number-label {
+  font-size: 13px;
+  color: var(--rh-text-2);
+}
+
+.rh-bar {
+  display: block;
+  height: 2px;
+  margin: 16px 0 8px;
+  background: var(--rh-line);
+  overflow: hidden;
+}
+
+.rh-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--rh-text-3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rh-bar-fill.is-in {
+  transform: scaleX(var(--rh-fill));
+}
+
+.rh-bar-fill.is-accent {
+  background: var(--rh-accent);
+}
+
+.rh-number-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--rh-text-3);
+}
+
+.rh-number-note a {
+  display: inline-flex;
+  color: var(--rh-text-2);
+}
+
+.rh-number-note a:hover {
+  color: var(--rh-text);
+}
+
+/* ---------- Rows: text left, code right, divided by lines ---------- */
+.rh-rows {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rh-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  align-items: start;
+  padding: 32px 0;
+  border-top: 1px solid var(--rh-line);
+}
+
+.rh-row:last-child {
+  padding-bottom: 0;
+}
+
+.rh-row-text p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--rh-text-2);
 }
 
 .rh-step {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: 24px;
-  align-items: center;
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-text-3);
+}
+
+/* ---------- Code panels: identical to the guide pages' code blocks ---------- */
+.rh-panel {
+  position: relative;
   min-width: 0;
-  padding: 22px;
-  border-radius: 16px;
-  border: 1px solid var(--rh-border);
-  background: var(--rh-surface);
-  box-shadow: var(--rh-shadow);
+  border: 1px solid var(--rh-line);
+  border-radius: 8px;
+  background: var(--rh-bg);
+  overflow: hidden;
 }
 
-.rh-step .rh-code {
-  min-width: 0;
-  box-shadow: none;
+.rh-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rh-copper-line), transparent 42%);
 }
 
-.rh-step-head {
-  display: flex;
-  gap: 14px;
-}
-
-.rh-step-num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  color: #ffffff;
-  background-color: var(--rh-accent-solid-2);
-  background-image: linear-gradient(135deg, var(--rh-accent-solid) 0%, var(--rh-accent-solid-2) 100%);
-  font-weight: 700;
-}
-
-.rh-step h3 {
-  margin: 4px 0 6px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--rh-text);
-}
-
-.rh-step p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--rh-muted);
-}
-
-/* Validation */
-.rh-validation {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 40px;
-  align-items: center;
-}
-
-.rh-validation-copy p {
-  margin: 16px 0 20px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--rh-muted);
-}
-
-.rh-rule {
+.rh-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(242, 166, 110, 0.3);
-  background: var(--rh-code-bg);
-  box-shadow: inset 3px 0 0 #f2a66e;
+  height: 38px;
+  padding: 0 6px 0 16px;
+  border-bottom: 1px solid var(--rh-line);
 }
 
-.rh .rh-rule code {
-  min-width: 0;
-  padding: 0;
-  overflow-wrap: anywhere;
-  font-size: 13.5px;
-  color: #fbe3d0; /* 14.6:1 on the code background */
+.rh-panel-file {
+  overflow: hidden;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--rh-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rh-panel-body {
+  margin: 0;
+  padding: 14px 0;
+  font-variant-ligatures: none;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--tk-base);
   background: none;
 }
 
-/* Features */
-.rh-features {
+.rh-panel-body code {
+  display: block;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+}
+
+/* Long lines wrap under their own code, 4 characters in: nothing is cut off. */
+.rh-ln {
+  --rh-indent-scale: 1;
+  display: flex;
+  min-height: 1.7em;
+  padding-right: 16px;
+}
+
+.rh-ln.is-hl {
+  background: var(--tk-hl);
+  box-shadow: inset 2px 0 0 var(--rh-accent);
+}
+
+.rh-ln.is-hl .rh-ln-no {
+  color: var(--rh-accent);
+}
+
+.rh-ln-no {
+  flex: none;
+  width: 48px;
+  padding-right: 14px;
+  text-align: right;
+  color: var(--tk-no);
+  user-select: none;
+}
+
+.rh-ln-code {
+  flex: 1;
+  min-width: 0;
+  padding-left: calc((var(--indent, 0) * var(--rh-indent-scale) + 4) * 1ch);
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* -> and :: never split across lines. */
+.rh-panel-body :deep(.nb) { white-space: nowrap; }
+.rh-panel-body :deep(.t-k) { color: var(--tk-k); }
+.rh-panel-body :deep(.t-t) { color: var(--tk-t); }
+.rh-panel-body :deep(.t-f) { color: var(--tk-f); }
+.rh-panel-body :deep(.t-s) { color: var(--tk-s); }
+.rh-panel-body :deep(.t-a),
+.rh-panel-body :deep(.t-c) { color: var(--tk-a); }
+.rh-panel-body :deep(.t-o) { color: var(--tk-base); }
+.rh-panel-body :deep(.t-p) { color: var(--tk-no); }
+.rh-panel-body :deep(.t-ok) { color: var(--tk-s); }
+
+/* ---------- How a check works ---------- */
+.rh-flow {
+  position: relative;
+  margin-top: 48px;
+}
+
+.rh-flow-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0 0 28px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rh-feature {
-  padding: 22px;
-  border-radius: 16px;
-  border: 1px solid var(--rh-border);
-  background: var(--rh-surface);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+.rh-flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 26px;
 }
 
-.rh-feature:hover {
-  border-color: var(--rh-accent-border);
-  transform: translateY(-2px);
+/* The line runs through the dots. */
+.rh-flow-step::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: -16px;
+  height: 1px;
+  background: var(--rh-line);
 }
 
-.rh-feature-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  background: var(--rh-accent-soft);
-  color: var(--rh-accent);
+.rh-flow-step.is-last::before {
+  display: none;
 }
 
-.rh-feature-icon svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.rh-flow-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--rh-text-3);
+  border-radius: 50%;
+  background: var(--rh-bg);
+  transition: border-color 300ms ease-out;
 }
 
-.rh-feature h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 700;
+/* Each dot lights up as the runner passes it. */
+.is-run .rh-flow-dot {
+  border-color: var(--rh-text);
+  transition-delay: calc(var(--rh-i) * 260ms);
+}
+
+.is-last .rh-flow-dot,
+.is-run .is-last .rh-flow-dot {
+  border-color: var(--rh-accent);
+}
+
+.rh-flow-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rh-accent);
+  opacity: 0;
+}
+
+.is-run .rh-flow-runner {
+  opacity: 1;
+  transform: translate3d(var(--rh-run-x), var(--rh-run-y), 0);
+  transition: transform 1600ms cubic-bezier(0.45, 0, 0.2, 1), opacity 300ms ease-out;
+}
+
+.rh-flow-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--rh-text);
 }
 
-.rh-feature p {
+.rh-flow-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rh-text-3);
+}
+
+.rh-accent {
+  color: var(--rh-accent);
+}
+
+/* ---------- FAQ ---------- */
+.rh-faq {
+  margin-top: 40px;
+  border-top: 1px solid var(--rh-line);
+}
+
+.rh-faq details {
+  border-bottom: 1px solid var(--rh-line);
+}
+
+.rh-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--rh-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.rh-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.rh-chevron {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--rh-text-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rh-faq details[open] .rh-chevron {
+  transform: rotate(45deg);
+}
+
+.rh-faq details p {
+  max-width: 640px;
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--rh-muted);
+  padding: 0 0 20px;
+  font-size: 14px;
+  color: var(--rh-text-2);
 }
 
-/* Small screens */
-@media (max-width: 960px) {
-  .rh-hero-grid,
-  .rh-validation {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.rh-faq details[open] p {
+  animation: rh-faq-in 300ms ease-out;
+}
 
-  .rh-step {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .rh-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@keyframes rh-faq-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
   }
 }
 
-@media (max-width: 640px) {
-  .rh {
-    padding: 0 16px 72px;
-  }
+/* ---------- Closing ---------- */
+.rh-closing {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+  padding: 96px 0;
+}
 
+.rh-closing .rh-display {
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+.rh-wordart {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+}
+
+/* ---------- Focus ---------- */
+.rh a:focus-visible,
+.rh button:focus-visible,
+.rh summary:focus-visible {
+  outline: 2px solid var(--rh-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Motion: transform and opacity only ---------- */
+.rh-rise {
+  animation: rh-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--rh-step, 0) * 70ms);
+}
+
+@keyframes rh-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+[data-reveal] {
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].rh-hidden {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
   .rh-hero {
-    padding-top: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
 
-  .rh-features {
+  .rh-install {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .rh-body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rh-title {
-    font-size: 34px;
-    overflow-wrap: anywhere;
+  .rh-sectionnav {
+    display: none;
+  }
+
+  .rh-content {
+    border-right: 0;
   }
 
   .rh-section {
-    margin-top: 64px;
+    padding-inline: 0;
+  }
+
+  .rh-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .rh-closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rh-wordart {
+    justify-self: start;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rh-btn,
-  .rh-feature {
-    transition: none;
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .rh-frame {
+    padding: 0 16px;
   }
 
-  .rh-btn-primary:hover,
-  .rh-feature:hover {
+  .rh-hero {
+    gap: 32px;
+    padding: 56px 0 40px;
+  }
+
+  .rh h1,
+  .rh .rh-display {
+    font-size: 28px;
+  }
+
+  /* Phones: the command wraps after a hyphen instead of being cut off. */
+  .rh-install {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .rh-install code {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .rh-scene-canvas {
+    height: 220px;
+  }
+
+  /* Phones: half the indentation and a shorter gutter, as on the guide pages. */
+  .rh-panel-body {
+    font-size: 12px;
+  }
+
+  .rh-ln {
+    --rh-indent-scale: 0.5;
+    padding-right: 12px;
+  }
+
+  .rh-ln-no {
+    width: 38px;
+    padding-right: 12px;
+  }
+
+  .rh-status {
+    gap: 10px 20px;
+  }
+
+  .rh-section {
+    padding: 56px 0;
+  }
+
+  .rh-numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rh-number,
+  .rh-number + .rh-number {
+    padding: 24px 0;
+    border-left: 0;
+  }
+
+  .rh-number + .rh-number {
+    border-top: 1px solid var(--rh-line);
+  }
+
+  /* The flow turns vertical: the line runs down the left. */
+  .rh-flow {
+    margin-top: 40px;
+  }
+
+  .rh-flow-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rh-flow-step {
+    padding: 0 0 24px 28px;
+  }
+
+  .rh-flow-step::before {
+    top: 6px;
+    bottom: -6px;
+    left: 5px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .is-run .rh-flow-dot {
+    transition-delay: calc(var(--rh-i) * 260ms);
+  }
+
+  .rh-closing {
+    gap: 40px;
+    padding: 72px 0;
+  }
+}
+
+/* ---------- Reduced motion: the final state at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rh *,
+  .rh *::before,
+  .rh *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal].rh-hidden {
+    opacity: 1;
     transform: none;
+  }
+
+  .rh-bar-fill {
+    transform: scaleX(var(--rh-fill));
   }
 }
 </style>
