@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { codeThemes, panelLines } from './code-panels'
 
 const siteOrigin = 'https://erag.in'
 const siteBase = '/laravel-disposable-email'
@@ -95,6 +96,10 @@ export default defineConfig({
     'Block disposable and temporary emails in Laravel with offline validation, custom blocklists, automatic domain updates, and optional RFC and DNS checks.',
   cleanUrls: false,
   lastUpdated: true,
+  markdown: {
+    theme: codeThemes,
+    codeTransformers: [panelLines],
+  },
   sitemap: {
     hostname: siteOrigin,
     transformItems: (items) => items
@@ -105,7 +110,10 @@ export default defineConfig({
       })),
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#f53003' }],
+    ['meta', { name: 'theme-color', content: '#14120f' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap' }],
     ['meta', { name: 'author', content: 'Er Amit Gupta' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
     ['meta', { name: 'googlebot', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
@@ -337,12 +345,15 @@ export default defineConfig({
     return headElements
   },
   themeConfig: {
+    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: '' },
+    siteTitle: 'Laravel Disposable Email <span class="rd-title-tag">for PHP</span>',
     logoLink: `${siteBase}/`,
     nav: [
       { text: 'Get started', link: '/introduction.html' },
+      { text: 'Packagist', link: `https://packagist.org/packages/${composerPackage}` },
       {
-        text: 'Support the Project <span class="nav-star">⭐</span>',
-        link: 'https://github.com/eramitgupta/laravel-disposable-email',
+        text: 'Support the Project',
+        link: repository,
         noIcon: true
       },
     ],
@@ -422,9 +433,6 @@ export default defineConfig({
     docFooter: {
       prev: 'Previous',
       next: 'Next'
-    },
-    footer: {
-      message: 'MIT License © <a href="https://github.com/eramitgupta">eramitgupta</a>',
     }
   }
 })
