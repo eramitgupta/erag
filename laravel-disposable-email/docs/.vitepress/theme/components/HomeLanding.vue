@@ -337,12 +337,11 @@ const rendered = Object.fromEntries(
       const indent = panel.kind === 'terminal' ? 0 : line.length - line.trimStart().length
       // Long lines may break after ::, -> and \ (namespaces) in code, and after / in URLs, before anywhere else.
       // Only the text between tags gets break hints, never the tags themselves.
+      // One pass, so a hint never lands inside a tag that another hint just added.
       const html = highlightLine(panel, line.slice(indent)).replace(/(<[^>]+>)|([^<]+)/g, (_, tag, text) =>
-        tag ?? text
-          .replace(/::/g, '<span class="nb">::</span><wbr>')
-          .replace(/-&gt;/g, '<span class="nb">-&gt;</span><wbr>')
-          .replace(/\\/g, '\\<wbr>')
-          .replace(/\/(?=[\w-])/g, '/<wbr>')
+        tag ?? text.replace(/::|-&gt;|\\|\/(?=[\w-])/g, (match: string) =>
+          match === '::' || match === '-&gt;' ? `<span class="nb">${match}</span><wbr>` : `${match}<wbr>`
+        )
       )
       return { indent, html }
     }),
@@ -685,10 +684,11 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Scene: envelopes pass through a red shield -->
-    <figure class="rh-scene rh-rise" style="--rh-step: 4">
+    <figure class="rh-scene rh-rise" style="--rh-step: 4" @contextmenu.prevent @dragstart.prevent>
       <canvas
         ref="sceneCanvas"
         class="rh-scene-canvas"
+        draggable="false"
         role="img"
         aria-label="Envelopes flow through a red shield. Addresses at gmail.com and company.com pass through; addresses at mailinator.com, yopmail.com and tempmail.com stop at the shield and fade out."
       ></canvas>
@@ -891,6 +891,9 @@ onBeforeUnmount(() => {
         <canvas
           ref="artCanvas"
           class="rh-wordart"
+          draggable="false"
+          @contextmenu.prevent
+          @dragstart.prevent
           role="img"
           aria-label="Text art: an envelope written in disposable domain names, with a shield over its corner written in the word blocked."
         ></canvas>
@@ -904,27 +907,27 @@ onBeforeUnmount(() => {
 <style scoped>
 /* ---------- Palette: the same values as the section's guide pages (theme/style.css) ---------- */
 .rh {
-  --rh-bg: #f7f4ee;
-  --rh-line: #e2dccf;
-  --rh-text: #1d1a16;      /* 15.8:1 */
-  --rh-text-2: #544c42;    /* 7.7:1 */
-  --rh-text-3: #6c6358;    /* 5.4:1 */
-  --rh-accent: #b8301a;    /* 5.5:1 */
+  --rh-bg: #ffffff;
+  --rh-line: #e5e5e5;
+  --rh-text: #171717;      /* 17.9:1 */
+  --rh-text-2: #525252;    /* 7.8:1 */
+  --rh-text-3: #6b6b6b;    /* 5.3:1 */
+  --rh-accent: #b8301a;    /* 6.0:1 */
   --rh-pass: #4c7346;      /* 5.0:1 */
-  --rh-button-bg: #1d1a16;
-  --rh-button-text: #f7f4ee;
-  /* The artwork: darker ink and a softer red glow than in dark mode. */
-  --rh-scene-ink: #6c6358;
-  --rh-scene-line: #d3cbbb;
-  --rh-glow: 0.1;
+  --rh-button-bg: #171717;
+  --rh-button-text: #ffffff;
+  /* The artwork: neutral grey ink on white and a faint red glow. */
+  --rh-scene-ink: #6b6b6b;
+  --rh-scene-line: #d4d4d4;
+  --rh-glow: 0.06;
 
-  --tk-base: #2a2621;      /* 13.6:1 */
+  --tk-base: #262626;      /* 15.1:1 */
   --tk-k: #6a3d9c;         /* 6.9:1 */
   --tk-t: #7a5200;         /* 6.3:1 */
   --tk-f: #2b5a8a;         /* 6.5:1 */
   --tk-s: #3e6a30;         /* 5.8:1 */
-  --tk-a: #6c6358;         /* 5.4:1 */
-  --tk-no: #726a5e;        /* 4.9:1 */
+  --tk-a: #6b6b6b;         /* 5.3:1 */
+  --tk-no: #737373;        /* 4.7:1 */
   --tk-hl: rgba(184, 48, 26, 0.07);
   --rh-accent-line: rgba(184, 48, 26, 0.75);
 
@@ -1242,6 +1245,16 @@ onBeforeUnmount(() => {
   height: 300px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+/* The two animations are pictures to look at, not images to save: no image menu on right-click
+   or long-press, no dragging and no selection. The rest of the page keeps its normal menu. */
+.rh-scene,
+.rh-wordart {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 /* ---------- Status row ---------- */

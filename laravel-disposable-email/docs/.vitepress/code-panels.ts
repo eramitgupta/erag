@@ -3,19 +3,19 @@ import type { ShikiTransformer, ThemeRegistration } from 'shiki'
 /**
  * Code panels for this section: the syntax colours of the landing page, and lines that wrap
  * under themselves instead of running off the panel. Every value here passes WCAG AA on the
- * section's background (#f7f4ee light, #14120f dark).
+ * section's background (#ffffff light, #14120f dark).
  */
 
 type Tokens = { bg: string; base: string; keyword: string; type: string; fn: string; string: string; muted: string }
 
 const light: Tokens = {
-  bg: '#f7f4ee',
-  base: '#2a2621', // 13.6:1
+  bg: '#ffffff',
+  base: '#262626', // 15.1:1
   keyword: '#6a3d9c', // 6.9:1
   type: '#7a5200', // 6.3:1
   fn: '#2b5a8a', // 6.5:1
   string: '#3e6a30', // 5.8:1
-  muted: '#6c6358', // 5.4:1
+  muted: '#6b6b6b', // 5.3:1
 }
 
 const dark: Tokens = {
