@@ -302,11 +302,11 @@ const rendered = Object.fromEntries(
       const indent = panel.kind === 'terminal' ? 0 : line.length - line.trimStart().length
       // Long lines may break after :: and . in code, and after / in URLs, before anywhere else.
       // Only the text between tags gets break hints, never the tags themselves.
+      // One pass, so a hint never lands inside a tag that another hint just added.
       const html = highlightLine(panel, line.slice(indent)).replace(/(<[^>]+>)|([^<]+)/g, (_, tag, text) =>
-        tag ?? text
-          .replace(/::/g, '<span class="nb">::</span><wbr>')
-          .replace(/([a-z)\]])\.([a-z_])/g, '$1.<wbr>$2')
-          .replace(/\/(?=[\w-])/g, '/<wbr>')
+        tag ?? text.replace(/::|\/(?=[\w-])|([a-z)\]])\.(?=[a-z_])/g, (match: string, before?: string) =>
+          match === '::' ? '<span class="nb">::</span><wbr>' : before ? `${before}.<wbr>` : '/<wbr>'
+        )
       )
       return { indent, html }
     }),
@@ -649,10 +649,11 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Scene: envelopes pass through a copper shield -->
-    <figure class="rh-scene rh-rise" style="--rh-step: 4">
+    <figure class="rh-scene rh-rise" style="--rh-step: 4" @contextmenu.prevent @dragstart.prevent>
       <canvas
         ref="sceneCanvas"
         class="rh-scene-canvas"
+        draggable="false"
         role="img"
         aria-label="Envelopes flow through a copper shield. Addresses at gmail.com and company.com pass through; addresses at mailinator.com, yopmail.com and tempmail.com stop at the shield and fade out."
       ></canvas>
@@ -849,6 +850,9 @@ onBeforeUnmount(() => {
         <canvas
           ref="artCanvas"
           class="rh-wordart"
+          draggable="false"
+          @contextmenu.prevent
+          @dragstart.prevent
           role="img"
           aria-label="Text art: an envelope written in disposable domain names, with a shield over its corner written in the word blocked."
         ></canvas>
@@ -1200,6 +1204,16 @@ onBeforeUnmount(() => {
   height: 300px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+/* The two animations are pictures to look at, not images to save: no image menu on right-click
+   or long-press, no dragging and no selection. The rest of the page keeps its normal menu. */
+.rh-scene,
+.rh-wordart {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 /* ---------- Status row ---------- */
