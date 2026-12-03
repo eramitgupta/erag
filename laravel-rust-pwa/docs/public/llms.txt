@@ -1,0 +1,68 @@
+# Laravel PWA for Rust (laravel-rust-pwa)
+
+> Make a Laravel for Rust application an installable Progressive Web App: a web app manifest, a service worker, an offline page and an install button, from one service provider.
+
+## Core Information
+- **Crate**: `laravel-rust-pwa`, imported as `erag_pwa`
+- **Documentation**: https://erag.in/laravel-rust-pwa/
+- **Repository**: https://github.com/eramitgupta/laravel-rust-pwa
+- **crates.io**: https://crates.io/crates/laravel-rust-pwa
+- **docs.rs**: https://docs.rs/laravel-rust-pwa
+- **Author**: Er Amit Gupta (https://erag.in/)
+- **License**: MIT
+- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1, HTTPS in production
+
+## Installation
+```sh
+cargo add laravel-rust-pwa
+```
+
+Register the service provider in `src/app.rs`:
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(erag_pwa::PwaServiceProvider);
+        })
+}
+```
+
+Print the scripts right before `</body>` in the root view, such as `resources/views/app.html`:
+```html
+<head>
+    {{ inertia_head }}
+</head>
+<body>
+    {{ inertia }}
+
+    {{ pwa_scripts() }}
+</body>
+```
+
+## Routes
+- `GET /manifest.json`: the web app manifest, or `public/manifest.json` when that file exists
+- `GET /sw.js`: the service worker, served with `cache-control: no-cache`
+- `GET /offline.html`: the offline page, from the `pwa::offline` view
+
+## Commands
+- `laravel erag:update-manifest`: writes the configured manifest to `public/manifest.json`
+
+---
+
+## Documentation Sitemap
+- [Overview](https://erag.in/laravel-rust-pwa/): Make your Laravel for Rust application an installable Progressive Web App: a web app manifest, a service worker, an offline page and an install button.
+- [Introduction](https://erag.in/laravel-rust-pwa/introduction.html): Laravel PWA for Rust makes a Laravel for Rust application an installable Progressive Web App: a manifest, a service worker, an offline page and an install button.
+- [Installation](https://erag.in/laravel-rust-pwa/installation.html): Add the crate with cargo add, register PwaServiceProvider in src/app.rs and print pwa_scripts() in your root view.
+- [Configuration](https://erag.in/laravel-rust-pwa/configuration.html): The package works with zero configuration. Change the manifest, the service worker and the page script with PWA_* variables or in with_config.
+- [Head tags](https://erag.in/laravel-rust-pwa/head-tags.html): The provider adds theme-color, the Apple web app tags, a favicon link for each icon, the Apple touch icon and the manifest link to every page's head.
+- [The pwa_scripts() line](https://erag.in/laravel-rust-pwa/pwa-scripts.html): Where pwa_scripts() goes in the root view, in a plain and an Inertia application, what it prints, and how it works with a Content Security Policy.
+- [Manifest and icons](https://erag.in/laravel-rust-pwa/manifest-and-icons.html): The web app manifest at /manifest.json: its members, any number of icons with their purposes, screenshots for the richer install dialog, and shortcuts.
+- [Service worker and caching](https://erag.in/laravel-rust-pwa/service-worker.html): How /sw.js caches: precached core files, network-first pages with the offline page as the fallback, cache-first static files, versioned caches and the update flow.
+- [Offline page](https://erag.in/laravel-rust-pwa/offline-page.html): The page the service worker shows when a page can't load, what it shows, and how to replace it with a view of your own.
+- [Install button](https://erag.in/laravel-rust-pwa/install-button.html): The install button that appears when the browser offers to install the app, the Add to Home Screen hint on iPhone and iPad, and how to style or turn them off.
+- [Updating the manifest](https://erag.in/laravel-rust-pwa/updating-the-manifest.html): Write the manifest to public/manifest.json with the erag:update-manifest command, or change it in code with Config::manifest and Manifest::save.
+- [Testing](https://erag.in/laravel-rust-pwa/testing.html): Test the manifest, the service worker, the offline page, the head tags and the boot checks with #[laravel::test], then check the app in the browser.
+- [Troubleshooting](https://erag.in/laravel-rust-pwa/troubleshooting.html): Fix a PWA that doesn't install or work offline: HTTPS, the install prompt, the service worker scope, old caches after a deploy, iPhone and iPad limits and boot errors.

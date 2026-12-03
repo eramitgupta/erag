@@ -89,6 +89,12 @@ const apps = [
     port: 5187
   },
   {
+    name: 'laravel-rust-pwa',
+    prefix: '/laravel-rust-pwa',
+    cwd: join(rootDir, 'laravel-rust-pwa'),
+    port: 5188
+  },
+  {
     name: 'blog',
     prefix: '/blog',
     cwd: join(rootDir, 'blog'),

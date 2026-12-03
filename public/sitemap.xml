@@ -1156,6 +1156,71 @@
        <lastmod>2026-12-02T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/introduction.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/installation.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/configuration.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/head-tags.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/pwa-scripts.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/manifest-and-icons.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/service-worker.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/offline-page.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/install-button.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/updating-the-manifest.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/testing.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://erag.in/laravel-rust-pwa/troubleshooting.html</loc>
+       <lastmod>2026-12-04T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
   <!-- blog:start -->
   <url>
        <loc>https://erag.in/blog/</loc>

@@ -27,6 +27,7 @@ on:
       - 'laravel-inertia-forms/**'
       - 'laravel-orphan-files/**'
       - 'laravel-rust-disposable-email/**'
+      - 'laravel-rust-pwa/**'
       - 'blog/**'
   workflow_dispatch:
 
@@ -87,6 +88,7 @@ jobs:
           npm ci --prefix laravel-inertia-forms
           npm ci --prefix laravel-orphan-files
           npm ci --prefix laravel-rust-disposable-email
+          npm ci --prefix laravel-rust-pwa
           npm ci --prefix blog
 
       - name: Build docs
@@ -103,6 +105,7 @@ jobs:
           npm run build --prefix laravel-inertia-forms
           npm run build --prefix laravel-orphan-files
           npm run build --prefix laravel-rust-disposable-email
+          npm run build --prefix laravel-rust-pwa
           npm run build --prefix blog
 
       - name: Sync sitemap lastmod from git
@@ -122,6 +125,7 @@ jobs:
           mkdir -p site/laravel-inertia-forms
           mkdir -p site/laravel-orphan-files
           mkdir -p site/laravel-rust-disposable-email
+          mkdir -p site/laravel-rust-pwa
           mkdir -p site/blog
           cp index.html site/index.html
           cp privacy-policy.html site/privacy-policy.html
@@ -142,6 +146,7 @@ jobs:
           cp -R laravel-inertia-forms/docs/.vitepress/dist/* site/laravel-inertia-forms/
           cp -R laravel-orphan-files/docs/.vitepress/dist/* site/laravel-orphan-files/
           cp -R laravel-rust-disposable-email/docs/.vitepress/dist/* site/laravel-rust-disposable-email/
+          cp -R laravel-rust-pwa/docs/.vitepress/dist/* site/laravel-rust-pwa/
           cp -R blog/docs/.vitepress/dist/* site/blog/
           touch site/.nojekyll
 

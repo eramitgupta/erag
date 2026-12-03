@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /laravel-rust-pwa/
+
+User-agent: GPTBot
+Allow: /laravel-rust-pwa/
+
+User-agent: ClaudeBot
+Allow: /laravel-rust-pwa/
+
+User-agent: PerplexityBot
+Allow: /laravel-rust-pwa/
+
+User-agent: Google-Extended
+Allow: /laravel-rust-pwa/
+
+User-agent: Applebot-Extended
+Allow: /laravel-rust-pwa/
+
+Sitemap: https://erag.in/laravel-rust-pwa/sitemap.xml

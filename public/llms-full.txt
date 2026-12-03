@@ -391,3 +391,23 @@ All packages are MIT licensed. Each package also has its own `llms.txt` at `http
   ```
 - **Validation**: `#[validate(bail, required, email, disposable_email())]`
 - **Commands**: `laravel erag:sync-disposable-email-list`, `laravel disposable:stats`
+
+---
+
+## 13. Laravel PWA for Rust
+- **URL**: https://erag.in/laravel-rust-pwa/
+- **Repository**: https://github.com/eramitgupta/laravel-rust-pwa
+- **Crate**: `laravel-rust-pwa` (crates.io: https://crates.io/crates/laravel-rust-pwa, docs.rs: https://docs.rs/laravel-rust-pwa), imported as `erag_pwa`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1, HTTPS in production.
+- **Description**: Make a Laravel for Rust application an installable Progressive Web App: a web app manifest, a service worker, an offline page and an install button, from one service provider.
+- **Install**:
+  ```sh
+  cargo add laravel-rust-pwa
+  ```
+- **Register the service provider** in `src/app.rs`:
+  ```rust
+  providers.add(erag_pwa::PwaServiceProvider);
+  ```
+- **Root view**: print `{{ pwa_scripts() }}` right before `</body>`, after a head that prints `{{ head() }}` or, with Inertia, `{{ inertia_head }}`.
+- **Routes**: `GET /manifest.json`, `GET /sw.js`, `GET /offline.html`
+- **Settings**: `PWA_*` variables, such as `PWA_NAME`, `PWA_THEME_COLOR`, `PWA_PRECACHE` and `PWA_CACHE_VERSION`, or the `erag_pwa::Config` section in `with_config`.
+- **Commands**: `laravel erag:update-manifest`
