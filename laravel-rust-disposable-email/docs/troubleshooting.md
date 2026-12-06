@@ -75,7 +75,7 @@ With `CACHE_STORE=memory`, each process has its own cache. A sync run from the t
 A new Laravel for Rust application uses Postgres, and the package needs the application's database even when you never create a model: the cache store and, for browser forms, the session are kept in it by default. To run locally without installing anything, switch to SQLite, as the framework's installation guide describes. In `Cargo.toml`, replace the `database-postgres` feature on `laravel-rust` with `database-sqlite`:
 
 ```toml
-laravel-rust = { version = "0.1", features = ["database-sqlite", "redis", "sqs"] }
+laravel-rust = { version = "0.2", features = ["database-sqlite", "redis", "sqs"] }
 ```
 
 Then point `.env` at a SQLite file:

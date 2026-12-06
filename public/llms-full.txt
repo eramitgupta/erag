@@ -378,7 +378,7 @@ All packages are MIT licensed. Each package also has its own `llms.txt` at `http
 ## 12. Laravel Disposable Email for Rust
 - **URL**: https://erag.in/laravel-rust-disposable-email/
 - **Repository**: https://github.com/eramitgupta/laravel-rust-disposable-email
-- **Crate**: `laravel-rust-disposable-email` (crates.io: https://crates.io/crates/laravel-rust-disposable-email, docs.rs: https://docs.rs/laravel-rust-disposable-email), imported as `erag_disposable`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1.
+- **Crate**: `laravel-rust-disposable-email` (crates.io: https://crates.io/crates/laravel-rust-disposable-email), imported as `erag_disposable`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.2.
 - **Description**: Detect and block temporary, disposable and throwaway email addresses in Laravel for Rust applications. Checks run locally, with no external API.
 - **Install**:
   ```sh
@@ -397,7 +397,7 @@ All packages are MIT licensed. Each package also has its own `llms.txt` at `http
 ## 13. Laravel PWA for Rust
 - **URL**: https://erag.in/laravel-rust-pwa/
 - **Repository**: https://github.com/eramitgupta/laravel-rust-pwa
-- **Crate**: `laravel-rust-pwa` (crates.io: https://crates.io/crates/laravel-rust-pwa, docs.rs: https://docs.rs/laravel-rust-pwa), imported as `erag_pwa`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1, HTTPS in production.
+- **Crate**: `laravel-rust-pwa` (crates.io: https://crates.io/crates/laravel-rust-pwa), imported as `erag_pwa`. Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.2, HTTPS in production.
 - **Description**: Make a Laravel for Rust application an installable Progressive Web App: a web app manifest, a service worker, an offline page and an install button, from one service provider.
 - **Install**:
   ```sh

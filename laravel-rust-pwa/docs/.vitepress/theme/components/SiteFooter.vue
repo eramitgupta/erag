@@ -45,7 +45,6 @@ const groups: { title: string; links: Link[] }[] = [
     links: [
       external('GitHub', repository),
       external('crates.io', 'https://crates.io/crates/laravel-rust-pwa'),
-      external('docs.rs', 'https://docs.rs/laravel-rust-pwa'),
       external('Changelog', `${repository}/blob/main/CHANGELOG.md`),
       external('Contributing', `${repository}/blob/main/CONTRIBUTING.md`),
     ],

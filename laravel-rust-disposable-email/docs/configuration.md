@@ -192,7 +192,7 @@ Open **`src/app.rs`**. Find the `with_providers` call that adds the package's pr
 +        .with_config(|config, env| {
 +            config.set(crate::config::disposable_email::disposable_email(env));
 +        })
-         .with_migrations(laravel::db::migrations!("database/migrations"))
+         .with_migrations(migrations())
 ```
 
 The part that loads the package's configuration then reads:

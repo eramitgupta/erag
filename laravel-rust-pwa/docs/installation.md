@@ -23,7 +23,7 @@ Three steps make an application installable: add the crate, register its service
 ## Requirements
 
 - Rust 1.99 or newer.
-- A Laravel for Rust application on `laravel-rust` 0.1, with its `minijinja` feature, which is on by default.
+- A Laravel for Rust application on `laravel-rust` 0.2, with its `minijinja` feature, which is on by default.
 - HTTPS in production. Browsers only run service workers on secure pages; `localhost` counts as secure during development.
 
 ## Adding the crate
@@ -36,7 +36,7 @@ This adds the crate to `Cargo.toml`:
 
 ```toml [Cargo.toml]
 [dependencies]
-laravel-rust-pwa = "0.0.1"
+laravel-rust-pwa = "0.0.2"
 ```
 
 To use a local copy of the package instead, such as a clone next to your application, give `cargo add` its path:

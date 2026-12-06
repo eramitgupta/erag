@@ -7,10 +7,9 @@
 - **Documentation**: https://erag.in/laravel-rust-pwa/
 - **Repository**: https://github.com/eramitgupta/laravel-rust-pwa
 - **crates.io**: https://crates.io/crates/laravel-rust-pwa
-- **docs.rs**: https://docs.rs/laravel-rust-pwa
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1, HTTPS in production
+- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.2, HTTPS in production
 
 ## Installation
 ```sh

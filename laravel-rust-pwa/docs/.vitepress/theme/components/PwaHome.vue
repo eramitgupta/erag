@@ -10,7 +10,7 @@ const githubPath = 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.
 
 /* ---------- Status row: today's values, refreshed from the same sources as the badges ---------- */
 
-const status = ref({ ci: 'CI passing', version: 'v0.0.1' })
+const status = ref({ ci: 'CI passing', version: 'v0.0.2' })
 
 const refreshStatus = async () => {
   const read = async (url: string) => {
@@ -212,7 +212,7 @@ const features = [
 
 const requirements = [
   { key: 'Rust', text: '1.99 or newer.' },
-  { key: 'laravel-rust', text: '0.1, with its minijinja feature, which is on by default.' },
+  { key: 'laravel-rust', text: '0.2, with its minijinja feature, which is on by default.' },
   { key: 'HTTPS', text: 'In production. Browsers only run service workers on secure pages; localhost counts as secure during development.' },
   { key: 'Dependencies', text: 'None beyond laravel-rust and the Rust standard library.' },
 ]
@@ -493,19 +493,13 @@ onBeforeUnmount(() => {
             </a>
           </li>
           <li>
-            <a :href="`https://docs.rs/${crate}`" target="_blank" rel="noopener">
-              <svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5Z" /><path d="M15 4v4h4M8.5 12.5h7M8.5 16h5" /></svg>
-              docs.rs
-            </a>
-          </li>
-          <li>
             <a :href="`${repository}/blob/main/LICENSE.md`" target="_blank" rel="noopener">
               <svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0L6 7ZM18 7l-3 7a3 3 0 0 0 6 0l-3-7Z" /></svg>
               MIT
             </a>
           </li>
           <li>
-            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.1</a>
+            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.2</a>
           </li>
           <li class="rh-status-sibling">
             <a href="/#docs" target="_self">More Laravel Rust packages <span aria-hidden="true">→</span></a>

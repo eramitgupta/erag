@@ -21,7 +21,7 @@ head:
 ## Requirements
 
 - Rust 1.99 or newer.
-- A Laravel for Rust application on `laravel-rust` 0.1.
+- A Laravel for Rust application on `laravel-rust` 0.2.
 - A database for the cache and sessions, as in any Laravel for Rust application. Without Postgres, use SQLite: see [troubleshooting](troubleshooting.md#running-locally-with-sqlite-instead-of-postgres).
 
 ## Adding the dependency
@@ -34,7 +34,7 @@ This adds the crate to `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-disposable-email = "0.1"
+laravel-rust-disposable-email = "0.2"
 ```
 
 To use a local copy of the package instead, such as a clone next to your application, give `cargo add` its path:

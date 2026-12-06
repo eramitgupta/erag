@@ -7,10 +7,9 @@
 - **Documentation**: https://erag.in/laravel-rust-disposable-email/
 - **Repository**: https://github.com/eramitgupta/laravel-rust-disposable-email
 - **crates.io**: https://crates.io/crates/laravel-rust-disposable-email
-- **docs.rs**: https://docs.rs/laravel-rust-disposable-email
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.1
+- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.2
 
 ## Installation
 ```sh
