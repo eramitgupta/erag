@@ -1,0 +1,131 @@
+/* Motion for this section only: it loads from this section's theme, so no other package changes.
+   Transform and opacity only, 150 to 600 ms, ease-out. Reduced motion turns all of it off. */
+
+/* Page transitions */
+/* Only the main column moves: a transform on a parent of the sidebar or the "On this page"
+   column would make those fixed columns scroll with the page. */
+.VPContent.rd-enter .VPDoc .content,
+.VPContent.rd-enter .VPHome {
+  animation: rd-page-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rd-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The sliding indicator on the active sidebar item replaces the theme's fixed one. */
+.VPSidebar nav {
+  position: relative;
+}
+
+.VPSidebarItem .indicator {
+  display: none;
+}
+
+.rd-sidebar-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out;
+}
+
+.rd-sidebar-indicator.is-visible {
+  opacity: 1;
+}
+
+/* Callouts, code blocks and tables fade in as they scroll into view. */
+.rd-reveal {
+  transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rd-reveal.rd-hidden {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+/* Copy buttons on code blocks turn into a check mark with "Copied". */
+.vp-doc div[class*='language-'] > button.copy.copied {
+  background-image: none;
+}
+
+.vp-doc div[class*='language-'] > button.copy.copied::after {
+  content: '✓';
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+  animation: rd-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vp-doc div[class*='language-'] > button.copy.copied::before {
+  display: block;
+  content: 'Copied';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg); /* 15.8:1 light, 16.0:1 dark */
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  animation: rd-label-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rd-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rd-label-in {
+  from {
+    opacity: 0;
+    transform: translate(6px, -50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPContent.rd-enter .VPDoc .content,
+  .VPContent.rd-enter .VPHome,
+  .vp-doc div[class*='language-'] > button.copy.copied::after,
+  .vp-doc div[class*='language-'] > button.copy.copied::before {
+    animation: none;
+  }
+
+  .rd-sidebar-indicator,
+  .rd-reveal {
+    transition: none;
+  }
+
+  .rd-reveal.rd-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
