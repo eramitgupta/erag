@@ -14,6 +14,7 @@ const packageInfo = computed(() => packages[frontmatter.value.package])
 
 <template>
   <div v-if="post" class="post-meta">
+    <div class="post-progress" aria-hidden="true" />
     <a class="post-meta-back" :href="withBase('/')">← All posts</a>
     <div class="post-meta-tags">
       <span class="post-chip">{{ post.category }}</span>

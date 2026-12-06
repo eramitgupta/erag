@@ -2,8 +2,12 @@ export type PackageInfo = {
   name: string
   docs: string
   repo: string
-  stack: 'Laravel' | 'Vue' | 'React' | 'Inertia'
+  stack: 'Laravel' | 'Vue' | 'React' | 'Inertia' | 'Rust'
   color: string
+  /** The one command that installs the package, shown in the post's "Get started" box. */
+  install?: string
+  /** The package registry page, such as crates.io, linked from the "Get started" box. */
+  registry?: { label: string, url: string }
 }
 
 /**
@@ -16,6 +20,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/laravel-disposable-email',
     stack: 'Laravel',
     color: '#ff4a3d',
+    install: 'composer require erag/laravel-disposable-email',
+    registry: { label: 'Packagist', url: 'https://packagist.org/packages/erag/laravel-disposable-email' },
   },
   'laravel-inertia-toast': {
     name: 'Laravel Inertia Toast',
@@ -44,6 +50,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/laravel-pwa',
     stack: 'Laravel',
     color: '#ff4a3d',
+    install: 'composer require erag/laravel-pwa',
+    registry: { label: 'Packagist', url: 'https://packagist.org/packages/erag/laravel-pwa' },
   },
   'phone-number-vue': {
     name: 'Phone Number Vue',
@@ -51,6 +59,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/phone-number-vue',
     stack: 'Vue',
     color: '#42b883',
+    install: 'npm install @erag/phone-number-vue',
+    registry: { label: 'npm', url: 'https://www.npmjs.com/package/@erag/phone-number-vue' },
   },
   'phone-number-react': {
     name: 'Phone Number React',
@@ -58,6 +68,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/phone-number-react',
     stack: 'React',
     color: '#61dafb',
+    install: 'npm install @erag/phone-number-react',
+    registry: { label: 'npm', url: 'https://www.npmjs.com/package/@erag/phone-number-react' },
   },
   'vue-toastification': {
     name: 'Vue Toastification',
@@ -65,6 +77,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/vue-toastification',
     stack: 'Vue',
     color: '#42b883',
+    install: 'npm install @erag/vue-toastification',
+    registry: { label: 'npm', url: 'https://www.npmjs.com/package/@erag/vue-toastification' },
   },
   'text-editor-vue': {
     name: 'Text Editor Vue',
@@ -72,6 +86,8 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/eramitgupta/text-editor-vue',
     stack: 'Vue',
     color: '#42b883',
+    install: 'npm install @erag/text-editor-vue',
+    registry: { label: 'npm', url: 'https://www.npmjs.com/package/@erag/text-editor-vue' },
   },
   'text-editor-react': {
     name: 'Text Editor React',
@@ -79,5 +95,25 @@ export const packages: Record<string, PackageInfo> = {
     repo: 'https://github.com/the-erag/text-editor-react',
     stack: 'React',
     color: '#61dafb',
+    install: 'npm install @erag/text-editor-react',
+    registry: { label: 'npm', url: 'https://www.npmjs.com/package/@erag/text-editor-react' },
+  },
+  'laravel-rust-disposable-email': {
+    name: 'Laravel Rust Disposable Email',
+    docs: 'https://erag.in/laravel-rust-disposable-email/',
+    repo: 'https://github.com/eramitgupta/laravel-rust-disposable-email',
+    stack: 'Rust',
+    color: '#ce422b',
+    install: 'cargo add laravel-rust-disposable-email',
+    registry: { label: 'crates.io', url: 'https://crates.io/crates/laravel-rust-disposable-email' },
+  },
+  'laravel-rust-pwa': {
+    name: 'Laravel Rust PWA',
+    docs: 'https://erag.in/laravel-rust-pwa/',
+    repo: 'https://github.com/eramitgupta/laravel-rust-pwa',
+    stack: 'Rust',
+    color: '#ce422b',
+    install: 'cargo add laravel-rust-pwa',
+    registry: { label: 'crates.io', url: 'https://crates.io/crates/laravel-rust-pwa' },
   },
 }

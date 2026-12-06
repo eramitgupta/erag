@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createContentLoader, defineConfig } from 'vitepress'
 import { packages } from './theme/packages'
+import { faqAnswerText, type FaqItem } from './theme/faq'
 
 const siteOrigin = 'https://erag.in'
 const siteBase = '/blog'
@@ -132,6 +133,38 @@ export default defineConfig({
           : html
       }
 
+      const renderCodeInline = md.renderer.rules.code_inline
+        ?? ((tokens, index, options, env, self) => self.renderToken(tokens, index, options))
+
+      // Inline code is shown as written: `{{ pwa_scripts() }}` must not be read as a Vue expression.
+      md.renderer.rules.code_inline = (tokens, index, options, env, self) => {
+        tokens[index].attrSet('v-pre', '')
+
+        return renderCodeInline(tokens, index, options, env, self)
+      }
+
+      const renderFence = md.renderer.rules.fence
+        ?? ((tokens, index, options, env, self) => self.renderToken(tokens, index, options))
+
+      // A code block whose info names a file, such as ```rust [src/app.rs], gets a panel header
+      // with that path. Code groups keep their own tabs.
+      md.renderer.rules.fence = (tokens, index, options, env, self) => {
+        // Read the path first: VitePress strips it from the info while rendering.
+        const path = tokens[index].info.match(/\[([^\]]+)\]/)?.[1]?.trim()
+        const html = renderFence(tokens, index, options, env, self)
+        let depth = 0
+        for (let previous = index - 1; previous >= 0; previous--) {
+          if (tokens[previous].type === 'container_code-group_close') depth--
+          if (tokens[previous].type === 'container_code-group_open') depth++
+        }
+
+        if (!path || depth > 0) {
+          return html
+        }
+
+        return `<div class="code-panel"><div class="code-panel-head"><span class="code-panel-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-panel-path">${md.utils.escapeHtml(path)}</span></div>${html}</div>`
+      }
+
       const renderImage = md.renderer.rules.image
         ?? ((tokens, index, options, env, self) => self.renderToken(tokens, index, options))
 
@@ -224,7 +257,8 @@ export default defineConfig({
       }]
       : [
         {
-          '@type': 'BlogPosting',
+          '@type': frontmatter.schemaType === 'TechArticle' ? 'TechArticle' : 'BlogPosting',
+          '@id': `${url}#article`,
           headline,
           description,
           url,
@@ -237,17 +271,38 @@ export default defineConfig({
           ...(published ? { datePublished: published } : {}),
           ...(modified ? { dateModified: modified } : {}),
           ...(Array.isArray(frontmatter.tags) ? { keywords: frontmatter.tags.join(', ') } : {}),
+          ...(typeof frontmatter.dependencies === 'string' ? { dependencies: frontmatter.dependencies } : {}),
           ...(frontmatter.package && packages[frontmatter.package]
-            ? { about: { '@type': 'SoftwareSourceCode', name: packages[frontmatter.package].name, url: packages[frontmatter.package].docs } }
+            ? {
+              about: {
+                '@type': 'SoftwareSourceCode',
+                name: packages[frontmatter.package].name,
+                url: packages[frontmatter.package].docs,
+                codeRepository: packages[frontmatter.package].repo,
+                ...(packages[frontmatter.package].stack === 'Rust' ? { programmingLanguage: 'Rust' } : {}),
+              },
+            }
             : {}),
         },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
+            { name: 'ERAG', item: `${siteOrigin}/` },
             { name: 'Blog', item: `${siteUrl}/` },
             { name: headline, item: url },
           ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
         },
+        ...(Array.isArray(frontmatter.faq) && frontmatter.faq.length
+          ? [{
+            '@type': 'FAQPage',
+            '@id': `${url}#faq`,
+            mainEntity: (frontmatter.faq as FaqItem[]).map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: faqAnswerText(item.a) },
+            })),
+          }]
+          : []),
       ]
 
     return [
@@ -260,6 +315,12 @@ export default defineConfig({
       ['meta', { property: 'og:image:width', content: '1200' }],
       ['meta', { property: 'og:image:height', content: '630' }],
       ['meta', { name: 'twitter:image', content: image }],
+      ...(typeof frontmatter.imageAlt === 'string'
+        ? [
+          ['meta', { property: 'og:image:alt', content: frontmatter.imageAlt }],
+          ['meta', { name: 'twitter:image:alt', content: frontmatter.imageAlt }],
+        ]
+        : []),
       ['meta', { name: 'twitter:title', content: headline }],
       ['meta', { name: 'twitter:description', content: description }],
       ...(isNotFound

@@ -32,7 +32,7 @@ const countFor = (filter: Filter): number => posts.filter((post) => matchesFilte
 const groups = computed(() => [
   {
     title: 'Stack',
-    options: ['Laravel', 'Inertia', 'Vue', 'React'].map((value) => ({ kind: 'stack' as const, value, label: value })),
+    options: ['Laravel', 'Rust', 'Inertia', 'Vue', 'React'].map((value) => ({ kind: 'stack' as const, value, label: value })),
   },
   {
     title: 'Type',
@@ -76,6 +76,12 @@ const topics: Topic[] = [
     title: 'Start here',
     intro: 'A short tour of the free ERAG packages for Laravel and Inertia apps, with what each one is for.',
     packages: [],
+  },
+  {
+    id: 'laravel-rust',
+    title: 'Laravel Rust',
+    intro: 'Packages for Laravel Rust, the full-stack Rust framework: block disposable email sign-ups and make your app an installable, offline-ready PWA.',
+    packages: ['laravel-rust-disposable-email', 'laravel-rust-pwa'],
   },
   {
     id: 'forms',
@@ -148,7 +154,7 @@ const packageColor = (slug: string): string => packages[slug]?.color ?? '#a996ff
 </script>
 
 <template>
-  <div class="blog-index">
+  <main class="blog-index">
     <header class="blog-hero">
       <span class="blog-kicker">The ERAG Blog</span>
       <h1>Build better Laravel apps, <span class="blog-hero-accent">one real problem at a time.</span></h1>
@@ -254,5 +260,5 @@ const packageColor = (slug: string): string => packages[slug]?.color ?? '#a996ff
         </template>
       </section>
     </div>
-  </div>
+  </main>
 </template>

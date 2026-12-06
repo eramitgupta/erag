@@ -39,6 +39,8 @@ ERAG stands for Engineer, Research, Advance, Grow. Each package below links to i
 ## Blog
 
 - [ERAG Blog](https://erag.in/blog/): Practical guides for Laravel, Inertia.js, Vue and React developers on validation, forms, toasts, translations, PWAs and rich text editors. RSS: https://erag.in/blog/feed.xml
+- [Disposable Email Validation for Laravel Rust](https://erag.in/blog/laravel-rust-disposable-email-validation.html): Block disposable and temporary email sign-ups in Laravel Rust with one validation rule. Install, real examples, the daily sync and how the checks work.
+- [PWA for Laravel Rust: Offline and Installable](https://erag.in/blog/laravel-rust-pwa-progressive-web-app.html): Turn a Laravel Rust app into a PWA with laravel-rust-pwa: manifest, service worker, offline page, install button and update prompt, with Rust examples.
 - [Free Laravel Packages for Inertia Apps](https://erag.in/blog/laravel-inertia-packages.html): Laravel Inertia packages for Vue and React apps: free, MIT-licensed tools for toasts, translations, forms, PWA, phone input, editors and email checks.
 - [Laravel Disposable Email Package](https://erag.in/blog/laravel-disposable-email-package.html): Block temporary and fake emails in Laravel 10 to 13 with erag/laravel-disposable-email. 148,000+ domains (as of November 2026), daily updates, no API calls and setup in five minutes.
 - [Build a Multilingual Laravel Inertia App](https://erag.in/blog/multilingual-laravel-inertia-app.html): Locale middleware, a language switcher, translated validation errors and lang files that scale with your pages.
