@@ -40,6 +40,26 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  NODE_VERSION: 20
+  # Every docs section, in build order. Each has its own package.json and builds into
+  # <section>/docs/.vitepress/dist.
+  SECTIONS: >-
+    laravel-disposable-email
+    laravel-inertia-toast
+    laravel-lang-sync-inertia
+    phone-number-vue
+    phone-number-react
+    laravel-pwa
+    vue-toastification
+    text-editor-vue
+    text-editor-react
+    laravel-inertia-forms
+    laravel-orphan-files
+    laravel-rust-disposable-email
+    laravel-rust-pwa
+    blog
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -72,61 +92,182 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            laravel-disposable-email/package-lock.json
+            laravel-inertia-toast/package-lock.json
+            laravel-lang-sync-inertia/package-lock.json
+            phone-number-vue/package-lock.json
+            phone-number-react/package-lock.json
+            laravel-pwa/package-lock.json
+            vue-toastification/package-lock.json
+            text-editor-vue/package-lock.json
+            text-editor-react/package-lock.json
+            laravel-inertia-forms/package-lock.json
+            laravel-orphan-files/package-lock.json
+            laravel-rust-disposable-email/package-lock.json
+            laravel-rust-pwa/package-lock.json
+            blog/package-lock.json
+
+      - name: Read library commits
+        id: libraries
+        run: |
+          echo "vue-toastification=$(git -C vue-toastification-library rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "text-editor-react=$(git -C text-editor-react-library rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "inertia-forms=$(git -C inertia-forms-library rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Each section's built site is cached under a hash of the section's own files (its lockfile
+      # included), the shared/ folder and this workflow, so a deploy rebuilds only the sections that
+      # changed, and a change to shared/ or to this workflow rebuilds them all. The three sections
+      # that read a library from another repository also key on that library's commit. A hit
+      # restores the built folder, and the install and build steps below skip that section.
+      - name: Restore laravel-disposable-email build
+        uses: actions/cache@v6
+        with:
+          path: laravel-disposable-email/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-disposable-email-${{ hashFiles('laravel-disposable-email/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore laravel-inertia-toast build
+        uses: actions/cache@v6
+        with:
+          path: laravel-inertia-toast/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-inertia-toast-${{ hashFiles('laravel-inertia-toast/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore laravel-lang-sync-inertia build
+        uses: actions/cache@v6
+        with:
+          path: laravel-lang-sync-inertia/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-lang-sync-inertia-${{ hashFiles('laravel-lang-sync-inertia/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore phone-number-vue build
+        uses: actions/cache@v6
+        with:
+          path: phone-number-vue/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-phone-number-vue-${{ hashFiles('phone-number-vue/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore phone-number-react build
+        uses: actions/cache@v6
+        with:
+          path: phone-number-react/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-phone-number-react-${{ hashFiles('phone-number-react/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore laravel-pwa build
+        uses: actions/cache@v6
+        with:
+          path: laravel-pwa/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-pwa-${{ hashFiles('laravel-pwa/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore vue-toastification build
+        uses: actions/cache@v6
+        with:
+          path: vue-toastification/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-vue-toastification-${{ hashFiles('vue-toastification/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}-${{ steps.libraries.outputs.vue-toastification }}
+
+      - name: Restore text-editor-vue build
+        uses: actions/cache@v6
+        with:
+          path: text-editor-vue/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-text-editor-vue-${{ hashFiles('text-editor-vue/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore text-editor-react build
+        uses: actions/cache@v6
+        with:
+          path: text-editor-react/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-text-editor-react-${{ hashFiles('text-editor-react/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}-${{ steps.libraries.outputs.text-editor-react }}
+
+      - name: Restore laravel-inertia-forms build
+        uses: actions/cache@v6
+        with:
+          path: laravel-inertia-forms/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-inertia-forms-${{ hashFiles('laravel-inertia-forms/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}-${{ steps.libraries.outputs.inertia-forms }}
+
+      - name: Restore laravel-orphan-files build
+        uses: actions/cache@v6
+        with:
+          path: laravel-orphan-files/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-orphan-files-${{ hashFiles('laravel-orphan-files/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore laravel-rust-disposable-email build
+        uses: actions/cache@v6
+        with:
+          path: laravel-rust-disposable-email/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-rust-disposable-email-${{ hashFiles('laravel-rust-disposable-email/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore laravel-rust-pwa build
+        uses: actions/cache@v6
+        with:
+          path: laravel-rust-pwa/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-laravel-rust-pwa-${{ hashFiles('laravel-rust-pwa/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Restore blog build
+        uses: actions/cache@v6
+        with:
+          path: blog/docs/.vitepress/dist
+          key: docs-build-${{ runner.os }}-node${{ env.NODE_VERSION }}-blog-${{ hashFiles('blog/**', 'shared/**', '.github/workflows/deploy-docs.yml') }}
 
       - name: Install dependencies
         run: |
-          npm ci --prefix laravel-disposable-email
-          npm ci --prefix laravel-inertia-toast
-          npm ci --prefix laravel-lang-sync-inertia
-          npm ci --prefix phone-number-vue
-          npm ci --prefix phone-number-react
-          npm ci --prefix laravel-pwa
-          npm ci --prefix vue-toastification
-          npm ci --prefix text-editor-vue
-          npm ci --prefix text-editor-react
-          npm ci --prefix laravel-inertia-forms
-          npm ci --prefix laravel-orphan-files
-          npm ci --prefix laravel-rust-disposable-email
-          npm ci --prefix laravel-rust-pwa
-          npm ci --prefix blog
+          for section in $SECTIONS; do
+            if [ -d "$section/docs/.vitepress/dist" ]; then
+              echo "$section: restored from the cache, no install needed"
+            else
+              npm ci --prefix "$section"
+            fi
+          done
 
+      # The builds run BUILD_JOBS at a time, each log line prefixed with its section. A failed
+      # build fails the step once every build has finished. If a build runs out of memory, lower
+      # BUILD_JOBS; the notice at the end reports the peak memory in use.
       - name: Build docs
+        env:
+          BUILD_JOBS: 4
         run: |
-          npm run build --prefix laravel-disposable-email
-          npm run build --prefix laravel-inertia-toast
-          npm run build --prefix laravel-lang-sync-inertia
-          npm run build --prefix phone-number-vue
-          npm run build --prefix phone-number-react
-          npm run build --prefix laravel-pwa
-          npm run build --prefix vue-toastification
-          npm run build --prefix text-editor-vue
-          npm run build --prefix text-editor-react
-          npm run build --prefix laravel-inertia-forms
-          npm run build --prefix laravel-orphan-files
-          npm run build --prefix laravel-rust-disposable-email
-          npm run build --prefix laravel-rust-pwa
-          npm run build --prefix blog
+          pending=()
+          for section in $SECTIONS; do
+            [ -d "$section/docs/.vitepress/dist" ] || pending+=("$section")
+          done
+          restored=$(( $(wc -w <<< "$SECTIONS") - ${#pending[@]} ))
+
+          if [ ${#pending[@]} -eq 0 ]; then
+            echo "::notice title=Docs build::All $restored sections restored from the cache, nothing to build."
+            exit 0
+          fi
+
+          peak_file="$RUNNER_TEMP/memory-peak"
+          echo 0 > "$peak_file"
+          (
+            while sleep 1; do
+              used=$(free -m | awk '/^Mem:/ { print $3 }')
+              [ "$used" -gt "$(cat "$peak_file")" ] && echo "$used" > "$peak_file"
+            done
+          ) &
+          sampler=$!
+
+          build_section() {
+            set -o pipefail
+            if ! npm run build --prefix "$1" 2>&1 | sed -u "s|^|[$1] |"; then
+              echo "::error title=Docs build failed::$1"
+              return 1
+            fi
+          }
+          export -f build_section
+
+          status=0
+          printf '%s\n' "${pending[@]}" | xargs -P "$BUILD_JOBS" -n 1 bash -c 'build_section "$1"' _ || status=$?
+          kill "$sampler" 2>/dev/null || true
+          wait "$sampler" 2>/dev/null || true
+
+          total=$(free -m | awk '/^Mem:/ { print $2 }')
+          echo "::notice title=Docs build::Ran ${#pending[@]} builds, $BUILD_JOBS at a time (${pending[*]}); $restored restored from the cache. Peak memory in use: $(cat "$peak_file") MB of $total MB."
+          exit "$status"
 
       - name: Sync sitemap lastmod from git
         run: npm run sitemap:lastmod
 
       - name: Prepare Pages artifact
         run: |
-          mkdir -p site/laravel-disposable-email
-          mkdir -p site/laravel-inertia-toast
-          mkdir -p site/laravel-lang-sync-inertia
-          mkdir -p site/phone-number-vue
-          mkdir -p site/phone-number-react
-          mkdir -p site/laravel-pwa
-          mkdir -p site/vue-toastification
-          mkdir -p site/text-editor-vue
-          mkdir -p site/text-editor-react
-          mkdir -p site/laravel-inertia-forms
-          mkdir -p site/laravel-orphan-files
-          mkdir -p site/laravel-rust-disposable-email
-          mkdir -p site/laravel-rust-pwa
-          mkdir -p site/blog
+          mkdir -p site
           cp index.html site/index.html
           cp privacy-policy.html site/privacy-policy.html
           cp terms-and-conditions.html site/terms-and-conditions.html
@@ -134,20 +275,10 @@ jobs:
           cp contact.html site/contact.html
           cp about.html site/about.html
           cp -R public/. site/
-          cp -R laravel-disposable-email/docs/.vitepress/dist/* site/laravel-disposable-email/
-          cp -R laravel-inertia-toast/docs/.vitepress/dist/* site/laravel-inertia-toast/
-          cp -R laravel-lang-sync-inertia/docs/.vitepress/dist/* site/laravel-lang-sync-inertia/
-          cp -R phone-number-vue/docs/.vitepress/dist/* site/phone-number-vue/
-          cp -R phone-number-react/docs/.vitepress/dist/* site/phone-number-react/
-          cp -R laravel-pwa/docs/.vitepress/dist/* site/laravel-pwa/
-          cp -R vue-toastification/docs/.vitepress/dist/* site/vue-toastification/
-          cp -R text-editor-vue/docs/.vitepress/dist/* site/text-editor-vue/
-          cp -R text-editor-react/docs/.vitepress/dist/* site/text-editor-react/
-          cp -R laravel-inertia-forms/docs/.vitepress/dist/* site/laravel-inertia-forms/
-          cp -R laravel-orphan-files/docs/.vitepress/dist/* site/laravel-orphan-files/
-          cp -R laravel-rust-disposable-email/docs/.vitepress/dist/* site/laravel-rust-disposable-email/
-          cp -R laravel-rust-pwa/docs/.vitepress/dist/* site/laravel-rust-pwa/
-          cp -R blog/docs/.vitepress/dist/* site/blog/
+          for section in $SECTIONS; do
+            mkdir -p "site/$section"
+            cp -R "$section"/docs/.vitepress/dist/* "site/$section/"
+          done
           touch site/.nojekyll
 
       - name: Audit generated SEO
