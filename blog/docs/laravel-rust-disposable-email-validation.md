@@ -9,12 +9,12 @@ tags: [laravel-rust, rust, disposable-email, validation, laravel]
 image: /images/laravel-rust-disposable-email-validation.jpg
 imageAlt: "Disposable email validation in Rust: a Laravel Rust register form rejecting a mailinator.com address"
 schemaType: TechArticle
-dependencies: "laravel-rust 0.2, laravel-rust-disposable-email 0.2.0, Rust 1.99 or newer"
+dependencies: "laravel-rust 0.3, laravel-rust-disposable-email 0.3.0, Rust 1.99 or newer"
 faq:
   - q: "Does laravel-rust-disposable-email call an external API?"
     a: "No. Every check runs on your server against the built-in list and the list files in your storage folder. The only network request is the sync command, and that runs only when you or the scheduler start it."
   - q: "Which Laravel Rust version does it support?"
-    a: "Version 0.2.0 is built against `laravel-rust` 0.2, so use `laravel-rust = \"0.2\"` in your Cargo.toml. An app still on `laravel-rust` 0.1 needs version 0.1.1, which has the same API. Any other pair puts a second copy of the framework in your build, and the service provider doesn't compile."
+    a: "Version 0.3.0 is built against `laravel-rust` 0.3, so use `laravel-rust = \"0.3\"` in your Cargo.toml. An app still on `laravel-rust` 0.2 needs version 0.2.0, and one on 0.1 needs 0.1.1; both have the same API. Any other pair puts a second copy of the framework in your build, and the service provider doesn't compile."
   - q: "Why does the rule need parentheses?"
     a: "The validation derive reads a bare `disposable_email` as the name of a built-in rule and fails to compile. Written as `disposable_email()`, it's a function call that returns the package's rule."
   - q: "How do I let a partner domain through?"
@@ -33,7 +33,7 @@ To block disposable email addresses in a Laravel Rust app, add the `laravel-rust
 Laravel Rust is brand new. The first `laravel-rust` release reached crates.io on November 29, 2026, and `laravel new example-app --rust` now gives you routing, validation, queues and Inertia pages in Rust. That means a lot of sign-up forms are being written right now, which is the best moment to keep throwaway addresses out of them. This guide walks through the crate I ported from my PHP package, [Laravel Disposable Email](https://erag.in/laravel-disposable-email/), from the first install to how the checks work inside.
 
 ::: info Versions in this guide
-`laravel-rust-disposable-email` 0.2.0, on `laravel-rust` 0.2 and Rust 1.99 or newer. If your app is still on `laravel-rust` 0.1, use 0.1.1 instead: it has the same API, so everything below applies. Every Rust example below compiles and passes its tests on those versions.
+`laravel-rust-disposable-email` 0.3.0, on `laravel-rust` 0.3 and Rust 1.99 or newer. If your app is still on `laravel-rust` 0.2, use 0.2.0 instead, or 0.1.1 on 0.1: they have the same API, so everything below applies. Every Rust example below compiles and passes its tests on those versions.
 :::
 
 ## What is a disposable email address?
@@ -67,15 +67,15 @@ Doing the check locally matters too. The lists live in your binary and your stor
 **1. Add the crate.** The library is imported as `erag_disposable`.
 
 ```sh [Terminal]
-cargo add laravel-rust-disposable-email@0.2.0
+cargo add laravel-rust-disposable-email@0.3.0
 ```
 
 Your `Cargo.toml` then has both lines. Keep the features your application already uses on `laravel-rust`; only the version matters here:
 
 ```toml [Cargo.toml]
 [dependencies]
-laravel-rust = "0.2"
-laravel-rust-disposable-email = "0.2.0"
+laravel-rust = "0.3"
+laravel-rust-disposable-email = "0.3.0"
 ```
 
 **2. Register the service provider** in `src/app.rs`. It loads the settings from the `DISPOSABLE_EMAIL_*` variables and registers the package's two commands.
@@ -416,7 +416,7 @@ Only then does it write, and carefully. It takes a lock on a sidecar `.lock` fil
 
 - **Writing `disposable_email` without parentheses.** It doesn't compile. Use `disposable_email()`.
 - **Putting the rule before `required`.** Custom rules skip missing and blank values, so keep `required` and `email` in front, with `bail`.
-- **Mixing versions.** 0.2.0 needs `laravel-rust` 0.2, and 0.1.1 needs 0.1. Any other pair puts two copies of the framework in your build, and the provider doesn't compile.
+- **Mixing versions.** 0.3.0 needs `laravel-rust` 0.3, 0.2.0 needs 0.2, and 0.1.1 needs 0.1. Any other pair puts two copies of the framework in your build, and the provider doesn't compile.
 - **Scheduling the sync without a cron entry.** The schedule only describes the task; cron or `laravel schedule:work` has to run it.
 - **Caching with the `memory` store.** The sync can't clear another process's memory, so your web server keeps the old list until the cache expires.
 

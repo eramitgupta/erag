@@ -10,7 +10,7 @@ const githubPath = 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.
 
 /* ---------- Status row: today's values, refreshed from the same sources as the badges ---------- */
 
-const status = ref({ ci: 'CI passing', version: 'v0.0.2' })
+const status = ref({ ci: 'CI passing', version: 'v0.0.3' })
 
 const refreshStatus = async () => {
   const read = async (url: string) => {
@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
             </a>
           </li>
           <li>
-            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.2</a>
+            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.3</a>
           </li>
           <li class="rh-status-sibling">
             <a href="/#docs" target="_self">More Laravel Rust packages <span aria-hidden="true">→</span></a>

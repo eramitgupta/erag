@@ -13,7 +13,7 @@ const githubPath = 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.
 
 /* ---------- Status row: today's values, refreshed from the same sources as the badges ---------- */
 
-const status = ref({ ci: 'CI passing', version: 'v0.2.0' })
+const status = ref({ ci: 'CI passing', version: 'v0.3.0' })
 
 const refreshStatus = async () => {
   const read = async (url: string) => {
@@ -98,7 +98,7 @@ const quickStart: { title: string; text: string; link: string; panel: Panel }[] 
     title: 'Add the crate',
     text: 'cargo add puts it in Cargo.toml. The library is imported as erag_disposable.',
     link: '/installation.html#adding-the-dependency',
-    panel: { id: 'cargo', file: 'Cargo.toml', kind: 'toml', code: '[dependencies]\nlaravel-rust-disposable-email = "0.2"' },
+    panel: { id: 'cargo', file: 'Cargo.toml', kind: 'toml', code: '[dependencies]\nlaravel-rust-disposable-email = "0.3"' },
   },
   {
     title: 'Register the service provider',
@@ -346,7 +346,7 @@ const faqs = [
   },
   {
     q: 'Which Laravel Rust versions are supported?',
-    a: 'A Laravel for Rust application on laravel-rust 0.2, with Rust 1.99 or newer.',
+    a: 'A Laravel for Rust application on laravel-rust 0.3, with Rust 1.99 or newer.',
   },
 ]
 
@@ -682,7 +682,7 @@ onBeforeUnmount(() => {
             </a>
           </li>
           <li>
-            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.2</a>
+            <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Rust 1.99+ · laravel-rust 0.3</a>
           </li>
           <li class="rh-status-sibling">
             <a href="/laravel-disposable-email/" target="_self">Also for Laravel <span aria-hidden="true">→</span></a>
