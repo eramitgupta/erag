@@ -79,7 +79,7 @@ These come from the package's Composer constraints on Packagist, its `Cargo.toml
 </template>
 <template #rust>
 
-**`laravel-rust-inertia-forms`** (Cargo). Release `0.1.0` requires Rust 1.99 and:
+**`laravel-rust-inertia-forms`** (Cargo). Release `0.0.1` requires Rust 1.99 and:
 
 | Crate | Version |
 | ----- | ------- |
@@ -89,7 +89,7 @@ These come from the package's Composer constraints on Packagist, its `Cargo.toml
 </template>
 </StackTabs>
 
-**Frontend packages** (npm). Releases `0.0.1` and `0.0.2` declare these peer dependencies:
+**Frontend packages** (npm). Releases `0.0.1` to `0.0.3` declare these peer dependencies:
 
 | Package | Peer dependencies |
 | ------- | ----------------- |
