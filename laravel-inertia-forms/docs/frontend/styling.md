@@ -66,7 +66,7 @@ The path is relative to the CSS file. If the form renders without borders or spa
 
 ## Examples
 
-Each example is a live form built from the PHP below it, so you can compare the result with the default look.
+Each example is a live form built from the code below it, in PHP or Rust, so you can compare the result with the default look.
 
 ### Accent color
 
@@ -74,7 +74,13 @@ Each example is a live form built from the PHP below it, so you can compare the 
 
 <Example id="frontend/styling/accent">
 
-<<< @/../examples/frontend/styling/accent.php#example
+::: code-group
+
+<<< @/../examples/frontend/styling/accent.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/styling/accent.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -84,7 +90,13 @@ The `$class` property turns the whole form into a card, the fieldset gets a tint
 
 <Example id="frontend/styling/classes">
 
-<<< @/../examples/frontend/styling/classes.php#example
+::: code-group
+
+<<< @/../examples/frontend/styling/classes.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/styling/classes.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -94,7 +106,13 @@ A product editor that combines an accent set as a property, a three-column grid 
 
 <Example id="frontend/styling/layout">
 
-<<< @/../examples/frontend/styling/layout.php#example
+::: code-group
+
+<<< @/../examples/frontend/styling/layout.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/styling/layout.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -113,14 +131,16 @@ Every component includes `dark:` variants, including the dropdown panels, calend
 
 You can add classes at four levels. They are appended to the defaults, so you can adjust spacing, width, and similar things.
 
-| Level | PHP | Frontend |
+| Level | Form class | Frontend |
 | ----- | --- | -------- |
 | Whole form | `Form::class()` or `$class` property | `class` (Vue, Svelte) / `className` (React) on `<Form>` |
 | Fieldset | `Fieldset::make()->class('...')` | — |
 | Field wrapper | `->class('...')` on any field | — |
 | Submit row | `Submit::make()->class('...')` | — |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 class ProfileForm extends Form
 {
     protected ?string $class = 'mx-auto max-w-2xl';
@@ -137,6 +157,28 @@ class ProfileForm extends Form
 }
 ```
 
+```rust [Laravel Rust]
+#[derive(Default)]
+pub struct ProfileForm;
+
+impl Form for ProfileForm {
+    fn fields(&self) -> Vec<Item> {
+        fields![
+            Fieldset::make("About you")
+                .class("rounded-xl border p-6")
+                .fields(fields![TextInput::make("name").class("sm:max-w-xs")]),
+            Submit::make("Save").class("justify-end"),
+        ]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new().class("mx-auto max-w-2xl")
+    }
+}
+```
+
+:::
+
 The `<form>` element also has the class `erag-form`, which you can target from your own CSS:
 
 ```css
@@ -145,15 +187,17 @@ The `<form>` element also has the class `erag-form`, which you can target from y
 }
 ```
 
-::: tip Classes from PHP need scanning too
-Tailwind must also see the classes you write in PHP. Tailwind 4 scans your project files automatically, including `app/`, so this usually works out of the box. If a class is missing, add an `@source` line for the folder that contains your form classes, for example `@source "../../app/Forms";`.
+::: tip Classes in form classes need scanning too
+Tailwind must also see the classes you write in your form classes. Tailwind 4 scans your project files automatically, including `app/`, so this usually works out of the box. If a class is missing, add an `@source` line for the folder that contains your form classes, for example `@source "../../app/Forms";`.
+
+In Laravel Rust, forms live in `src/forms`, so the line is `@source "../../src/forms";`.
 :::
 
 ## Accent color
 
 One color drives the submit button, focus rings, checked radios and checkboxes, segmented buttons and pills, selected days and ranges, time selections, chips, and the drop zone link. It comes from the CSS variable `--erag-form-accent`, and falls back to `#4f46e5` when the variable isn't set. Lighter tints (like the range highlight and chip background) are mixed from the same color, so one value is enough.
 
-You can set it in three places. The most specific one wins: the frontend prop, then PHP, then the CSS variable.
+You can set it in three places. The most specific one wins: the frontend prop, then the form class, then the CSS variable.
 
 ### Frontend prop
 
@@ -175,18 +219,29 @@ For one rendered form:
 
 :::
 
-### PHP
+### Form class
 
 Stored with the form definition and sent as `accent` in the [schema](/reference/schema#form):
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ContactForm::make()->accent('#0f766e');
 
 // or as a property
 protected ?string $accent = '#0f766e';
 ```
 
-The prop and the PHP value are both applied as an inline `--erag-form-accent` style on the `<form>` element, with the prop taking priority.
+```rust [Laravel Rust]
+ContactForm::make().accent("#0f766e");
+
+// or in the form's settings()
+Settings::new().accent("#0f766e");
+```
+
+:::
+
+The prop and the form class value are both applied as an inline `--erag-form-accent` style on the `<form>` element, with the prop taking priority.
 
 ### CSS variable
 
@@ -202,7 +257,7 @@ For every form under an element, such as your whole app:
 }
 ```
 
-The variable is inherited, so you can also set it on a wrapper around one section of a page. A PHP or prop accent on the form itself still wins.
+The variable is inherited, so you can also set it on a wrapper around one section of a page. A form class or prop accent on the form itself still wins.
 
 Standalone components (used outside `<Form>`) read the same variable, so set it on a parent element to color them.
 

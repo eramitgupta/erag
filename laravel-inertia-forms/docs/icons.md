@@ -24,12 +24,23 @@ head:
 
 The package comes with **over 200 icons**, drawn for it in one consistent style (24×24, 2px rounded strokes). No icon library is used or needed. Pick one by its name with `icon()`:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Submit;
 
 Submit::make('Invite user')->icon('user');
 Submit::make('Launch')->icon('rocket');
 ```
+
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::Submit;
+
+Submit::make("Invite user").icon("user");
+Submit::make("Launch").icon("rocket");
+```
+
+:::
 
 The icon takes the text color of the element it sits in, so it matches the button, step or callout automatically.
 
@@ -45,9 +56,11 @@ The icon takes the text color of the element it sits in, so it matches the butto
 
 Pass `null` to remove an icon again, for example `->icon(null)`.
 
+In Laravel Rust, `icon()` takes a name, so leave the call out for no icon, and `icon_position(IconPosition::Right)` puts a button's icon after the text.
+
 ## Examples
 
-Each example is a live form built from the PHP below it.
+Each example is a live form built from the code below it, in PHP or Rust.
 
 ### Buttons
 
@@ -55,7 +68,13 @@ Each example is a live form built from the PHP below it.
 
 <Example id="frontend/icons/buttons">
 
-<<< @/../examples/frontend/icons/buttons.php#example
+::: code-group
+
+<<< @/../examples/frontend/icons/buttons.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/icons/buttons.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -65,7 +84,13 @@ Each fieldset shows its icon in the stepper. Fill in the first step and press **
 
 <Example id="frontend/icons/wizard">
 
-<<< @/../examples/frontend/icons/wizard.php#example
+::: code-group
+
+<<< @/../examples/frontend/icons/wizard.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/icons/wizard.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -75,7 +100,13 @@ A custom icon replaces the tone's icon. The last callout uses a name that doesn'
 
 <Example id="frontend/icons/callouts">
 
-<<< @/../examples/frontend/icons/callouts.php#example
+::: code-group
+
+<<< @/../examples/frontend/icons/callouts.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/icons/callouts.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -85,7 +116,13 @@ Register any SVG under a name, then use it like the others.
 
 <Example id="frontend/icons/custom">
 
-<<< @/../examples/frontend/icons/custom.php#example
+::: code-group
+
+<<< @/../examples/frontend/icons/custom.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/icons/custom.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -95,26 +132,62 @@ Click an icon to copy its name. `map-pin`, `map_pin` and `MapPin` all work as `m
 
 The icons Laravel sends are listed in the `Erag\InertiaForms\Support\IconSetEnum` enum, so you can also use a case's value: `->icon(IconSetEnum::Rocket->value)`.
 
+In Laravel Rust, `Icon::set()` lists them as `(name, path)` pairs.
+
 <IconGallery />
 
 ## Your own icons
 
-Add icons in `config/inertia-forms.php` (publish it with [`erag:install-inertia-forms`](/reference/artisan-config#erag-install-inertia-forms)):
+Add icons in `config/inertia-forms.php`, or `src/config/inertia_forms.rs` in Laravel Rust (publish it with [`erag:install-inertia-forms`](/reference/artisan-config#erag-install-inertia-forms)):
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 'icons' => [
     'bolt' => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     'brand-mark' => '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
 ],
 ```
 
+```rust [Laravel Rust]
+// src/config/inertia_forms.rs
+use erag_inertia_forms::Config;
+use laravel::config::Env;
+
+pub fn inertia_forms(env: &Env) -> Config {
+    Config {
+        icons: vec![
+            ("bolt".into(), r#"<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>"#.into()),
+            (
+                "brand-mark".into(),
+                r#"<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>"#.into(),
+            ),
+        ],
+        ..Config::from_env(env)
+    }
+}
+```
+
+:::
+
 Or register them in code, for example in `AppServiceProvider::boot()`:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Support\Icon;
 
 Icon::register('bolt', '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>');
 ```
+
+```rust [Laravel Rust]
+use erag_inertia_forms::Icon;
+
+// In a `booted` callback in src/app.rs, for example
+Icon::register("bolt", r#"<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>"#)?;
+```
+
+:::
 
 The SVG can be:
 
@@ -125,6 +198,8 @@ The SVG can be:
 It is drawn in a 24×24 box with a 2px `currentColor` stroke and no fill, like the other icons. Give a shape `fill="currentColor" stroke="none"` for a solid part. A name that already exists replaces the package's icon everywhere.
 
 For safety, icons may only contain SVG shapes: `<script>`, `<foreignObject>`, `<use>`, `<image>`, `on…` event attributes and `javascript:` links are rejected with an exception.
+
+In Laravel Rust, `Icon::register` returns an `InvalidIcon` error for them, and a form that uses a configured icon with such markup fails to render with that error.
 
 `Icon::exists('rocket')` tells you whether a name shows an icon, and `Icon::names()` lists every available name.
 
@@ -142,7 +217,16 @@ An icon name that isn't in the list above (or registered) never breaks the form:
 
 [`Block::icon()`](/fields/blocks) is different: it takes one or two characters shown in the "add block" menu, not an icon name.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Block::make('hero')->icon('★');
 Block::make('faq')->icon('?');
 ```
+
+```rust [Laravel Rust]
+Block::make("hero").icon("★");
+Block::make("faq").icon("?");
+```
+
+:::

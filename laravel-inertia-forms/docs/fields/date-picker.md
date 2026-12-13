@@ -27,7 +27,7 @@ head:
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -35,7 +35,13 @@ A single required date. `minDate()` and `maxDate()` disable every day outside th
 
 <Example id="fields/date-picker/basic">
 
-<<< @/../examples/fields/date-picker/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/date-picker/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/date-picker/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -45,7 +51,13 @@ A single required date. `minDate()` and `maxDate()` disable every day outside th
 
 <Example id="fields/date-picker/with-time">
 
-<<< @/../examples/fields/date-picker/with-time.php#example
+::: code-group
+
+<<< @/../examples/fields/date-picker/with-time.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/date-picker/with-time.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +67,13 @@ A single required date. `minDate()` and `maxDate()` disable every day outside th
 
 <Example id="fields/date-picker/range">
 
-<<< @/../examples/fields/date-picker/range.php#example
+::: code-group
+
+<<< @/../examples/fields/date-picker/range.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/date-picker/range.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -85,9 +103,17 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 Pick a date and a time. Hour and minute columns appear next to the calendar (in 5-minute steps), and a picked day keeps the current time or starts at 09:00. The popover stays open while you pick a day and an hour, and closes once you pick a minute. The value format becomes `Y-m-d\TH:i` (for example `2026-09-27T14:30`).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('meeting_at')->withTime();
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("meeting_at").with_time();
+```
+
+:::
 
 `withTime()` is ignored in range mode.
 
@@ -95,10 +121,19 @@ DatePicker::make('meeting_at')->withTime();
 
 Pick a start and an end date. The first click sets the start, the second click sets the end (clicking an earlier day swaps them), and the days in between are highlighted while you move the pointer. The value becomes an array with `start` and `end` keys.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('stay')->range()->required();
 // value: ['start' => '2026-10-18', 'end' => '2026-10-22']
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("stay").range().required();
+// value: {"start": "2026-10-18", "end": "2026-10-22"}
+```
+
+:::
 
 A range picker shows two months side by side unless you set `months()` yourself.
 
@@ -106,51 +141,106 @@ A range picker shows two months side by side unless you set `months()` yourself.
 
 How many months the calendar shows at once: `1` or `2`. Other numbers are clamped to that range. The default is `1`, or `2` with `range()`. On small screens the months stack vertically.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('trip')->range()->months(1);
 DatePicker::make('due_on')->months(2);
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("trip").range().months(1);
+DatePicker::make("due_on").months(2);
+```
+
+:::
 
 ### `firstDayOfWeek(int $day)`
 
 The weekday the calendar rows start on: `0` for Sunday (the default), `1` for Monday, up to `6` for Saturday. Month and weekday names are translated separately, as shown in [Calendar and Dates](/translations/calendar).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('starts_on')->firstDayOfWeek(1);
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("starts_on").first_day_of_week(1);
+```
+
+:::
 
 ### `minDate(DateTimeInterface|string|null $date)`
 
 The earliest allowed date. Earlier days are disabled in the calendar, and an `after_or_equal:` rule is added. A Carbon instance is formatted for the field; a string is used as-is.
 
-```php
+In Laravel Rust, `min_date()` and `max_date()` take text in the picker's format, so format a date yourself: `%Y-%m-%d`, or `%Y-%m-%dT%H:%M` with `with_time()`.
+
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('check_in')->minDate(today());
 DatePicker::make('check_in')->minDate('2026-01-01');
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("check_in").min_date(laravel::time::today().to_string());
+DatePicker::make("check_in").min_date("2026-01-01");
+```
+
+:::
 
 ### `maxDate(DateTimeInterface|string|null $date)`
 
 The latest allowed date. Later days are disabled, and a `before_or_equal:` rule is added.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('birthday')->maxDate(today()->subYears(18));
 ```
 
-::: tip Limits follow the mode
+```rust [Laravel Rust]
+DatePicker::make("birthday").max_date(laravel::time::today().minus(18.years()).to_string());
+```
+
+:::
+
+:::: tip Limits follow the mode
 Carbon limits are formatted when the form is serialized, so they always match the mode. With `withTime()` they include the time, in any call order:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('meeting_at')->minDate(now())->withTime();
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("meeting_at")
+    .min_date(laravel::now().format("%Y-%m-%dT%H:%M"))
+    .with_time();
+```
+
 :::
+
+::::
 
 ### `clearable(bool $clearable = true)`
 
 Shows a small × button in the field once a date is set. Clicking it empties the value (both ends for a range). The **Clear** button in the calendar footer is always there.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('follow_up_on')->clearable();
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("follow_up_on").clearable();
+```
+
+:::
 
 ## Validation rules
 
@@ -162,10 +252,19 @@ DatePicker::make('follow_up_on')->clearable();
 | `minDate('2026-01-01')` | adds `after_or_equal:2026-01-01` |
 | `maxDate('2026-12-31')` | adds `before_or_equal:2026-12-31` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('starts_on')->required()->minDate('2026-01-01');
 // ['required', 'date', 'after_or_equal:2026-01-01']
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("starts_on").required().min_date("2026-01-01");
+// [required, date, after_or_equal("2026-01-01")]
+```
+
+:::
 
 **Range**
 
@@ -177,12 +276,23 @@ With `range()`, rules are set on the array and on each end:
 | `name.start` | `required` or `nullable`, `date`, and the min/max rules |
 | `name.end` | `required` (or `required_with:name.start` when optional), `nullable`, `date`, the min/max rules, and `after_or_equal:name.start` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('stay')->range()->required()->minDate('2026-01-01');
 // 'stay'       => ['required', 'array']
 // 'stay.start' => ['required', 'date', 'after_or_equal:2026-01-01']
 // 'stay.end'   => ['required', 'nullable', 'date', 'after_or_equal:2026-01-01', 'after_or_equal:stay.start']
 ```
+
+```rust [Laravel Rust]
+DatePicker::make("stay").range().required().min_date("2026-01-01");
+// "stay"       => [required, array]
+// "stay.start" => [required, date, after_or_equal("2026-01-01")]
+// "stay.end"   => [required, nullable, date, after_or_equal("2026-01-01"), after_or_equal("stay.start")]
+```
+
+:::
 
 An optional range may be left empty, but once a start date is set, an end date is required too. The end can't be before the start.
 
@@ -193,11 +303,21 @@ An optional range may be left empty, but once a start date is set, an end date i
 - Empty value: `''`, or `['start' => '', 'end' => '']` with `range()`.
 - Bound Carbon / `DateTimeInterface` values are formatted to match. Bound strings are passed through unchanged, so use a `date` or `datetime` cast on your model.
 - A bound range can be an array with `start`/`end` keys or a two-item list like `[$checkIn, $checkOut]`. Each item may be a Carbon instance or a string.
+- In Laravel Rust, a bound model's `Timestamp` and `Date` fields arrive as text, so any bound text that starts with a date and time, such as `2026-05-01T10:30:00Z`, is cut to the picker's format. Other text is passed through unchanged.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form->bind(['stay' => [Carbon::parse('2026-10-18'), '2026-10-22']]);
 // data: ['stay' => ['start' => '2026-10-18', 'end' => '2026-10-22']]
 ```
+
+```rust [Laravel Rust]
+BookingForm::make().bind(&json!({"stay": [laravel::time::civil::date(2026, 10, 18), "2026-10-22"]}))?;
+// data: {"stay": {"start": "2026-10-18", "end": "2026-10-22"}}
+```
+
+:::
 
 ## Standalone use
 

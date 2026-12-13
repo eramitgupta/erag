@@ -47,9 +47,20 @@ setTranslations({
 
 The weekday the rows start on is not a translation. Set it per field in PHP with [`firstDayOfWeek()`](/fields/date-picker#firstdayofweek-int-day) (`0` Sunday, the default, `1` Monday). To follow the locale:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 DatePicker::make('starts_on')->firstDayOfWeek(app()->getLocale() === 'en_US' ? 0 : 1);
 ```
+
+```rust [Laravel Rust]
+// The reader's language, as your app stores it, here in the session.
+let locale = request.session()?.get::<String>("locale").unwrap_or_default();
+
+DatePicker::make("starts_on").first_day_of_week(if locale == "en_US" { 0 } else { 1 });
+```
+
+:::
 
 The column headings follow that order automatically.
 

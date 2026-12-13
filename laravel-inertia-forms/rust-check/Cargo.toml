@@ -1,0 +1,21 @@
+# Checks the Laravel Rust examples of these docs: every snippet on a page and every file in
+# examples/ and demo/rust/ compiles, and each example renders the same form as the PHP one
+# next to it. Run `cargo test` in this folder. It expects the crate checked out next to the docs
+# repository; change the path below to point at your copy.
+#
+# The PHP forms are read from the JSON in docs/.vitepress/theme/. To compare with a newer PHP
+# release, export them with examples/export.php and demo/export.php into a folder of your own and
+# set INERTIA_FORMS_PHP_JSON to it (with examples/ and demo/ inside).
+[package]
+name = "inertia-forms-docs-check"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["inertia", "database-sqlite"] }
+laravel-rust-inertia-forms = { path = "../../../laravel-rust-inertia-forms" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

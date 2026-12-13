@@ -21,12 +21,22 @@ head:
 
 # Visibility Operators
 
-These operators work in `visibleWhen()` and `hiddenWhen()` on fields and fieldsets. The PHP class `Erag\InertiaForms\Support\Condition` and the frontend's `isVisible()` implement the same logic.
+These operators work in `visibleWhen()` and `hiddenWhen()` on fields and fieldsets. The PHP class `Erag\InertiaForms\Support\Condition`, the Rust crate's `Condition` and the frontend's `isVisible()` implement the same logic.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->visibleWhen($field, $value)               // '=' (or 'in' when $value is an array)
 ->visibleWhen($field, $operator, $value)    // any operator below
 ```
+
+```rust [Laravel Rust]
+TextInput::make("company").visible_when("type", "business"); // `=` (or `in` when the value is a list)
+TextInput::make("guardian").visible_when("age", Op::Lt.value(18)); // any operator below, with its value
+TextInput::make("headline").visible_when("bio", Op::NotEmpty); // an operator that needs no value
+```
+
+:::
 
 ## Operator table
 
@@ -48,6 +58,8 @@ These operators work in `visibleWhen()` and `hiddenWhen()` on fields and fieldse
 
 Any other operator throws `InvalidArgumentException: Unsupported visibility operator [...]`.
 
+In Laravel Rust, the operators are the variants of `Op`: `Eq`, `NotEq`, `Gt`, `Gte`, `Lt`, `Lte`, `In`, `NotIn`, `Contains`, `Empty`, `NotEmpty`, `Truthy` and `Falsy`. Give one its value with `Op::Gte.value(18)`, and pass `Empty`, `NotEmpty`, `Truthy` and `Falsy` alone, as in `.visible_when("company", Op::Empty)`. An unknown operator doesn't compile, and a string such as `"empty"` is always a value.
+
 ::: warning Always pass a value
 `empty`, `not_empty`, `truthy`, and `falsy` ignore the value, but you must pass one (use `null`). With only two arguments, the operator name is treated as a value and compared with `=`.
 :::
@@ -66,11 +78,21 @@ Any other operator throws `InvalidArgumentException: Unsupported visibility oper
 
 So these all pass:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->visibleWhen('count', 1)        // value '1'
 ->visibleWhen('active', true)    // value true or 'true'
 ->visibleWhen('plan', Plan::Pro) // value 'pro'
 ```
+
+```rust [Laravel Rust]
+TextInput::make("quantity").visible_when("count", 1); // value "1"
+TextInput::make("since").visible_when("active", true); // value true or "true"
+TextInput::make("team_name").visible_when("plan", Plan::Pro); // value "pro"
+```
+
+:::
 
 **Numeric operators (`>`, `>=`, `<`, `<=`)** only pass when both sides are numeric. Numeric strings like `'21'` count as numbers. Anything else (including `''` and `null`) fails.
 
@@ -86,7 +108,9 @@ So these all pass:
 
 ## Examples
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // Only for business accounts in the EU
 TextInput::make('vat_number')
     ->visibleWhen('account_type', 'business')
@@ -108,3 +132,28 @@ Fieldset::make('Guardian')
     ->visibleWhen('age', '<', 18)
     ->fields([...]);
 ```
+
+```rust [Laravel Rust]
+// Only for business accounts in the EU
+TextInput::make("vat_number")
+    .visible_when("account_type", "business")
+    .visible_when("country", ["DE", "FR", "IT", "ES", "NL"]);
+
+// Hide the second address when "same as billing" is on
+Fieldset::make("Shipping address")
+    .hidden_when("same_as_billing", true)
+    .fields(fields![/* … */]);
+
+// "Other" free-text option
+TextInput::make("source_other")
+    .label("Please specify")
+    .visible_when("source", "other")
+    .clear_when_hidden();
+
+// Guardian details for minors
+Fieldset::make("Guardian")
+    .visible_when("age", Op::Lt.value(18))
+    .fields(fields![/* … */]);
+```
+
+:::

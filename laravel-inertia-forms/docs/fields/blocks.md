@@ -29,7 +29,7 @@ Try it on the **Editorial calendar** and **Landing page** forms in the [Live Dem
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ Two block types. **Add block** opens a menu to choose one, and each block is sto
 
 <Example id="fields/blocks/basic">
 
-<<< @/../examples/fields/blocks/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/blocks/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/blocks/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ Two block types. **Add block** opens a menu to choose one, and each block is sto
 
 <Example id="fields/blocks/layout">
 
-<<< @/../examples/fields/blocks/layout.php#example
+::: code-group
+
+<<< @/../examples/fields/blocks/layout.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/blocks/layout.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ A landing page builder with three block types. Two sections come from `default()
 
 <Example id="fields/blocks/landing-page">
 
-<<< @/../examples/fields/blocks/landing-page.php#example
+::: code-group
+
+<<< @/../examples/fields/blocks/landing-page.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/blocks/landing-page.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 

@@ -29,7 +29,7 @@ Try them on the **Landing page**, **Onboarding wizard** and **Support chat** for
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ A heading, a short explanation and a divider between regular fields. None of the
 
 <Example id="fields/display/basic">
 
-<<< @/../examples/fields/display/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/display/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/display/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ The four tones, plus one with a custom `icon()`. The body text is optional.
 
 <Example id="fields/display/callouts">
 
-<<< @/../examples/fields/display/callouts.php#example
+::: code-group
+
+<<< @/../examples/fields/display/callouts.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/display/callouts.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ Display helpers mixed with real fields. The warning and the archive notice use `
 
 <Example id="fields/display/settings">
 
-<<< @/../examples/fields/display/settings.php#example
+::: code-group
+
+<<< @/../examples/fields/display/settings.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/display/settings.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -73,9 +91,17 @@ Display helpers mixed with real fields. The warning and the archive notice use `
 
 A heading between fields.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Heading::make('Shipping address')->level(3);
 ```
+
+```rust [Laravel Rust]
+Heading::make("Shipping address").level(3);
+```
+
+:::
 
 ### `level(int $level)`
 
@@ -89,9 +115,17 @@ Change the heading text after `make()`.
 
 A paragraph of plain text in a muted color.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Text::make('We only use your phone number for delivery updates.');
 ```
+
+```rust [Laravel Rust]
+Text::make("We only use your phone number for delivery updates.");
+```
+
+:::
 
 The text is escaped, so it is safe even for values that come from users or the database: `<b>` is shown as the characters `<b>`, not as bold text. Change it with `text(string $text)`.
 
@@ -99,11 +133,21 @@ The text is escaped, so it is safe even for values that come from users or the d
 
 HTML that you write yourself, for example a sentence with a link or a short list.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Html;
 
 Html::make('By signing up you accept the <a href="/terms">terms of service</a>.');
 ```
+
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::Html;
+
+Html::make(r#"By signing up you accept the <a href="/terms">terms of service</a>."#);
+```
+
+:::
 
 Links, bold and italic text, inline code and lists get matching styles. Change the content with `html(string $html)`.
 
@@ -115,9 +159,17 @@ Links, bold and italic text, inline code and lists get matching styles. Change t
 
 A horizontal line.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Separator::make()->spacing('sm');
 ```
+
+```rust [Laravel Rust]
+Separator::make().spacing(Spacing::Sm);
+```
+
+:::
 
 ### `spacing(string $spacing)`
 
@@ -127,13 +179,27 @@ The space above and below the line: `none`, `sm`, `md` (default) or `lg`. Unknow
 
 A tinted notice box with an icon, a title and optional body text.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Callout::make('Publishing is final', 'Published pages are visible to everyone right away.')->warning();
 
 Callout::make('Two-factor authentication is on')->success();
 ```
 
+```rust [Laravel Rust]
+Callout::make("Publishing is final")
+    .body("Published pages are visible to everyone right away.")
+    .warning();
+
+Callout::make("Two-factor authentication is on").success();
+```
+
+:::
+
 `make(string $title, ?string $body = null)` takes the title and the body. Both are shown as plain, escaped text.
+
+In Laravel Rust, `make()` takes only the title; set the body with `body()`.
 
 ### Tone
 
@@ -145,6 +211,8 @@ Callout::make('Two-factor authentication is on')->success();
 | `danger()` | Red, error icon |
 
 `tone(string $tone)` does the same with a string. Unknown tones fall back to `info`.
+
+In Laravel Rust, `tone()` takes a `Tone`, such as `Tone::Warning`.
 
 ### `title(string $title)` / `body(?string $body)`
 
@@ -182,4 +250,4 @@ The components are exported as `Heading`, `Text`, `Html`, `Separator` and `Callo
 
 :::
 
-Pass `Callout::make(...)` from PHP as the `noticeField` prop. See [Standalone Components](/frontend/standalone).
+Pass `Callout::make(...)` from the server as the `noticeField` prop. See [Standalone Components](/frontend/standalone).

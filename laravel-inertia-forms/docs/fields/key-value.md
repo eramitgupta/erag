@@ -25,7 +25,9 @@ head:
 
 **When to use:** invoice or order metadata, HTTP headers, environment variables, feature settings, or any list of named values that users define themselves. For a plain list of words without keys, use [Tags Input](/fields/tags-input).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\KeyValue;
 
 KeyValue::make('invoice_metadata')
@@ -35,11 +37,23 @@ KeyValue::make('invoice_metadata')
     ->maxItems(8);
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::KeyValue;
+
+KeyValue::make("invoice_metadata")
+    .key_placeholder("region")
+    .value_placeholder("EMEA")
+    .add_action_label("Add metadata")
+    .max_items(8);
+```
+
+:::
+
 Try it on the **Subscription billing** and **All fields** forms in the [Live Demo](/demo).
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -47,7 +61,13 @@ An empty table where users add their own rows. Submit to see the `{ key, value }
 
 <Example id="fields/key-value/basic">
 
-<<< @/../examples/fields/key-value/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/key-value/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/key-value/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +77,13 @@ Custom column names, placeholder text, a custom add button, and at most five row
 
 <Example id="fields/key-value/headers">
 
-<<< @/../examples/fields/key-value/headers.php#example
+::: code-group
+
+<<< @/../examples/fields/key-value/headers.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/key-value/headers.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -67,7 +93,13 @@ The rows come from `default()`. With `editableKeys(false)`, `addable(false)`, `d
 
 <Example id="fields/key-value/fixed-keys">
 
-<<< @/../examples/fields/key-value/fixed-keys.php#example
+::: code-group
+
+<<< @/../examples/fields/key-value/fixed-keys.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/key-value/fixed-keys.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -87,9 +119,17 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The column headings. They are also used in the input labels for screen readers and in validation messages.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 KeyValue::make('headers')->keyLabel('Header')->valueLabel('Value');
 ```
+
+```rust [Laravel Rust]
+KeyValue::make("headers").key_label("Header").value_label("Value");
+```
+
+:::
 
 ### `keyPlaceholder(?string $placeholder)` / `valuePlaceholder(?string $placeholder)`
 
@@ -107,13 +147,25 @@ Show the drag handle and the up and down buttons. On by default.
 
 Hide the add button or the remove buttons. Turn both off together with `editableKeys(false)` to let users only fill in the values of rows you provide.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 KeyValue::make('limits')
     ->default(['requests_per_minute' => '60', 'burst' => '10'])
     ->addable(false)
     ->deletable(false)
     ->editableKeys(false);
 ```
+
+```rust [Laravel Rust]
+KeyValue::make("limits")
+    .default(json!({"requests_per_minute": "60", "burst": "10"}))
+    .addable(false)
+    .deletable(false)
+    .editable_keys(false);
+```
+
+:::
 
 ### `editableKeys(bool $editable = true)`
 
@@ -153,10 +205,20 @@ In the browser the value is a list of rows:
 
 `$form->validated()` turns it into a plain array, keeping the row order and dropping rows without a key:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form->validated('invoice_metadata');
 // ['region' => 'EMEA', 'cost_center' => 'OPS-204']
 ```
+
+```rust [Laravel Rust]
+let values = InvoiceForm::make().validate(&mut request).await?;
+let metadata = &values["invoice_metadata"];
+// {"region": "EMEA", "cost_center": "OPS-204"}
+```
+
+:::
 
 That is ready to save in a `json` / `array` cast column. Defaults and [bound models](/concepts/model-binding) work the same way in reverse: `default(['region' => 'EMEA'])`, an `array` cast attribute, or a JSON string are all turned into rows for the browser.
 

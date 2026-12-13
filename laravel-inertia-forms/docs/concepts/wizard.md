@@ -25,7 +25,9 @@ A wizard shows a form one part at a time. Every [fieldset](/concepts/fieldsets) 
 
 **When to use:** sign-up and onboarding flows, checkout, applications and long intake forms, where a single page of fields would feel like too much.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Fieldset;
 use Erag\InertiaForms\Fields\OtpInput;
 use Erag\InertiaForms\Fields\Slug;
@@ -60,6 +62,53 @@ class SignupForm extends Form
 }
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields;
+use erag_inertia_forms::fields::{Fieldset, OtpInput, Slug, Submit, TextInput};
+use erag_inertia_forms::prelude::*;
+
+use crate::http::handlers::signups;
+
+#[derive(Default)]
+pub struct SignupForm;
+
+impl Form for SignupForm {
+    fn fields(&self) -> Vec<Item> {
+        fields![
+            Fieldset::make("Account")
+                .description("Your login details")
+                .icon("user")
+                .fields(fields![
+                    TextInput::make("name").required(),
+                    TextInput::make("email").email().required(),
+                    TextInput::make("password").password().min_length(8).required(),
+                ]),
+            Fieldset::make("Workspace")
+                .description("Name your team space")
+                .icon("briefcase")
+                .fields(fields![
+                    TextInput::make("workspace").required(),
+                    Slug::make("workspace_url")
+                        .from("workspace")
+                        .prefix("app.example.test/")
+                        .required(),
+                ]),
+            Fieldset::make("Verify")
+                .description("Enter the code we emailed you")
+                .icon("shield")
+                .fields(fields![OtpInput::make("code").length(6).required()]),
+            Submit::make("Create account").processing_label("Creating…"),
+        ]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new().route(signups::store, ()).wizard(true)
+    }
+}
+```
+
+:::
+
 The workspace URL is a [Slug](/fields/slug) made from the `workspace` field, and the code is an [OTP Input](/fields/otp-input).
 
 The controller and the page don't change: pass `SignupForm::make()` to Inertia, render `<Form>`, and validate with `#[Validate]` as usual.
@@ -68,7 +117,7 @@ Try it on the **Onboarding wizard** form in the [Live Demo](/demo).
 
 ## Examples
 
-Each example is a live wizard built from the PHP below it. The docs have no server, so **Continue** skips the step check here and only the final submit checks `required` fields.
+Each example is a live wizard built from the code below it, in PHP or Rust. The docs have no server, so **Continue** skips the step check here and only the final submit checks `required` fields.
 
 ### Basic
 
@@ -76,7 +125,13 @@ Two fieldsets, two steps. The trailing `Submit` appears on the last step.
 
 <Example id="concepts/wizard/basic">
 
-<<< @/../examples/concepts/wizard/basic.php#example
+::: code-group
+
+<<< @/../examples/concepts/wizard/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/wizard/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -86,7 +141,13 @@ Three steps with an icon and a description each, plus custom button labels set a
 
 <Example id="concepts/wizard/stepper">
 
-<<< @/../examples/concepts/wizard/stepper.php#example
+::: code-group
+
+<<< @/../examples/concepts/wizard/stepper.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/wizard/stepper.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -96,7 +157,13 @@ A checkout where the second step depends on the first answer: Shipping for deliv
 
 <Example id="concepts/wizard/checkout">
 
-<<< @/../examples/concepts/wizard/checkout.php#example
+::: code-group
+
+<<< @/../examples/concepts/wizard/checkout.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/wizard/checkout.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -104,7 +171,9 @@ A checkout where the second step depends on the first answer: Shipping for deliv
 
 Set the `$wizard` property in the class, as above. The button texts can be set the same way:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 protected bool $wizard = true;
 
 protected string $wizardNextLabel = 'Next';
@@ -112,19 +181,42 @@ protected string $wizardNextLabel = 'Next';
 protected string $wizardBackLabel = 'Previous';
 ```
 
+```rust [Laravel Rust]
+fn settings(&self) -> Settings {
+    Settings::new().wizard(true).next_label("Next").back_label("Previous")
+}
+```
+
+:::
+
 Or call `wizard()` with named arguments:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 public function __construct()
 {
     $this->wizard(nextLabel: 'Next step', backLabel: 'Go back');
 }
 ```
 
+```rust [Laravel Rust]
+fn settings(&self) -> Settings {
+    Settings::new()
+        .wizard(true)
+        .next_label("Next step")
+        .back_label("Go back")
+}
+```
+
+:::
+
 `wizard(bool $wizard = true, ?string $nextLabel = null, ?string $backLabel = null)` shows **Continue** and **Back** by default. These come from the `wizard_next` and `wizard_back` [translation keys](/translations/keys#wizard), so pass labels only when one form needs different text. `wizard(false)` turns it off again.
 
 ::: warning Turn it on inside the class
 Step checks run on a package endpoint that rebuilds your form with `YourForm::make()`, without arguments, the same way [remote combobox search](/fields/combobox#searchusing-closure-callback) does. The endpoint only answers for forms that are a wizard **after** `make()`, so set `$wizard` (or call `wizard()` in the constructor) rather than calling `->wizard()` in a controller. For the same reason, the fields of a wizard must not depend on a bound model or on constructor arguments to decide their rules.
+
+In Laravel Rust, turn it on in the form's `settings()`, not on the instance in a handler, and register the form with the service provider in `src/app.rs`, as in `InertiaFormsServiceProvider::new().form::<SignupForm>()`: the endpoint only rebuilds registered forms.
 :::
 
 ## Steps
@@ -161,12 +253,24 @@ The route name is `inertia-forms.validate-step`. Change its path or middleware u
 
 You can run the same checks yourself:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form = SignupForm::make();
 
 $form->wizardSteps($data);      // the fieldsets that are steps for this data
 $form->validateStep(0, $data);  // throws ValidationException when step 0 is invalid
 ```
+
+```rust [Laravel Rust]
+let form = SignupForm::make();
+let data: Map<String, Value> = request.parse()?;
+
+form.wizard_steps(&Value::Object(data.clone())); // the fieldsets that are steps for this data
+form.validate_step(0, data).await?; // fails with a ValidationError when step 0 is invalid
+```
+
+:::
 
 ## Schema
 

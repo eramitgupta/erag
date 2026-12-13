@@ -22,12 +22,12 @@ head:
 
 # Live Demo
 
-Every form below is a real PHP form class from this page, serialized with `json_encode()` and rendered by the Vue `<Form>` component. Pick a form, change the accent color, fill it in, and press submit.
+Every form below is a real PHP form class from this page, serialized with `json_encode()` and rendered by the Vue `<Form>` component. Each one has a Laravel Rust version in its code below. Pick a form, change the accent color, fill it in, and press submit.
 
 <FormPlayground />
 
 ::: info What happens on submit
-The demo passes an `onBeforeSubmit` callback to `<Form>`. It checks required fields in the browser and returns `false`, so nothing is sent to a server. In your app, the same form posts to Laravel and the `#[Validate]` attribute validates it on the server.
+The demo passes an `onBeforeSubmit` callback to `<Form>`. It checks required fields in the browser and returns `false`, so nothing is sent to a server. In your app, the same form posts to Laravel and the `#[Validate]` attribute validates it on the server. In Laravel Rust, `validate()` does it.
 :::
 
 ## The form classes
@@ -38,51 +38,227 @@ Fifteen form classes: one that shows every field type, one built from custom fie
 - **Landing page** combines a [Slug](/fields/slug), a structured [Link](/fields/link), [Blocks](/fields/blocks), a [Repeater](/fields/repeater), [display helpers](/fields/display), and two [Submit](/fields/submit#intent-string-value-string-key-intent) buttons with different intents.
 - **Support chat** is a single [Composer](/fields/composer) with attachments and quick replies. It uses `resetOnSuccess`, so the box clears after each send.
 
+:::: details AllFieldsForm
+
 ::: code-group
 
-<<< ../demo/AllFieldsForm.php [AllFieldsForm.php]
+<<< ../demo/AllFieldsForm.php [Laravel (PHP)]
 
-<<< ../demo/CustomFieldsForm.php [CustomFieldsForm.php]
-
-<<< ../demo/OnboardingWizardForm.php [OnboardingWizardForm.php]
-
-<<< ../demo/LandingPageForm.php [LandingPageForm.php]
-
-<<< ../demo/SupportChatForm.php [SupportChatForm.php]
-
-<<< ../demo/ProductLaunchForm.php [ProductLaunchForm.php]
-
-<<< ../demo/ProjectKickoffForm.php [ProjectKickoffForm.php]
-
-<<< ../demo/SupportTriageForm.php [SupportTriageForm.php]
-
-<<< ../demo/EventSessionForm.php [EventSessionForm.php]
-
-<<< ../demo/CampaignPlanForm.php [CampaignPlanForm.php]
-
-<<< ../demo/HiringPipelineForm.php [HiringPipelineForm.php]
-
-<<< ../demo/SubscriptionBillingForm.php [SubscriptionBillingForm.php]
-
-<<< ../demo/ClinicIntakeForm.php [ClinicIntakeForm.php]
-
-<<< ../demo/PropertyBookingForm.php [PropertyBookingForm.php]
-
-<<< ../demo/EditorialCalendarForm.php [EditorialCalendarForm.php]
+<<< ../demo/rust/all_fields_form.rs [Laravel Rust]
 
 :::
 
-## Custom fields in this demo
+::::
 
-The **Custom fields** form uses three field types that are not part of the package: `Rating`, `CodeInput` and `QuantityStepper`. Each one is a small PHP class plus a frontend component registered through the `components` prop. See [Custom Fields](/frontend/custom-fields) for the full guide.
+:::: details CustomFieldsForm
 
 ::: code-group
 
-<<< ../demo/Fields/Rating.php [Rating.php]
+<<< ../demo/CustomFieldsForm.php [Laravel (PHP)]
 
-<<< ../demo/Fields/CodeInput.php [CodeInput.php]
+<<< ../demo/rust/custom_fields_form.rs [Laravel Rust]
 
-<<< ../demo/Fields/QuantityStepper.php [QuantityStepper.php]
+:::
+
+::::
+
+:::: details OnboardingWizardForm
+
+::: code-group
+
+<<< ../demo/OnboardingWizardForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/onboarding_wizard_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details LandingPageForm
+
+::: code-group
+
+<<< ../demo/LandingPageForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/landing_page_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details SupportChatForm
+
+::: code-group
+
+<<< ../demo/SupportChatForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/support_chat_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details ProductLaunchForm
+
+::: code-group
+
+<<< ../demo/ProductLaunchForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/product_launch_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details ProjectKickoffForm
+
+::: code-group
+
+<<< ../demo/ProjectKickoffForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/project_kickoff_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details SupportTriageForm
+
+::: code-group
+
+<<< ../demo/SupportTriageForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/support_triage_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details EventSessionForm
+
+::: code-group
+
+<<< ../demo/EventSessionForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/event_session_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details CampaignPlanForm
+
+::: code-group
+
+<<< ../demo/CampaignPlanForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/campaign_plan_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details HiringPipelineForm
+
+::: code-group
+
+<<< ../demo/HiringPipelineForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/hiring_pipeline_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details SubscriptionBillingForm
+
+::: code-group
+
+<<< ../demo/SubscriptionBillingForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/subscription_billing_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details ClinicIntakeForm
+
+::: code-group
+
+<<< ../demo/ClinicIntakeForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/clinic_intake_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details PropertyBookingForm
+
+::: code-group
+
+<<< ../demo/PropertyBookingForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/property_booking_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details EditorialCalendarForm
+
+::: code-group
+
+<<< ../demo/EditorialCalendarForm.php [Laravel (PHP)]
+
+<<< ../demo/rust/editorial_calendar_form.rs [Laravel Rust]
+
+:::
+
+::::
+
+## Custom fields in this demo
+
+The **Custom fields** form uses three field types that are not part of the package: `Rating`, `CodeInput` and `QuantityStepper`. Each one is a small PHP class (or Rust struct) plus a frontend component registered through the `components` prop. See [Custom Fields](/frontend/custom-fields) for the full guide.
+
+:::: details Rating
+
+::: code-group
+
+<<< ../demo/Fields/Rating.php [Laravel (PHP)]
+
+<<< ../demo/rust/fields/rating.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details CodeInput
+
+::: code-group
+
+<<< ../demo/Fields/CodeInput.php [Laravel (PHP)]
+
+<<< ../demo/rust/fields/code_input.rs [Laravel Rust]
+
+:::
+
+::::
+
+:::: details QuantityStepper
+
+::: code-group
+
+<<< ../demo/Fields/QuantityStepper.php [Laravel (PHP)]
+
+<<< ../demo/rust/fields/quantity_stepper.rs [Laravel Rust]
+
+:::
+
+::::
+
+::: code-group
 
 <<< ./.vitepress/theme/components/fields/Rating.vue [Rating.vue]
 
@@ -102,7 +278,7 @@ Pass the form from a controller, then render it with one component. The `accent`
 
 ::: code-group
 
-```php [Controller]
+```php [Laravel (PHP)]
 use App\Forms\EventSessionForm;
 use Inertia\Inertia;
 
@@ -113,6 +289,27 @@ public function create()
     ]);
 }
 ```
+
+```rust [Laravel Rust]
+use erag_inertia_forms::Form;
+use laravel::inertia::{self, Page, props};
+use laravel::prelude::*;
+
+use crate::forms::event_session_form::EventSessionForm;
+
+pub async fn create(request: Request) -> laravel::Result<Page> {
+    Ok(inertia::render(
+        "EventSession",
+        props! {
+            form => EventSessionForm::make().to_props(&request).await?,
+        },
+    ))
+}
+```
+
+:::
+
+::: code-group
 
 ```vue [Vue]
 <script setup lang="ts">

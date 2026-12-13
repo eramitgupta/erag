@@ -25,16 +25,30 @@ head:
 
 **When to use:** carrying a value through the form that the user doesn't edit, like a referral source, a step number, or a parent ID.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Hidden;
 
 Hidden::make('source')->default('pricing-page');
 Hidden::make('team_id')->default(fn () => auth()->user()->current_team_id);
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::Hidden;
+use erag_inertia_forms::prelude::*;
+
+Hidden::make("source").default("pricing-page");
+Hidden::make("user_id").default(user.id);
+```
+
+:::
+
+In Laravel Rust, `default()` takes the value itself rather than a closure, so read it where the form is built, such as from the signed-in user.
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -42,7 +56,13 @@ Only the email input is visible, but the submitted data also contains `source`.
 
 <Example id="fields/hidden/basic">
 
-<<< @/../examples/fields/hidden/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/hidden/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/hidden/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -52,7 +72,13 @@ A reply form whose post and parent comment IDs come from `bind()`, the way a con
 
 <Example id="fields/hidden/reply">
 
-<<< @/../examples/fields/hidden/reply.php#example
+::: code-group
+
+<<< @/../examples/fields/hidden/reply.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/hidden/reply.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -72,10 +98,21 @@ Display methods such as `label()`, `placeholder()`, and `help()` have no visible
 
 Hidden generates no type rules. It only gets `required` or `nullable`, plus your own rules.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Hidden::make('plan_id')->required()->rule('exists:plans,id');
 // ['required', 'exists:plans,id']
 ```
+
+```rust [Laravel Rust]
+Hidden::make("plan_id")
+    .required()
+    .rule(Rule::exists_in::<i64>("plans", "id").into());
+// [required, exists_in("plans", "id")]
+```
+
+:::
 
 ::: warning Don't trust hidden values
 The value lives in the browser and can be changed by the user before submitting. Always validate it, and never use it for authorization decisions. For values the user must not change, read them on the server instead.

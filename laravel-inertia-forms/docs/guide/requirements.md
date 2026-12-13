@@ -1,6 +1,6 @@
 ---
 title: 'Requirements'
-description: 'Versions needed to use Laravel Inertia Forms: PHP 8.3+, Laravel 13, Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19, or Svelte 5.'
+description: 'Versions needed to use Laravel Inertia Forms: PHP 8.3+ and Laravel 13, or Rust 1.99+ and Laravel Rust 0.3, with Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19, or Svelte 5.'
 head:
     - - meta
       - name: robots
@@ -20,14 +20,36 @@ head:
 
 # Requirements
 
-Check these versions before you run `composer require`. Laravel Inertia Forms is built for the current Laravel and Inertia releases only, and both the Composer package and the npm packages declare those versions, so an older app will not install it. The table below comes from the package's Composer constraints on Packagist and the peer dependencies of the npm packages.
+Check these versions before you install. Laravel Inertia Forms is built for the current Laravel and Inertia releases only. The server package and the npm packages declare those versions, so an older app will not install it.
 
-| Dependency   | Version         |
-| ------------ | --------------- |
-| PHP          | 8.3 or newer    |
-| Laravel      | 13.x            |
+The server side comes in two versions: the Composer package for Laravel (PHP), and the `laravel-rust-inertia-forms` crate for Laravel Rust. Pick your server in the tabs below. Every tab on the page switches with it, and the docs remember your choice. The frontend is the same for both.
+
+## Server
+
+<StackTabs choice="backend">
+<template #php>
+
+| Dependency   | Version                         |
+| ------------ | ------------------------------- |
+| PHP          | 8.3 or newer                    |
+| Laravel      | 13.x                            |
 | Inertia.js   | 3.x (server and client adapter) |
-| Tailwind CSS | 4.x             |
+| Tailwind CSS | 4.x                             |
+
+</template>
+<template #rust>
+
+| Dependency   | Version                      |
+| ------------ | ---------------------------- |
+| Rust         | 1.99 or newer (edition 2024) |
+| Laravel Rust | `laravel-rust` 0.3.x         |
+| Inertia.js   | 3.x client adapter           |
+| Tailwind CSS | 4.x                          |
+
+</template>
+</StackTabs>
+
+## Frontend
 
 Pick **one** frontend framework:
 
@@ -41,6 +63,11 @@ The frontend packages declare the Inertia client adapter for their framework (fo
 
 ## Exact constraints
 
+These come from the package's Composer constraints on Packagist, its `Cargo.toml`, and the peer dependencies of the npm packages.
+
+<StackTabs choice="backend">
+<template #php>
+
 **`erag/inertia-forms`** (Composer). Every release so far, `v0.0.1` to `v0.0.3`, requires:
 
 | Package | Constraint |
@@ -48,6 +75,19 @@ The frontend packages declare the Inertia client adapter for their framework (fo
 | `php` | `^8.3` |
 | `illuminate/auth`, `console`, `contracts`, `database`, `http`, `routing`, `support`, `validation` | `^13.0` |
 | `inertiajs/inertia-laravel` | `^3.0` |
+
+</template>
+<template #rust>
+
+**`laravel-rust-inertia-forms`** (Cargo). Release `0.1.0` requires Rust 1.99 and:
+
+| Crate | Version |
+| ----- | ------- |
+| `laravel-rust` | `0.3` |
+| `serde`, `serde_json` | `1` |
+
+</template>
+</StackTabs>
 
 **Frontend packages** (npm). Releases `0.0.1` and `0.0.2` declare these peer dependencies:
 
@@ -63,27 +103,73 @@ Tailwind CSS is not listed as a dependency of any package, so npm will not warn 
 
 Run these in your project to see what you have:
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 php -v
 composer show laravel/framework inertiajs/inertia-laravel
-npm ls vue @inertiajs/vue3 tailwindcss   # or react react-dom @inertiajs/react / svelte @inertiajs/svelte
 ```
+
+```bash [Laravel Rust]
+rustc --version
+cargo tree --invert laravel-rust --depth 0
+```
+
+:::
+
+Then check your frontend:
+
+::: code-group
+
+```bash [Vue]
+npm ls vue @inertiajs/vue3 tailwindcss
+```
+
+```bash [React]
+npm ls react react-dom @inertiajs/react tailwindcss
+```
+
+```bash [Svelte]
+npm ls svelte @inertiajs/svelte tailwindcss
+```
+
+:::
+
+<StackTabs choice="backend">
+<template #php>
 
 You are ready when `php -v` reports 8.3 or higher, `laravel/framework` is 13.x, `inertiajs/inertia-laravel` is 3.x, and npm lists your framework, a 3.x Inertia adapter and Tailwind 4.x.
 
+</template>
+<template #rust>
+
+You are ready when `rustc` reports 1.99 or higher, `laravel-rust` is 0.3.x, and npm lists your framework, a 3.x Inertia adapter and Tailwind 4.x.
+
+</template>
+</StackTabs>
+
 ## What happens if a requirement is not met
+
+<StackTabs choice="backend">
+<template #php>
 
 - **PHP below 8.3, or Laravel 12 and below.** Composer stops and says your requirements could not be resolved. It names `php` or one of the `illuminate/*` packages as the conflict. Nothing is installed. Upgrade first; there is no older release that supports these versions.
 - **`inertiajs/inertia-laravel` 1.x or 2.x.** Composer fails the same way, because the package needs `^3.0`. Upgrade Inertia on the server and the client together.
+
+</template>
+<template #rust>
+
+- **Rust below 1.99.** Cargo stops and says the crate requires a newer `rustc`. Run `rustup update`.
+- **`laravel-rust` 0.2 or older.** Cargo builds a second copy of `laravel-rust` for the crate, and `providers.add(InertiaFormsServiceProvider::new())` fails to compile because the provider is for the other copy. Upgrade your app to 0.3.
+
+</template>
+</StackTabs>
+
+With either server:
+
 - **An older Vue, React, Svelte or Inertia client.** npm reports a peer dependency conflict (`ERESOLVE`) and stops. Forcing it with `--force` or `--legacy-peer-deps` installs the package, but it is not supported and may break at runtime.
 - **Tailwind missing, Tailwind 3, or a wrong `@source` path.** The install succeeds, but the forms render without styles because Tailwind never generates the classes the components use. See [Styling](/frontend/styling).
 
 ::: warning Older versions
-Laravel 12 and below, and Inertia 1.x or 2.x, are not supported. The PHP package requires `illuminate/*` `^13.0`.
+Laravel 12 and below, Inertia 1.x or 2.x, and `laravel-rust` 0.2 or older are not supported. The PHP package requires `illuminate/*` `^13.0`, and the crate requires `laravel-rust` `0.3`.
 :::
-
-## Next steps
-
-- [Installation](/guide/installation) for the Composer package, the npm package and the Tailwind line.
-- [Quick Start](/guide/quick-start) to build your first form.
-- [Introduction](/guide/introduction) for how the PHP class and the `<Form>` component fit together.

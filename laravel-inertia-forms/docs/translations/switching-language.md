@@ -43,15 +43,26 @@ Below are three setups. All of them share the current locale with Inertia and ap
 
 **1. Install it** (one Composer package and one npm package):
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 composer require erag/laravel-lang-sync-inertia
 npm install @erag/lang-sync-inertia
 php artisan erag:install-lang
 ```
 
+```bash [Laravel Rust]
+# Laravel Lang Sync Inertia is for PHP apps. In Laravel Rust,
+# share the translations yourself: see "Translations from Laravel without a package" below.
+```
+
+:::
+
 **2. Put the component text in a Laravel language file.** Use the keys from the [key reference](/translations/keys) and keep the [`:name` tokens](/translations/tokens) as they are:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // lang/nl/forms-ui.php
 return [
     'action_clear' => 'Wissen',
@@ -63,9 +74,17 @@ return [
 ];
 ```
 
+```rust [Laravel Rust]
+// Not available in Laravel Rust: see "Translations from Laravel without a package" below.
+```
+
+:::
+
 **3. Share it on every page.** `syncLangFiles()` loads the file for the current locale and adds it to the page props under `lang`. Call it in your Inertia middleware so every page gets it, and add the files your own pages use:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // app/Http/Middleware/HandleInertiaRequests.php
 public function share(Request $request): array
 {
@@ -77,6 +96,12 @@ public function share(Request $request): array
     ];
 }
 ```
+
+```rust [Laravel Rust]
+// Not available in Laravel Rust: see "Translations from Laravel without a package" below.
+```
+
+:::
 
 **4. Pass it to the forms.** The form text arrives as `page.props.lang['forms-ui']`:
 
@@ -219,7 +244,9 @@ The form labels still come from `__()` in your form class, so one `lang/nl` fold
 
 Keep one file per locale in `resources/js/lang/inertia-forms/` (`nl.ts`, `de.ts`, ...) and share the locale from Laravel:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // app/Http/Middleware/HandleInertiaRequests.php
 public function share(Request $request): array
 {
@@ -229,6 +256,25 @@ public function share(Request $request): array
     ];
 }
 ```
+
+```rust [Laravel Rust]
+// src/http/middleware/handle_inertia_requests.rs
+use laravel::inertia::{Props, props};
+
+async fn share(&self, request: &Request) -> laravel::Result<Props> {
+    // The reader's language, as your language switcher stores it in the session.
+    let locale = request
+        .session()?
+        .get::<String>("locale")
+        .unwrap_or_else(|| "en".to_owned());
+
+    Ok(props! {
+        locale => locale,
+    })
+}
+```
+
+:::
 
 A small helper picks the matching file:
 
@@ -309,7 +355,9 @@ With `eager: true` every locale is in the bundle (each file is a few KB). Drop `
 
 Prefer not to add a package? Put the frontend keys in a normal Laravel language file and share it. The `:name` tokens pass through untouched, because `trans()` doesn't replace anything when it returns a whole file:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // lang/nl/forms-ui.php
 return [
     'action_clear' => 'Wissen',
@@ -319,7 +367,21 @@ return [
 ];
 ```
 
-```php
+```jsonc [Laravel Rust]
+// lang/nl/forms-ui.json
+{
+    "action_clear": "Wissen",
+    "option_no_results": "Geen resultaten",
+    "repeater_add": ":Name toevoegen"
+    // ...
+}
+```
+
+:::
+
+::: code-group
+
+```php [Laravel (PHP)]
 // app/Http/Middleware/HandleInertiaRequests.php
 use Illuminate\Support\Facades\Lang;
 
@@ -332,6 +394,33 @@ public function share(Request $request): array
     ];
 }
 ```
+
+```rust [Laravel Rust]
+// src/http/middleware/handle_inertia_requests.rs
+use laravel::inertia::{self, Props, props};
+use serde_json::{Map, Value};
+
+async fn share(&self, request: &Request) -> laravel::Result<Props> {
+    let locale = request
+        .session()?
+        .get::<String>("locale")
+        .unwrap_or_else(|| "en".to_owned());
+    let file = laravel::config()
+        .app
+        .base_path
+        .join(format!("lang/{locale}/forms-ui.json"));
+
+    Ok(props! {
+        locale => locale,
+        formTranslations => inertia::lazy(async move || {
+            let text = std::fs::read_to_string(&file).unwrap_or_default();
+            serde_json::from_str::<Map<String, Value>>(&text).unwrap_or_default()
+        }),
+    })
+}
+```
+
+:::
 
 ::: code-group
 

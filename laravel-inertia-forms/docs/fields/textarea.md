@@ -25,7 +25,9 @@ head:
 
 **When to use:** comments, descriptions, bios, messages.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Textarea;
 
 Textarea::make('bio')
@@ -35,9 +37,22 @@ Textarea::make('bio')
     ->help('Shown on your public profile.');
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::Textarea;
+use erag_inertia_forms::prelude::*;
+
+Textarea::make("bio")
+    .rows(4)
+    .max_length(500)
+    .show_character_count()
+    .help("Shown on your public profile.");
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -45,7 +60,13 @@ A required message box, four lines tall.
 
 <Example id="fields/textarea/basic">
 
-<<< @/../examples/fields/textarea/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/textarea/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/textarea/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +76,13 @@ A required message box, four lines tall.
 
 <Example id="fields/textarea/character-count">
 
-<<< @/../examples/fields/textarea/character-count.php#example
+::: code-group
+
+<<< @/../examples/fields/textarea/character-count.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/textarea/character-count.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -65,7 +92,13 @@ Both textareas grow with their content through `autoResize()`. The description n
 
 <Example id="fields/textarea/support-ticket">
 
-<<< @/../examples/fields/textarea/support-ticket.php#example
+::: code-group
+
+<<< @/../examples/fields/textarea/support-ticket.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/textarea/support-ticket.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -77,33 +110,65 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 Visible number of text lines. Default `3`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Textarea::make('message')->rows(6);
 ```
+
+```rust [Laravel Rust]
+Textarea::make("message").rows(6);
+```
+
+:::
 
 ### `autoResize(bool $autoResize = true)`
 
 Grow the textarea to fit its content instead of showing a scrollbar. Manual resizing is turned off.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Textarea::make('notes')->autoResize();
 ```
+
+```rust [Laravel Rust]
+Textarea::make("notes").auto_resize();
+```
+
+:::
 
 ### `minLength(?int $length)` / `maxLength(?int $length)`
 
 Minimum and maximum number of characters. Sets the HTML attributes and adds `min:`/`max:` rules.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Textarea::make('review')->minLength(20)->maxLength(1000);
 ```
+
+```rust [Laravel Rust]
+Textarea::make("review").min_length(20).max_length(1000);
+```
+
+:::
 
 ### `showCharacterCount(bool $show = true)`
 
 Show a live counter under the textarea. With `maxLength()` it reads `42 / 500`; without, just `42`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Textarea::make('tweet')->maxLength(280)->showCharacterCount();
 ```
+
+```rust [Laravel Rust]
+Textarea::make("tweet").max_length(280).show_character_count();
+```
+
+:::
 
 ## Validation rules
 
@@ -113,10 +178,19 @@ Textarea::make('tweet')->maxLength(280)->showCharacterCount();
 | `minLength(20)` | adds `min:20` |
 | `maxLength(500)` | adds `max:500` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Textarea::make('bio')->maxLength(200);
 // ['nullable', 'string', 'max:200']
 ```
+
+```rust [Laravel Rust]
+Textarea::make("bio").max_length(200);
+// [nullable, string, max_length(200)]
+```
+
+:::
 
 ## Value
 

@@ -29,7 +29,7 @@ Try it on the **Landing page**, **Onboarding wizard** and **All fields** forms i
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ Type a title and the slug follows it. Edit the slug and it stops following; the 
 
 <Example id="fields/slug/basic">
 
-<<< @/../examples/fields/slug/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/slug/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slug/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ A username made from the full name, joined with `_` and cut at 20 characters.
 
 <Example id="fields/slug/separator">
 
-<<< @/../examples/fields/slug/separator.php#example
+::: code-group
+
+<<< @/../examples/fields/slug/separator.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slug/separator.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ A username made from the full name, joined with `_` and cut at 20 characters.
 
 <Example id="fields/slug/wiki-page">
 
-<<< @/../examples/fields/slug/wiki-page.php#example
+::: code-group
+
+<<< @/../examples/fields/slug/wiki-page.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slug/wiki-page.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -86,10 +104,19 @@ Text shown in an add-on before the input, for example `example.test/blog/`.
 
 The character between words: `-` (default) or `_`. Any other value falls back to `-`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slug::make('handle')->from('name')->separator('_');
 // "Jane Example" → "jane_example"
 ```
+
+```rust [Laravel Rust]
+Slug::make("handle").from("name").separator('_');
+// "Jane Example" → "jane_example"
+```
+
+:::
 
 ### `keepCase(bool $keep = true)`
 

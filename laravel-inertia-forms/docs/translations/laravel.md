@@ -21,13 +21,22 @@ head:
 
 # Laravel Messages
 
-The package writes a few validation messages and attribute names itself. They live in a language file you can publish and translate per locale. The [translations overview](/translations/) shows how this file fits next to the frontend text.
+The package writes a few validation messages and attribute names itself. They live in a language file you can publish and translate per locale. In Laravel Rust, they are the `translations` field of the config, one set for the whole app (see [Laravel Rust](#laravel-rust) below). The [translations overview](/translations/) shows how this file fits next to the frontend text.
 
 ## Publish the language file
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 php artisan vendor:publish --tag=inertia-forms-lang
 ```
+
+```bash [Laravel Rust]
+# Nothing to publish: the messages are the `translations` field of
+# src/config/inertia_forms.rs, which erag:install-inertia-forms published.
+```
+
+:::
 
 This copies the package's English file into your app:
 
@@ -45,9 +54,11 @@ The namespace is `inertia-forms`, so the package reads its keys as `inertia-form
 
 ## Override example
 
-A complete Dutch file. Copy it to `lang/vendor/inertia-forms/nl/inertia-forms.php` (the matching frontend text is in the [Dutch starter file](/translations/dutch-starter)):
+A complete Dutch file. Copy it to `lang/vendor/inertia-forms/nl/inertia-forms.php` (in Laravel Rust, it's a `Translations` value) (the matching frontend text is in the [Dutch starter file](/translations/dutch-starter)):
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 <?php
 
 return [
@@ -109,6 +120,53 @@ return [
 ];
 ```
 
+```rust [Laravel Rust]
+// src/config/inertia_forms.rs, the `translations` field: `translations: dutch(),`
+use erag_inertia_forms::Translations;
+
+pub fn dutch() -> Translations {
+    Translations {
+        blocks_type_attribute: "bloktype van :label".into(),
+        blocks_item_field_attribute: ":field (:block :position)".into(),
+
+        repeater_item: "Item".into(),
+
+        combobox_invalid: "De geselecteerde :attribute is ongeldig.".into(),
+
+        composer_required: "Schrijf een bericht of voeg een bestand toe.".into(),
+        composer_attachments_attribute: "bijlagen van :label".into(),
+        composer_attachment_attribute: "bijlage van :label".into(),
+
+        key_value_key: "Sleutel".into(),
+        key_value_value: "Waarde".into(),
+        key_value_cell_attribute: ":label :column (rij :position)".into(),
+        key_value_required: "Het veld :attribute heeft minstens één item nodig.".into(),
+        key_value_key_required_with: "Het veld :attribute is verplicht als er een waarde is ingevuld.".into(),
+        key_value_key_distinct: ":Attribute wordt meer dan eens gebruikt.".into(),
+
+        link_scheme_required: ":Attribute moet beginnen met :scheme.".into(),
+        link_scheme_not_allowed: ":Attribute moet :schemes gebruiken.".into(),
+        link_scheme_separator: " of ".into(),
+        link_invalid: ":Attribute moet een geldige URL zijn.".into(),
+        link_label_attribute: "tekst van :label".into(),
+        link_target_attribute: "doel van :label".into(),
+
+        otp_size: ":Attribute moet :length tekens lang zijn.".into(),
+        otp_alphanumeric: ":Attribute mag alleen letters en cijfers bevatten.".into(),
+        otp_numeric: ":Attribute mag alleen cijfers bevatten.".into(),
+
+        slug_format_lowercase_dashes: ":Attribute mag alleen kleine letters, cijfers en losse streepjes bevatten."
+            .into(),
+        slug_format_lowercase_underscores:
+            ":Attribute mag alleen kleine letters, cijfers en losse underscores bevatten.".into(),
+        slug_format_dashes: ":Attribute mag alleen letters, cijfers en losse streepjes bevatten.".into(),
+        slug_format_underscores: ":Attribute mag alleen letters, cijfers en losse underscores bevatten.".into(),
+    }
+}
+```
+
+:::
+
 `:attribute` is filled in by Laravel's validator, so `:Attribute` and `:ATTRIBUTE` work as usual. The other tokens (`:label`, `:field`, `:block`, `:position`, `:column`, `:scheme`, `:schemes`, `:length`) are filled in by the package.
 
 ## Every Laravel key
@@ -143,3 +201,22 @@ All keys sit under `fields`, so `blocks.type_attribute` is `inertia-forms::inert
 | `slug.format_lowercase_underscores` | `The :attribute may only contain lower-case letters, numbers and single underscores.` | Slug format error with `separator('_')`. |
 | `slug.format_dashes` | `The :attribute may only contain letters, numbers and single dashes.` | Slug format error with `keepCase()`. |
 | `slug.format_underscores` | `The :attribute may only contain letters, numbers and single underscores.` | Slug format error with `keepCase()` and `separator('_')`. |
+
+## Laravel Rust
+
+The crate has no language files. Its messages are the `translations` field of the `Config` in `src/config/inertia_forms.rs`, a `Translations` value with one field per key above: the key with `_` for `.`, so `blocks.type_attribute` is `blocks_type_attribute`. The defaults are the English ones in the table, and `:attribute`, `:Attribute` and the other tokens work the same way.
+
+To change a few messages, keep the defaults for the rest:
+
+```rust
+use erag_inertia_forms::Translations;
+
+pub fn translations() -> Translations {
+    Translations {
+        composer_required: "Schreib eine Nachricht oder hänge eine Datei an.".into(),
+        ..Translations::default()
+    }
+}
+```
+
+The messages are set once for the whole app, so they can't follow each user's locale. Laravel Rust's own validation messages, labels and other copy are yours to pass in, see [Your own copy](/translations/#your-own-copy).

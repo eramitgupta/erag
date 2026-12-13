@@ -31,7 +31,7 @@ Try several buttons on the **Landing page** form in the [Live Demo](/demo).
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Variants
 
@@ -39,7 +39,13 @@ Every style side by side. Buttons that follow each other share one row.
 
 <Example id="fields/submit/variants">
 
-<<< @/../examples/fields/submit/variants.php#example
+::: code-group
+
+<<< @/../examples/fields/submit/variants.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/submit/variants.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -49,7 +55,13 @@ Every style side by side. Buttons that follow each other share one row.
 
 <Example id="fields/submit/sizes">
 
-<<< @/../examples/fields/submit/sizes.php#example
+::: code-group
+
+<<< @/../examples/fields/submit/sizes.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/submit/sizes.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -59,7 +71,13 @@ A sign-in form with a full-width button and an icon after the text. During a rea
 
 <Example id="fields/submit/icons">
 
-<<< @/../examples/fields/submit/icons.php#example
+::: code-group
+
+<<< @/../examples/fields/submit/icons.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/submit/icons.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -69,7 +87,13 @@ A sign-in form with a full-width button and an icon after the text. During a rea
 
 <Example id="fields/submit/intents">
 
-<<< @/../examples/fields/submit/intents.php#example
+::: code-group
+
+<<< @/../examples/fields/submit/intents.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/submit/intents.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -79,7 +103,13 @@ An edit form filled from a model. "Save changes" stays disabled until a value ch
 
 <Example id="fields/submit/until-dirty">
 
-<<< @/../examples/fields/submit/until-dirty.php#example
+::: code-group
+
+<<< @/../examples/fields/submit/until-dirty.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/submit/until-dirty.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -89,9 +119,17 @@ An edit form filled from a model. "Save changes" stays disabled until a value ch
 
 Text shown on the button while the request is running. Without it, the normal text stays and only the spinner appears.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Submit::make('Save')->processingLabel('Saving…');
 ```
+
+```rust [Laravel Rust]
+Submit::make("Save").processing_label("Saving…");
+```
+
+:::
 
 ### `variant(string $variant)`
 
@@ -106,11 +144,19 @@ The button style. One of:
 | `ghost` | `ghost()` | No border or background until hovered |
 | `link` | `link()` | Looks like a text link |
 
-Any other value throws an `InvalidArgumentException`.
+Any other value throws an `InvalidArgumentException`. In Laravel Rust, `variant()` takes a `Variant` (`Variant::Danger`) and `size()` a `Size` (`Size::Lg`), so there is no invalid value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Submit::make('Delete project')->danger();
 ```
+
+```rust [Laravel Rust]
+Submit::make("Delete project").danger();
+```
+
+:::
 
 ### `size(string $size)`
 
@@ -122,24 +168,49 @@ Stretch the button across its row. Handy on narrow forms and in sign-in screens.
 
 ### `icon(?string $icon, string $position = 'left')`
 
-Show a package icon, like `user`, `check`, `send`, `arrowRight` or `trash`, before the text. Pass `'right'` as the second argument to put it after the text. See [Icons](/icons) for every name.
+Show a package icon, like `user`, `check`, `send`, `arrowRight` or `trash`, before the text. Pass `'right'` as the second argument to put it after the text. See [Icons](/icons) for every name. In Laravel Rust, `icon()` takes only the name; add `icon_position(IconPosition::Right)` to put it after the text.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Submit::make('Continue')->icon('arrowRight', 'right');
 ```
+
+```rust [Laravel Rust]
+Submit::make("Continue")
+    .icon("arrowRight")
+    .icon_position(IconPosition::Right);
+```
+
+:::
 
 ### `intent(string $value, string $key = 'intent')`
 
 Send `key => value` with the form when this button is clicked. Use it to offer several actions in one form:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Submit::make('Save draft')->secondary()->intent('draft'),
 Submit::make('Publish')->icon('send', 'right')->intent('publish')->processingLabel('Publishing…'),
 ```
 
+```rust [Laravel Rust]
+Submit::make("Save draft").secondary().intent("draft");
+Submit::make("Publish")
+    .icon("send")
+    .icon_position(IconPosition::Right)
+    .intent("publish")
+    .processing_label("Publishing…");
+```
+
+:::
+
 The form accepts only the values of its own buttons: the rules get `'intent' => ['nullable', 'string', Rule::in(['draft', 'publish'])]`, so a request with `intent=delete` fails validation. The value is part of `validated()`:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 public function store(#[Validate] PageForm $form)
 {
     $page = Page::create(Arr::except($form->validated(), 'intent'));
@@ -152,15 +223,49 @@ public function store(#[Validate] PageForm $form)
 }
 ```
 
-Buttons can use different keys (`intent('archive', 'action')`); each key gets its own rule. When the form is sent without clicking an intent button, the key is empty, so give it a default in your controller.
+```rust [Laravel Rust]
+use laravel::model::create;
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct NewPage {
+    title: String,
+    body: Option<String>,
+}
+
+pub async fn store(mut request: Request) -> laravel::Result<Redirect> {
+    let mut values = PageForm::make().validate(&mut request).await?;
+    let intent = values.remove("intent");
+    let NewPage { title, body } = serde_json::from_value(Value::Object(values))?;
+    let mut page = create!(Page { title, body }).await?;
+
+    if intent == Some(json!("publish")) {
+        page.publish().await?;
+    }
+
+    Ok(redirect!(index))
+}
+```
+
+:::
+
+Buttons can use different keys (`intent('archive', 'action')`); each key gets its own rule. When the form is sent without clicking an intent button, the key is empty, so give it a default in your controller. In Laravel Rust, set the key with `intent_with_key("action", "archive")`.
 
 ### `disableUntilDirty(bool $disable = true)`
 
 Keep the button disabled until the user changes a value. Useful for "Save changes" on an edit form, so nobody sends a request that changes nothing.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Submit::make('Save changes')->disableUntilDirty();
 ```
+
+```rust [Laravel Rust]
+Submit::make("Save changes").disable_until_dirty();
+```
+
+:::
 
 The form is dirty when any value differs from its starting value. After a successful submit the saved values become the new starting point, so the button turns off again. The frontend can read the same state; see [Unsaved changes](/frontend/form-component#unsaved-changes).
 
@@ -180,7 +285,9 @@ Other common methods (`help()`, `placeholder()`, `required()`, `rules()`, `colum
 
 The button renders where you put it in `fields()`. Buttons that follow each other share one row, so a "Save draft" and a "Publish" button sit side by side. Most forms put them last:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 public function fields(): array
 {
     return [
@@ -189,6 +296,19 @@ public function fields(): array
     ];
 }
 ```
+
+```rust [Laravel Rust]
+fn fields(&self) -> Vec<Item> {
+    fields![
+        Fieldset::make("Profile")
+            .columns(2)
+            .fields(fields![TextInput::make("name"), TextInput::make("email")]),
+        Submit::make("Save profile").class("justify-end"),
+    ]
+}
+```
+
+:::
 
 If a form has **no** `Submit` field, `<Form>` adds a default "Submit" button at the end, after any content you pass as children. Add a `Submit` field to control its text and position. Forms with a [Composer](/fields/composer) use its **Send** button instead, and in a [wizard](/concepts/wizard) the buttons appear on the last step.
 

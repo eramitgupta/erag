@@ -1,6 +1,6 @@
 ---
 title: 'Custom Fields'
-description: 'Create your own field type: a small PHP class plus a Vue, React, or Svelte component registered on the Form component.'
+description: 'Create your own field type: a small PHP class or Rust struct plus a Vue, React, or Svelte component registered on the Form component.'
 head:
     - - meta
       - name: robots
@@ -23,14 +23,14 @@ head:
 
 You can add your own field types. A custom field has two parts:
 
-1. a **PHP class** that extends `Erag\InertiaForms\Fields\Field`,
+1. a **PHP class** that extends `Erag\InertiaForms\Fields\Field` (in Laravel Rust, a struct that implements the `Field` trait),
 2. a **frontend component** registered on `<Form>` through the `components` prop.
 
 This page builds a star rating field called `Rating`. To show its text in the user's language, see [Custom Components](/translations/custom-components).
 
 ## Live demo
 
-The **Custom fields** form below uses three custom fields: `Rating` (stars with arrow-key support), `CodeInput` (one box per digit, with paste) and `QuantityStepper` (minus and plus buttons with a unit). Their PHP classes and Vue components are on the [Live Demo](/demo#custom-fields-in-this-demo) page.
+The **Custom fields** form below uses three custom fields: `Rating` (stars with arrow-key support), `CodeInput` (one box per digit, with paste) and `QuantityStepper` (minus and plus buttons with a unit). Their PHP classes, Rust structs and Vue components are on the [Live Demo](/demo#custom-fields-in-this-demo) page.
 
 <FormPlayground initial="custom-fields" />
 
@@ -44,7 +44,13 @@ The class built on this page, used in a small review form. The value starts as `
 
 <Example id="frontend/custom-fields/rating">
 
-<<< @/../examples/frontend/custom-fields/rating.php#example
+::: code-group
+
+<<< @/../examples/frontend/custom-fields/rating.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/custom-fields/rating.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -54,13 +60,21 @@ A second custom field with its own options (`between()`, `unit()`). The common m
 
 <Example id="frontend/custom-fields/stepper">
 
-<<< @/../examples/frontend/custom-fields/stepper.php#example
+::: code-group
+
+<<< @/../examples/frontend/custom-fields/stepper.php#example [Laravel (PHP)]
+
+<<< @/../examples/frontend/custom-fields/stepper.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
 ## 1. The PHP class
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 <?php
 
 namespace App\Forms\Fields;
@@ -112,13 +126,89 @@ class Rating extends Field
 }
 ```
 
+```rust [Laravel Rust]
+// src/forms/fields/rating.rs
+use erag_inertia_forms::fields::Base;
+use erag_inertia_forms::prelude::*;
+use erag_inertia_forms::validation::{FieldRules, Scope};
+use laravel::validation::Rule;
+use serde_json::{Map, Value, json};
+
+#[derive(Debug)]
+pub struct Rating {
+    base: Base,
+    stars: u32,
+}
+
+impl Rating {
+    pub fn make(name: impl Into<String>) -> Self {
+        Self {
+            base: Base::new(name),
+            stars: 5,
+        }
+    }
+
+    pub fn stars(mut self, stars: u32) -> Self {
+        self.stars = stars;
+        self
+    }
+}
+
+impl Field for Rating {
+    fn base(&self) -> &Base {
+        &self.base
+    }
+
+    fn base_mut(&mut self) -> &mut Base {
+        &mut self.base
+    }
+
+    /// The frontend component name. Must match the key in `components`.
+    fn component(&self) -> &str {
+        "Rating"
+    }
+
+    /// Value before the user picks anything.
+    fn empty_value(&self) -> Value {
+        Value::Null
+    }
+
+    /// Rules added after `required`/`nullable` and before custom rules.
+    fn validation(&self, scope: &Scope<'_>) -> FieldRules {
+        scope.rules(
+            &self.base,
+            [("integer", Rule::decimal(0)), ("between", Rule::between(1, self.stars))],
+        )
+    }
+
+    /// Extra keys sent to the frontend next to the common ones.
+    fn props(&self) -> Map<String, Value> {
+        Map::from_iter([("stars".to_owned(), json!(self.stars))])
+    }
+}
+```
+
+:::
+
+In Laravel Rust, there is no `integer` rule: `Rule::decimal(0)` accepts only numbers without decimal places, and `"integer"` is the name a form's `messages()` uses for it.
+
 Use it like any other field:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use App\Forms\Fields\Rating;
 
 Rating::make('score')->label('How was your stay?')->stars(5)->required();
 ```
+
+```rust [Laravel Rust]
+use crate::forms::fields::Rating;
+
+Rating::make("score").label("How was your stay?").stars(5).required();
+```
+
+:::
 
 ### Methods you can override
 
@@ -137,6 +227,8 @@ Rating::make('score')->label('How was your stay?')->stars(5)->required();
 | `validationRulesFor(array $data)` (and `validationAttributesFor` / `validationMessagesFor`) | Rules that depend on the submitted values, like one set per [Blocks](/fields/blocks) item. |
 | `hasFiles(): bool` | Return `true` when the field sends files, so the form is submitted as multipart. |
 | `getLabel(): string` | Change how the label is built. |
+
+In Laravel Rust, a custom field is a struct that implements the `Field` trait: `base()` and `base_mut()` return its common settings, `validation()` returns all of its rules in place of `typeRules()` and the other `validation…()` methods, and the rest have snake_case names such as `empty_value()` and `dehydrate()`.
 
 All common methods (`label()`, `required()`, `visibleWhen()`, `authorize()`, ...) work on custom fields automatically.
 

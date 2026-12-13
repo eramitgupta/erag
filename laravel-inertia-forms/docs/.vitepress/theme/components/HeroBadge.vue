@@ -5,7 +5,7 @@ import { withBase } from 'vitepress';
 <template>
     <a class="hero-badge" :href="withBase('/translations/')">
         <span class="hero-badge-new">v0.0.3</span>
-        <span>New: translate every form into any language</span>
+        <span>New in the PHP package: translate every form into any language</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </a>
 </template>

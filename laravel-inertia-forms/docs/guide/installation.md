@@ -21,23 +21,69 @@ head:
 
 # Installation
 
-Installation has three steps: the Composer package, the npm package, and one line of CSS. If you are new to the package, read the [Introduction](/guide/introduction) first.
+Installation has three steps: the Composer package (or the Rust crate), the npm package, and one line of CSS. If you are new to the package, read the [Introduction](/guide/introduction) first.
 
-## 1. Install the PHP package
+## 1. Install the Laravel package
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 composer require erag/inertia-forms
 ```
 
+```bash [Laravel Rust]
+cargo add laravel-rust-inertia-forms
+```
+
+:::
+
 Then run the install command:
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 php artisan erag:install-inertia-forms
 ```
 
-It publishes `config/inertia-forms.php`, then prints the next steps: the Vue, React and Svelte packages to choose from, the Tailwind `@source` line, and `make:form`. A config you already published is kept; add `--force` to replace it.
+```bash [Laravel Rust]
+laravel erag:install-inertia-forms
+```
+
+:::
+
+It publishes `config/inertia-forms.php`, then prints the next steps: the Vue, React and Svelte packages to choose from, the Tailwind `@source` line, and `make:form`. A config you already published is kept; add `--force` to replace it. In Laravel Rust, the config is a Rust function in `src/config/inertia_forms.rs`.
 
 The service provider is registered automatically through Laravel package discovery. It adds the `erag:install-inertia-forms` and `make:form` Artisan commands and the `inertia-forms` config.
+
+In Laravel Rust, register the service provider and load the config yourself, in `src/app.rs`. Register every form that has a [remote select](/fields/combobox) or is a [wizard](/concepts/wizard) with `form::<…>()`, so the search and step-check routes can find it:
+
+::: code-group
+
+```php [Laravel (PHP)]
+// Nothing to do: Laravel discovers the service provider,
+// and the config is loaded from config/inertia-forms.php.
+```
+
+```rust [Laravel Rust]
+// src/app.rs
+use erag_inertia_forms::InertiaFormsServiceProvider;
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            // Add .form::<OnboardingForm>() for each wizard or remote-select form.
+            providers.add(InertiaFormsServiceProvider::new());
+        })
+        .with_config(|config, env| {
+            // src/config/mod.rs declares `pub mod inertia_forms;`.
+            config.set(crate::config::inertia_forms::inertia_forms(env));
+        })
+}
+```
+
+:::
 
 ## 2. Install the frontend package
 
@@ -95,9 +141,18 @@ The `@source` line is missing or the path is wrong. Fix the path and restart `np
 
 The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines and an `inertia-forms-development` skill. If your app uses Boost, load them into your agent (Claude Code, Cursor, Codex, and others):
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 php artisan boost:install
 ```
+
+```bash [Laravel Rust]
+# Boost is for PHP apps. The Rust crate ships no agent guidelines yet:
+# point your agent at the crate's README and these docs from AGENTS.md.
+```
+
+:::
 
 Already set up Boost? Run `php artisan boost:update --discover` to pick up the new package.
 
@@ -105,12 +160,16 @@ Already set up Boost? Run `php artisan boost:update --discover` to pick up the n
 
 `erag:install-inertia-forms` already published it. To publish (or re-publish) it by hand:
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 php artisan vendor:publish --tag=inertia-forms-config
 ```
 
+```bash [Laravel Rust]
+laravel erag:install-inertia-forms --force
+```
+
+:::
+
 `make:form` needs nothing published; it uses the stub inside the package. See [Artisan Command and Config](/reference/artisan-config) for both.
-
-## Next step
-
-Build your first form in the [Quick Start](/guide/quick-start).

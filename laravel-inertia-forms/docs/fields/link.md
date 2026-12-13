@@ -29,7 +29,7 @@ Try it on the **Landing page** and **All fields** forms in the [Live Demo](/demo
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ A plain URL input. The submitted value is a string.
 
 <Example id="fields/link/basic">
 
-<<< @/../examples/fields/link/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/link/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/link/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ A plain URL input. The submitted value is a string.
 
 <Example id="fields/link/structured">
 
-<<< @/../examples/fields/link/structured.php#example
+::: code-group
+
+<<< @/../examples/fields/link/structured.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/link/structured.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ The documentation link must start with `https://`; type a URL without it to see 
 
 <Example id="fields/link/schemes">
 
-<<< @/../examples/fields/link/schemes.php#example
+::: code-group
+
+<<< @/../examples/fields/link/schemes.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/link/schemes.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -75,6 +93,8 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 ### `withLabel(bool $withLabel = true, ?string $placeholder = null)`
 
 Add an input for the link text. The optional placeholder is shown in that input. Turns on structured mode.
+
+In Laravel Rust, set that placeholder with `label_placeholder()`.
 
 ### `withTarget(bool $withTarget = true)`
 
@@ -96,11 +116,21 @@ Reject URLs typed without a scheme, like `example.test/docs`. The message names 
 
 The schemes a URL may use. Defaults to `http` and `https`. Accepts several strings or an array; `'https://'` and `'HTTPS'` are both read as `https`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Link::make('support')->allowedSchemes('https', 'mailto');
 
 Link::make('docs')->requireScheme()->allowedSchemes(['https']);
 ```
+
+```rust [Laravel Rust]
+Link::make("support").allowed_schemes(["https", "mailto"]);
+
+Link::make("docs").require_scheme().allowed_schemes(["https"]);
+```
+
+:::
 
 For `http` and `https` URLs the host must be a real domain with a dot, like `erag.in`. Other schemes, such as `mailto:`, are only checked for the scheme.
 
@@ -134,10 +164,20 @@ In structured mode the link text and target are named after the field label in m
 - Plain mode: a string, like `'https://erag.in/docs'`. Empty value: `''`.
 - Structured mode: an array with `url` and only the keys you turned on:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form->validated('cta');
 // ['url' => 'https://erag.in', 'label' => 'Get started', 'target' => '_blank']
 ```
+
+```rust [Laravel Rust]
+let values = CtaForm::make().validate(&mut request).await?;
+let cta = &values["cta"];
+// {"url": "https://erag.in", "label": "Get started", "target": "_blank"}
+```
+
+:::
 
 Empty value in structured mode: `['url' => '', 'label' => '', 'target' => '']` (again only the enabled keys). An empty `target` means no choice was made; treat it like `_self`.
 

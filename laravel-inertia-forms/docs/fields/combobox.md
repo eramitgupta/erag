@@ -31,7 +31,7 @@ head:
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -39,7 +39,13 @@ One required value from a key → label array.
 
 <Example id="fields/combobox/basic">
 
-<<< @/../examples/fields/combobox/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/combobox/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/combobox/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -49,7 +55,13 @@ Options given as arrays can carry a description and a `disabled` flag. `clearabl
 
 <Example id="fields/combobox/descriptions">
 
-<<< @/../examples/fields/combobox/descriptions.php#example
+::: code-group
+
+<<< @/../examples/fields/combobox/descriptions.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/combobox/descriptions.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -61,7 +73,13 @@ For lists too long to send with the page, such as users or products, use [`searc
 
 <Example id="fields/combobox/multiple-searchable">
 
-<<< @/../examples/fields/combobox/multiple-searchable.php#example
+::: code-group
+
+<<< @/../examples/fields/combobox/multiple-searchable.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/combobox/multiple-searchable.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -92,49 +110,107 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The list of choices. See [Option formats](#option-formats) below.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('status')->options(['draft' => 'Draft', 'published' => 'Published']);
 ```
+
+```rust [Laravel Rust]
+Combobox::make("status").options([("draft", "Draft"), ("published", "Published")]);
+```
+
+:::
 
 ### `multiple(bool $multiple = true)`
 
 Allow more than one value. The value becomes an array, and selected options show as chips.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('languages')->multiple()->options(['en' => 'English', 'hi' => 'Hindi', 'fr' => 'French']);
 ```
+
+```rust [Laravel Rust]
+Combobox::make("languages")
+    .multiple()
+    .options([("en", "English"), ("hi", "Hindi"), ("fr", "French")]);
+```
+
+:::
 
 ### `searchable(bool $searchable = true)`
 
 Turn the field into a search box. Typing filters the list by label and description (case-insensitive), and "No results" is shown when nothing matches. Use it once a list gets long.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('timezone')->searchable()->options(timezone_identifiers_list());
 
 Combobox::make('skills')->multiple()->searchable()->options(['Laravel', 'Vue', 'React', 'Svelte']);
 ```
 
+```rust [Laravel Rust]
+Combobox::make("timezone").searchable().options(
+    laravel::time::tz::db()
+        .available()
+        .map(|name| name.to_string())
+        .collect::<Vec<_>>(),
+);
+
+Combobox::make("skills")
+    .multiple()
+    .searchable()
+    .options(["Laravel", "Vue", "React", "Svelte"]);
+```
+
+:::
+
 ### `clearable(bool $clearable = true)`
 
 Show a × button in the field once something is selected. Clicking it resets the value to `null` (or `[]` with `multiple()`).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('assignee')->options($users)->clearable();
 ```
+
+```rust [Laravel Rust]
+let users = User::all().await?;
+
+Combobox::make("assignee").options(json!(users)).clearable();
+```
+
+:::
 
 ### `placeholder(?string $placeholder)`
 
 Text shown while nothing is selected. Defaults to "Select an option", or "Search…" for a searchable combobox.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('role')->placeholder('Choose a role')->options([...]);
 ```
+
+```rust [Laravel Rust]
+Combobox::make("role")
+    .placeholder("Choose a role")
+    .options([("admin", "Admin"), ("editor", "Editor")]);
+```
+
+:::
 
 ### `searchUsing(Closure $callback)`
 
 Load options from the server as the user types, for lists that are too long to send with the page, like users or products. The callback receives the search text (an empty string when the list first opens) and returns options in any [option format](#option-formats). It also makes the field `searchable()`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use App\Models\User;
 
 Combobox::make('author_id')
@@ -158,7 +234,46 @@ Combobox::make('author_id')
         ]));
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::SelectOption;
+
+use crate::models::User;
+
+Combobox::make("author_id")
+    .label("Author")
+    .search_using(|search: String| async move {
+        User::query()
+            .filter(User::name.contains(search))
+            .order_by(User::name)
+            .limit(20)
+            .get()
+            .await
+            .map(|users| {
+                users
+                    .iter()
+                    .map(|user| SelectOption::new(user.id, &user.name).description(&user.email))
+                    .collect::<Vec<_>>()
+            })
+    })
+    .selected_options_using(|ids: Vec<Value>| async move {
+        let ids: Vec<i64> = ids
+            .iter()
+            .filter_map(|id| id.as_i64().or_else(|| id.as_str()?.parse().ok()))
+            .collect();
+
+        User::query().filter(User::id.is_in(ids)).get().await.map(|users| {
+            users
+                .iter()
+                .map(|user| SelectOption::new(user.id, &user.name).description(&user.email))
+                .collect::<Vec<_>>()
+        })
+    });
+```
+
+:::
+
 - You don't write a route. The package registers one endpoint (`POST /_inertia-forms/search`). Each request carries an encrypted form class name, so only your own form classes can be searched, and the form's and field's [authorization](/concepts/authorization) checks run on every request.
+- In Laravel Rust, register the form with the service provider, as in `InertiaFormsServiceProvider::new().form::<PostForm>()`, so the endpoint can build it (see [Installation](/guide/installation)).
 - Requests wait until the user pauses typing (250 ms), and older requests are cancelled. "Searching…" shows while the first results load.
 - The endpoint rebuilds the form with `YourForm::make()`, so the callback must not depend on a bound model or constructor arguments.
 - Only top-level fields can search remotely. A `searchUsing()` combobox inside a [Blocks](/fields/blocks) or [Repeater](/fields/repeater) item is not supported yet.
@@ -178,20 +293,39 @@ Without it, a remote combobox has no options rule, so add your own, for example 
 
 **Key → label array**
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->options(['admin' => 'Administrator', 'editor' => 'Editor'])
 // value "admin", label "Administrator"
 ```
 
+```rust [Laravel Rust]
+Combobox::make("role").options([("admin", "Administrator"), ("editor", "Editor")]);
+// value "admin", label "Administrator"
+```
+
+:::
+
 **Plain list** (value and label are the same)
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->options(['S', 'M', 'L', 'XL'])
 ```
 
+```rust [Laravel Rust]
+Combobox::make("size").options(["S", "M", "L", "XL"]);
+```
+
+:::
+
 **List of arrays** with `value`/`label` (or `id`/`name`), plus optional `description` and `disabled`
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->options([
     ['value' => 'basic', 'label' => 'Basic'],
     ['value' => 'pro', 'label' => 'Pro', 'description' => 'For growing teams'],
@@ -199,16 +333,39 @@ Without it, a remote combobox has no options rule, so add your own, for example 
 ])
 ```
 
+```rust [Laravel Rust]
+Combobox::make("plan").options(json!([
+    {"value": "basic", "label": "Basic"},
+    {"value": "pro", "label": "Pro", "description": "For growing teams"},
+    {"value": "legacy", "label": "Legacy", "disabled": true},
+]));
+```
+
+:::
+
 **Collections and query results**
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->options(Category::pluck('name', 'id'))           // id => name
 ->options(User::all(['id', 'name']))                // uses id and name
 ```
 
+```rust [Laravel Rust]
+let categories: Vec<_> = Category::all().await?.into_iter().map(|c| (c.id, c.name)).collect();
+
+Combobox::make("category_id").options(categories); // id => name
+Combobox::make("author_id").options(json!(User::all().await?)); // uses id and name
+```
+
+:::
+
 **Enum class**
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 enum Plan: string
 {
     case Free = 'free';
@@ -224,13 +381,62 @@ enum Plan: string
 // value "free", label "Free plan"
 ```
 
+```rust [Laravel Rust]
+use serde::Serialize;
+
+#[derive(Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Plan {
+    Free,
+    Team,
+}
+
+impl Choice for Plan {
+    fn cases() -> Vec<Self> {
+        vec![Self::Free, Self::Team]
+    }
+
+    fn label(&self) -> String {
+        match self {
+            Self::Free => "Free plan".into(),
+            Self::Team => "Team plan".into(),
+        }
+    }
+}
+
+Combobox::make("plan").options(Plan::options());
+// value "free", label "Free plan"
+```
+
+:::
+
 Backed enums use their value; pure enums use the case name. If the enum has a `label()` method it is used, otherwise the label is made from the case name (`InProgress` → "In progress"). A `description()` method, if present, fills the description.
+
+In Laravel Rust, the enum implements `Choice` and you pass `Plan::options()`: a case's value is what it serializes to, and `label()` and `description()` work as above.
 
 **Closure** (resolved when needed)
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->options(fn () => Tag::orderBy('name')->pluck('name', 'id'))
 ```
+
+```rust [Laravel Rust]
+let tags: Vec<_> = Tag::query()
+    .order_by(Tag::name)
+    .get()
+    .await?
+    .into_iter()
+    .map(|tag| (tag.id, tag.name))
+    .collect();
+
+Combobox::make("tag_id").options(tags);
+```
+
+:::
+
+In Laravel Rust, `options()` takes the options when the field is built, so load them first.
 
 Descriptions are shown under the label in the Combobox list, and by [Radio](/fields/radio) and [CheckboxGroup](/fields/checkbox-group) as cards.
 
@@ -243,11 +449,21 @@ With `searchUsing()`, the options rule below is replaced by a check against `sel
 | single | `Rule::in(<option values>)` |
 | `multiple()` | `array` on `name`, and `Rule::in(<option values>)` on `name.*` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('tags')->multiple()->options(['a', 'b']);
 // 'tags'   => ['nullable', 'array']
 // 'tags.*' => [Rule::in(['a', 'b'])]
 ```
+
+```rust [Laravel Rust]
+Combobox::make("tags").multiple().options(["a", "b"]);
+// "tags"   => [nullable, array]
+// "tags.*" => [one_of(["a", "b"])]
+```
+
+:::
 
 Your own rules from `->rules()` / `->rule()` are added to `name` (not to `name.*`).
 

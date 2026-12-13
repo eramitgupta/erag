@@ -23,11 +23,28 @@ head:
 
 `<Form>` takes the serialized form from Laravel and renders every fieldset and field. It keeps the form state with Inertia's `useForm`, submits to the form's action, and shows validation errors.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 return Inertia::render('Profile/Edit', [
     'form' => ProfileForm::make()->bind($request->user()),
 ]);
 ```
+
+```rust [Laravel Rust]
+use laravel::inertia::{self, Page, props};
+
+pub async fn edit(user: Authenticated<User>, request: Request) -> laravel::Result<Page> {
+    Ok(inertia::render(
+        "Profile/Edit",
+        props! {
+            form => ProfileForm::make().bind(&*user)?.to_props(&request).await?,
+        },
+    ))
+}
+```
+
+:::
 
 ::: code-group
 
@@ -70,7 +87,7 @@ export default function Edit({ form }: { form: FormSchema }) {
 | `form` | `form` | `form` | **Required.** The serialized form (`FormSchema`). |
 | `components` | `components` | `components` | Map of component name → component. Adds custom fields or replaces built-in ones. See [Custom Fields](/frontend/custom-fields). |
 | `class` | `className` | `class` | Extra classes on the `<form>` element. |
-| `accent` | `accent` | `accent` | Accent color, like `"#0f766e"`. Overrides `Form::accent()` from PHP. See [Accent color](#accent-color). |
+| `accent` | `accent` | `accent` | Accent color, like `"#0f766e"`. Overrides the form's `accent()` on the server. See [Accent color](#accent-color). |
 | `:on-before-submit` | `onBeforeSubmit` | `onBeforeSubmit` | Function called before the request is sent. Return `false` to cancel. See [Before submit](#before-submit). |
 | default slot | `children` | `children` snippet | Content rendered after the fields and before the default submit button. It can read the form state (`isDirty`, `processing`). See [Children](#children). |
 
@@ -218,7 +235,7 @@ In Vue, `@before-submit="checkDates"` works too, because Vue passes `@before-sub
 
 ## Accent color
 
-Buttons, focus rings, checked states, calendar selections, and chips use one accent color (indigo by default). Set it per form in PHP with [`accent()`](/concepts/form-class#form-options), or pass the `accent` prop. The prop wins when both are set.
+Buttons, focus rings, checked states, calendar selections, and chips use one accent color (indigo by default). Set it per form on the server with [`accent()`](/concepts/form-class#form-options), or pass the `accent` prop. The prop wins when both are set.
 
 ::: code-group
 

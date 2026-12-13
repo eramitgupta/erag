@@ -23,7 +23,9 @@ head:
 
 Show a field (or a whole fieldset) only when another field has a certain value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Combobox::make('contact_method')->options(['email' => 'Email', 'phone' => 'Phone']),
 
 TextInput::make('phone')
@@ -31,13 +33,23 @@ TextInput::make('phone')
     ->visibleWhen('contact_method', 'phone'),
 ```
 
+```rust [Laravel Rust]
+Combobox::make("contact_method").options([("email", "Email"), ("phone", "Phone")]);
+
+TextInput::make("phone")
+    .required()
+    .visible_when("contact_method", "phone");
+```
+
+:::
+
 The phone input appears only when "Phone" is selected.
 
 **When to use:** "Other, please specify" inputs, business-only sections, fields that depend on a toggle, and similar cases.
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Change the answers to watch fields appear and disappear, then submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Change the answers to watch fields appear and disappear, then submit to see the data your controller would receive.
 
 ### Basic
 
@@ -45,7 +57,13 @@ One condition per field: the radio decides whether you are asked for an email or
 
 <Example id="concepts/visibility/basic">
 
-<<< @/../examples/concepts/visibility/basic.php#example
+::: code-group
+
+<<< @/../examples/concepts/visibility/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/visibility/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +73,13 @@ A tour of the operators: `<` on a number, a list for "one of these", `contains` 
 
 <Example id="concepts/visibility/operators">
 
-<<< @/../examples/concepts/visibility/operators.php#example
+::: code-group
+
+<<< @/../examples/concepts/visibility/operators.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/visibility/operators.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -65,7 +89,13 @@ The Company fieldset only shows for business accounts. Inside it, the VAT number
 
 <Example id="concepts/visibility/sections">
 
-<<< @/../examples/concepts/visibility/sections.php#example
+::: code-group
+
+<<< @/../examples/concepts/visibility/sections.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/visibility/sections.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -82,7 +112,9 @@ That second point is important: `->required()` on a hidden field is ignored unti
 
 Both methods take the name of another field, then either a value or an operator and a value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // Equal to a value
 ->visibleWhen('type', 'business')
 
@@ -98,6 +130,24 @@ Both methods take the name of another field, then either a value or an operator 
 ->hiddenWhen('same_as_billing', true)
 ```
 
+```rust [Laravel Rust]
+// Equal to a value
+TextInput::make("company").visible_when("type", "business");
+
+// A list means "one of these"
+TextInput::make("state").visible_when("country", ["IN", "US"]);
+
+// Operator and value
+TextInput::make("license_number").visible_when("age", Op::Gte.value(18));
+TextInput::make("vip_note").visible_when("tags", Op::Contains.value("vip"));
+TextInput::make("reviewer").visible_when("status", Op::NotEq.value("draft"));
+
+// hidden_when() is the opposite of visible_when()
+Fieldset::make("Shipping address").hidden_when("same_as_billing", true);
+```
+
+:::
+
 | Arguments | Meaning |
 | --------- | ------- |
 | `('field', $value)` | Compare with `=`. |
@@ -106,26 +156,47 @@ Both methods take the name of another field, then either a value or an operator 
 
 An unknown operator throws an `InvalidArgumentException`.
 
-::: tip Operators without a value
+In Laravel Rust, the operators are the `Op` enum, so an unknown one doesn't compile: pass `Op::Gte.value(18)` for an operator with a value, and an `Op` such as `Op::NotEmpty` on its own for one without. A string such as `"not_empty"` is always a value to compare with.
+
+:::: tip Operators without a value
 `empty`, `not_empty`, `truthy`, and `falsy` don't need a value. Pass the operator on its own:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ->visibleWhen('bio', 'not_empty')
 ->hiddenWhen('newsletter', 'falsy')
 ```
 
-For boolean fields such as a [toggle](/fields/toggle), comparing with `true` also works: `->visibleWhen('has_company', true)`.
+```rust [Laravel Rust]
+TextInput::make("headline").visible_when("bio", Op::NotEmpty);
+TextInput::make("reason").hidden_when("newsletter", Op::Falsy);
+```
+
 :::
+
+For boolean fields such as a [toggle](/fields/toggle), comparing with `true` also works: `->visibleWhen('has_company', true)`.
+::::
 
 ## Multiple conditions
 
 Chain calls to add more conditions. **All** of them must pass.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('vat_number')
     ->visibleWhen('type', 'business')
     ->visibleWhen('country', 'in', ['DE', 'FR', 'IT']);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("vat_number")
+    .visible_when("type", "business")
+    .visible_when("country", Op::In.value(["DE", "FR", "IT"]));
+```
+
+:::
 
 There is no built-in "or" between separate conditions. For "one of these values" on the same field, pass an array.
 
@@ -133,15 +204,25 @@ There is no built-in "or" between separate conditions. For "one of these values"
 
 Use dot notation to depend on nested data:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('address.state')->visibleWhen('address.country', 'US');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("address.state").visible_when("address.country", "US");
+```
+
+:::
 
 ## Fieldsets
 
 Fieldsets support the same methods. When a fieldset is hidden, every field inside it is hidden and skipped during validation.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Fieldset::make('Company details')
     ->visibleWhen('account_type', 'business')
     ->fields([
@@ -150,17 +231,38 @@ Fieldset::make('Company details')
     ]);
 ```
 
+```rust [Laravel Rust]
+Fieldset::make("Company details")
+    .visible_when("account_type", "business")
+    .fields(fields![
+        TextInput::make("company_name").required(),
+        TextInput::make("vat_number"),
+    ]);
+```
+
+:::
+
 ## Clearing hidden values
 
 By default, a hidden field keeps whatever the user typed before it was hidden. Hidden fields are not validated, and their values are not included in `validated()`, but they are still sent with the request.
 
 Call `clearWhenHidden()` to reset the value to the field's empty value as soon as it becomes hidden in the browser:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('phone')
     ->visibleWhen('contact_method', 'phone')
     ->clearWhenHidden();
 ```
+
+```rust [Laravel Rust]
+TextInput::make("phone")
+    .visible_when("contact_method", "phone")
+    .clear_when_hidden();
+```
+
+:::
 
 This also applies when the field's fieldset becomes hidden.
 

@@ -25,7 +25,9 @@ head:
 
 **When to use:** settings that take effect as "on" or "off", like notifications or visibility flags.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Toggle;
 
 Toggle::make('notifications')
@@ -35,9 +37,22 @@ Toggle::make('notifications')
     ->default(true);
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::Toggle;
+use erag_inertia_forms::prelude::*;
+
+Toggle::make("notifications")
+    .label("Email notifications")
+    .on_label("On")
+    .off_label("Off")
+    .default(true);
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -45,7 +60,13 @@ A switch that starts on.
 
 <Example id="fields/toggle/basic">
 
-<<< @/../examples/fields/toggle/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/toggle/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/toggle/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +76,13 @@ The text next to the switch changes with its state.
 
 <Example id="fields/toggle/state-labels">
 
-<<< @/../examples/fields/toggle/state-labels.php#example
+::: code-group
+
+<<< @/../examples/fields/toggle/state-labels.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/toggle/state-labels.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -65,7 +92,13 @@ The account switch stores `active` / `paused` instead of a boolean. The email sw
 
 <Example id="fields/toggle/privacy-settings">
 
-<<< @/../examples/fields/toggle/privacy-settings.php#example
+::: code-group
+
+<<< @/../examples/fields/toggle/privacy-settings.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/toggle/privacy-settings.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -77,25 +110,49 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 Text shown next to the switch while it is on.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Toggle::make('public')->onLabel('Visible to everyone');
 ```
+
+```rust [Laravel Rust]
+Toggle::make("public").on_label("Visible to everyone");
+```
+
+:::
 
 ### `offLabel(?string $label)`
 
 Text shown next to the switch while it is off.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Toggle::make('public')->offLabel('Only you can see this');
 ```
+
+```rust [Laravel Rust]
+Toggle::make("public").off_label("Only you can see this");
+```
+
+:::
 
 ### `trueValue(mixed $value)` / `falseValue(mixed $value)`
 
 The values stored for "on" and "off". Defaults are `true` and `false`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Toggle::make('status')->trueValue('active')->falseValue('inactive');
 ```
+
+```rust [Laravel Rust]
+Toggle::make("status").true_value("active").false_value("inactive");
+```
+
+:::
 
 ## Validation rules
 
@@ -104,10 +161,19 @@ Toggle::make('status')->trueValue('active')->falseValue('inactive');
 | default (`true`/`false`) | `boolean` |
 | custom values | `Rule::in([trueValue, falseValue])` (a `null` value is left out) |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Toggle::make('status')->trueValue('active')->falseValue('inactive');
 // ['nullable', Rule::in(['active', 'inactive'])]
 ```
+
+```rust [Laravel Rust]
+Toggle::make("status").true_value("active").false_value("inactive");
+// [nullable, one_of(["active", "inactive"])]
+```
+
+:::
 
 As with [Checkbox](/fields/checkbox), `required()` means the switch must be on: it generates `['required', 'accepted']`, or `['required', Rule::in([<trueValue>])]` for custom values.
 

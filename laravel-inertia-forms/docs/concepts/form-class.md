@@ -23,7 +23,9 @@ head:
 
 Every form is a class that extends `Erag\InertiaForms\Form` and implements one method: `fields()`. The [Introduction](/guide/introduction#how-it-fits-together) shows where the class sits between your controller and `<Form>`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Submit;
 use Erag\InertiaForms\Fields\TextInput;
 use Erag\InertiaForms\Form;
@@ -42,11 +44,32 @@ class NewsletterForm extends Form
 }
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields;
+use erag_inertia_forms::fields::{Submit, TextInput};
+use erag_inertia_forms::prelude::*;
+
+#[derive(Default)]
+pub struct NewsletterForm;
+
+impl Form for NewsletterForm {
+    fn fields(&self) -> Vec<Item> {
+        fields![TextInput::make("email").email().required(), Submit::make("Subscribe")]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new().route(newsletter::subscribe, ())
+    }
+}
+```
+
+:::
+
 `fields()` returns a list of fields and [fieldsets](/concepts/fieldsets). Returning anything else throws a `LogicException`.
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -54,7 +77,13 @@ The smallest useful form: a target URL, one field and a button.
 
 <Example id="concepts/form-class/basic">
 
-<<< @/../examples/concepts/form-class/basic.php#example
+::: code-group
+
+<<< @/../examples/concepts/form-class/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/form-class/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -64,7 +93,13 @@ Everything set as a property can also be chained on the instance. Here the form 
 
 <Example id="concepts/form-class/options">
 
-<<< @/../examples/concepts/form-class/options.php#example
+::: code-group
+
+<<< @/../examples/concepts/form-class/options.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/form-class/options.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -74,7 +109,13 @@ Everything set as a property can also be chained on the instance. Here the form 
 
 <Example id="concepts/form-class/constructor">
 
-<<< @/../examples/concepts/form-class/constructor.php#example
+::: code-group
+
+<<< @/../examples/concepts/form-class/constructor.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/form-class/constructor.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -82,13 +123,23 @@ Everything set as a property can also be chained on the instance. Here the form 
 
 Use the static `make()` helper or `new`. Both work the same.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form = NewsletterForm::make();
 ```
 
+```rust [Laravel Rust]
+let form = NewsletterForm::make();
+```
+
+:::
+
 `make()` forwards its arguments to the constructor, so you can give your form a constructor:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 class InviteForm extends Form
 {
     public function __construct(private Team $team) {}
@@ -104,17 +155,70 @@ class InviteForm extends Form
 InviteForm::make($team);
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::FormInstance;
+use laravel::inertia::{self, Page, props};
+
+pub struct InviteForm {
+    pub roles: Vec<Role>,
+}
+
+impl Form for InviteForm {
+    fn fields(&self) -> Vec<Item> {
+        let roles: Vec<_> = self.roles.iter().map(|role| (role.id, role.name.clone())).collect();
+
+        fields![Combobox::make("role").options(roles)]
+    }
+}
+
+// fields() can't wait for the database, so the handler loads the team's roles first.
+pub async fn create(team: Team, request: Request) -> laravel::Result<Page> {
+    let roles = team.roles().get().await?;
+    let form = FormInstance::new(InviteForm { roles });
+
+    Ok(inertia::render(
+        "Teams/Invite",
+        props! {
+            form => form.to_props(&request).await?,
+        },
+    ))
+}
+```
+
+:::
+
+In Laravel Rust, `make()` takes no arguments: give the struct fields, fill them in the handler, and build the form with `FormInstance::new(...)`.
+
 When the form is resolved from the container (for example with the [`#[Validate]`](/concepts/validation#the-validate-attribute) attribute), constructor dependencies are injected by Laravel.
 
 ## Passing it to a page
 
 A form is `Arrayable` and `JsonSerializable`. Pass the instance as an Inertia prop:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 return Inertia::render('Newsletter', [
     'form' => NewsletterForm::make(),
 ]);
 ```
+
+```rust [Laravel Rust]
+use laravel::inertia::{self, Page, props};
+
+pub async fn create(request: Request) -> laravel::Result<Page> {
+    Ok(inertia::render(
+        "Newsletter",
+        props! {
+            form => NewsletterForm::make().to_props(&request).await?,
+        },
+    ))
+}
+```
+
+:::
+
+In Laravel Rust, the prop is the value `to_props(&request).await?` returns.
 
 The prop arrives in the page as a `FormSchema` object. See [Serialized Schema](/reference/schema) for its shape.
 
@@ -124,14 +228,37 @@ The prop arrives in the page as a `FormSchema` object. See [Serialized Schema](/
 
 Set the `$actionRoute` property, or call `route()`. The HTTP method is read from the route itself, so a `Route::put()` route submits with `PUT`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 protected ?string $actionRoute = 'posts.store';
 ```
 
-```php
+```rust [Laravel Rust]
+fn settings(&self) -> Settings {
+    Settings::new().route(posts::store, ())
+}
+```
+
+:::
+
+::: code-group
+
+```php [Laravel (PHP)]
 EditPostForm::make()->route('posts.update', $post);
 EditPostForm::make()->route('posts.update', ['post' => $post]);
 ```
+
+```rust [Laravel Rust]
+let post = Post::find_or_fail(1).await?;
+
+EditPostForm::make().route(posts::update, post.id).put();
+EditPostForm::make().route(posts::update, [("post", post.id)]).put();
+```
+
+:::
+
+In Laravel Rust, a route doesn't set the method, so add `.put()` or `.patch()` for an update route.
 
 The second argument is the route parameters. A single value is wrapped in an array for you.
 
@@ -141,13 +268,31 @@ You can also set default parameters with the `$actionRouteParameters` property.
 
 Set `$actionUrl` or call `url()`. Calling `url()` clears any named route.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 protected ?string $actionUrl = '/api/feedback';
 ```
 
-```php
+```rust [Laravel Rust]
+fn settings(&self) -> Settings {
+    Settings::new().url("/api/feedback")
+}
+```
+
+:::
+
+::: code-group
+
+```php [Laravel (PHP)]
 FeedbackForm::make()->url('/api/feedback')->put();
 ```
+
+```rust [Laravel Rust]
+FeedbackForm::make().url("/api/feedback").put();
+```
+
+:::
 
 ### HTTP method
 
@@ -163,6 +308,8 @@ When you use a URL, the method defaults to `post`. Change it with `method()` or 
 
 You can also set the `$method` property. For named routes, the explicit method is ignored because the route decides.
 
+In Laravel Rust, set it in `settings()`, as in `Settings::new().put()`, and it applies to named routes too.
+
 ::: tip File uploads with PUT or PATCH
 When a form has a [file upload](/fields/file-upload) and uses `put`, `patch`, or `delete`, the frontend sends a `POST` request with a `_method` field. Laravel treats it as the original method. You don't need to do anything.
 :::
@@ -177,7 +324,9 @@ When a form has a [file upload](/fields/file-upload) and uses `put`, `patch`, or
 | `accent(?string $color)` / `$accent`                              | `null`  | Accent color for this form's buttons, focus rings, and selected states, like `'#0f766e'`. `null` keeps the default indigo. See [Styling](/frontend/styling#accent-color). |
 | `wizard(bool $wizard = true, ?string $nextLabel = null, ?string $backLabel = null)` / `$wizard` | `false` | Show one fieldset at a time as a step, with Back and Continue buttons and a server check per step. See [Wizard](/concepts/wizard). |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ContactForm::make()
     ->resetOnSuccess()
     ->scrollToFirstError(false)
@@ -185,9 +334,21 @@ ContactForm::make()
     ->accent('#0f766e');
 ```
 
+```rust [Laravel Rust]
+ContactForm::make()
+    .reset_on_success(true)
+    .scroll_to_first_error(false)
+    .class("max-w-xl")
+    .accent("#0f766e");
+```
+
+:::
+
 Or as properties:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 class ContactForm extends Form
 {
     protected bool $resetOnSuccess = true;
@@ -197,6 +358,17 @@ class ContactForm extends Form
     protected ?string $accent = '#0f766e';
 }
 ```
+
+```rust [Laravel Rust]
+fn settings(&self) -> Settings {
+    Settings::new()
+        .reset_on_success(true)
+        .class("max-w-xl")
+        .accent("#0f766e")
+}
+```
+
+:::
 
 ## Helpful methods
 
@@ -212,11 +384,15 @@ class ContactForm extends Form
 | `hasFiles()` | `true` when the form contains a file upload. |
 | `getModel()` | The bound model or array. |
 
+In Laravel Rust, the form instance has `settings().action()`, `settings().method_name()`, `fieldsets()`, `field(name)`, `data()`, `rules(&data)` and `has_files()`, and no `getModel()`.
+
 ## Conditional building
 
 Forms and fields use Laravel's `Conditionable` and `Tappable` traits, so `when()`, `unless()`, and `tap()` are available:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ProfileForm::make()
     ->when($user->isAdmin(), fn (ProfileForm $form) => $form->resetOnSuccess());
 
@@ -224,7 +400,21 @@ TextInput::make('nickname')
     ->when($locked, fn (TextInput $field) => $field->disabled());
 ```
 
+```rust [Laravel Rust]
+let mut form = ProfileForm::make();
+if user.is_admin() {
+    form = form.reset_on_success(true);
+}
+
+let locked = true;
+TextInput::make("nickname").when(locked, |field| field.disabled());
+```
+
+:::
+
 Fields and fieldsets are also `Macroable`, so you can add your own fluent helpers with `Field::macro()`.
+
+In Laravel Rust, fields have `when()`, a form uses a plain `if`, and your own helpers go in an extension trait.
 
 ## Common field methods
 
@@ -249,7 +439,11 @@ Every field (except where noted on its page) supports these methods:
 | `clearable(bool $clearable = true)` | Show a × button that empties the value. Used by [TextInput](/fields/text-input#clearable-bool-clearable-true), [Combobox](/fields/combobox#clearable-bool-clearable-true), [DatePicker](/fields/date-picker#clearable-bool-clearable-true), [TimePicker](/fields/time-picker#clearable-bool-clearable-true), and [ColorPicker](/fields/color-picker#clearable-bool-clearable-true); other fields ignore it. |
 | `authorize(...)` / `authorizedWhen(...)` / `authorizedUnless(...)` | See [Authorization](/concepts/authorization). |
 
-```php
+In Laravel Rust, `required()`, `disabled()`, `readonly()`, `autofocus()`, `clear_when_hidden()` and `clearable()` take no argument, `default()` takes a value rather than a closure, and `rules()` takes a list of `Rule`s.
+
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('billing.first_name')
     ->label('First name')
     ->placeholder('Jane')
@@ -257,3 +451,14 @@ TextInput::make('billing.first_name')
     ->required()
     ->columnSpan(2);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("billing.first_name")
+    .label("First name")
+    .placeholder("Jane")
+    .help("As printed on your card.")
+    .required()
+    .column_span(2);
+```
+
+:::

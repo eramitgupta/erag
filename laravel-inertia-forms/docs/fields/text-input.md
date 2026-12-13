@@ -25,7 +25,9 @@ head:
 
 **When to use:** names, emails, passwords, amounts, short answers.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\TextInput;
 
 TextInput::make('name')->required()->maxLength(100);
@@ -33,9 +35,20 @@ TextInput::make('email')->email()->required();
 TextInput::make('price')->number()->min(0)->step(0.01)->prefix('$');
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::TextInput;
+use erag_inertia_forms::prelude::*;
+
+TextInput::make("name").required().max_length(100);
+TextInput::make("email").email().required();
+TextInput::make("price").number().min(0).step(0.01).prefix("$");
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -43,7 +56,13 @@ A required name with a length limit, and an email input that also adds the `emai
 
 <Example id="fields/text-input/basic">
 
-<<< @/../examples/fields/text-input/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/text-input/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/text-input/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -53,7 +72,13 @@ A required name with a length limit, and an email input that also adds the `emai
 
 <Example id="fields/text-input/types">
 
-<<< @/../examples/fields/text-input/types.php#example
+::: code-group
+
+<<< @/../examples/fields/text-input/types.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/text-input/types.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -63,7 +88,13 @@ A two-column block with autocomplete hints for the browser, a `tel()` field that
 
 <Example id="fields/text-input/contact">
 
-<<< @/../examples/fields/text-input/contact.php#example
+::: code-group
+
+<<< @/../examples/fields/text-input/contact.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/text-input/contact.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -75,106 +106,211 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 Set the HTML input type directly. The default is `text`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('code')->type('text');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("code").kind("text");
+```
+
+:::
 
 ### `email()`
 
 Shortcut for `type('email')`. Adds the `email` validation rule.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('email')->email();
 ```
+
+```rust [Laravel Rust]
+TextInput::make("email").email();
+```
+
+:::
 
 ### `password()`
 
 Shortcut for `type('password')`. Sets `autocomplete="current-password"` unless you set your own.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('password')->password()->autocomplete('new-password');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("password").password().autocomplete("new-password");
+```
+
+:::
 
 ### `number()`
 
 Shortcut for `type('number')`. Switches validation to `numeric` and uses `min()`/`max()` instead of `minLength()`/`maxLength()`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('quantity')->number()->min(1)->max(99);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("quantity").number().min(1).max(99);
+```
+
+:::
 
 ### `url()`
 
 Shortcut for `type('url')`. Adds the `url` validation rule.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('website')->url()->prefix('https://');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("website").url().prefix("https://");
+```
+
+:::
 
 ### `tel()`
 
 Shortcut for `type('tel')`. Mobile keyboards show a number pad.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('phone')->tel();
 ```
+
+```rust [Laravel Rust]
+TextInput::make("phone").tel();
+```
+
+:::
 
 ### `search()`
 
 Shortcut for `type('search')`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('keyword')->search();
 ```
+
+```rust [Laravel Rust]
+TextInput::make("keyword").search();
+```
+
+:::
 
 ### `minLength(?int $length)` / `maxLength(?int $length)`
 
 Minimum and maximum number of characters. Sets the HTML attributes and adds `min:`/`max:` rules (for non-number types).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('username')->minLength(3)->maxLength(20);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("username").min_length(3).max_length(20);
+```
+
+:::
 
 ### `min(int|float|null $value)` / `max(int|float|null $value)`
 
 Smallest and largest allowed number. Sets the HTML attributes and adds `min:`/`max:` rules (for `number()` only).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('age')->number()->min(18)->max(120);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("age").number().min(18).max(120);
+```
+
+:::
 
 ### `step(int|float|string|null $step)`
 
 The HTML `step` attribute, for example `0.01` for prices or `'any'`. It is not validated on the server.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('price')->number()->step(0.01);
 ```
+
+```rust [Laravel Rust]
+TextInput::make("price").number().step(0.01);
+```
+
+:::
 
 ### `prefix(?string $prefix)` / `suffix(?string $suffix)`
 
 Text shown inside the input box before or after the value. The text is only visual and is not part of the value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('domain')->prefix('https://')->suffix('.example.com');
 TextInput::make('budget')->number()->suffix('USD');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("domain").prefix("https://").suffix(".example.com");
+TextInput::make("budget").number().suffix("USD");
+```
+
+:::
 
 ### `autocomplete(?string $autocomplete)`
 
 The HTML `autocomplete` attribute.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('email')->email()->autocomplete('email');
 ```
+
+```rust [Laravel Rust]
+TextInput::make("email").email().autocomplete("email");
+```
+
+:::
 
 ### `clearable(bool $clearable = true)`
 
 Show a × button at the end of the input while it has text. Clicking it empties the value. The button is hidden when the field is disabled or read-only, and it works together with `prefix()` / `suffix()`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('keyword')->search()->clearable();
 ```
+
+```rust [Laravel Rust]
+TextInput::make("keyword").search().clearable();
+```
+
+:::
 
 ## Validation rules
 
@@ -189,10 +325,19 @@ TextInput::make('keyword')->search()->clearable();
 
 Every rule list starts with `required` or `nullable`. Example:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('name')->required()->maxLength(50);
 // ['required', 'string', 'max:50']
 ```
+
+```rust [Laravel Rust]
+TextInput::make("name").required().max_length(50);
+// [required, string, max_length(50)]
+```
+
+:::
 
 ## Value
 

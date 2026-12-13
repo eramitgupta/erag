@@ -27,7 +27,7 @@ head:
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -35,7 +35,13 @@ Five preset swatches and a starting color. The sliders and hex box are always th
 
 <Example id="fields/color-picker/basic">
 
-<<< @/../examples/fields/color-picker/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/color-picker/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/color-picker/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -45,7 +51,13 @@ Two required colors with their own swatches, and an optional highlight that star
 
 <Example id="fields/color-picker/theme">
 
-<<< @/../examples/fields/color-picker/theme.php#example
+::: code-group
+
+<<< @/../examples/fields/color-picker/theme.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/color-picker/theme.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -67,17 +79,33 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 Preset colors shown as clickable squares at the top of the dropdown. Clicking one sets the value. Use six-digit hex codes so they pass validation.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ColorPicker::make('label_color')->swatches(['#000000', '#ffffff', '#dc2626']);
 ```
+
+```rust [Laravel Rust]
+ColorPicker::make("label_color").swatches(["#000000", "#ffffff", "#dc2626"]);
+```
+
+:::
 
 ### `clearable(bool $clearable = true)`
 
 Show a × button in the field once a color is set. Clicking it resets the value to `''`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ColorPicker::make('highlight')->clearable();
 ```
+
+```rust [Laravel Rust]
+ColorPicker::make("highlight").clearable();
+```
+
+:::
 
 ### `placeholder(?string $placeholder)`
 
@@ -91,10 +119,19 @@ Text shown in the field while no color is set. Defaults to "Pick a color".
 
 Only six-digit hex colors with a leading `#` are accepted. Short codes like `#fff` and named colors are rejected.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ColorPicker::make('brand_color')->required();
 // ['required', 'regex:/^#[0-9a-fA-F]{6}$/']
 ```
+
+```rust [Laravel Rust]
+ColorPicker::make("brand_color").required();
+// [required, regex("^#[0-9a-fA-F]{6}$")]
+```
+
+:::
 
 ## Value
 
