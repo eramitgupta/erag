@@ -34,20 +34,31 @@ export function CodeInput({
   }
 
   function type(index: number, text: string) {
-    const digit = text.replace(/\D/g, '').slice(-1);
+    // `latest`, not `code`: a fast second digit can arrive before the new value comes back.
+    const current = latest.current;
+    const old = current[index] ?? '';
+    let digits = text.replace(/\D/g, '');
 
-    if (!digit) {
+    // The box already held a digit: keep only what was added to it. Several digits at once
+    // (autofill of a one-time code) fill the boxes that follow.
+    if (old && digits.length > 1) {
+      const at = digits.indexOf(old);
+      digits = at === -1 ? digits : digits.slice(0, at) + digits.slice(at + 1);
+    }
+
+    if (!digits) {
       return;
     }
 
-    const position = Math.min(index, code.length);
+    const position = Math.min(index, current.length);
     emit(
-      (code.slice(0, position) + digit + code.slice(position + 1)).slice(
-        0,
-        length,
-      ),
+      (
+        current.slice(0, position) +
+        digits +
+        current.slice(position + digits.length)
+      ).slice(0, length),
     );
-    focusBox(position + 1);
+    focusBox(position + digits.length);
   }
 
   function keydown(index: number, event: KeyboardEvent<HTMLInputElement>) {
