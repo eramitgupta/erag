@@ -134,6 +134,10 @@ use erag_inertia_forms::prelude::*;
 pub struct CreateUserForm;
 
 impl Form for CreateUserForm {
+    // The name the form's token holds, for a wizard or a remote select. Keep it when you rename
+    // or move the struct.
+    const KEY: &str = "create_user_form";
+
     fn fields(&self) -> Vec<Item> {
         fields![TextInput::make("name").required(), Submit::make("Save")]
     }
@@ -147,7 +151,7 @@ impl Form for CreateUserForm {
 
 :::
 
-Set `$actionRoute` to your route name and replace the fields. In Laravel Rust, set the route in `settings()`, and register the form with the service provider if it is a wizard or has a remote select (the command reminds you).
+Set `$actionRoute` to your route name and replace the fields. In Laravel Rust, set the route in `settings()`, and register the form with the service provider if it is a wizard or has a remote select (the command reminds you). The command names the form's `KEY` after its file, such as `create_user_form`.
 
 Use a slash for sub-folders:
 
@@ -274,7 +278,7 @@ The endpoint that [`Combobox::searchUsing()`](/fields/combobox#searchusing-closu
 
 Every request carries an encrypted form class, so only your form classes can be searched, and each form's `authorize()` checks still run.
 
-In Laravel Rust, the endpoint is in the `web` middleware group, and the config has `search_uri` and `search_per_minute` (the throttle limit) instead of `middleware`. Only forms registered with `InertiaFormsServiceProvider::new().form::<…>()` can be searched. To require a login, check it in the form's `authorize()`.
+In Laravel Rust, the endpoint is in the `web` middleware group, and the config has `search_uri` and `search_per_minute` (the throttle limit) instead of `middleware`. Only forms registered with `InertiaFormsServiceProvider::new().form::<…>()` can be searched, and the token holds the form's `KEY` rather than its type. To require a login, check it in the form's `authorize()`.
 
 ### `wizard`
 
@@ -289,4 +293,4 @@ Like the search endpoint, each request carries an encrypted form class. The endp
 
 A busy wizard sends one request per **Continue**, so raise the `throttle` limit if users hit it.
 
-In Laravel Rust, the config has `wizard_uri` and `wizard_per_minute` instead of `middleware`, the endpoint is in the `web` middleware group, and only wizard forms registered with the service provider answer. Raise `wizard_per_minute` if users hit the limit.
+In Laravel Rust, the config has `wizard_uri` and `wizard_per_minute` instead of `middleware`, the endpoint is in the `web` middleware group, and only wizard forms registered with the service provider answer, found by their `KEY`. Raise `wizard_per_minute` if users hit the limit.

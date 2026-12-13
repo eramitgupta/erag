@@ -273,7 +273,7 @@ Combobox::make("author_id")
 :::
 
 - You don't write a route. The package registers one endpoint (`POST /_inertia-forms/search`). Each request carries an encrypted form class name, so only your own form classes can be searched, and the form's and field's [authorization](/concepts/authorization) checks run on every request.
-- In Laravel Rust, register the form with the service provider, as in `InertiaFormsServiceProvider::new().form::<PostForm>()`, so the endpoint can build it (see [Installation](/guide/installation)).
+- In Laravel Rust, give the form a key, as in `const KEY: &str = "post";`, and register it with the service provider, as in `InertiaFormsServiceProvider::new().form::<PostForm>()`, so the endpoint can build it. The token holds only the key (see [Installation](/guide/installation)).
 - Requests wait until the user pauses typing (250 ms), and older requests are cancelled. "Searching…" shows while the first results load.
 - The endpoint rebuilds the form with `YourForm::make()`, so the callback must not depend on a bound model or constructor arguments.
 - Only top-level fields can search remotely. A `searchUsing()` combobox inside a [Blocks](/fields/blocks) or [Repeater](/fields/repeater) item is not supported yet.

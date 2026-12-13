@@ -7,6 +7,8 @@ use erag_inertia_forms::prelude::*;
 pub struct CheckoutForm;
 
 impl Form for CheckoutForm {
+    const KEY: &str = "checkout_form";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("Order")

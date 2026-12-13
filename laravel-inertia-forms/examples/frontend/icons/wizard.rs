@@ -7,6 +7,8 @@ use erag_inertia_forms::prelude::*;
 pub struct SignupWizardForm;
 
 impl Form for SignupWizardForm {
+    const KEY: &str = "signup_wizard_form";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("Account").icon("user").fields(fields![

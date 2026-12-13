@@ -209,6 +209,8 @@ impl OnboardingForm {
 }
 
 impl Form for OnboardingForm {
+    const KEY: &str = "onboarding";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Repeater::make("contacts")

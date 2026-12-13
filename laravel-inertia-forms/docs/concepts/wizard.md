@@ -73,6 +73,8 @@ use crate::http::handlers::signups;
 pub struct SignupForm;
 
 impl Form for SignupForm {
+    const KEY: &str = "signup";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("Account")
@@ -216,7 +218,7 @@ fn settings(&self) -> Settings {
 ::: warning Turn it on inside the class
 Step checks run on a package endpoint that rebuilds your form with `YourForm::make()`, without arguments, the same way [remote combobox search](/fields/combobox#searchusing-closure-callback) does. The endpoint only answers for forms that are a wizard **after** `make()`, so set `$wizard` (or call `wizard()` in the constructor) rather than calling `->wizard()` in a controller. For the same reason, the fields of a wizard must not depend on a bound model or on constructor arguments to decide their rules.
 
-In Laravel Rust, turn it on in the form's `settings()`, not on the instance in a handler, and register the form with the service provider in `src/app.rs`, as in `InertiaFormsServiceProvider::new().form::<SignupForm>()`: the endpoint only rebuilds registered forms.
+In Laravel Rust, turn it on in the form's `settings()`, not on the instance in a handler. Give the form a key, as in `const KEY: &str = "signup";`, and register it with the service provider in `src/app.rs`, as in `InertiaFormsServiceProvider::new().form::<SignupForm>()`: the endpoint only rebuilds registered forms, and finds them by key.
 :::
 
 ## Steps
@@ -240,7 +242,7 @@ A package icon name shown for the step in the stepper, for example `user`. It ha
 
 ## How a step is checked
 
-Continue posts to `POST /_inertia-forms/validate-step` with an encrypted form token, the step index and the current data. The package:
+Continue posts to `POST /_inertia-forms/validate-step` with an encrypted form token, the step index and the current data. In Laravel Rust, the token holds the form's `KEY`, so renaming or moving the struct keeps it working. The package:
 
 1. decrypts the form class and rejects anything that isn't one of your `Form` classes (404),
 2. builds the form with `make()` and checks that it is a wizard (404) and that its `authorize()` passes (403),

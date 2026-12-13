@@ -7,6 +7,8 @@ use erag_inertia_forms::prelude::*;
 pub struct SupportRequestForm;
 
 impl Form for SupportRequestForm {
+    const KEY: &str = "support_request_form";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("About you").fields(fields![

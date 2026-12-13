@@ -55,7 +55,9 @@ It publishes `config/inertia-forms.php`, then prints the next steps: the Vue, Re
 
 The service provider is registered automatically through Laravel package discovery. It adds the `erag:install-inertia-forms` and `make:form` Artisan commands and the `inertia-forms` config.
 
-In Laravel Rust, register the service provider and load the config yourself, in `src/app.rs`. Register every form that has a [remote select](/fields/combobox) or is a [wizard](/concepts/wizard) with `form::<…>()`, so the search and step-check routes can find it:
+In Laravel Rust, register the service provider and load the config yourself, in `src/app.rs`. Register every form that has a [remote select](/fields/combobox) or is a [wizard](/concepts/wizard) with `form::<…>()`, so the search and step-check routes can find it.
+
+Give each of those forms a key, such as `const KEY: &str = "onboarding";` in its `impl Form`. The token the browser sends holds only that key, so renaming or moving the struct doesn't break pages that are already open. The application doesn't boot if a registered form has no key, or if two registered forms share one:
 
 ::: code-group
 

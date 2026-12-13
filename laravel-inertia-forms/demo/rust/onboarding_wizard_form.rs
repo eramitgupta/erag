@@ -9,6 +9,8 @@ use laravel::validation::Rule;
 pub struct OnboardingWizardForm;
 
 impl Form for OnboardingWizardForm {
+    const KEY: &str = "onboarding_wizard_form";
+
     fn fields(&self) -> Vec<Item> {
         fields![
             Fieldset::make("Account")
