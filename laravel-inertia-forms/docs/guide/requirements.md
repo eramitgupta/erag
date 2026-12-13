@@ -1,6 +1,6 @@
 ---
 title: 'Requirements'
-description: 'Versions needed to use Laravel Inertia Forms: PHP 8.3+ and Laravel 13, or Rust 1.99+ and Laravel Rust 0.3, with Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19, or Svelte 5.'
+description: 'Versions Laravel Inertia Forms needs: PHP 8.3+ and Laravel 13, or Rust 1.99+ and Laravel Rust 0.3, with Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19 or Svelte 5.'
 head:
     - - meta
       - name: robots
