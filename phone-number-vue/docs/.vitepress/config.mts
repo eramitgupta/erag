@@ -13,7 +13,7 @@ const siteUrl = `${siteOrigin}${siteBase}`
 const siteName = 'Phone Number Vue'
 const packageName = '@erag/phone-number-vue'
 const codeRepository = 'https://github.com/eramitgupta/phone-number-vue'
-const socialImage = 'https://erag.in/og-image-erag.png'
+const socialImage = `${siteUrl}/social-banner.png`
 const markdownSourceBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-vue/docs'
 
 const softwareId = `${siteUrl}/#software`

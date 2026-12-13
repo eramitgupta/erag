@@ -14,7 +14,7 @@ const siteUrl = `${siteOrigin}${siteBase}`
 const siteName = 'Laravel PWA'
 const packageName = 'erag/laravel-pwa'
 const codeRepository = 'https://github.com/eramitgupta/laravel-pwa'
-const socialImage = 'https://erag.in/og-image-erag.png'
+const socialImage = `${siteUrl}/social-banner.png`
 const markdownSourceBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/laravel-pwa/docs'
 
 const softwareId = `${siteUrl}/#software`

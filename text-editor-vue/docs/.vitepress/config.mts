@@ -13,7 +13,7 @@ const siteUrl = `${siteOrigin}${siteBase}`;
 const siteName = 'Text Editor Vue';
 const packageName = '@erag/text-editor-vue';
 const codeRepository = 'https://github.com/eramitgupta/text-editor-vue';
-const socialImage = 'https://erag.in/og-image-erag.png';
+const socialImage = `${siteUrl}/social-banner.png`;
 const markdownSourceBase =
     'https://raw.githubusercontent.com/eramitgupta/erag/main/text-editor-vue/docs';
 

@@ -16,7 +16,7 @@ const siteUrl = `${siteOrigin}${siteBase}`;
 const siteName = 'Text Editor React';
 const packageName = '@erag/text-editor-react';
 const codeRepository = 'https://github.com/the-erag/text-editor-react';
-const socialImage = 'https://erag.in/og-image-erag.png';
+const socialImage = `${siteUrl}/social-banner.png`;
 const markdownSourceBase =
     'https://raw.githubusercontent.com/eramitgupta/erag/main/text-editor-react/docs';
 

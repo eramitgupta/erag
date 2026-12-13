@@ -18,7 +18,7 @@ const siteUrl = `${siteOrigin}${siteBase}`
 const siteName = 'Vue Toastification'
 const packageName = '@erag/vue-toastification'
 const codeRepository = 'https://github.com/eramitgupta/vue-toastification'
-const socialImage = 'https://erag.in/og-image-erag.png'
+const socialImage = `${siteUrl}/social-banner.png`
 const markdownSourceBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/vue-toastification/docs'
 
 const softwareId = `${siteUrl}/#software`
