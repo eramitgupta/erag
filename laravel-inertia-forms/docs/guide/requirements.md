@@ -1,6 +1,6 @@
 ---
 title: 'Requirements'
-description: 'Versions Laravel Inertia Forms needs: PHP 8.3+ and Laravel 13, or Rust 1.99+ and Laravel Rust 0.3, with Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19 or Svelte 5.'
+description: 'Versions Laravel Inertia Forms needs: PHP 8.3+ and Laravel 13, or Rust 1.99+ and Laravel Rust 0.4, with Inertia 3, Tailwind CSS 4, and Vue 3.5+, React 19 or Svelte 5.'
 head:
     - - meta
       - name: robots
@@ -42,7 +42,7 @@ The server side comes in two versions: the Composer package for Laravel (PHP), a
 | Dependency   | Version                      |
 | ------------ | ---------------------------- |
 | Rust         | 1.99 or newer (edition 2024) |
-| Laravel Rust | `laravel-rust` 0.3.x         |
+| Laravel Rust | `laravel-rust` 0.4.x         |
 | Inertia.js   | 3.x client adapter           |
 | Tailwind CSS | 4.x                          |
 
@@ -79,11 +79,11 @@ These come from the package's Composer constraints on Packagist, its `Cargo.toml
 </template>
 <template #rust>
 
-**`laravel-rust-inertia-forms`** (Cargo). Release `0.0.1` requires Rust 1.99 and:
+**`laravel-rust-inertia-forms`** (Cargo). Release `0.0.2` requires Rust 1.99 and:
 
 | Crate | Version |
 | ----- | ------- |
-| `laravel-rust` | `0.3` |
+| `laravel-rust` | `0.4` |
 | `serde`, `serde_json` | `1` |
 
 </template>
@@ -143,7 +143,7 @@ You are ready when `php -v` reports 8.3 or higher, `laravel/framework` is 13.x, 
 </template>
 <template #rust>
 
-You are ready when `rustc` reports 1.99 or higher, `laravel-rust` is 0.3.x, and npm lists your framework, a 3.x Inertia adapter and Tailwind 4.x.
+You are ready when `rustc` reports 1.99 or higher, `laravel-rust` is 0.4.x, and npm lists your framework, a 3.x Inertia adapter and Tailwind 4.x.
 
 </template>
 </StackTabs>
@@ -160,7 +160,7 @@ You are ready when `rustc` reports 1.99 or higher, `laravel-rust` is 0.3.x, and 
 <template #rust>
 
 - **Rust below 1.99.** Cargo stops and says the crate requires a newer `rustc`. Run `rustup update`.
-- **`laravel-rust` 0.2 or older.** Cargo builds a second copy of `laravel-rust` for the crate, and `providers.add(InertiaFormsServiceProvider::new())` fails to compile because the provider is for the other copy. Upgrade your app to 0.3.
+- **`laravel-rust` 0.3 or older.** Cargo builds a second copy of `laravel-rust` for the crate, and `providers.add(InertiaFormsServiceProvider::new())` fails to compile because the provider is for the other copy. Upgrade your app to 0.4, or stay on release `0.0.1`, which requires `laravel-rust` 0.3.
 
 </template>
 </StackTabs>
@@ -171,5 +171,5 @@ With either server:
 - **Tailwind missing, Tailwind 3, or a wrong `@source` path.** The install succeeds, but the forms render without styles because Tailwind never generates the classes the components use. See [Styling](/frontend/styling).
 
 ::: warning Older versions
-Laravel 12 and below, Inertia 1.x or 2.x, and `laravel-rust` 0.2 or older are not supported. The PHP package requires `illuminate/*` `^13.0`, and the crate requires `laravel-rust` `0.3`.
+Laravel 12 and below, Inertia 1.x or 2.x, and `laravel-rust` 0.2 or older are not supported. The PHP package requires `illuminate/*` `^13.0`, and the crate requires `laravel-rust` `0.4` (release `0.0.1` requires `0.3`).
 :::

@@ -13,7 +13,7 @@ const packages = [
 
 const stack = [
     { name: 'Laravel', version: '13', logo: 'laravel' },
-    { name: 'Laravel Rust', version: '0.3', logo: 'rust' },
+    { name: 'Laravel Rust', version: '0.4', logo: 'rust' },
     { name: 'Inertia', version: '3', logo: 'inertia' },
     { name: 'Vue', version: '3.5', logo: 'vue' },
     { name: 'React', version: '19', logo: 'react' },
