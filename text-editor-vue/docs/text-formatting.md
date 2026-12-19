@@ -77,6 +77,8 @@ const editorConfig: EditorInit = {
 | **Justify**           | `alignjustify`  | Justifies text across full container width.                                                                   |
 | **Remove Formatting** | `removeformat`  | Strips inline formatting, styles, and tags from selection.                                                    |
 
+The **Blocks**, **Font Family**, and **Font Size** dropdowns follow the caret: they show the block type, font family, and font size of the text where the caret is, and their placeholder when the text has none. The **Alignment** button shows the icon of the current alignment. **Remove color** in the text and background color pickers removes the color instead of setting black or transparent.
+
 The Format menubar also provides **Inline code** and **Line height**. The current inline-code action changes the selected block to `<pre>`. Line-height choices come from `lineHeightFormats`, are available from both the toolbar and menubar, and are applied as an inline `line-height` style.
 
 ```ts
