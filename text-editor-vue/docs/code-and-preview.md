@@ -65,6 +65,7 @@ Clicking the **Source Code** (`code`) button or opening **Tools → Source code*
 - Displays raw sanitized HTML structure.
 - Allows developers or power users to inspect and directly edit HTML tags.
 - Applying changes re-sanitizes and updates the active editor canvas.
+- Applying also repairs broken HTML: loose text is wrapped in paragraphs, stray `<div>` elements become paragraphs, inline tags such as `<b>` are closed around blocks instead of wrapping lists or tables, a repeated tag such as `<b><b>` is reduced to one, and blocks are lifted out of `<p>` and headings. The text itself is kept.
 
 Source editing is enabled by default. To keep the dialog available for HTML inspection while preventing changes, set:
 
