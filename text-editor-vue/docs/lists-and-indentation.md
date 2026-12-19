@@ -74,6 +74,8 @@ In a table cell, `Tab` and `Shift+Tab` move between cells rather than changing i
 
 Selecting a preview creates or updates the current list and applies its `list-style-type`. Arrow keys navigate the preview grid, `Home` and `End` jump to the first or last style, and `Escape` closes it.
 
+When the caret is already in that kind of list, the dropdown also shows **Remove list**. It turns the selected list items back into paragraphs. The option is not shown in a bulleted list's Numbered dropdown, or the other way round.
+
 ---
 
 ## Interactive checklists
@@ -81,7 +83,8 @@ Selecting a preview creates or updates the current list and applies its `list-st
 Add `checklist` to the toolbar and keep the `lists` plugin enabled. The same action is also available through **Insert → Checklist**.
 
 - Clicking the command converts the current unordered list into a checklist.
-- Clicking it again inside an active checklist converts the content back to a normal unordered list.
+- Clicking it again inside an active checklist turns only the selected items back into paragraphs. Other items stay in the checklist and keep their ticks.
+- It works on the whole selection, including **Ctrl+A** / **Cmd+A**.
 - Every item contains a native checkbox whose checked state is persisted in the editor HTML.
 - `Enter` after a non-empty item creates the next checklist item.
 - `Enter` on an empty checklist item exits the list and creates a paragraph.
