@@ -59,8 +59,8 @@ const noMenubarConfig: EditorInit = {
 
 | Menu Name     | Configuration Keyword | Sub-menu Items and Features                                                                                                                       |
 | :------------ | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File**      | `'file'`              | **New document**, **Print**, and **Preview**.                                                                                                   |
-| **Edit**      | `'edit'`              | **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Paste as plain text**, **Select all**, and **Find and replace**.                            |
+| **File**      | `'file'`              | **Print** and **Preview**.                                                                                                                      |
+| **Edit**      | `'edit'`              | **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Paste as plain text**, and **Find and replace**.                                            |
 | **View**      | `'view'`              | **Source code**, **Preview**, and **Fullscreen**.                                                                                               |
 | **Insert**    | `'insert'`            | **Image**, **Link**, **Media**, **Table**, **Checklist**, **Special character**, **Emoji**, **Horizontal line**, **Anchor**, and **Date/time**. |
 | **Merge tag** | `'merge-tags'`        | Triggers the right slide-out panel for grouped merge tags (`client.name`, `proposal.number`, etc.).                                             |
@@ -78,7 +78,6 @@ The Insert menu items are explained in more detail in [links and anchors](./link
 
 ### 1. File Menu (`'file'`)
 
-- **New document**: Clears canvas content.
 - **Preview**: Opens the view-only modal dialog.
 - **Print**: Triggers browser print dialog for sanitized canvas content.
 
@@ -87,8 +86,11 @@ The Insert menu items are explained in more detail in [links and anchors](./link
 - **Undo / Redo**: Step back or forward through history.
 - **Cut / Copy / Paste**: Standard clipboard operations.
 - **Paste as plain text**: Inserts clipboard text without copied HTML formatting.
-- **Select all**: Selects all text inside the canvas.
 - **Find and replace**: Opens the `Ctrl+F` search and replace modal.
+
+The Edit menu has no **Select all** item. Use `Ctrl+A` / `Cmd+A` in the editor, or call the exposed `selectAll()` method.
+
+Menus work from the keyboard: arrow keys move between items, `ArrowRight`, `Enter` or `Space` opens a submenu, `Escape` or `ArrowLeft` closes only the submenu and returns to its parent item, and `Escape` in a menu closes it and puts focus back on its menubar button.
 
 ### 3. View Menu (`'view'`)
 
