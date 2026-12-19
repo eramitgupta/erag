@@ -57,7 +57,7 @@ When a table or table cell is focused inside the editor canvas, the Table menu u
 - **Row Operations**: Insert row above, Insert row below, Delete row.
 - **Column Operations**: Insert column before, Insert column after, Delete column.
 - **Table Deletion**: Delete entire table.
-- **Cell Operations**: Cell properties, merge cells, and split cells.
+- **Cell Operations**: Cell properties, merge cells, and split cells. Shift+click or drag selects a rectangle of cells by their visual position; a merged cell the rectangle partly covers is taken in whole. Split cell works on cells merged across columns and across rows. The editor writes `colspan` and `rowspan` only when the span is larger than 1.
 - **Table Properties**: Width, cell padding, borders, colors, and alignment through the properties dialog.
 
 Table-only actions remain disabled until the current selection is inside a table. Press `Tab` or `Shift+Tab` inside a cell to move forward or backward through table cells. In lists, those keys indent and outdent instead; see [lists and indentation](./lists-and-indentation.html).
