@@ -42,6 +42,8 @@ Normal paste handling:
 
 - Preserves allowlisted headings, lists, links, images, tables, and inline formatting.
 - Sanitizes pasted HTML before insertion when `sanitize` is enabled.
+- Cleans markup copied from web pages: `id` attributes, the site's own classes, comments, page fonts, near-black text colors, and white or transparent backgrounds are removed. Text color, background color, bold, italic, underline, alignment, list style, indentation, and image/table sizes are kept.
+- Repairs the pasted structure, so a block is never left inside a paragraph or inline tag.
 - Converts plain-text line breaks to `<br>` elements.
 - Uploads pasted image files when `pasteImages`, `automaticUploads`, and an uploader are configured.
 - Never throws into the consumer application when clipboard permission is denied.
@@ -74,8 +76,8 @@ The toolbar measures its available width with `ResizeObserver`. Complete toolbar
 Clicking **More** adds the hidden groups as a second toolbar row directly below the primary row. It is not a floating popup. The expanded row:
 
 - Uses the same buttons, selects, group separators, active states, and disabled states as the primary toolbar.
-- Remains open while the user clicks or continues typing in the editable canvas.
-- Closes when **More** is toggled again or the user interacts outside the editor toolbar/content area.
+- Stays open until **More** is clicked again. Clicking in the canvas, elsewhere on the page, or in a dialog does not close it; only small popovers such as the color or case menus close on an outside click.
+- Is remembered across page reloads. The open or closed state is stored in the browser's `localStorage` under `erag-editor:toolbar-more-open`. The value is only read as `true` or `false` and is never sent to the server. If storage is blocked, the row still works and starts closed after a reload.
 - Opens alignment, line-height, color, list-style, and case-change popovers from the selected control as usual.
 
 The menubar responds to the editor container width rather than only the viewport width. Menu entries wrap inside the editor, and widths at or below `420px` use compact icon-only buttons with accessible labels and native title tooltips. The editor itself can shrink below the previous `260px` minimum without forcing horizontal page overflow.
@@ -95,7 +97,7 @@ With `statusbar: true`, the bottom bar shows:
 - The configurable `helpShortcutText`.
 - A resize handle when `resize` is enabled.
 
-**Tools → Word count** opens detailed document and selection statistics for words, characters with spaces, and characters without spaces.
+**Tools → Word count** opens detailed document and selection statistics for words, characters with spaces, and characters without spaces. The document counts use the same text as the status bar, so both show the same word and character totals. Counts are read from the document tree without a page layout, which keeps typing fast in long documents; the detailed dialog counts are only worked out while it is open.
 
 ```ts
 const editorConfig: EditorInit = {
