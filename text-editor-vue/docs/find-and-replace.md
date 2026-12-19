@@ -67,7 +67,7 @@ Navigate to **Edit → Find and replace** or press `Ctrl+F` / `Cmd+F` while the 
 3. **Match Case Checkbox**: Toggle case-sensitive matching.
 4. **Whole Word Checkbox**: Exclude partial-word matches.
 5. **Find Next / Previous**: Step through matching occurrences in the document canvas.
-6. **Replace**: Replaces the current occurrence.
+6. **Replace**: Replaces the current occurrence: the match reached with Next or Previous, or a match the user selected by hand.
 7. **Replace All**: Replaces all matching occurrences and updates the document.
 
 Previous and Next use the browser selection to show the active match. The editor does not insert permanent highlight spans into the saved HTML.
