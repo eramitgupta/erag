@@ -1,6 +1,6 @@
 ---
-title: "Lists and Checklists in Vue 3 Editor"
-description: "Give Vue 3 users styled bullet and number lists, checklists that keep their state in v-model HTML, nested items, and indent controls set via :init."
+title: "Vue 3 Editor Lists: Bullets, Numbers and Checklists"
+description: "Add bulleted and numbered lists, marker styles, checklists that save their ticks, nested items and indent buttons to the Vue 3 editor with toolbar keywords."
 head:
     - - meta
       - name: robots
@@ -17,17 +17,9 @@ head:
 </div>
 
 
-# Lists, Checklists and Indentation in Vue 3
+# Lists, checklists and indentation in Vue 3
 
-With `@erag/text-editor-vue`, list controls are toolbar keywords passed through `:init`. They give Vue 3 users bulleted and numbered lists with marker styles, checklists, nesting, and indent and outdent. Because checkbox state is written into the markup, the HTML in your `v-model` ref keeps track of which items are checked.
-
-Headings, fonts, colors, and alignment live on a separate page: [text formatting](./text-formatting.html).
-
----
-
-## Toolbar Configuration
-
-Add list and indentation controls to your `init.toolbar`:
+The editor has bulleted lists, numbered lists, checklists and indent buttons. All of them are in the default toolbar. To pick only some, use these keywords:
 
 ```vue
 <script setup lang="ts">
@@ -37,8 +29,7 @@ import { Editor, type EditorInit } from '@erag/text-editor-vue';
 const content = shallowRef('<ul><li>First item</li></ul>');
 
 const editorConfig: EditorInit = {
-    toolbar:
-        'undo redo | blocks | bullist numlist checklist outdent indent | removeformat',
+    toolbar: 'undo redo | bullist numlist checklist | outdent indent',
 };
 </script>
 
@@ -47,50 +38,41 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
----
+| Keyword     | Button           | What it does                                  |
+| ----------- | ---------------- | --------------------------------------------- |
+| `bullist`   | Bulleted list    | Opens a menu of bullet styles                 |
+| `numlist`   | Numbered list    | Opens a menu of number styles                 |
+| `checklist` | Insert checklist | Turns the selection into a checklist, or back |
+| `outdent`   | Decrease indent  | Moves the text or list item out one level     |
+| `indent`    | Increase indent  | Moves the text or list item in one level      |
 
-## Detailed Controls
+The menubar has only **Insert → Checklist**. Bulleted lists, numbered lists and indents have no menu item, so keep them in the toolbar if your users need them.
 
-| Control Name        | Toolbar Keyword | Result                                    | Shortcut                  |
-| :------------------ | :-------------- | :---------------------------------------- | :------------------------ |
-| **Bulleted List**   | `bullist`       | `<ul><li>Item</li></ul>` with style menu  | Standard toolbar click    |
-| **Numbered List**   | `numlist`       | `<ol><li>Item</li></ol>` with style menu  | Standard toolbar click    |
-| **Checklist**       | `checklist`     | Interactive checkbox list                 | Standard toolbar click    |
-| **Increase Indent** | `indent`        | Indents current line or list item depth   | `Tab` (inside list item)  |
-| **Decrease Indent** | `outdent`       | Decreases indentation depth or exits list | `Shift+Tab` (inside list) |
+## Bulleted and numbered lists
 
-The Decrease Indent and Increase Indent buttons use matching filled format-indent icons. The arrow points left for decrease and right for increase.
+Pick a style to start a list or restyle the current one:
 
-In a table cell, `Tab` and `Shift+Tab` move between cells rather than changing indentation, as described in the [table editor](./table-editor.html) guide.
+- **Bulleted:** default, circle, disc, square
+- **Numbered:** decimal, lower alpha, lower Greek, lower Roman, upper alpha, upper Roman
 
----
+The style is saved in the HTML as `list-style-type`. Picking a number style in a bulleted list turns it into a numbered list, and the other way round.
 
-## Bulleted and numbered style groups
+When the caret is already in that kind of list, the menu also shows **Remove list**. It turns the selected items back into paragraphs and leaves the other items in the list.
 
-`bullist` and `numlist` are separate dropdown controls and keep their own list icon. Each dropdown presents a visual preview grid:
+In the style menu, the arrow keys, `Home` and `End` move between styles, and `Escape` closes it.
 
-- **Bulleted list:** default, circle, disc, and square markers.
-- **Numbered list:** decimal, lower alpha, lower Greek, lower Roman, upper alpha, and upper Roman markers.
+## Checklists
 
-Selecting a preview creates or updates the current list and applies its `list-style-type`. Arrow keys navigate the preview grid, `Home` and `End` jump to the first or last style, and `Escape` closes it.
+A checklist is a list with checkboxes. Users tick items in the editor, and each tick is saved in your `v-model` HTML.
 
-When the caret is already in that kind of list, the dropdown also shows **Remove list**. It turns the selected list items back into paragraphs. The option is not shown in a bulleted list's Numbered dropdown, or the other way round.
+- Click **Insert checklist** to turn the selected paragraphs or list into a checklist.
+- Click it again to turn only the selected items back into paragraphs. The other items keep their ticks.
+- `Enter` adds a new item below. `Enter` on an empty item ends the checklist.
+- Ticks cannot be changed in a `readonly` or `disabled` editor.
 
----
+The checklist belongs to the `lists` plugin, which is on by default. If you pass your own `plugins` list, include `'lists'` or the button and menu item disappear. The other list buttons do not need a plugin.
 
-## Interactive checklists
-
-Add `checklist` to the toolbar and keep the `lists` plugin enabled. The same action is also available through **Insert → Checklist**.
-
-- Clicking the command converts the current unordered list into a checklist.
-- Clicking it again inside an active checklist turns only the selected items back into paragraphs. Other items stay in the checklist and keep their ticks.
-- It works on the whole selection, including **Ctrl+A** / **Cmd+A**.
-- Every item contains a native checkbox whose checked state is persisted in the editor HTML.
-- `Enter` after a non-empty item creates the next checklist item.
-- `Enter` on an empty checklist item exits the list and creates a paragraph.
-- Checkboxes are non-interactive in disabled and readonly editors.
-
-Checklist HTML uses package-specific data attributes:
+The saved HTML looks like this. A ticked item has the `checked` attribute:
 
 ```html
 <ul data-erag-checklist="true">
@@ -99,16 +81,43 @@ Checklist HTML uses package-specific data attributes:
             type="checkbox"
             data-erag-checklist-checkbox="true"
             contenteditable="false"
+            checked
         />
         Prepare release notes
     </li>
 </ul>
 ```
 
----
+If you sanitize HTML on your server, allow the `input` tag and these attributes, or the checkboxes are lost.
 
-## Tailwind CSS Reset Fix
+## Indent and outdent
 
-In projects using Tailwind CSS or CSS resets (such as Tailwind Preflight), standard browser `ul` list discs and `ol` numbers are often stripped globally by reset rules (`list-style: none`).
+- **In a list**, Increase indent nests the item under the one above it, so the first item cannot be indented. Decrease indent moves it up a level, or out of the list from the top level.
+- **In other text**, each click adds or removes 40px of margin.
 
-`@erag/text-editor-vue` solves this issue out of the box by applying package-scoped styles inside `.erag-editor__content`. This guarantees that lists and nested levels render cleanly inside the editor without requiring global application CSS modifications.
+`Tab` does not indent. In a [table](./table-editor.html) it moves to the next cell.
+
+## Show lists on your page with Tailwind CSS
+
+Tailwind's Preflight and other CSS resets remove bullets and numbers. Inside the editor, the package's own styles bring them back, so you don't need to do anything.
+
+Those styles do not apply to the page where you show the saved HTML. Add your own there:
+
+```css
+.article ul {
+    list-style: disc;
+    padding-left: 1.75em;
+}
+
+.article ol {
+    list-style: decimal;
+    padding-left: 1.75em;
+}
+
+.article ul[data-erag-checklist='true'] {
+    list-style: none;
+    padding-left: 0;
+}
+```
+
+A marker style the user picked still wins, because it is saved on the list itself.
