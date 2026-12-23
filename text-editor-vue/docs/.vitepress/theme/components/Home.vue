@@ -3,6 +3,7 @@ import { shallowRef } from 'vue';
 import { withBase } from 'vitepress';
 import { Editor, type EditorInit } from '@erag/text-editor-vue';
 import '@erag/text-editor-vue/style.css';
+import { demoImageUpload } from './demoImageUpload';
 import HomeComparison from './HomeComparison.vue';
 import HomeEditorDemo from './HomeEditorDemo.vue';
 import HomeFaq from './HomeFaq.vue';
@@ -31,6 +32,7 @@ const heroEditorConfig: EditorInit = {
     toolbar: false,
     statusbar: false,
     resize: false,
+    imagesUploadHandler: demoImageUpload,
     mentions: {
         enabled: true,
         items: [
@@ -103,7 +105,7 @@ const heroEditorConfig: EditorInit = {
 
                 <div class="hero-visual">
                     <div class="editor-mockup">
-                        <div class="editor-inner">
+                        <div class="editor-inner vp-raw">
                             <div class="editor-header" aria-hidden="true">
                                 <div class="editor-dots">
                                     <i></i><i></i><i></i>
@@ -370,7 +372,6 @@ const heroEditorConfig: EditorInit = {
 .editor-inner :deep(.erag-mention-hover-card) {
     z-index: 10;
 }
-.editor-inner :deep(.erag-menu),
 .editor-inner :deep(.erag-menubar),
 .editor-inner :deep(.erag-toolbar) {
     max-width: 100%;
