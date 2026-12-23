@@ -6,6 +6,7 @@ import {
     type EditorInstance,
     type EditorTemplateItem,
     type ImageDeleteInfo,
+    type ImagesUploadHandler,
     type MentionRemoveEvent,
     type MentionSelectEvent,
     type MentionItem,
@@ -75,6 +76,19 @@ const templateGroups = [
     { group: 'General', labels: ['Thank-you message', 'General announcement'] },
 ];
 
+// Sample values for the tags used in the templates.
+const mergeTagValues: Readonly<Record<string, string>> = {
+    '{{client.name}}': 'Olivia Bennett',
+    '{{consultant.name}}': 'Jordan Lee',
+};
+
+function resolveMergeTags(html: string): string {
+    return Object.entries(mergeTagValues).reduce(
+        (resolvedHtml, [tag, value]) => resolvedHtml.replaceAll(tag, value),
+        html,
+    );
+}
+
 const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
     ({ group, labels }) =>
         labels.map((label, templateIndex) => {
@@ -88,7 +102,7 @@ const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
                 label,
                 group,
                 description,
-                content:
+                content: resolveMergeTags(
                     '<h2>' + label + '</h2>' +
                     '<p>Hi {{client.name}},</p>' +
                     '<p>' + description + '</p>' +
@@ -96,9 +110,24 @@ const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
                     '<p>Please review this update and reply if you have questions, changes, or additional details to share.</p>' +
                     '<p>Thank you for your time. We look forward to helping you move ahead with confidence.</p>' +
                     '<p>Best regards,<br>{{consultant.name}}</p>',
+                ),
             };
         }),
 );
+
+// Send the file to your server and return the image URL.
+const uploadImage: ImagesUploadHandler = async (blobInfo, progress) => {
+    const body = new FormData();
+    body.append('file', blobInfo.blob(), blobInfo.filename());
+
+    const response = await fetch('/api/editor-images', { method: 'POST', body });
+    if (!response.ok) throw new Error('The image could not be uploaded.');
+
+    const data = (await response.json()) as { url: string };
+    progress(100);
+
+    return data.url;
+};
 
 // Configure the editor without mutating the source options.
 const editorConfig = computed<EditorInit>(() => ({
@@ -110,6 +139,7 @@ const editorConfig = computed<EditorInit>(() => ({
     statusbar: true,
     resize: true,
     placeholder: 'Start writing...',
+    imagesUploadHandler: uploadImage,
     mentions: {
         enabled: true,
         limit: 50,
@@ -129,12 +159,6 @@ const editorConfig = computed<EditorInit>(() => ({
 const isEditingLocked = computed(
     () => isDisabled.value || isReadonly.value,
 );
-
-// Values are resolved when a template is inserted.
-const mergeTagValues: Readonly<Record<string, string>> = {
-    '{{client.name}}': 'Olivia Bennett',
-    '{{consultant.name}}': 'Jordan Lee',
-};
 
 // Public EditorInstance methods power external controls.
 function insertSample(): void {
@@ -175,22 +199,9 @@ function handleImageRemove(event: ImageDeleteInfo): void {
     console.log('image-remove', event);
 }
 
-function replaceInsertedMergeTags(event: TemplateInsertEvent): void {
+function handleTemplateInsert(event: TemplateInsertEvent): void {
     console.log('template-insert', event);
-
-    const currentHtml = editor.value?.getHtml();
-    if (!currentHtml) return;
-
-    const resolvedHtml = Object.entries(mergeTagValues).reduce(
-        (html, [tag, value]) => html.replaceAll(tag, value),
-        currentHtml,
-    );
-
-    if (resolvedHtml !== currentHtml) {
-        editor.value?.setHtml(resolvedHtml);
-    }
 }
-
 </script>
 
 <template>
@@ -231,7 +242,7 @@ function replaceInsertedMergeTags(event: TemplateInsertEvent): void {
             @mention-remove="handleMentionRemove"
             @merge-tag-select="handleMergeTagSelect"
             @merge-tag-remove="handleMergeTagRemove"
-            @template-insert="replaceInsertedMergeTags"
+            @template-insert="handleTemplateInsert"
             @image-remove="handleImageRemove"
         />
     </div>
