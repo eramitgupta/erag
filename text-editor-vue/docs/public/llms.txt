@@ -53,7 +53,7 @@ const editorConfig: EditorInit = {
 
 Package exports: `Editor`, `defaultEditorConfig`, `sanitizeHtml`, plus TypeScript types (`EditorInit`, `EditorProps`, `EditorInstance`, `EditorControls`, `EditorCommandName`, `MentionItem`, `MergeTagItem`, `EditorTemplateItem`, and more). Stylesheet: `@erag/text-editor-vue/style.css`. `Editor` props: `modelValue` (`v-model`), `init`, `disabled`, `readonly`, `id`, `name`, `ariaLabel`.
 
-### Headless mode (after version 1.3.0)
+### Headless mode (version 1.4.0 or newer)
 
 `init: { headless: true }` starts without the menubar, toolbar, status bar, frame and padding. Build your own toolbar in the `#controls` slot, or call the same functions on the component ref: `runCommand(command, value?)`, `openDialog(dialog)`, `isActive(command, value?)`, `canRun(command)`, `getFormats()`.
 
@@ -107,7 +107,7 @@ const editorConfig: EditorInit = {
 }
 ```
 
-Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`, `resize`, `selection-change`, `mention-search`, `mention-select`, `mention-remove`, `merge-tag-select`, `merge-tag-remove`, `template-insert`, `image-remove`, `image-upload-error` (after version 1.3.0).
+Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`, `resize`, `selection-change`, `mention-search`, `mention-select`, `mention-remove`, `merge-tag-select`, `merge-tag-remove`, `template-insert`, `image-remove`, `image-upload-error` (version 1.4.0 or newer).
 
 ---
 
