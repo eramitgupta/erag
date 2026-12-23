@@ -1,6 +1,6 @@
 ---
-title: "Security and Sanitization in Vue 3"
-description: "See which unsafe markup the Vue 3 editor sanitizer removes, why v-model HTML must be sanitized again on the server, and how to render it with v-html."
+title: "Vue 3 Editor Security: HTML Sanitization and XSS"
+description: "Learn which unsafe HTML the Vue 3 editor removes, why you must clean it again on the server, and how to show saved content safely with v-html."
 head:
     - - meta
       - name: robots
@@ -17,44 +17,68 @@ head:
 </div>
 
 
-# Security and HTML Sanitization in Vue 3
+# Security and HTML sanitization
 
-`@erag/text-editor-vue` runs a browser-side allowlist sanitizer, built on `DOMParser` and `TreeWalker`, over content before it is inserted into the editor or shown in preview. It strips common unsafe markup, but it is not a complete XSS boundary, so HTML submitted from a Vue form bound with `v-model` must be sanitized again on the server.
+The editor cleans HTML in the browser before it goes into the content, the preview or the Source code dialog. That stops most unsafe markup early. It does not replace cleaning on your server.
 
----
-
-## Built-in Sanitization Mechanics
-
-The internal sanitizer inspects HTML strings before inserting, previewing, or exporting content:
-
-- ❌ **Script Stripping**: Removes `<script>` tags, inline `javascript:` URIs, data-URIs with executable content, and inline event handlers (such as `onload=`, `onerror=`, `onclick=`).
-- ❌ **Unsafe Iframe and Style Blocking**: Blocks unauthorized iframe protocols and dangerous style declarations (e.g. `expression()`, `behavior`, `url()` injections).
-- 🔒 **Mention Markup Normalization**: Validates inserted [`@` mentions](./mentions.html) and strips unexpected or tampered attributes, keeping only allowlisted `data-erag-mention-*` properties and `contenteditable="false"`.
-- 🔒 **Merge-Tag Normalization**: Preserves only valid [`.erag-merge-tag`](./merge-tags.html) tokens with the expected marker, value, and non-editable state; malformed candidates become plain text.
-- 🧹 **Allowlisted Formatting**: Keeps configured tags and attributes while filtering style declarations to the package's safe property set.
-
----
-
-## Defense-in-Depth and Server-Side Sanitization
-
-::: warning IMPORTANT
-Client-side sanitization is defense-in-depth and cannot replace server-side validation.
+::: warning Always clean HTML on the server too
+Anyone can skip the editor and send a request straight to your server. Treat the HTML you receive as untrusted, every time.
 :::
 
-Because callers can bypass browser code and submit HTTP requests directly, **always sanitize untrusted HTML on the server** with a maintained, context-appropriate sanitizer. Step 9 of the [Laravel and Inertia guide](./laravel-integration.html) covers this for Laravel.
+---
 
-### Server-Side Allowlist Recommendation
+## What the editor removes
 
-When configuring your server sanitizer, ensure the following attributes are allowlisted for mentions and merge tags:
+| Unsafe content                                                       | What happens                                               |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `<script>`, `<style>`, `<noscript>`, `<template>`, `<object>`, `<embed>` | Removed with everything inside.                        |
+| Any other tag that is not allowed                                    | The tag is removed and its text stays.                     |
+| Event attributes such as `onclick` and `onerror`                     | Removed.                                                   |
+| Links that start with `javascript:`, `vbscript:` or `data:`          | The URL is removed, even when tabs or spaces hide it.      |
+| `<iframe>` without `https://`                                        | Removed. Other iframes get a `sandbox` attribute.          |
+| Styles such as `url()` and `expression()`                            | Removed. Only a short list of safe CSS properties is kept. |
+| A mention or merge tag that has been tampered with                   | Turned into plain text.                                    |
 
-- **Mention Tags**: `<span class="erag-mention" data-erag-mention="true" data-erag-mention-id="..." data-erag-mention-label="..." data-erag-mention-value="..." contenteditable="false">`
-- **Merge Tag Tokens**: `<span class="erag-merge-tag" data-erag-merge-tag="true" data-erag-merge-tag-value="..." data-erag-merge-tag-name="..." contenteditable="false">` (`data-erag-merge-tag-name` is optional)
+Images may use `data:image` URLs for PNG, JPEG, GIF and WebP.
+
+Change what is allowed with `allowedTags`, `allowedAttributes` and `relativeUrls` in the [configuration](./configuration.html#content-and-security). Keep `sanitize: true` unless your content is already trusted.
+
+---
+
+## Clean the HTML on your server
+
+Use a well-maintained sanitizer for your language, such as HTML Purifier for PHP or DOMPurify with jsdom for Node.js. The [Laravel and Inertia guide](./laravel-integration.html) shows this step for Laravel.
+
+If you use mentions or merge tags, allow these attributes, or the chips turn into plain text:
+
+```html
+<span
+    class="erag-mention"
+    data-erag-mention="true"
+    data-erag-mention-id="1"
+    data-erag-mention-label="Amit Gupta"
+    data-erag-mention-value="amit"
+    contenteditable="false"
+>@Amit Gupta</span>
+
+<span
+    class="erag-merge-tag"
+    data-erag-merge-tag="true"
+    data-erag-merge-tag-value="{{client.name}}"
+    data-erag-merge-tag-name="Client name"
+    contenteditable="false"
+>{{client.name}}</span>
+```
+
+`data-erag-mention-value` and `data-erag-merge-tag-name` are optional, so they are not always there.
+
+Check uploaded images on the server as well: the file type, the size and the real content. See [image upload](./image-upload.html).
 
 ---
 
 ## Rendering saved HTML with `v-html`
 
-When you show stored content outside the editor, sanitize it with the exported `sanitizeHtml` utility and the editor's default allowlist before binding it to `v-html`:
+When you show saved content outside the editor, clean it with `sanitizeHtml` first. This uses the same rules as the editor:
 
 ```vue
 <script setup lang="ts">
@@ -77,14 +101,16 @@ const safeHtml = computed(() =>
 </template>
 ```
 
-`sanitizeHtml` returns an empty string when DOM APIs are not available, such as during server-side rendering, so keep server-side sanitization in place. See [media and embeds](./media-and-embeds.html) for iframe rules.
+`sanitizeHtml` works in the browser only. During server-side rendering it returns an empty string, so the content appears once the page loads in the browser.
 
 ---
 
-## Content Security Policy (CSP)
+## Add a Content Security Policy (CSP)
 
-For maximum protection against XSS vulnerabilities, enforce a strict Content Security Policy (CSP) header in your web application:
+A CSP header is a second safety net: even if unsafe HTML gets through, the browser refuses to run it. This is a good starting point:
 
 ```http
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;
 ```
+
+The editor needs `'unsafe-inline'` for styles, because text colors, fonts and alignment are saved as inline styles. If you embed videos, add their sites to `frame-src`, for example `frame-src https://www.youtube.com`.
