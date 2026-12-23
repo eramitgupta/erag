@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Shortcuts, Undo, Paste, Resize and Print"
+title: "Vue 3 Editor Shortcuts, Undo, Paste and Print"
 description: "See how undo, paste, keyboard shortcuts, the responsive toolbar, word count, resizing and printing work in the Vue 3 editor, and which options change them."
 head:
     - - meta
