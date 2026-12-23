@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor CSS Variables and Themes"
-description: "Override --erag- variables and .erag- classes in a Vue 3 app, set light or dark themes on html, and style teleported dialogs, mentions and merge tags."
+title: "Style the Vue 3 Editor: CSS Variables and Dark Mode"
+description: "Change the look of the Vue 3 editor with CSS variables and classes: colors, dark mode, toolbar spacing, dialogs, mentions and merge tags."
 head:
     - - meta
       - name: robots
@@ -19,37 +19,33 @@ head:
 
 # CSS customization for the Vue 3 editor
 
-In a Vue 3 app the editor's styles come from `@erag/text-editor-vue/style.css`, and every class and custom property uses the **`erag-`** prefix (`.erag-*` and `--erag-*`). Put your overrides in a global stylesheet: a `<style scoped>` block only reaches the editor's inner elements through `:deep()`, and it does not reach dialogs that are teleported to `body`. The stylesheet itself is imported during [installation](./installation.html).
+You can restyle the whole editor with plain CSS. Every class starts with `.erag-` and every variable starts with `--erag-`.
 
-You can inspect any component element using browser DevTools (**Inspect Element**) to discover its exact `.erag-*` class name or `--erag-*` custom property, and override it directly in your application CSS.
+- **To change colors and sizes**, set the [CSS variables](#essential-css-variable-reference). Start here.
+- **To change one element**, target its `.erag-*` class.
+- **To replace the toolbar completely**, use [headless mode](./headless.html).
 
----
-
-## Prefix and Overriding Rules
-
-- **Class Namespace**: Every editor component uses the `.erag-` prefix (e.g. `.erag-editor`, `.erag-toolbar`, `.erag-mention`, `.erag-merge-tag`, `.erag-dialog`).
-- **CSS Custom Variables**: Variables use the `--erag-` prefix (e.g. `--erag-editor-border-color`, `--erag-editor-active-bg`).
-- **Inline and Custom Overrides**: Any rule can be easily overridden in your CSS file by targeting `.erag-editor` or inline style bindings.
+Put your CSS in a global stylesheet that loads after `@erag/text-editor-vue/style.css`. A `<style scoped>` block needs `:deep()` to reach inside the editor, and it cannot reach dialogs, because they are placed directly in `body`.
 
 ---
 
 ## Dark mode
 
-The package follows the user's `prefers-color-scheme` setting automatically. The default dark palette uses a black editor surface with neutral dark panels and borders. It also supports explicit application themes through `dark` or `data-theme="dark"` on the document root. This works with common Tailwind-style theme toggles that add or remove `dark` on `<html>`.
+The editor follows the user's system theme by default. If your app has its own theme switch, put `class="dark"` or `data-theme="dark"` on `<html>`. This works with Tailwind-style theme toggles.
 
 ```html
 <html class="dark"></html>
 ```
 
-For an explicit light or dark choice, use `data-theme` on `<html>`:
+To set light or dark from code:
 
 ```ts
 document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
 ```
 
-Use `data-theme="light"` to keep the editor light even when the operating system prefers dark mode. Put the theme class or attribute on `<html>` because dialogs and table menus are teleported to `body`.
+`data-theme="light"` keeps the editor light even when the system is dark. The class or attribute must be on `<html>`, because dialogs and table menus live in `body`.
 
-You can customize the light and dark palettes with the same prefixed variables:
+Use the same variables to change either theme:
 
 ```css
 :root {
@@ -57,15 +53,6 @@ You can customize the light and dark palettes with the same prefixed variables:
     --erag-editor-text-color: #1f2937;
 }
 
-html.dark {
-    --erag-editor-surface: #000000;
-    --erag-editor-text-color: #e5e5e5;
-}
-```
-
-The default black palette is only a starting point. Override any `--erag-` variable in your application to match your brand:
-
-```css
 html.dark {
     --erag-editor-surface: #101827;
     --erag-editor-panel: #172033;
@@ -78,22 +65,21 @@ html.dark {
 
 ## Essential CSS Variable Reference
 
-Apply variable overrides on `.erag-editor` or globally on `:root`:
+The values below are the light theme defaults. Copy only the ones you want to change.
+
+### Colors, borders and shadows
+
+Set these on `:root`, so dialogs and menus get them too. For dark mode, set them on `html.dark`.
 
 ```css
-.erag-editor {
-    /* Core Editor Canvas */
-    --erag-editor-height: 420px;
+:root {
     --erag-editor-border-color: #d9dce1;
     --erag-editor-border-subtle: #e7eaf0;
+    --erag-editor-border-light: #edf0f4;
     --erag-editor-border-muted: #e2e7ee;
     --erag-editor-border-strong: #cbd5e1;
-    --erag-editor-active-color: #2563eb;
-    --erag-editor-active-hover: #1d4ed8;
-    --erag-editor-active-bg: #eaf2ff;
-    --erag-editor-active-bg-hover: #eff6ff;
-    --erag-editor-active-border: #bfdbfe;
-    --erag-editor-focus-color: #93b4f5;
+    --erag-editor-border-input: #cfd6df;
+    --erag-editor-border-control: #d8dee8;
     --erag-editor-text-color: #1f2937;
     --erag-editor-text-strong: #273142;
     --erag-editor-text-secondary: #334155;
@@ -103,61 +89,79 @@ Apply variable overrides on `.erag-editor` or globally on `:root`:
     --erag-editor-surface: #ffffff;
     --erag-editor-panel: #f8fafc;
     --erag-editor-surface-muted: #f1f5f9;
-    --erag-editor-code-bg: #f1f5f9;
     --erag-editor-hover-bg: #f0f3f7;
+    --erag-editor-active-color: #2563eb;
+    --erag-editor-active-hover: #1d4ed8;
+    --erag-editor-active-bg: #eaf2ff;
+    --erag-editor-active-bg-hover: #eff6ff;
+    --erag-editor-active-border: #bfdbfe;
+    --erag-editor-focus-color: #93b4f5;
     --erag-editor-danger-color: #dc2626;
     --erag-editor-danger-hover: #b91c1c;
     --erag-editor-danger-text: #b42318;
     --erag-editor-tooltip-surface: #111827;
-    --erag-editor-radius: 9px;
     --erag-editor-shadow: 0 10px 28px rgb(15 23 42 / 14%);
+    --erag-editor-shadow-sm: 0 8px 24px rgb(15 23 42 / 12%);
+    --erag-editor-shadow-lg: 0 22px 55px rgb(15 23 42 / 25%);
+    --erag-editor-overlay: rgb(15 23 42 / 38%);
+    --erag-editor-code-bg: #f1f5f9;
+    --erag-editor-radius: 9px;
+}
+```
 
+The height is not in this list. Set it with the [`height` option](./configuration.html#layout-and-behavior).
+
+### Mentions, merge tags and images
+
+Set these on `.erag-editor`. By default most of them follow the colors above, so you often do not need them.
+
+```css
+.erag-editor {
     /* Mentions (@) */
-    --erag-mention-chip-background: #eaf2ff;
-    --erag-mention-chip-color: #1659a7;
-    --erag-mention-active-background: #1677e8;
-    --erag-mention-active-color: #ffffff;
-    --erag-mention-border-color: #d6d9de;
-    --erag-mention-dropdown-max-height: 320px;
     --erag-mention-dropdown-width: 280px;
-    --erag-mention-hover-card-min-height: 68px;
+    --erag-mention-dropdown-max-height: 320px;
+    --erag-mention-active-background: var(--erag-editor-active-color);
+    --erag-mention-active-color: #ffffff;
+    --erag-mention-border-color: var(--erag-editor-border-muted);
+    --erag-mention-shadow: var(--erag-editor-shadow-sm);
+    --erag-mention-chip-background: var(--erag-editor-active-bg);
+    --erag-mention-chip-color: var(--erag-editor-active-hover);
     --erag-mention-hover-card-width: 240px;
-    --erag-mention-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    --erag-mention-hover-card-min-height: 68px;
 
-    /* Merge Tags ({{ }}) */
-    --erag-merge-tag-chip-background: #eef2ff;
-    --erag-merge-tag-chip-color: #3730a3;
-    --erag-merge-tag-active-background: #1677e8;
-    --erag-merge-tag-active-color: #ffffff;
-    --erag-merge-tag-dropdown-max-width: 420px;
+    /* Merge tags ({{ }}) */
     --erag-merge-tag-dropdown-width: 320px;
+    --erag-merge-tag-dropdown-max-width: 420px;
     --erag-merge-tag-sidebar-width: 380px;
+    --erag-merge-tag-active-background: var(--erag-editor-active-color);
+    --erag-merge-tag-active-color: #ffffff;
+    --erag-merge-tag-chip-background: var(--erag-editor-active-bg);
+    --erag-merge-tag-chip-color: var(--erag-editor-active-hover);
 
-    /* Image Upload & Resize */
-    --erag-image-delete-background: #dc2626;
-    --erag-image-resize-color: #2563eb;
+    /* Image resizing */
+    --erag-image-resize-color: var(--erag-editor-active-color);
     --erag-image-resize-handle-size: 12px;
+    --erag-image-delete-background: var(--erag-editor-danger-color);
+
+    /* Image upload card */
     --erag-image-upload-actions-space: 46px;
-    --erag-image-upload-background: #f8fbff;
-    --erag-image-upload-border: #8bb0f8;
-    --erag-image-upload-color: #3974e8;
-    --erag-image-upload-shadow: 0 7px 20px rgb(15 23 42 / 16%);
     --erag-image-upload-z-index: 60;
+    --erag-image-upload-color: var(--erag-editor-active-color);
+    --erag-image-upload-background: var(--erag-editor-panel);
+    --erag-image-upload-border: var(--erag-editor-focus-color);
+    --erag-image-upload-shadow: var(--erag-editor-shadow);
 }
 ```
 
 ---
 
-## Overriding via Inspect Element
+## Style one element
 
-To customize any specific element or state:
-
-1. Right-click the editor element in your browser and select **Inspect**.
-2. Identify the `.erag-*` selector (for example, `.erag-mention` or `.erag-dialog`).
-3. Add your custom override in your application CSS:
+1. Right-click the element in your browser and choose **Inspect**.
+2. Find its `.erag-*` class, such as `.erag-mention` or `.erag-dialog`.
+3. Add a rule for it in your own CSS:
 
 ```css
-/* Custom Mention Chip Override */
 .erag-editor .erag-mention {
     background-color: #ccfbf1;
     color: #0f766e;
@@ -165,19 +169,32 @@ To customize any specific element or state:
 }
 ```
 
-Load your override stylesheet after `@erag/text-editor-vue/style.css`. Avoid `!important`; the package only reserves it for fullscreen behavior where browser and application layout rules may otherwise win.
+Load your stylesheet after `@erag/text-editor-vue/style.css`. You should not need `!important`.
 
 ---
 
 ## Toolbar, menubar, and mention spacing
 
-How the toolbar and menubar respond to width is explained in [editor workflow and responsive UI](./editing-experience.html#responsive-toolbar-and-menus).
+The toolbar and menubar adjust to the width of the editor. See [how they respond](./editing-experience.html#responsive-toolbar-and-menus).
 
-Responsive toolbar overflow is rendered as `.erag-toolbar__overflow-row`, a full-width second toolbar row below the primary controls. Hidden groups keep the standard `.erag-toolbar__overflow-group`, `.erag-toolbar__button`, and `.erag-toolbar__select` classes.
+| Part                              | Class                          |
+| --------------------------------- | ------------------------------ |
+| Toolbar button                    | `.erag-toolbar__button`        |
+| Toolbar dropdown                  | `.erag-toolbar__select`        |
+| Second row, opened with **More**  | `.erag-toolbar__overflow-row`  |
+| Menubar button                    | `.erag-menubar__button`        |
 
-The menubar uses the editor as a named inline-size container. It wraps at any constrained width, and the package switches to accessible icon-only buttons at `420px` or less.
+For tighter toolbar spacing, set these on `.erag-toolbar`:
 
-Example compact overrides:
+```css
+.erag-editor .erag-toolbar {
+    --erag-toolbar-inline-padding: clamp(4px, 0.7vw, 8px);
+    --erag-toolbar-group-gap: clamp(0px, 0.18vw, 2px);
+    --erag-toolbar-group-padding: clamp(2px, 0.42vw, 5px);
+}
+```
+
+This makes the menus and mention list more compact:
 
 ```css
 .erag-editor .erag-toolbar__overflow-row {
