@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Dividers and Date/Time"
-description: "Add horizontal rule dividers and date or time values to Vue 3 editor content, and choose the Insert menu formats with dateFormats and timeFormats in init."
+title: "Insert Dividers, Dates and Times in the Vue 3 Editor"
+description: "Insert horizontal line dividers and the current date or time in the Vue 3 rich text editor, and set your own formats with dateFormats and timeFormats."
 head:
     - - meta
       - name: robots
@@ -17,46 +17,80 @@ head:
 </div>
 
 
-# Insert dividers and dates in the Vue 3 editor
+# Insert horizontal lines, dates and times in the Vue 3 editor
 
-In the Vue 3 editor, the `horizontal-rule` plugin puts an `<hr>` divider at the caret and the `date-time` plugin inserts the current date or time from the Insert menu. Both are switched on through the `init` object you bind with `:init`.
+Add a divider between sections, or drop in today's date or the current time. Both are on by default.
 
----
+| To insert      | Use                                                      | Plugin name       |
+| -------------- | -------------------------------------------------------- | ----------------- |
+| A divider line | The `hr` toolbar button, or **Insert → Horizontal line** | `horizontal-rule` |
+| A date or time | **Insert → Date/time**                                   | `date-time`       |
 
-## Configuration
+## Quick start
 
-Include `horizontal-rule` and `date-time` plugins:
+If you set your own `plugins`, `menubar`, or `toolbar`, include the names you need:
 
-```ts
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
+
+const content = shallowRef('');
+
 const editorConfig: EditorInit = {
     plugins: ['horizontal-rule', 'date-time'],
     menubar: ['insert'],
     toolbar: 'undo redo | blocks | bold italic | hr removeformat',
 };
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
 ```
 
----
+`hr` is a toolbar name. `date-time` is not: it works only from the **Insert** menu.
 
-## Horizontal Rules (`hr`)
+## Horizontal line
 
-Clicking the **Horizontal Rule** (`hr`) button inserts a thematic section break line (`<hr>` element) at the cursor position.
+The editor inserts an `<hr>` at the caret, followed by an empty paragraph so you can keep typing below it:
 
 ```html
 <hr />
 <p><br /></p>
 ```
 
-The trailing paragraph gives the caret a valid place to continue typing after the divider.
+If the caret is in the middle of a paragraph, the paragraph is split around the line.
 
----
+## Date and time
 
-## Date and Time Stamps (`date-time`)
+**Insert → Date/time** lists the current date and time in each format. Click one to insert it as plain text. It does not update later.
 
-Open **Insert → Date/time** and choose a configured value. Date and time values are generated when the menu opens, so they do not become stale. `date-time` is a plugin name, not a toolbar keyword.
+Dates and times use the visitor's browser language and time zone.
 
-```ts
+### Default formats
+
+| Dates                                      | Times                     |
+| ------------------------------------------ | ------------------------- |
+| ISO date, such as `2026-01-31`             | 24-hour time with seconds |
+| Numeric date in the visitor's local format | 12-hour time with seconds |
+| Long date with the month name              |                           |
+
+### Set your own date and time formats
+
+Use `dateFormats` and `timeFormats`. Each list you set replaces the default list.
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('');
+
 const editorConfig: EditorInit = {
     dateFormats: [
+        { label: 'ISO date', type: 'date', format: 'iso-date' },
         {
             label: 'Long date',
             type: 'date',
@@ -71,31 +105,21 @@ const editorConfig: EditorInit = {
         },
     ],
 };
-```
-
-The same options in a single-file component:
-
-```vue
-<script setup lang="ts">
-import { shallowRef } from 'vue';
-import { Editor, type EditorInit } from '@erag/text-editor-vue';
-
-const notes = shallowRef('');
-const editorConfig: EditorInit = {
-    toolbar: 'undo redo | bold italic | hr',
-    timeFormats: [
-        {
-            label: '12-hour time',
-            type: 'time',
-            options: { hour: 'numeric', minute: '2-digit', hour12: true },
-        },
-    ],
-};
 </script>
 
 <template>
-    <Editor v-model="notes" :init="editorConfig" />
+    <Editor v-model="content" :init="editorConfig" />
 </template>
 ```
 
-The [configuration reference](./configuration.html#formatting-choices) lists the defaults for both format lists.
+| Field     | Type                         | Required | What it does                                                       |
+| --------- | ---------------------------- | -------- | ------------------------------------------------------------------ |
+| `label`   | `string`                     | Yes      | A name for you. The menu shows the formatted date or time instead. |
+| `type`    | `'date' \| 'time'`           | Yes      | Whether the entry is a date or a time.                             |
+| `options` | `Intl.DateTimeFormatOptions` | No       | How to format it. Any `Intl.DateTimeFormat` option works.          |
+| `format`  | `'iso-date'`                 | No       | Always writes `YYYY-MM-DD` and ignores `options`.                  |
+
+- To always use one time zone, add `timeZone: 'UTC'` (or another zone) to `options`.
+- To offer only times, set `dateFormats: []`. To offer only dates, set `timeFormats: []`.
+
+The [configuration reference](./configuration.html#formatting-choices) lists the other format options.
