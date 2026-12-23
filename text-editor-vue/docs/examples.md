@@ -21,7 +21,9 @@ head:
 
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue';
-import type { EditorInit, EditorInstance, EditorTemplateItem, ImagesUploadHandler, MentionItem, MergeTagItem } from '@erag/text-editor-vue';
+import type { EditorInit, EditorInstance, EditorTemplateItem, MentionItem, MergeTagItem } from '@erag/text-editor-vue';
+import HeadlessDemo from './.vitepress/theme/components/HeadlessDemo.vue';
+import { demoImageUpload } from './.vitepress/theme/components/demoImageUpload';
 
 // Basic editor
 const demo1Content = ref('<h2>Basic editor</h2><p>Edit this text. The HTML is bound with v-model.</p>');
@@ -116,28 +118,16 @@ const demo7Config: EditorInit = {
 
 // Image upload
 const demo8Content = ref('<p>Click the <strong>Insert image</strong> button, then choose a file or drop one on the upload box.</p>');
-const demo8UploadHandler: ImagesUploadHandler = (_blobInfo, progress) =>
-    new Promise((resolve) => {
-        let percent = 0;
-        const timer = setInterval(() => {
-            percent += 25;
-            progress(percent);
-            if (percent >= 100) {
-                clearInterval(timer);
-                resolve('https://picsum.photos/600/350');
-            }
-        }, 150);
-    });
 const demo8Config: EditorInit = {
     height: 300,
-    imagesUploadHandler: demo8UploadHandler,
+    imagesUploadHandler: demoImageUpload,
 };
 
 // Everything together
 const demo9Content = ref('<h2>Everything in one editor 🚀</h2><p>Type <strong>@</strong> to mention someone, type <code>&#123;&#123;</code> for a merge tag, or open <strong>Templates</strong> in the menubar.</p>');
 const demo9Config: EditorInit = {
     height: 350,
-    imagesUploadHandler: demo8UploadHandler,
+    imagesUploadHandler: demoImageUpload,
     mentions: {
         enabled: true,
         items: demo5Members,
@@ -178,9 +168,8 @@ Try each editor under **Live Preview**, then open **Vue Code** to copy a complet
 - [Merge tags for placeholders](#merge-tags-for-placeholders)
 - [Insert content templates](#insert-content-templates)
 - [Image upload with progress](#image-upload-with-progress)
+- [Headless editor with your own toolbar](#headless-editor-with-your-own-toolbar)
 - [All features in one editor](#all-features-in-one-editor)
-
-To replace the built-in toolbar with your own buttons, see [headless mode](./headless.html).
 
 ## Basic editor with v-model
 
@@ -526,7 +515,7 @@ const init: EditorInit = {
 
 ## Image upload with progress
 
-Click the image button, then choose a file or drop one on the upload box. Pasted images use the same handler. This demo simulates the upload and always returns a sample photo.
+Click the image button, then choose a file or drop one on the upload box. Pasted images use the same handler. This demo has no server, so your image stays in this browser tab.
 
 <DemoTab title="Image upload">
 <template #preview>
@@ -549,9 +538,9 @@ import '@erag/text-editor-vue/style.css';
 
 const content = shallowRef('<p>Add an image...</p>');
 
-// Simulated upload. Send blobInfo.blob() to your server here,
-// report progress from 0 to 100, and return the image URL.
-const uploadImage: ImagesUploadHandler = (_blobInfo, progress) =>
+// Demo only: the returned address works in this browser tab only.
+// In your app, send blobInfo.blob() to your server and return the image URL.
+const uploadImage: ImagesUploadHandler = (blobInfo, progress) =>
     new Promise((resolve) => {
         let percent = 0;
         const timer = setInterval(() => {
@@ -559,7 +548,7 @@ const uploadImage: ImagesUploadHandler = (_blobInfo, progress) =>
             progress(percent);
             if (percent >= 100) {
                 clearInterval(timer);
-                resolve('https://picsum.photos/600/350');
+                resolve(URL.createObjectURL(blobInfo.blob()));
             }
         }, 150);
     });
@@ -579,6 +568,133 @@ const init: EditorInit = {
 </DemoTab>
 
 If a pasted image fails to upload, the editor shows the error. It also emits `image-upload-error` with `{ file, message }`. For a real upload handler, see [image uploads](./image-upload.html).
+
+## Headless editor with your own toolbar
+
+`headless: true` removes the menubar, toolbar, status bar, border and padding. You write the buttons in the `#controls` slot. Read the [headless guide](./headless.html) for all commands.
+
+<DemoTab title="Headless editor">
+<template #preview>
+<ClientOnly>
+  <HeadlessDemo />
+</ClientOnly>
+</template>
+
+<template #code>
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import {
+    Editor,
+    type EditorCommandName,
+    type EditorInit,
+} from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
+
+interface ToolbarButton {
+    command: EditorCommandName;
+    label: string;
+}
+
+const content = shallowRef(
+    '<p>This toolbar is plain HTML, not part of the editor. Select some text and try the buttons.</p>',
+);
+
+const init: EditorInit = {
+    headless: true,
+    placeholder: 'Write something...',
+};
+
+const buttons: ToolbarButton[] = [
+    { command: 'bold', label: 'Bold' },
+    { command: 'italic', label: 'Italic' },
+    { command: 'bullist', label: 'Bullet list' },
+    { command: 'undo', label: 'Undo' },
+    { command: 'redo', label: 'Redo' },
+];
+</script>
+
+<template>
+    <div class="my-editor">
+        <Editor v-model="content" :init="init" aria-label="Headless editor demo">
+            <template #controls="{ runCommand, isActive, canRun, openDialog }">
+                <div class="my-toolbar" role="toolbar" aria-label="Formatting">
+                    <button
+                        v-for="button in buttons"
+                        :key="button.command"
+                        type="button"
+                        :aria-pressed="isActive(button.command)"
+                        :disabled="!canRun(button.command)"
+                        @mousedown.prevent
+                        @click="runCommand(button.command)"
+                    >
+                        {{ button.label }}
+                    </button>
+                    <button
+                        type="button"
+                        @mousedown.prevent
+                        @click="openDialog('link')"
+                    >
+                        Link
+                    </button>
+                </div>
+            </template>
+        </Editor>
+    </div>
+</template>
+
+<style scoped>
+.my-editor {
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+}
+
+.my-editor:focus-within {
+    border-color: #0f766e;
+}
+
+.my-editor :deep(.erag-editor__content) {
+    min-height: 160px;
+    padding: 16px;
+}
+
+.my-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    border-bottom: 1px solid #d4d4d8;
+}
+
+.my-toolbar button {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.my-toolbar button:hover:not(:disabled) {
+    background: #f4f4f5;
+}
+
+.my-toolbar button:focus-visible {
+    outline: 2px solid #0f766e;
+}
+
+.my-toolbar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.my-toolbar button[aria-pressed='true'] {
+    color: #0f766e;
+    background: #ccfbf1;
+}
+</style>
+```
+
+</template>
+</DemoTab>
 
 ## All features in one editor
 
@@ -605,10 +721,10 @@ import '@erag/text-editor-vue/style.css';
 
 const content = shallowRef('<h2>Everything in one editor 🚀</h2>');
 
-// Replace this with a real upload that returns the image URL.
-const uploadImage: ImagesUploadHandler = async (_blobInfo, progress) => {
+// Demo only. Send the file to your server and return the image URL.
+const uploadImage: ImagesUploadHandler = async (blobInfo, progress) => {
     progress(100);
-    return 'https://picsum.photos/600/350';
+    return URL.createObjectURL(blobInfo.blob());
 };
 
 const init: EditorInit = {
