@@ -113,7 +113,7 @@ Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`,
 
 ## Documentation Sitemap
 - [Overview](https://erag.in/text-editor-vue/): Package architecture and live demo
-- [Introduction](https://erag.in/text-editor-vue/introduction.html): Philosophy and dependency-free engine
+- [Introduction](https://erag.in/text-editor-vue/introduction.html): What the editor is, who it is for, and the two ways to use it
 - [Installation](https://erag.in/text-editor-vue/installation.html): NPM package setup and stylesheet import
 - [Configuration](https://erag.in/text-editor-vue/configuration.html): Complete EditorInit options reference
 - [Examples & Demos](https://erag.in/text-editor-vue/examples.html): Interactive live examples and setups
