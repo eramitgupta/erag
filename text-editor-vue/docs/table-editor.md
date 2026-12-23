@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Tables: Insert, Merge, Split and Resize"
+title: "Vue 3 Editor Tables: Insert, Merge and Split"
 description: "Insert tables in the Vue 3 editor from a grid, add and delete rows and columns, merge and split cells, set a header row, and style tables and cells."
 head:
     - - meta
