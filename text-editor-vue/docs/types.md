@@ -1,6 +1,6 @@
 ---
-title: "TypeScript Types for Vue 3 Editor"
-description: "Typed props, emits, and exposed methods for @erag/text-editor-vue: EditorProps, EditorEmits, EditorInstance for template refs, and feature types."
+title: "TypeScript Types for the Vue 3 Rich Text Editor"
+description: "All public TypeScript types of @erag/text-editor-vue: props, events, template ref, headless commands, mentions, merge tags, templates and images."
 head:
     - - meta
       - name: robots
@@ -19,18 +19,20 @@ head:
 
 # TypeScript Types for the Vue 3 Editor
 
-`@erag/text-editor-vue` publishes declaration files with its ESM build, so `<script setup lang="ts">` code gets typed props, emits, and exposed methods. `EditorProps` describes `modelValue` and the other props, `EditorEmits` lists every event, and `EditorInstance` types a template ref. Use `import type` for these names so they are removed at build time.
-
-You will see these types used on [using the Editor component](./usage.html), [mentions](./mentions.html), [merge tags](./merge-tags.html), and [templates](./templates.html).
+The package ships its own types, so there is nothing extra to install. Import what you need with `import type`:
 
 ```ts
 import type {
+    EditorCommandName,
+    EditorControls,
+    EditorDialogName,
     EditorEmits,
     EditorInit,
     EditorInstance,
     EditorMenuName,
     EditorPluginName,
     EditorProps,
+    EditorSelectionFormats,
     EditorTemplateItem,
     EditorTemplatesConfig,
     EditorToolbarGroup,
@@ -51,7 +53,9 @@ import type {
 } from '@erag/text-editor-vue';
 ```
 
-## Editor contracts
+`EditorCommandName`, `EditorControls`, `EditorDialogName` and `EditorSelectionFormats` are new after version 1.3.0.
+
+## Component types
 
 ### `EditorProps`
 
@@ -72,9 +76,13 @@ const props: EditorProps = {
 };
 ```
 
-`EditorInit` is documented option by option in the [configuration reference](/configuration.html). `EditorInstance` and `EditorEmits` are documented in the [API reference](/api.html).
+Where to find the other three:
 
-A typed template ref and event handler in a single-file component:
+- `EditorInit`: every option is in the [configuration reference](./configuration.html).
+- `EditorEmits`: see [events](./api.html#events-editoremits).
+- `EditorInstance`: see [methods](./api.html#exposed-methods-editorinstance).
+
+A typed template ref and event handler:
 
 ```vue
 <script setup lang="ts">
@@ -98,7 +106,31 @@ function handleMentionSelect(event: MentionSelectEvent): void {
 </template>
 ```
 
+### Headless types
+
+Use these when you [build your own toolbar](./headless.html).
+
+```ts
+interface EditorControls {
+    runCommand(command: EditorCommandName, value?: string): void;
+    openDialog(dialog: EditorDialogName | 'forecolor' | 'backcolor'): void;
+    isActive(command: EditorCommandName, value?: string): boolean;
+    canRun(command: EditorCommandName): boolean;
+    getFormats(): EditorSelectionFormats;
+}
+
+interface EditorSelectionFormats {
+    blocks: string;
+    fontfamily: string;
+    fontsize: string;
+}
+```
+
+`EditorInstance` includes everything in `EditorControls`. The names inside `EditorCommandName` and `EditorDialogName` are listed under [commands](./headless.html#commands) and [built-in dialogs](./headless.html#built-in-dialogs).
+
 ### `EditorMenuName`
+
+The names you can use in `menubar`.
 
 ```ts
 type EditorMenuName =
@@ -118,7 +150,7 @@ const menus: EditorMenuName[] = ['file', 'edit', 'insert', 'help'];
 
 ### `EditorPluginName`
 
-Plugin names identify supported editor capabilities. An explicit array filters plugin-backed controls; core history, formatting, and list controls are still selected through `toolbar` and `menubar`.
+The names you can use in `plugins`. See [how plugins work](./configuration.html#plugins).
 
 ```ts
 const plugins: EditorPluginName[] = [
@@ -145,7 +177,7 @@ const plugins: EditorPluginName[] = [
 
 ### `EditorToolbarGroup`
 
-The array form and string form use the same toolbar renderer.
+Use this when you write `toolbar` as an array. The string form, such as `'undo redo | bold italic'`, does the same.
 
 ```ts
 const toolbar: EditorToolbarGroup[] = [
@@ -155,7 +187,7 @@ const toolbar: EditorToolbarGroup[] = [
 ];
 ```
 
-Valid item names are: `undo`, `redo`, `blocks`, `fontfamily`, `fontsize`, `lineheight`, `bold`, `italic`, `underline`, `strikethrough`, `superscript`, `subscript`, `casechange`, `forecolor`, `backcolor`, `alignment`, `alignleft`, `aligncenter`, `alignright`, `alignjustify`, `bullist`, `numlist`, `checklist`, `outdent`, `indent`, `link`, `image`, `media`, `table`, `hr`, `removeformat`, `code`, `preview`, `fullscreen`, and `more`.
+Item names: `undo`, `redo`, `blocks`, `fontfamily`, `fontsize`, `lineheight`, `bold`, `italic`, `underline`, `strikethrough`, `superscript`, `subscript`, `casechange`, `forecolor`, `backcolor`, `alignment`, `alignleft`, `aligncenter`, `alignright`, `alignjustify`, `bullist`, `numlist`, `checklist`, `outdent`, `indent`, `link`, `image`, `media`, `table`, `hr`, `removeformat`, `code`, `preview`, `fullscreen`, and `more`.
 
 ## Mention types
 
@@ -182,7 +214,7 @@ interface MentionConfig {
 }
 ```
 
-`MentionItem` intentionally has no arbitrary metadata field. Keep application-specific data outside the editor item.
+There is no field for extra data. Keep your own data elsewhere and look it up by `id`.
 
 ```ts
 const mention: MentionItem = {
@@ -222,7 +254,7 @@ const selected: MergeTagSelectEvent = { item: tag, query: 'client' };
 const removed: MergeTagRemoveEvent = { item: tag };
 ```
 
-The optional `name` is a friendly label for autocomplete and sidebar lists. The normalized wrapped `value` remains the inserted token and both fields are included in select/remove events when available.
+`name` is the friendly label in the lists. `value` is what gets inserted. Events include both.
 
 ## Template types
 
@@ -288,4 +320,6 @@ const removeImage: ImagesDeleteHandler = async (image) => {
 };
 ```
 
-The delete callback receives rendered dimensions. The editor emits the same `ImageDeleteInfo` only after removal succeeds.
+`width` and `height` are the size on screen. The `image-remove` event sends the same object once the image is gone.
+
+The `image-upload-error` event sends `{ file: File; message: string }`.
