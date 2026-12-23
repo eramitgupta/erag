@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Source Code, Preview, Print and Fullscreen"
+title: "Vue 3 Editor Source Code, Preview, Fullscreen"
 description: "Let users edit the HTML source, preview and print the content, and work in fullscreen in the Vue 3 editor. Make the source read-only or open dialogs from code."
 head:
     - - meta
