@@ -50,6 +50,9 @@ If you need to run code on each update, use the prop and event instead of `v-mod
 <Editor :model-value="content" @update:model-value="content = $event" />
 ```
 
+- **No update loop:** when you assign a new value to `content`, the editor shows it and does not emit it back.
+- **Cleaned on the way in:** the editor sanitizes the HTML before showing it. Your own value stays as it is until the next edit.
+- **Server rendering:** the component renders on the server, but the content appears only after it mounts in the browser.
 - **Plain HTML forms:** add a `name`, and the editor includes a hidden input with the current HTML.
 - **Undo history:** assigning a new value to `content` starts a new undo history. To replace the content and keep undo, call [`setHtml()`](#call-editor-methods-with-a-template-ref).
 
