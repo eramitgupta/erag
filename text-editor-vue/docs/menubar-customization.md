@@ -1,5 +1,5 @@
 ---
-title: "Customize the Vue 3 Editor Menubar: Menus and Options"
+title: "Customize the Vue 3 Editor Menubar"
 description: "Choose which menus the Vue 3 editor menubar shows, remove single menu items with plugins, hide the bar, or switch it on and off with a computed init object."
 head:
     - - meta
