@@ -1,6 +1,6 @@
 ---
-title: "Special Characters and Emoji in Vue 3"
-description: "Insert currency signs, math symbols, arrows, Greek letters, and emoji in the Vue 3 editor from two searchable Insert menu dialogs enabled through :init."
+title: "Special Characters and Emoji in the Vue 3 Editor"
+description: "Insert currency signs, math symbols, arrows, Greek letters, and emoji in the Vue 3 rich text editor, search them by name, and turn each picker on or off."
 head:
     - - meta
       - name: robots
@@ -17,22 +17,24 @@ head:
 </div>
 
 
-# Special Characters and Emoji in Vue 3
+# Special characters and emoji in the Vue 3 editor
 
-For Vue 3 apps, `@erag/text-editor-vue` offers a categorized symbol dialog and an emoji picker under the Insert menu. Turn them on with `special-character` and `emoji` in the `plugins` list of your `:init` object. Each pick is placed at the saved caret position and becomes part of the bound `v-model` HTML.
+Insert symbols that are hard to type, such as `€`, `©`, `≠`, or `→`, and common emoji. Both pickers are in the **Insert** menu and are on by default, so there is nothing to set up.
 
-The Insert menu itself is configured in [menubar customization](./menubar-customization.html), and styling such as bold or colors is covered in [text formatting](./text-formatting.html).
+- **Insert → Special character** opens the symbol picker.
+- **Insert → Emoji** opens the emoji picker.
 
----
+Click a symbol to insert it at the caret and close the picker. It is saved as normal text in your `v-model` HTML.
 
-## Configuration
+## Turn the pickers on or off
 
-Enable the `special-character` plugin:
+Each picker is a plugin: `special-character` and `emoji`. All plugins are on by default. If you set your own `plugins` list, include the ones you want:
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue';
 import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
 
 const content = shallowRef('');
 
@@ -48,24 +50,33 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
----
+`special-character` and `emoji` are not toolbar names. The pickers open from the **Insert** menu, so keep `'insert'` in your `menubar` list. See [menubar customization](./menubar-customization.html).
 
-## Categories and Features
+## Special character groups
 
-Opening **Insert → Special character** launches a categorized modal:
+| Group              | Examples                                    |
+| ------------------ | ------------------------------------------- |
+| **Currency**       | `$` `€` `£` `¥` `₹` `¢` `₩` `₿`             |
+| **Text**           | `©` `®` `™` `§` `¶` `†` `•` `‰` `№`         |
+| **Quotations**     | `‘` `’` `“` `”` `„` `‹` `›` `«` `»`         |
+| **Mathematical**   | `±` `×` `÷` `√` `∞` `≈` `≠` `≤` `≥` `∑` `∫` |
+| **Extended Latin** | `À` `Å` `Æ` `Ç` `É` `Ñ` `Ø` `ß` `ü`         |
+| **Symbols**        | `✓` `✕` `★` `☆` `♥` `☀` `⚑` `⚠`             |
+| **Arrows**         | `←` `↑` `→` `↓` `↔` `⇐` `⇒` `⇔`             |
+| **Greek**          | `Ω` `Σ` `α` `β` `γ` `δ` `λ` `π`             |
 
-- 🔍 **Search Input**: Live filter across all characters by name or symbol.
-- 🔣 **Category Tabs**:
-    - **Currency**: `€`, `£`, `¥`, `₹`, `¢`, `¤`, `₠`, `₢`, `₣`, `₤`, `₱`
-    - **Quotations**: `«`, `»`, `“`, `”`, `‘`, `’`, `‹`, `›`, `„`
-    - **Mathematical**: `±`, `×`, `÷`, `≠`, `≈`, `≤`, `≥`, `∞`, `∑`, `∏`, `√`, `∂`, `∫`
-    - **Symbols and Arrows**: `©`, `®`, `™`, `§`, `¶`, `†`, `‡`, `←`, `↑`, `→`, `↓`, `↔`
-    - **Extended Latin and Greek**: `α`, `β`, `γ`, `δ`, `λ`, `π`, `Ω`, `Æ`, `Ø`, `Å`
+## Search for a character
 
-Clicking any symbol instantly inserts it at the active editor selection caret and closes the dialog.
+Search by name or by group. For example, `bitcoin` finds `₿`, `alpha` finds both Greek alphas, and `currency` finds every currency symbol.
 
-## Emoji picker
+The search covers the group you have open. Choose **All** to search everything.
 
-**Insert → Emoji** opens a separate searchable, categorized emoji picker. `special-character` and `emoji` are plugin names; neither is a toolbar keyword. Keep both in `plugins` when you want both Insert-menu actions.
+## Emoji groups
 
-Emoji categories include **Smileys and People**, **Animals and Nature**, **Food and Drink**, **Activity**, **Travel and Places**, **Objects**, **Symbols**, and **Flags**. Search matches the emoji label, and selecting a result inserts its Unicode value at the saved caret.
+The emoji picker has **Smileys & People**, **Animals & Nature**, **Food & Drink**, **Activity**, **Travel & Places**, **Objects**, **Symbols**, and **Flags**. Its search matches the emoji's name.
+
+## Good to know
+
+- The lists of characters and emoji are built in. You cannot add to them through `init`.
+- To give one symbol its own button, call [`insertText()`](./api.html) on the editor, for example `editor.value?.insertText('©')`.
+- Emoji need a database that stores full Unicode. In MySQL, use the `utf8mb4` character set.
