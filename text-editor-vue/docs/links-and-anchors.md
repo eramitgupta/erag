@@ -1,6 +1,6 @@
 ---
-title: "Links and Anchors in Vue 3 Editor"
-description: "Turn on the Vue 3 link dialog and the Insert menu anchor action through :init to create, edit, and unlink safe hyperlinks and generated bookmarks."
+title: "Add Links and Anchors in the Vue 3 Rich Text Editor"
+description: "Let users add, edit and remove links in the Vue 3 editor, open them in a new window, block unsafe URLs, and add anchors to link to a place on the page."
 head:
     - - meta
       - name: robots
@@ -17,27 +17,9 @@ head:
 </div>
 
 
-# Links and Anchors in the Vue 3 Editor
+# Links and anchors in the Vue 3 editor
 
-In Vue 3, link and anchor tools are switched on through the `:init` binding of `<Editor>`. Adding `link` and `anchor` to `plugins` gives users a dialog for creating, editing, and unlinking hyperlinks, plus an **Insert → Anchor** action that drops a bookmark with a generated ID. The resulting `<a>` markup flows back into your `v-model` value.
-
-For video, audio, and iframe URLs, use the separate dialog described in [media and embeds](./media-and-embeds.html).
-
----
-
-## Toolbar and Menubar Configuration
-
-Add `link` and `anchor` controls to your configuration:
-
-```ts
-const editorConfig: EditorInit = {
-    plugins: ['link', 'anchor'],
-    menubar: ['insert'],
-    toolbar: 'undo redo | blocks | bold italic | link removeformat',
-};
-```
-
-Inside a single-file component, define the same object in `<script setup>` and bind it with `:init`:
+Users add a link with the toolbar button, **Insert → Link** or `Ctrl+K` / `Cmd+K`. An anchor is an invisible bookmark that a link can jump to. Both are on by default.
 
 ```vue
 <script setup lang="ts">
@@ -49,9 +31,8 @@ const content = shallowRef(
 );
 
 const editorConfig: EditorInit = {
-    plugins: ['link', 'anchor'],
     menubar: ['insert'],
-    toolbar: 'undo redo | blocks | bold italic | link removeformat',
+    toolbar: 'undo redo | bold italic | link',
 };
 </script>
 
@@ -60,33 +41,58 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
----
+If you pass your own `plugins` list, include `'link'` and `'anchor'`, or their button and menu items disappear.
 
-## Link Insertion and Edit Dialog
+## Add or edit a link
 
-Clicking the **Link** icon in the toolbar or navigating to **Insert → Link** opens the Link Modal Dialog with the following options:
+Select some text, or put the caret in an existing link, then open the link dialog:
 
-1. **URL (`href`)**: Target hyperlink web address or mailto URL.
-2. **Text to Display**: Text label inserted inside `<a href="...">Text</a>`.
-3. **Title Attribute**: Accessibility tooltip title attribute.
-4. **Open in New Tab (`target="_blank"`)**: Adds `target="_blank"` and `rel="noopener noreferrer"` for external links.
+| Field           | What it sets                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| URL             | The address (`href`)                                                                         |
+| Text to display | The link text. If you leave it empty, the selected text or the URL is used                   |
+| Title           | The `title` attribute, shown as a tooltip                                                    |
+| Open link in    | **Current window** or **New window**, which adds `target="_blank" rel="noopener noreferrer"` |
 
-Links with unsafe protocols are not kept; see [security and sanitization](./security.html) for the full rules.
+Things to watch:
 
-### Modifying Existing Links
+- Type the full address with `https://`. `example.com` on its own is saved as a relative link.
+- The link text is plain text. Saving the dialog removes bold or other formatting inside the link.
 
-Positioning your caret inside an existing link and clicking the **Link** button re-populates the dialog with existing values for quick editing. Click **Unlink** in the dialog or toolbar to strip the `<a>` tag while keeping the text intact.
+## Remove a link
 
----
+Put the caret in the link, open the dialog and click **Unlink**. The text stays. **Clear formatting** removes links too.
 
-## Anchors (`anchor`)
+There is no separate unlink button for the toolbar.
 
-Anchors create an empty bookmark element with a generated ID. `anchor` is an Insert-menu action rather than a toolbar keyword.
+## Which URLs are allowed
 
-1. Place the caret where the bookmark should live.
-2. Select **Insert → Anchor** from the menubar.
-3. Read the generated `id` from the HTML source when creating a matching `#id` link.
+The dialog accepts `http:`, `https:`, `mailto:`, `tel:` and `blob:` URLs, `#anchor` links and relative URLs. It shows an error for anything else, such as `javascript:`.
 
-```html
-<a id="generated-id" name="anchor"></a>
+To refuse relative URLs, turn them off:
+
+```ts
+import type { EditorInit } from '@erag/text-editor-vue';
+
+const editorConfig: EditorInit = {
+    relativeUrls: false,
+};
 ```
+
+This also applies to images and media, and to HTML you load through `v-model` while `sanitize` is on. See [security and sanitization](./security.html).
+
+## Link to a place on the page with anchors
+
+1. Put the caret where the link should jump to.
+2. Choose **Insert → Anchor**. The editor adds an empty element with a generated ID:
+
+    ```html
+    <a id="2f1c7c0e-5f0b-4a55-9d1e-0a4a6f0b7c11" name="anchor"></a>
+    ```
+
+3. Open **View → Source code** and copy the `id`. You can also change it to something readable, such as `pricing`.
+4. Add a link with `#` and that ID as the URL, for example `#pricing`.
+
+`anchor` is a plugin name, not a toolbar keyword. The anchor is invisible in the editor.
+
+For video, audio and iframes, see [media and embeds](./media-and-embeds.html).
