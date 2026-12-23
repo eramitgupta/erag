@@ -1,5 +1,5 @@
 ---
-title: "Install the Vue 3 Rich Text Editor with npm or pnpm"
+title: "Install the Vue 3 Rich Text Editor"
 description: "Install the @erag/text-editor-vue rich text editor with npm, pnpm or yarn, import its stylesheet, and add your first Vue 3 editor with v-model."
 head:
     - - meta
@@ -21,8 +21,8 @@ head:
 
 Setup takes three steps: install `@erag/text-editor-vue`, import its stylesheet once, and add `<Editor>` to a component. New here? The [introduction](./introduction.html) shows what the editor can do.
 
-::: tip These docs follow the latest code
-A few things described here arrive with the next release after 1.3.0, such as [headless mode](./headless.html) and the `image-upload-error` event. Run `npm ls @erag/text-editor-vue` to see your version.
+::: tip These docs are for version 1.4.0
+Run `npm ls @erag/text-editor-vue` to see your version. [Headless mode](./headless.html) and the `image-upload-error` event need 1.4.0 or newer.
 :::
 
 ## Requirements
