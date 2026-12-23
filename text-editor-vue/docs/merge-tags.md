@@ -1,5 +1,5 @@
 ---
-title: "Merge Tags in the Vue 3 Editor: Setup and Replacement"
+title: "Merge Tags in the Vue 3 Rich Text Editor"
 description: "Add merge tags such as client name to the Vue 3 rich text editor, insert them while typing or from a side panel, and replace them with real values in PHP."
 head:
     - - meta
