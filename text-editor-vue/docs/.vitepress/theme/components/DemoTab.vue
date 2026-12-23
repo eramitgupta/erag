@@ -45,7 +45,7 @@ const activeTab = ref<'preview' | 'code'>('preview');
         </div>
 
         <div class="demo-card__body">
-            <div v-show="activeTab === 'preview'" class="demo-card__preview">
+            <div v-show="activeTab === 'preview'" class="demo-card__preview vp-raw">
                 <slot name="preview" />
             </div>
 
