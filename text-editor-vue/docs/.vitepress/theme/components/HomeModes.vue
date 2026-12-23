@@ -52,7 +52,7 @@ const modes: EditorMode[] = [
 </Editor>`,
         link: '/headless.html',
         linkText: 'Read the headless guide',
-        note: 'Coming after 1.3.0',
+        note: 'New in 1.4.0',
     },
 ];
 </script>
