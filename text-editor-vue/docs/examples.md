@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Rich Text Editor Examples: Live Demos and Code"
+title: "Vue 3 Rich Text Editor Examples and Demos"
 sidebar: false
 aside: false
 description: "Try live Vue 3 rich text editor examples and copy the code for v-model, custom toolbars, readonly mode, mentions, merge tags and image uploads."
@@ -578,7 +578,7 @@ const init: EditorInit = {
 </template>
 </DemoTab>
 
-If a pasted image fails to upload, the editor shows the error. Versions after 1.3.0 also emit `image-upload-error` with `{ file, message }`. For a real upload handler, see [image uploads](./image-upload.html).
+If a pasted image fails to upload, the editor shows the error. It also emits `image-upload-error` with `{ file, message }`. For a real upload handler, see [image uploads](./image-upload.html).
 
 ## All features in one editor
 
