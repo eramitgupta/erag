@@ -94,7 +94,7 @@ It runs in the browser only. On the server it returns an empty string.
 | `merge-tag-remove`  | `MergeTagRemoveEvent` | A merge tag is removed.                                           |
 | `template-insert`   | `TemplateInsertEvent` | A template is inserted.                                           |
 | `image-remove`      | `ImageDeleteInfo`     | An image is removed, after your delete handler succeeds.          |
-| `image-upload-error` | `{ file: File; message: string }` | A pasted image could not be uploaded.                 |
+| `image-upload-error` | `ImageUploadErrorEvent` | A pasted image could not be uploaded. Sends `{ file, message }`. |
 
 ```vue
 <Editor
@@ -107,8 +107,8 @@ It runs in the browser only. On the server it returns an empty string.
 />
 ```
 
-::: tip After 1.3.0
-`image-upload-error` is not in version 1.3.0. It arrives with the next release.
+::: tip Version 1.4.0
+`image-upload-error` needs version 1.4.0 or newer.
 :::
 
 ## Exposed methods (`EditorInstance`)
@@ -164,8 +164,8 @@ These five are on the ref and in the `#controls` slot. The [headless guide](./he
 | `canRun(command)`             | `boolean`                | Whether a command can run now.                                |
 | `getFormats()`                | `EditorSelectionFormats` | The block, font family and font size at the caret.            |
 
-::: tip After 1.3.0
-These methods and the `controls` slot are not in version 1.3.0. They arrive with the next release.
+::: tip Version 1.4.0
+These methods and the `controls` slot need version 1.4.0 or newer.
 :::
 
 ## Slots
