@@ -1,6 +1,6 @@
 ---
-title: "Laravel + Inertia Vue 3 Editor Setup"
-description: "Set up the Vue 3 Editor in a Laravel and Inertia.js v3 app with v-model, a template ref, computed config, useHttp and Wayfinder uploads, and merge tags."
+title: "Laravel and Inertia Setup for the Vue 3 Rich Text Editor"
+description: "Add the Vue 3 rich text editor to a Laravel and Inertia v3 app: save HTML, validate image uploads, mention users, fill merge tags, and clean the HTML."
 head:
     - - meta
       - name: robots
@@ -17,162 +17,171 @@ head:
 </div>
 
 
-# Laravel and Inertia.js v3 with Vue 3
+# Add the Vue 3 editor to a Laravel and Inertia app
 
-This guide adds `@erag/text-editor-vue` to a Laravel + Inertia.js v3 Vue page one step at a time. The page uses `<script setup lang="ts">`, keeps the HTML in a `shallowRef` bound with `v-model`, builds its options with `computed<EditorInit>`, and listens for `@image-remove` and `@template-insert` to call Laravel controllers through Inertia's `useHttp` composable and Wayfinder.
+Build an edit page in Laravel and Inertia.js v3 that saves HTML, uploads images, mentions users, and fills merge tags. Each step adds one feature, so stop when you have what you need, but always do Step 9.
 
-New to the component? Start with [using the Editor component](./usage.html), which explains the `v-model` and template ref patterns this guide builds on.
+The examples edit a `Post` model with a `body` column. They use [Wayfinder](https://github.com/laravel/wayfinder) for typed routes. Without Wayfinder, pass a URL instead, such as `form.put('/posts/1')`.
 
----
+New to the editor? Read [using the Editor component](./usage.html) first.
 
-## Overview of Steps
-
-1. **Step 1: Install Package and Import Styles**
-2. **Step 2: Initialize Vue State and Template Ref**
-3. **Step 3: Setup Frontend Image Upload and Removal Handlers (`useHttp` + Wayfinder)**
-4. **Step 4: Create Backend Image Controllers (Upload and Delete)**
-5. **Step 5: Setup Merge Tags and Template Replacement (Frontend)**
-6. **Step 6: Create Backend Merge Tag Controller**
-7. **Step 7: Assemble Reactive Editor Config (`computed<EditorInit>`)**
-8. **Step 8: Render Editor Component in Vue Template**
-9. **Step 9: Security and HTML Sanitization Best Practices**
-
----
-
-## Step 1: Install Package and Import Styles
-
-First, install the editor package in your project:
+## Step 1: Install the editor
 
 ```bash
 npm install @erag/text-editor-vue
 ```
 
-In your Vue component or main layout file, import the editor styles:
+Import the styles once, in `resources/js/app.ts`:
 
-```typescript
-// Import default editor CSS (required for toolbar, dialogs, mentions, and chips)
+```ts
 import '@erag/text-editor-vue/style.css';
 ```
 
----
+## Step 2: Add the editor to an Inertia page
 
-## Step 2: Initialize Vue State and Template Ref
+Bind the editor to an Inertia form with `v-model`. Create `resources/js/pages/posts/Edit.vue`:
 
-Set up reactive state for the HTML content and get access to programmatic methods like `focus()`, `insertHtml()`, and `clear()`.
-
-```typescript
+```vue
 <script setup lang="ts">
-import { computed, shallowRef, useTemplateRef } from 'vue';
-import { Editor } from '@erag/text-editor-vue';
-import type { EditorInit, EditorInstance } from '@erag/text-editor-vue';
-import '@erag/text-editor-vue/style.css';
+import { useForm } from '@inertiajs/vue3';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import PostController from '@/actions/App/Http/Controllers/PostController';
 
-// 1. Reactive state for editor content
-// Note: Use shallowRef instead of ref for better performance with large HTML strings
-const editorContent = shallowRef('<h2>Welcome to Text Editor 🎉</h2>');
-const isDisabled = shallowRef(false);
-const isReadonly = shallowRef(false);
+const props = defineProps<{
+    post: { id: number; body: string | null };
+}>();
 
-// 2. Template Ref to call methods on the editor instance directly
-const editor = useTemplateRef<EditorInstance>('editor');
+const form = useForm({ body: props.post.body ?? '' });
 
-// Programmatic helper actions
-function insertSignature(): void {
-    editor.value?.focus();
-    editor.value?.insertHtml('<p>Best regards,<br><strong>Team</strong></p>');
-}
+const editorConfig: EditorInit = {
+    height: 420,
+};
 
-function clearEditor(): void {
-    editor.value?.clear();
+function save(): void {
+    form.submit(PostController.update(props.post.id));
 }
 </script>
+
+<template>
+    <form @submit.prevent="save">
+        <Editor
+            v-model="form.body"
+            :init="editorConfig"
+            :disabled="form.processing"
+            aria-label="Post body"
+        />
+        <p v-if="form.errors.body">{{ form.errors.body }}</p>
+        <button type="submit" :disabled="form.processing">Save</button>
+    </form>
+</template>
 ```
 
----
+Add the routes in `routes/web.php`:
 
-## Step 3: Setup Frontend Image Upload and Removal Handlers (`useHttp` + Wayfinder)
+```php
+use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
 
-Use Inertia v3's `useHttp` composable alongside Wayfinder's typed routes (`EditorImageController()` and `DeleteEditorImageController()`) to handle uploading and deleting image files:
+Route::middleware('auth')->group(function () {
+    Route::get('/posts/{post}/edit', [PostController::class, 'edit']);
+    Route::put('/posts/{post}', [PostController::class, 'update']);
+});
+```
 
-```typescript
-import { useHttp } from '@inertiajs/vue3';
-import EditorImageController from '@/actions/App/Http/Controllers/EditorImageController';
-import DeleteEditorImageController from '@/actions/App/Http/Controllers/DeleteEditorImageController';
-import type {
-    ImageDeleteInfo,
-    ImagesUploadHandler,
+Then the controller:
+
+```php
+namespace App\Http\Controllers;
+
+use App\Actions\CleanEditorHtml;
+use App\Models\Post;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class PostController extends Controller
+{
+    public function edit(Post $post): Response
+    {
+        Gate::authorize('update', $post);
+
+        return Inertia::render('posts/Edit', [
+            'post' => $post->only('id', 'body'),
+        ]);
+    }
+
+    public function update(Request $request, Post $post, CleanEditorHtml $cleanEditorHtml): RedirectResponse
+    {
+        Gate::authorize('update', $post);
+
+        $validated = $request->validate([
+            'body' => ['nullable', 'string', 'max:500000'],
+        ]);
+
+        $post->update([
+            'body' => $cleanEditorHtml->handle($validated['body'] ?? ''),
+        ]);
+
+        return back();
+    }
+}
+```
+
+- `CleanEditorHtml` is the class you create in [Step 9](#step-9-clean-the-html-on-the-server). Do not save the HTML without it.
+- `Gate::authorize()` needs a policy for your model, with an `update` method.
+- Use a `longText` column for `body`. In MySQL, a `text` column holds only 64 KB.
+
+## Step 3: Upload images from the editor
+
+Give the editor an upload function that uses Inertia's `useHttp`. It sends the CSRF token for you. Add this to the `<script setup>` of your page:
+
+```ts
+import { useForm, useHttp } from '@inertiajs/vue3';
+import {
+    Editor,
+    type EditorInit,
+    type ImagesUploadHandler,
 } from '@erag/text-editor-vue';
+import EditorImageController from '@/actions/App/Http/Controllers/EditorImageController';
 
-interface ImageUploadRequest {
-    file: Blob | null;
-}
-
-interface ImageUploadResponse {
-    url: string;
-}
-
-// 1. HTTP helper for image upload
-const imageUpload = useHttp<
-    ImageUploadRequest,
-    ImageUploadResponse | undefined
->({
+const imageUpload = useHttp<{ file: File | null }, { url: string }>({
     file: null,
 });
 
-// 2. HTTP helper for image deletion
-const imageDelete = useHttp({ src: '' });
-
-// 3. Upload handler for dropped/pasted/selected images
-const uploadEditorImage: ImagesUploadHandler = async (blobInfo, progress) => {
+const uploadImage: ImagesUploadHandler = async (blobInfo, progress) => {
     const blob = blobInfo.blob();
-    imageUpload.file =
-        blob instanceof File
-            ? blob
-            : new File([blob], blobInfo.filename(), { type: blob.type });
+    imageUpload.file = new File([blob], blobInfo.filename(), {
+        type: blob.type,
+    });
 
-    try {
-        const response = await imageUpload.submit(EditorImageController(), {
-            onProgress: (uploadProgress) => {
-                progress(uploadProgress.percentage ?? 0);
-            },
-        });
+    const response = await imageUpload.submit(EditorImageController.store(), {
+        onProgress: (event) => progress(event.percentage ?? 0),
+    });
 
-        if (!response?.url) {
-            throw new Error(
-                'The image upload response did not return a valid URL.',
-            );
-        }
-
-        progress(100);
-        return response.url;
-    } finally {
-        imageUpload.file = null;
-        imageUpload.defaults({ file: null });
+    if (!response) {
+        throw new Error(
+            imageUpload.errors.file ?? 'The image could not be uploaded.',
+        );
     }
+
+    return response.url;
 };
 
-// 4. Removal handler triggered when user deletes an image (@image-remove)
-async function handleImageRemove(event: ImageDeleteInfo): Promise<void> {
-    if (!event.src) return;
-
-    try {
-        await imageDelete.submit(DeleteEditorImageController(), {
-            data: { src: event.src },
-        });
-        console.log('Image deleted from server storage:', event.src);
-    } catch (error) {
-        console.error('Failed to delete image from server:', error);
-    }
-}
+const editorConfig: EditorInit = {
+    height: 420,
+    imagesUploadHandler: uploadImage,
+};
 ```
 
----
+When Laravel's validation fails, `useHttp` returns nothing and fills `errors`. Throwing that message shows it to the user in the editor.
 
-## Step 4: Create Backend Image Controllers (Upload and Delete)
+## Step 4: Validate and store images in Laravel
 
-Create the controllers and form request in your Laravel app:
+The browser already checks the type and size, but anyone can skip the browser. Check again on the server.
 
-### 1. Form Request Validation (`StoreEditorImageRequest.php`)
+`app/Http/Requests/StoreEditorImageRequest.php`:
 
 ```php
 namespace App\Http\Requests;
@@ -181,274 +190,442 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreEditorImageRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
+    /**
+     * @return array<string, list<string>>
+     */
     public function rules(): array
     {
         return [
-            'file' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'], // 5MB max
+            'file' => [
+                'bail',
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,gif,webp',
+                'extensions:jpg,jpeg,png,gif,webp',
+                'max:5120',
+                'dimensions:max_width=8000,max_height=8000',
+            ],
         ];
     }
 }
 ```
 
-### 2. Upload Controller (`EditorImageController.php`)
+`mimes` reads the file's contents and `extensions` checks its name. `max:5120` is 5 MB, the same as the editor's default limit. Do not allow SVG files: they can contain scripts.
+
+`app/Http/Controllers/EditorImageController.php`:
 
 ```php
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEditorImageRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
 
 class EditorImageController extends Controller
 {
-    public function __invoke(StoreEditorImageRequest $request): JsonResponse
+    public function store(StoreEditorImageRequest $request): JsonResponse
     {
-        // Store image on public storage disk
-        $path = $request->file('file')->storePublicly('editor-images', 'public');
+        $path = $request->file('file')->store("editor-images/{$request->user()->id}", 'public');
 
-        return response()->json([
-            'url' => asset("storage/{$path}"),
-        ]);
+        abort_if($path === false, 500, 'The image could not be stored.');
+
+        return response()->json(['url' => Storage::disk('public')->url($path)], 201);
     }
 }
 ```
 
-### 3. Delete Controller (`DeleteEditorImageController.php`)
+Each user gets their own folder, which keeps deleting safe in the next step. `store()` also picks a random file name.
+
+Add the route inside the `auth` group, and import the controller at the top of the file:
 
 ```php
-namespace App\Http\Controllers;
-
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-
-class DeleteEditorImageController extends Controller
-{
-    public function __invoke(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'src' => ['required', 'string'],
-        ]);
-
-        // Extract relative path from URL (e.g. "storage/editor-images/abc.jpg" -> "editor-images/abc.jpg")
-        $path = Str::after($validated['src'], '/storage/');
-
-        if ($path && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
-        }
-
-        return response()->json([
-            'message' => 'Image removed successfully.',
-        ]);
-    }
-}
+Route::post('/editor-images', [EditorImageController::class, 'store']);
 ```
 
----
+Then make the public disk reachable from the web, once per server:
 
-## Step 5: Setup Merge Tags and Template Replacement (Frontend)
-
-When a template is inserted (containing merge tags like <code>&#123;&#123; client.name &#125;&#125;</code>), send the HTML to Laravel to replace placeholder tags with actual dynamic database values. How both features are configured on the client is covered in [merge tags](./merge-tags.html) and [templates](./templates.html):
-
-```typescript
-import ReplaceEditorMergeTagsController from '@/actions/App/Http/Controllers/ReplaceEditorMergeTagsController';
-import type { TemplateInsertEvent } from '@erag/text-editor-vue';
-
-const mergeTagHttp = useHttp({ content: '', merge_tags: [] });
-
-async function handleTemplateInsert(event: TemplateInsertEvent): Promise<void> {
-    const originalContent = editorContent.value;
-
-    try {
-        const response = await mergeTagHttp.submit(
-            ReplaceEditorMergeTagsController(),
-            {
-                data: {
-                    content: originalContent,
-                    merge_tags: [
-                        { tag: 'client.name', value: 'Olivia Bennett' },
-                        { tag: 'proposal.number', value: 'PROP-2026-001' },
-                    ],
-                },
-            },
-        );
-
-        if (response?.html && editorContent.value === originalContent) {
-            editorContent.value = response.html;
-        }
-    } catch (error) {
-        console.error('Merge tag replacement failed:', error);
-    }
-}
+```bash
+php artisan storage:link
 ```
 
----
+If larger images fail, check `upload_max_filesize` and `post_max_size` in your PHP settings. PHP allows only 2 MB per file by default.
 
-## Step 6: Create Backend Merge Tag Controller
+## Step 5: Delete images from storage
 
-Create `ReplaceEditorMergeTagsController.php` in Laravel:
+With `imagesDeleteHandler`, the delete button on an image also removes the file. The image stays in the content if your function throws. Add this to your page:
 
-```php
-namespace App\Http\Controllers;
+```ts
+import type { ImagesDeleteHandler } from '@erag/text-editor-vue';
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+const imageDelete = useHttp({ src: '' });
 
-class ReplaceEditorMergeTagsController extends Controller
-{
-    public function __invoke(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'content' => ['required', 'string'],
-            'merge_tags' => ['array'],
-            'merge_tags.*.tag' => ['required', 'string'],
-            'merge_tags.*.value' => ['required', 'string'],
-        ]);
-
-        $content = $validated['content'];
-
-        // Replace double-braced tags safely with escaped values
-        foreach ($validated['merge_tags'] as $tag) {
-            $safeValue = e($tag['value']);
-            $content = str_replace("{{ {$tag['tag']} }}", $safeValue, $content);
-            $content = str_replace("{{{$tag['tag']}}}", $safeValue, $content);
-        }
-
-        return response()->json([
-            'html' => $content,
-        ]);
+const deleteImage: ImagesDeleteHandler = async (image) => {
+    // Images added by URL are not in our storage.
+    if (!image.src.includes('/editor-images/')) {
+        return;
     }
-}
-```
 
----
+    imageDelete.src = image.src;
+    await imageDelete.submit(EditorImageController.destroy());
 
-## Step 7: Assemble Reactive Editor Config (`computed<EditorInit>`)
+    if (imageDelete.hasErrors) {
+        throw new Error('The image could not be deleted.');
+    }
+};
 
-Define the full configuration object combining toolbar items, [mention items](./mentions.html), merge tags, templates, and the image upload handler:
-
-```typescript
-const mentionItems = [
-    {
-        id: 1,
-        label: 'Damon Cross',
-        description: 'Backend Developer',
-        value: 'damon@example.com',
-    },
-    {
-        id: 2,
-        label: 'Ava Mitchell',
-        description: 'Product Designer',
-        value: 'ava@example.com',
-    },
-];
-
-const mergeTagItems = [
-    { name: 'Client name', value: 'client.name', group: 'Client' },
-    { name: 'Proposal number', value: 'proposal.number', group: 'Proposal' },
-];
-
-const editorConfig = computed<EditorInit>(() => ({
+const editorConfig: EditorInit = {
     height: 420,
-    minHeight: 280,
-    menubar: true,
-    statusbar: true,
-    placeholder: 'Type something, @ to mention, or {{ for merge tags...',
-    acceptedFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
-    maxImageSize: 5 * 1024 * 1024,
-    automaticUploads: true,
-    pasteImages: true,
-    imageFilePicker: true,
-    imageUrlInput: true,
-    imagesUploadHandler: uploadEditorImage,
+    imagesUploadHandler: uploadImage,
+    imagesDeleteHandler: deleteImage,
+};
+```
+
+Add the method and its two imports to `EditorImageController`:
+
+```php
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+public function destroy(Request $request): Response
+{
+    $validated = $request->validate([
+        'src' => ['required', 'string', 'max:2048'],
+    ]);
+
+    $name = basename((string) parse_url($validated['src'], PHP_URL_PATH));
+
+    Storage::disk('public')->delete("editor-images/{$request->user()->id}/{$name}");
+
+    return response()->noContent();
+}
+```
+
+And its route:
+
+```php
+Route::delete('/editor-images', [EditorImageController::class, 'destroy']);
+```
+
+Never pass the URL from the browser straight to `delete()`. This code uses only the file name and looks only in the user's own folder, so nobody can delete someone else's files.
+
+The handler runs only for the delete button, not when someone removes an image with the keyboard. See [deleting images](./image-upload.html#delete-images-from-your-server) for the details.
+
+## Step 6: Mention users from your database
+
+Typing `@` can search your `users` table. Add a route that returns the fields the editor needs:
+
+```php
+use App\Models\User;
+use Illuminate\Http\Request;
+
+Route::get('/mentions', function (Request $request) {
+    $search = $request->string('q')->trim()->value();
+
+    return User::query()
+        ->where('name', 'like', "%{$search}%")
+        ->orderBy('name')
+        ->limit(8)
+        ->get()
+        ->map(fn (User $user): array => [
+            'id' => $user->id,
+            'label' => $user->name,
+        ]);
+})->middleware('auth');
+```
+
+Return only what every signed-in user may see. The ID and label are saved in the HTML.
+
+Then search it from your page:
+
+```ts
+import type { MentionItem } from '@erag/text-editor-vue';
+
+async function searchUsers(
+    query: string,
+    signal: AbortSignal,
+): Promise<MentionItem[]> {
+    const response = await fetch(`/mentions?q=${encodeURIComponent(query)}`, {
+        signal,
+        headers: { Accept: 'application/json' },
+    });
+
+    if (!response.ok) {
+        throw new Error('Mention search failed.');
+    }
+
+    return (await response.json()) as MentionItem[];
+}
+```
+
+You connect it to the editor in the next step. See [mentions](./mentions.html) for all options.
+
+## Step 7: Add merge tags and templates
+
+[Merge tags](./merge-tags.html) are placeholders you fill in later. [Templates](./templates.html) are ready-made content, and they can contain merge tags.
+
+Here is the config with every feature from this guide:
+
+```ts
+const editorConfig: EditorInit = {
+    height: 420,
+    imagesUploadHandler: uploadImage,
+    imagesDeleteHandler: deleteImage,
     mentions: {
         enabled: true,
-        debounce: 200,
-        limit: 8,
-        items: mentionItems,
+        items: searchUsers,
     },
     mergeTags: {
-        enabled: true,
-        limit: 10,
-        items: mergeTagItems,
+        items: [
+            { value: 'client.name', name: 'Client name', group: 'Client' },
+            { value: 'proposal.number', name: 'Proposal number' },
+        ],
     },
     templates: {
-        enabled: true,
         items: [
             {
-                id: 'welcome-email',
-                label: 'Welcome Email',
-                description: 'Onboarding template',
-                content: '<p>Dear {{ client.name }}, welcome!</p>',
+                id: 'welcome',
+                label: 'Welcome',
+                description: 'First message to a new client',
+                content: '<p>Dear {{client.name}}, welcome!</p>',
             },
         ],
     },
-    toolbar:
-        'undo redo | blocks fontfamily fontsize lineheight | ' +
-        'bold italic underline strikethrough | ' +
-        'forecolor backcolor | alignment | ' +
-        'bullist numlist checklist outdent indent | link image media table | ' +
-        'hr removeformat | code preview fullscreen',
-}));
+};
 ```
 
----
+If the lists come from Laravel, pass them as page props and use `computed<EditorInit>()` so the editor follows changes.
 
-## Step 8: Render Editor Component in Vue Template
+## Step 8: Fill merge tags in Laravel
 
-Add the HTML markup in your Vue component template:
+Keep the placeholders in your database, and fill them when you send or show the content. Create `app/Actions/FillMergeTags.php`:
 
-```vue
-<template>
-    <div class="space-y-4 p-4">
-        <!-- Control buttons -->
-        <div class="flex gap-2">
-            <button
-                type="button"
-                :disabled="isDisabled || isReadonly"
-                class="btn-primary"
-                @click="insertSignature"
-            >
-                Insert Signature
-            </button>
-            <button
-                type="button"
-                :disabled="isDisabled || isReadonly"
-                class="btn-secondary"
-                @click="clearEditor"
-            >
-                Clear Editor
-            </button>
-        </div>
+```php
+namespace App\Actions;
 
-        <!-- Main Editor Component -->
-        <Editor
-            ref="editor"
-            v-model="editorContent"
-            :init="editorConfig"
-            :disabled="isDisabled"
-            :readonly="isReadonly"
-            aria-label="Rich text editor"
-            @mention-select="(e) => console.log('Mention added:', e.item)"
-            @mention-remove="(e) => console.log('Mention removed:', e.item)"
-            @image-remove="handleImageRemove"
-            @template-insert="handleTemplateInsert"
-        />
-    </div>
-</template>
+use Dom\HTMLDocument;
+
+class FillMergeTags
+{
+    /**
+     * @param  array<string, string>  $values  Tag names without braces, such as "client.name".
+     */
+    public function handle(string $html, array $values): string
+    {
+        $root = HTMLDocument::createEmpty()->createElement('div');
+        $root->innerHTML = $html;
+
+        // Turn each chip into plain text, so chips and typed tags are filled the same way.
+        foreach (iterator_to_array($root->querySelectorAll('span[data-erag-merge-tag="true"]')) as $chip) {
+            $chip->replaceWith($chip->getAttribute('data-erag-merge-tag-value') ?? '');
+        }
+
+        return preg_replace_callback(
+            '/\{\{\s*([^{}]+?)\s*\}\}/u',
+            fn (array $match): string => isset($values[$match[1]]) ? e($values[$match[1]]) : $match[0],
+            $root->innerHTML,
+        );
+    }
+}
 ```
 
----
+Use it where you send the content, and clean the result with the class from Step 9:
 
-## Step 9: Security and HTML Sanitization Best Practices
+```php
+$html = $fillMergeTags->handle($post->body, [
+    'client.name' => $client->name,
+    'proposal.number' => $proposal->number,
+]);
 
-When persisting HTML generated by rich text editors (see the [security guide](./security.html) for the mention and merge-tag attributes to keep in your server allowlist):
+$html = $cleanEditorHtml->handle($html);
+```
 
-1. **Server-Side Sanitization**: Always sanitize `editorContent` on the server before saving to the database using an HTML sanitizer library (e.g. `HTMLPurifier`). Browser-side sanitization is good defense-in-depth, but API endpoints must validate independently.
-2. **Strict File Upload Rules**: Always enforce MIME types (`image/jpeg`, `image/png`, etc.) and maximum file sizes (e.g. `max:5120`) in Laravel Form Requests.
-3. **Escape Replacements**: Always wrap merge tag values with `e()` during backend template replacement to prevent script injection.
+- `e()` escapes each value, so a client name cannot add HTML.
+- Tags that are not in your list stay as they are.
+- Print the result in Blade with `{!! $html !!}`.
+
+::: danger Never compile saved HTML as Blade
+Do not pass editor content to `Blade::render()`. Merge tags look like Blade code, so anyone who can edit the content could run PHP on your server.
+:::
+
+## Step 9: Clean the HTML on the server
+
+The editor cleans HTML in the browser, but a request can skip the browser. Clean the HTML in Laravel every time you save it.
+
+The class below keeps the same tags and attributes as the editor's default settings. Everything else is removed: scripts, event handlers, unsafe links, and unknown styles. Create `app/Actions/CleanEditorHtml.php`:
+
+::: details Show CleanEditorHtml.php
+
+```php
+namespace App\Actions;
+
+use Dom\Element;
+use Dom\HTMLDocument;
+
+class CleanEditorHtml
+{
+    /** Tags to keep, each with the extra attributes it may have. */
+    private const TAGS = [
+        'p' => [], 'br' => [], 'div' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [],
+        'u' => [], 's' => [], 'strike' => [], 'sup' => [], 'sub' => [], 'code' => [], 'pre' => [],
+        'blockquote' => [], 'h1' => [], 'h2' => [], 'h3' => [], 'h4' => [], 'h5' => [], 'h6' => [],
+        'ol' => [], 'figure' => [], 'figcaption' => [], 'thead' => [], 'tbody' => [], 'tfoot' => [],
+        'tr' => [], 'caption' => [], 'hr' => [],
+        'span' => [
+            'contenteditable', 'data-erag-mention', 'data-erag-mention-id',
+            'data-erag-mention-label', 'data-erag-mention-value', 'data-erag-merge-tag',
+            'data-erag-merge-tag-value', 'data-erag-merge-tag-name',
+        ],
+        'ul' => ['data-erag-checklist'],
+        'li' => ['data-erag-checklist-item'],
+        'input' => ['type', 'checked', 'contenteditable', 'data-erag-checklist-checkbox'],
+        'a' => ['href', 'target', 'rel', 'name'],
+        'img' => ['src', 'alt', 'width', 'height'],
+        'table' => ['width', 'cellpadding', 'cellspacing', 'border'],
+        'td' => ['colspan', 'rowspan', 'width', 'height'],
+        'th' => ['colspan', 'rowspan', 'scope', 'width', 'height'],
+        'video' => ['src', 'controls', 'width', 'height', 'poster'],
+        'audio' => ['src', 'controls'],
+        'source' => ['src', 'type'],
+        'iframe' => ['src', 'width', 'height', 'allow', 'allowfullscreen', 'title'],
+    ];
+
+    /** Attributes every kept tag may have. */
+    private const ATTRIBUTES = ['class', 'style', 'title', 'dir', 'id'];
+
+    /** CSS properties to keep in style attributes. */
+    private const STYLES = [
+        'color', 'background', 'background-color', 'font-family', 'font-size', 'font-weight',
+        'font-style', 'text-decoration', 'text-align', 'line-height', 'margin', 'margin-left',
+        'margin-right', 'padding', 'display', 'list-style-type', 'width', 'height', 'border',
+        'border-width', 'border-style', 'border-color', 'border-collapse',
+    ];
+
+    /** Tags removed together with their content. Other unknown tags only lose the tag. */
+    private const REMOVE = [
+        'script', 'style', 'noscript', 'template', 'object', 'embed', 'applet', 'svg', 'math',
+        'title', 'textarea', 'select', 'xmp', 'noembed', 'noframes', 'frameset', 'frame', 'head',
+        'meta', 'link', 'base',
+    ];
+
+    public function handle(string $html): string
+    {
+        $root = HTMLDocument::createEmpty()->createElement('div');
+        $root->innerHTML = $html;
+
+        foreach (iterator_to_array($root->querySelectorAll('*')) as $element) {
+            if ($root->contains($element)) {
+                $this->cleanElement($element);
+            }
+        }
+
+        return $root->innerHTML;
+    }
+
+    private function cleanElement(Element $element): void
+    {
+        $tag = $element->localName;
+
+        if (in_array($tag, self::REMOVE, true)) {
+            $element->remove();
+
+            return;
+        }
+
+        if (! array_key_exists($tag, self::TAGS)) {
+            $element->replaceWith(...iterator_to_array($element->childNodes));
+
+            return;
+        }
+
+        foreach (iterator_to_array($element->attributes) as $attribute) {
+            $value = $this->cleanAttribute($tag, strtolower($attribute->name), $attribute->value);
+
+            $value === null
+                ? $element->removeAttribute($attribute->name)
+                : $element->setAttribute($attribute->name, $value);
+        }
+
+        $isChecklistBox = $element->getAttribute('type') === 'checkbox'
+            && $element->getAttribute('data-erag-checklist-checkbox') === 'true';
+        $isHttpsFrame = str_starts_with(strtolower($element->getAttribute('src') ?? ''), 'https://');
+
+        if (($tag === 'input' && ! $isChecklistBox) || ($tag === 'iframe' && ! $isHttpsFrame)) {
+            $element->remove();
+        } elseif ($tag === 'iframe') {
+            $element->setAttribute('sandbox', 'allow-same-origin allow-presentation');
+        } elseif ($tag === 'a' && $element->hasAttribute('target')) {
+            $element->setAttribute('rel', 'noopener noreferrer');
+        }
+    }
+
+    /** Returns the value to keep, or null to remove the attribute. */
+    private function cleanAttribute(string $tag, string $name, string $value): ?string
+    {
+        if (! in_array($name, [...self::ATTRIBUTES, ...self::TAGS[$tag]], true)) {
+            return null;
+        }
+
+        return match ($name) {
+            'href', 'src', 'poster' => $this->isSafeUrl($value, $tag === 'img') ? $value : null,
+            'contenteditable' => $value === 'false' ? $value : null,
+            'style' => $this->cleanStyle($value) ?: null,
+            default => $value,
+        };
+    }
+
+    private function isSafeUrl(string $value, bool $allowDataImage): bool
+    {
+        // Browsers ignore tabs and line breaks in a URL, so "java\tscript:" still runs.
+        $url = trim(str_replace(["\t", "\n", "\r"], '', $value), "\x00..\x20");
+
+        if ($url === '' || preg_match('/[\x00-\x1F\x7F]/', $url)) {
+            return false;
+        }
+
+        if ($allowDataImage && preg_match('#^data:image/(png|jpeg|gif|webp);base64,#i', $url)) {
+            return true;
+        }
+
+        return preg_match('/^(https?|mailto|tel):/i', $url) || ! preg_match('/^[a-z][a-z\d+.-]*:/i', $url);
+    }
+
+    private function cleanStyle(string $value): string
+    {
+        $rules = [];
+
+        foreach (explode(';', $value) as $rule) {
+            [$name, $setting] = array_map(trim(...), [...explode(':', $rule, 2), '']);
+
+            if ($setting !== ''
+                && in_array(strtolower($name), self::STYLES, true)
+                && ! preg_match('/url\s*\(|expression|javascript:|image-set|\\\\|\/\*|[<>]/i', $setting)) {
+                $rules[] = "{$name}:{$setting}";
+            }
+        }
+
+        return implode(';', $rules);
+    }
+}
+```
+
+:::
+
+- **PHP version:** this class and `FillMergeTags` use `Dom\HTMLDocument`, which needs PHP 8.4 or newer.
+- **Custom allowlist:** if you change `allowedTags` or `allowedAttributes` in the editor, change `TAGS` and `ATTRIBUTES` here too.
+- **Prefer a library?** A maintained sanitizer such as HTML Purifier works as well. Allow the mention and merge tag attributes listed in [security and sanitization](./security.html).
+
+Test the class with your own content before you go live, and include some unsafe HTML:
+
+```php
+use App\Actions\CleanEditorHtml;
+
+it('removes unsafe HTML from editor content', function () {
+    $html = app(CleanEditorHtml::class)->handle(
+        '<p onclick="alert(1)">Hi</p><script>alert(1)</script><a href="javascript:alert(1)">link</a>',
+    );
+
+    expect($html)->toBe('<p>Hi</p><a>link</a>');
+});
+```
+
+To show saved HTML on a page later, follow [security and sanitization](./security.html).
