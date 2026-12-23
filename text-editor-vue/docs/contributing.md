@@ -1,6 +1,6 @@
 ---
-title: "Develop the Vue 3 Editor Package"
-description: "Set up a local copy of the Vue 3 editor repository, then format, lint, type-check and build it with the npm scripts that run before each package release."
+title: "Contribute to the Vue 3 Rich Text Editor Package"
+description: "Set up @erag/text-editor-vue on your computer, run the tests, check formatting and types, build the package, and open a pull request."
 head:
     - - meta
       - name: robots
@@ -19,58 +19,69 @@ head:
 
 # Contributing to @erag/text-editor-vue
 
-Thanks for helping improve `@erag/text-editor-vue`. The editor is built from Vue 3 single-file components and Composition API composables written in TypeScript, and this guide shows how to clone it, check formatting and types, and build it locally. To use the editor rather than change it, see [installation](./installation.html) and the [introduction](./introduction.html).
-
-Local development, builds, and publishing require Node.js 24 or newer. Vue is a peer dependency, and the package intentionally has no runtime dependencies.
-
-The `src/` directory is organized into `types`, `commands`, `composables`, `config`, `constants`, `utils`, and `components`.
+Thanks for helping! This page takes you from a fresh clone to a pull request. If you only want to use the editor, go to [installation](./installation.html).
 
 ---
 
-## Repository Setup
+## Set up the project
 
-1. **Clone the repository**:
+You need Node.js 24 or newer.
 
 ```bash
 git clone https://github.com/eramitgupta/text-editor-vue.git
 cd text-editor-vue
-```
-
-2. **Install dependencies**:
-
-```bash
 npm install
 ```
 
 ---
 
-## Available Development Scripts
+## Commands
+
+| Command              | What it does                                      |
+| -------------------- | ------------------------------------------------- |
+| `npm run dev`        | Rebuilds the package every time you save a file.  |
+| `npm test`           | Runs the tests with Vitest.                       |
+| `npm run typecheck`  | Checks the TypeScript types.                      |
+| `npm run lint`       | Formats the code and fixes lint problems.         |
+| `npm run lint:check` | Checks format and lint without changing files.    |
+| `npm run build`      | Builds the package and its type files.            |
+
+To run one test file:
 
 ```bash
-# Run Vite build in watch mode for development
-npm run dev
-
-# Run Prettier code formatting & ESLint fixes
-npm run lint
-
-# Check ESLint & Prettier without modifying files
-npm run lint:check
-
-# Run TypeScript typecheck without emitting output
-npm run typecheck
-
-# Build ESM bundle and TypeScript declaration files
-npm run build
+npx vitest run tests/core/marks.test.ts
 ```
 
 ---
 
-## Pre-publish Checklist
+## Where things are
 
-Before creating a release or publishing, run:
+| Folder             | What is inside                                               |
+| ------------------ | ------------------------------------------------------------ |
+| `src/core`         | The editing engine: formatting, lists, blocks, undo history. |
+| `src/commands`     | What each toolbar and menu command does.                     |
+| `src/components`   | The Vue components: toolbar, menus and dialogs.              |
+| `src/composables`  | Shared state and behavior.                                   |
+| `src/config`       | Default options, menus and toolbar.                          |
+| `src/styles`       | The CSS.                                                     |
+| `src/types`        | The public TypeScript types.                                 |
+| `tests`            | The tests, in the same folder layout as `src`.               |
+
+---
+
+## Before you open a pull request
+
+1. Add or update a test for what you changed.
+2. Run the checks:
 
 ```bash
-npm run prepublishOnly
+npm test
+npm run lint:check
+npm run typecheck
+npm run build
 ```
 
-This command automatically executes code formatting, ESLint checks, TypeScript verification, and the final production build.
+3. Keep the package free of runtime dependencies. Vue is a peer dependency, and nothing else is needed at runtime.
+4. Explain in the pull request what changed and why.
+
+Found a bug instead? [Open an issue](https://github.com/eramitgupta/text-editor-vue/issues) with the steps to reproduce it.
