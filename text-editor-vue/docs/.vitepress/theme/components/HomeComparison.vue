@@ -9,6 +9,11 @@ interface ComparisonRow {
     cells: ComparisonCell[];
 }
 
+interface ComparisonGroup {
+    title: string;
+    rows: ComparisonRow[];
+}
+
 const editors = [
     '@erag/text-editor-vue',
     'TinyMCE',
@@ -17,95 +22,405 @@ const editors = [
     'Tiptap',
 ];
 
-const rows: ComparisonRow[] = [
+const groups: ComparisonGroup[] = [
     {
-        feature: 'License',
-        cells: [
-            ['included', 'MIT'],
-            ['partial', 'GPL or commercial'],
-            ['partial', 'GPL or commercial'],
-            ['included', 'BSD-3-Clause'],
-            ['included', 'MIT'],
+        title: 'Setup',
+        rows: [
+            {
+                feature: 'License',
+                cells: [
+                    ['included', 'MIT'],
+                    ['partial', 'GPL or commercial'],
+                    ['partial', 'GPL or commercial'],
+                    ['included', 'BSD-3-Clause'],
+                    ['included', 'MIT'],
+                ],
+            },
+            {
+                feature: 'Packages for Vue 3',
+                cells: [
+                    ['included', 'One'],
+                    ['partial', 'Editor and Vue wrapper'],
+                    ['partial', 'Editor and Vue wrapper'],
+                    ['partial', 'Editor and wrapper'],
+                    ['partial', 'Several'],
+                ],
+            },
+            {
+                feature: 'Vue 3 component',
+                cells: [
+                    ['included', 'Built for Vue 3'],
+                    ['included', 'Official wrapper'],
+                    ['included', 'Official wrapper'],
+                    ['partial', 'Community wrapper'],
+                    ['included', 'Official package'],
+                ],
+            },
+            {
+                feature: 'TypeScript types',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                ],
+            },
+            {
+                feature: 'Colors and themes',
+                cells: [
+                    ['included', '60+ CSS variables'],
+                    ['included', 'Skins'],
+                    ['included', 'CSS variables'],
+                    ['included', 'Theme CSS'],
+                    ['included', 'Your own CSS'],
+                ],
+            },
+            {
+                feature: 'Build your own interface',
+                cells: [
+                    ['included', 'Headless mode'],
+                    ['partial', 'Through its API'],
+                    ['included', 'Supported'],
+                    ['included', 'Supported'],
+                    ['included', 'Always'],
+                ],
+            },
+            {
+                feature: 'Right-to-left text',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                ],
+            },
+            {
+                feature: 'Laravel guide',
+                cells: [
+                    ['included', 'Laravel and Inertia'],
+                    ['included', 'Laravel'],
+                    ['included', 'Laravel'],
+                    ['missing', 'Not in its docs'],
+                    ['included', 'Laravel Livewire'],
+                ],
+            },
         ],
     },
     {
-        feature: 'Setup in Vue 3',
-        cells: [
-            ['included', 'One package'],
-            ['partial', 'Editor and Vue wrapper'],
-            ['partial', 'Editor and Vue wrapper'],
-            ['partial', 'Editor and community wrapper'],
-            ['partial', 'Several packages'],
+        title: 'Interface',
+        rows: [
+            {
+                feature: 'Toolbar',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Menubar',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Toolbar fits narrow screens',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Status bar',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Word and character count',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Fullscreen',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Preview',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Print',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
         ],
     },
     {
-        feature: 'Ready-made toolbar and menus',
-        cells: [
-            ['included', 'Included'],
-            ['included', 'Included'],
-            ['included', 'Included'],
-            ['partial', 'Toolbar only'],
-            ['missing', 'Build your own'],
+        title: 'Writing',
+        rows: [
+            {
+                feature: 'Find and replace',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Checklists',
+                cells: [
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['included', 'Plugin'],
+                    ['included', 'Included'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Change case',
+                cells: [
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['paid', 'Paid'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Line height',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['missing', 'Build your own'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Emoji',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Special characters',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Anchors',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Date and time',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
         ],
     },
     {
-        feature: 'Mentions',
-        cells: [
-            ['included', 'Included'],
-            ['paid', 'Paid'],
-            ['included', 'Plugin'],
-            ['partial', 'Third-party'],
-            ['partial', 'Extension'],
+        title: 'Tables and media',
+        rows: [
+            {
+                feature: 'Tables',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['partial', 'Basic'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Merge and split cells',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Table and cell properties',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Image upload to your server',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['partial', 'Extension and own code'],
+                ],
+            },
+            {
+                feature: 'Drag and drop images',
+                cells: [
+                    ['partial', 'On the upload card'],
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['partial', 'Saved as Base64'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Image resizing',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['partial', 'Third-party'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Delete images on your server',
+                cells: [
+                    ['included', 'Included'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Video and audio',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['partial', 'Embeds'],
+                    ['partial', 'Video embeds'],
+                    ['partial', 'Extensions'],
+                ],
+            },
         ],
     },
     {
-        feature: 'Merge tags',
-        cells: [
-            ['included', 'Included'],
-            ['paid', 'Paid'],
-            ['paid', 'Paid'],
-            ['missing', 'Build your own'],
-            ['missing', 'Build your own'],
+        title: 'Personal content',
+        rows: [
+            {
+                feature: 'Mentions',
+                cells: [
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['included', 'Plugin'],
+                    ['partial', 'Third-party'],
+                    ['included', 'Extension'],
+                ],
+            },
+            {
+                feature: 'Merge tags',
+                cells: [
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['paid', 'Paid'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Template picker',
+                cells: [
+                    ['included', 'Included'],
+                    ['paid', 'Paid'],
+                    ['paid', 'Paid'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
         ],
     },
     {
-        feature: 'Template picker',
-        cells: [
-            ['included', 'Included'],
-            ['paid', 'Paid'],
-            ['paid', 'Paid'],
-            ['missing', 'Build your own'],
-            ['missing', 'Build your own'],
-        ],
-    },
-    {
-        feature: 'Tables',
-        cells: [
-            ['included', 'Included'],
-            ['included', 'Plugin'],
-            ['included', 'Plugin'],
-            ['partial', 'Basic'],
-            ['partial', 'Extension'],
-        ],
-    },
-    {
-        feature: 'Image resizing',
-        cells: [
-            ['included', 'Included'],
-            ['included', 'Included'],
-            ['included', 'Plugin'],
-            ['partial', 'Third-party'],
-            ['partial', 'Extension'],
-        ],
-    },
-    {
-        feature: 'HTML source view',
-        cells: [
-            ['included', 'Included'],
-            ['included', 'Plugin'],
-            ['included', 'Plugin'],
-            ['missing', 'Build your own'],
-            ['missing', 'Build your own'],
+        title: 'HTML',
+        rows: [
+            {
+                feature: 'HTML source view',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Plugin'],
+                    ['included', 'Plugin'],
+                    ['missing', 'Build your own'],
+                    ['missing', 'Build your own'],
+                ],
+            },
+            {
+                feature: 'Removes unsafe HTML',
+                cells: [
+                    ['included', 'Included'],
+                    ['included', 'Included'],
+                    ['included', 'By its features'],
+                    ['included', 'By its formats'],
+                    ['included', 'By its schema'],
+                ],
+            },
         ],
     },
 ];
@@ -114,8 +429,8 @@ const rows: ComparisonRow[] = [
 <template>
     <section id="compare" class="home-compare">
         <HomeSectionHeading eyebrow="Compare" title="How it compares">
-            A quick look at what you get in a Vue 3 project before you write or
-            buy anything extra.
+            Feature by feature: what is included, what is a free add-on, and
+            what you have to buy or build.
         </HomeSectionHeading>
 
         <div
@@ -141,8 +456,17 @@ const rows: ComparisonRow[] = [
                         </th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr v-for="row in rows" :key="row.feature">
+                <tbody v-for="group in groups" :key="group.title">
+                    <tr>
+                        <th
+                            class="home-compare__group"
+                            :colspan="editors.length + 1"
+                            scope="colgroup"
+                        >
+                            {{ group.title }}
+                        </th>
+                    </tr>
+                    <tr v-for="row in group.rows" :key="row.feature">
                         <th class="home-compare__feature" scope="row">
                             {{ row.feature }}
                         </th>
@@ -162,8 +486,10 @@ const rows: ComparisonRow[] = [
             </table>
         </div>
         <p class="home-compare__note">
-            Plans and plugins change. Check each editor's website before you
-            decide.
+            ✓ included or a free add-on · ~ partly, or extra work · $ paid ·
+            × not included. Checked in December 2026 with TinyMCE 8, CKEditor 5,
+            Quill 2 and Tiptap 3. Plans change, so check each editor's website
+            before you decide.
         </p>
     </section>
 </template>
@@ -216,6 +542,19 @@ thead .home-compare__editor {
     color: var(--vp-c-text-1);
     background: transparent;
     font-weight: 600;
+}
+
+.home-compare__group {
+    padding: 0.9rem 1rem 0.6rem;
+    border: 0;
+    border-top: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-brand-1);
+    background: var(--vp-c-bg-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
 }
 
 .home-compare__cell {
