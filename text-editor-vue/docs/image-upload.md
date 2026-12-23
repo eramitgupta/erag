@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Image Upload: Paste, Resize and Delete"
+title: "Vue 3 Editor Image Upload, Paste and Resize"
 description: "Upload images in the Vue 3 rich text editor by URL or with your own handler. Limit type and size, handle paste errors, resize images, and delete files."
 head:
     - - meta
@@ -149,7 +149,11 @@ When a pasted image cannot be uploaded, the editor shows the message at the top 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import {
+    Editor,
+    type EditorInit,
+    type ImageUploadErrorEvent,
+} from '@erag/text-editor-vue';
 
 const content = shallowRef('');
 
@@ -157,8 +161,8 @@ const editorConfig: EditorInit = {
     imagesUploadUrl: '/api/editor-images',
 };
 
-function handleUploadError(error: { file: File; message: string }): void {
-    console.error(`${error.file.name}: ${error.message}`);
+function handleUploadError(event: ImageUploadErrorEvent): void {
+    console.error(`${event.file.name}: ${event.message}`);
 }
 </script>
 
