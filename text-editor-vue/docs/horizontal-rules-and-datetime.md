@@ -1,5 +1,5 @@
 ---
-title: "Insert Dividers, Dates and Times in the Vue 3 Editor"
+title: "Insert Lines, Dates and Times in Vue 3"
 description: "Insert horizontal line dividers and the current date or time in the Vue 3 rich text editor, and set your own formats with dateFormats and timeFormats."
 head:
     - - meta
