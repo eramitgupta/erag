@@ -8,8 +8,8 @@ import HomeEditorDemo from './HomeEditorDemo.vue';
 import HomeFaq from './HomeFaq.vue';
 import HomeFeatures from './HomeFeatures.vue';
 import HomeInstallCommand from './HomeInstallCommand.vue';
-import HomeLightweight from './HomeLightweight.vue';
 import HomeModes from './HomeModes.vue';
+import HomeWhyUseIt from './HomeWhyUseIt.vue';
 
 const facts = [
     'MIT License',
@@ -127,7 +127,7 @@ const heroEditorConfig: EditorInit = {
         </section>
 
         <HomeEditorDemo />
-        <HomeLightweight />
+        <HomeWhyUseIt />
         <HomeModes />
         <HomeFeatures />
         <HomeComparison />
