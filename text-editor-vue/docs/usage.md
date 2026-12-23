@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Rich Text Editor Usage: v-model, Toolbar, Methods"
+title: "Vue 3 Rich Text Editor Usage and v-model"
 description: "Bind the Vue 3 rich text editor with v-model, choose toolbar buttons and menus, use readonly or disabled mode, and call methods with a template ref."
 head:
     - - meta
