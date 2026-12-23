@@ -8,10 +8,12 @@ import HomeEditorDemo from './HomeEditorDemo.vue';
 import HomeFaq from './HomeFaq.vue';
 import HomeFeatures from './HomeFeatures.vue';
 import HomeInstallCommand from './HomeInstallCommand.vue';
+import HomeLightweight from './HomeLightweight.vue';
 import HomeModes from './HomeModes.vue';
 
 const facts = [
     'MIT License',
+    '73 KB gzipped',
     'No runtime dependencies',
     'TypeScript',
     'Vue 3.5+',
@@ -125,6 +127,7 @@ const heroEditorConfig: EditorInit = {
         </section>
 
         <HomeEditorDemo />
+        <HomeLightweight />
         <HomeModes />
         <HomeFeatures />
         <HomeComparison />
