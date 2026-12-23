@@ -1,5 +1,5 @@
 ---
-title: "Laravel and Inertia Setup for the Vue 3 Rich Text Editor"
+title: "Vue 3 Rich Text Editor for Laravel and Inertia"
 description: "Add the Vue 3 rich text editor to a Laravel and Inertia v3 app: save HTML, validate image uploads, mention users, fill merge tags, and clean the HTML."
 head:
     - - meta
