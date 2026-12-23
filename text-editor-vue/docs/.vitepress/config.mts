@@ -375,6 +375,7 @@ export default defineConfig({
                 text: 'Core Features',
                 items: [
                     { text: 'Basic and Reactive Usage', link: '/usage.html' },
+                    { text: 'Headless Mode', link: '/headless.html' },
                     {
                         text: 'Workflow and Responsive UI',
                         link: '/editing-experience.html',
