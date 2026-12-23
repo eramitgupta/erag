@@ -1,5 +1,5 @@
 ---
-title: "Embed Video, Audio and iframes in the Vue 3 Editor"
+title: "Embed Video and Audio in the Vue 3 Editor"
 description: "Let users insert video, audio and sandboxed HTTPS iframes from a URL in the Vue 3 editor, and learn why YouTube players need an extra step on your page."
 head:
     - - meta
