@@ -1,5 +1,5 @@
 ---
-title: "Special Characters and Emoji in the Vue 3 Editor"
+title: "Special Characters and Emoji in Vue 3"
 description: "Insert currency signs, math symbols, arrows, Greek letters, and emoji in the Vue 3 rich text editor, search them by name, and turn each picker on or off."
 head:
     - - meta
