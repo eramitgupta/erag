@@ -40,6 +40,7 @@ import type {
     ImageDeleteInfo,
     ImagesDeleteHandler,
     ImagesUploadHandler,
+    ImageUploadErrorEvent,
     MentionConfig,
     MentionItem,
     MentionRemoveEvent,
@@ -53,7 +54,7 @@ import type {
 } from '@erag/text-editor-vue';
 ```
 
-`EditorCommandName`, `EditorControls`, `EditorDialogName` and `EditorSelectionFormats` are new after version 1.3.0.
+`EditorCommandName`, `EditorControls`, `EditorDialogName`, `EditorSelectionFormats` and `ImageUploadErrorEvent` need version 1.4.0 or newer.
 
 ## Component types
 
@@ -322,4 +323,11 @@ const removeImage: ImagesDeleteHandler = async (image) => {
 
 `width` and `height` are the size on screen. The `image-remove` event sends the same object once the image is gone.
 
-The `image-upload-error` event sends `{ file: File; message: string }`.
+The `image-upload-error` event sends an `ImageUploadErrorEvent`:
+
+```ts
+interface ImageUploadErrorEvent {
+    file: File;
+    message: string;
+}
+```
