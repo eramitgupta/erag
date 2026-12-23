@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Image Uploads"
-description: "Handle Vue 3 editor image uploads with a custom handler or the built-in Fetch uploader, validate type and size, resize images, and listen for image-remove."
+title: "Vue 3 Editor Image Upload: Paste, Resize and Delete"
+description: "Upload images in the Vue 3 rich text editor by URL or with your own handler. Limit type and size, handle paste errors, resize images, and delete files."
 head:
     - - meta
       - name: robots
@@ -17,35 +17,68 @@ head:
 </div>
 
 
-# Uploading and resizing images in Vue 3
+# Image uploads in the Vue 3 editor
 
-The Vue 3 editor opens a small image card at the saved caret position. From there a user can pick or drop a file, paste an image if pasting is allowed, or insert a safe URL. Files are uploaded only after you add `imagesUploadHandler` or `imagesUploadUrl` to the `init` object, and the component emits `image-remove` once an image has been taken out of the content.
+Let people pick, drop, or paste an image, send it to your server, and place it in the text. You provide the upload address or an upload function. The editor does the rest.
 
-## Configuration
+## Quick start: upload to a URL
 
-```ts
-import type { EditorInit } from '@erag/text-editor-vue';
+Set `imagesUploadUrl`. The editor sends each file there as a `POST` request, in a form field named `file`.
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
+
+const content = shallowRef('');
 
 const editorConfig: EditorInit = {
-    acceptedFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
-    maxImageSize: 5 * 1024 * 1024,
-    automaticUploads: true,
-    pasteImages: true,
-    imageFilePicker: true,
-    imageUrlInput: true,
-    imageResize: true,
-    imageDefaultWidth: 640,
+    imagesUploadUrl: '/api/editor-images',
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
+Your server stores the file and answers with its address:
+
+```json
+{ "url": "https://example.com/images/photo.jpg" }
+```
+
+### Change the request or response
+
+Use these options when your API needs headers, another field name, or a different response:
+
+```ts
+const editorConfig: EditorInit = {
+    imagesUploadUrl: '/api/editor-images',
+    uploadFieldName: 'image',
+    uploadHeaders: { Accept: 'application/json' },
+    uploadCredentials: 'include',
+    resolveUploadedImageUrl: (response: unknown) => {
+        const { data } = response as { data?: { url?: string } };
+
+        if (!data?.url) {
+            throw new Error('The server did not return an image URL.');
+        }
+
+        return data.url;
+    },
 };
 ```
 
-The editor validates MIME type and file size before upload. Generated object URLs are revoked by the package. A failed upload leaves the upload card visible with an error and does not insert a broken image. The same options appear in the [configuration reference](./configuration.html#images-and-uploads).
+Do not set the `Content-Type` header. The browser adds the right one for file uploads.
 
-## Custom upload handler
+## Use your own upload function
 
-Use a custom handler when your application owns the request. Return the final image URL; throwing keeps the image out of the document.
+Use `imagesUploadHandler` when you want your own HTTP client, a real progress bar, or the server's own error messages. Return the final image URL, or throw an error.
 
 ```ts
-import type { ImagesUploadHandler } from '@erag/text-editor-vue';
+import type { EditorInit, ImagesUploadHandler } from '@erag/text-editor-vue';
 
 const uploadImage: ImagesUploadHandler = async (blobInfo, progress) => {
     const body = new FormData();
@@ -60,15 +93,12 @@ const uploadImage: ImagesUploadHandler = async (blobInfo, progress) => {
     });
 
     if (!response.ok) {
-        throw new Error('Image upload failed.');
+        throw new Error('The image could not be uploaded.');
     }
 
-    const data = (await response.json()) as { url?: string };
-    if (!data.url) {
-        throw new Error('The upload response did not contain a URL.');
-    }
-
+    const data = (await response.json()) as { url: string };
     progress(100);
+
     return data.url;
 };
 
@@ -77,49 +107,104 @@ const editorConfig: EditorInit = {
 };
 ```
 
-`ImageBlobInfo` exposes `id()`, `name()`, `filename()`, `blob()`, `base64()`, and `blobUri()`. A custom handler receives progress reporting but not an abort signal, so cancellation of its own network request remains the consumer's responsibility.
+- `progress()` takes a number from 0 to 100.
+- The message of the error you throw is shown to the user.
+- If you set both a handler and `imagesUploadUrl`, the handler is used.
 
-## URL-based uploader
+`blobInfo` gives you the file:
 
-The built-in uploader uses native Fetch, `AbortController`, your field name, headers, credentials, and response resolver.
+| Method       | Returns                                           |
+| ------------ | ------------------------------------------------- |
+| `blob()`     | The file as a `Blob`.                             |
+| `filename()` | The file name with its extension.                 |
+| `name()`     | The file name without its extension.              |
+| `base64()`   | The file as a Base64 string.                      |
+| `blobUri()`  | A temporary `blob:` URL, valid during the upload. |
+| `id()`       | A unique ID for this upload.                      |
 
-```ts
+## How people add images
+
+The `image` toolbar button and **Insert → Image** open a small card at the caret. There people can:
+
+- drop a file on the card or choose one from their device,
+- enter an image URL,
+- press `Escape` to cancel.
+
+A failed upload keeps the card open and shows the error, so they can try again. No broken image is added.
+
+Closing the card cancels a running `imagesUploadUrl` request. The editor cannot cancel your own handler, but it ignores the result.
+
+An uploaded image gets its file name as `alt` text. An image added by URL gets an empty `alt`.
+
+## Pasted images
+
+People can also paste an image into the text. It uploads in the background, without the card or a progress bar. Only the first image in a paste is uploaded.
+
+Pasting needs both `pasteImages` and `automaticUploads`, which are on by default. If you turn one off, the editor pastes the text or HTML from the clipboard instead. HTML copied from a web page can still contain an image that links to the original site.
+
+### Handle a failed paste with `image-upload-error`
+
+When a pasted image cannot be uploaded, the editor shows the message at the top of the content until the user dismisses it or pastes again. It also fires `image-upload-error`, so you can log the problem or show your own notice.
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('');
+
 const editorConfig: EditorInit = {
     imagesUploadUrl: '/api/editor-images',
-    uploadFieldName: 'image',
-    uploadHeaders: { Accept: 'application/json' },
-    uploadCredentials: 'same-origin',
-    resolveUploadedImageUrl: (response: unknown) => {
-        const data = response as { data?: { url?: string } };
-        if (!data.data?.url) {
-            throw new Error(
-                'The upload response did not contain an image URL.',
-            );
-        }
-
-        return data.data.url;
-    },
 };
+
+function handleUploadError(error: { file: File; message: string }): void {
+    console.error(`${error.file.name}: ${error.message}`);
+}
+</script>
+
+<template>
+    <Editor
+        v-model="content"
+        :init="editorConfig"
+        @image-upload-error="handleUploadError"
+    />
+</template>
 ```
 
-Do not set the multipart `Content-Type` header yourself; the browser adds the required boundary. Fetch does not expose upload progress, so the built-in URL request uses an indeterminate loading state until completion.
+| Payload   | Type     | What it is                       |
+| --------- | -------- | -------------------------------- |
+| `file`    | `File`   | The image that was not uploaded. |
+| `message` | `string` | The message shown to the user.   |
 
-## Resize and align
+This event is only for pasted images. Errors in the upload card are shown in the card and do not fire it.
 
-Click an inserted image to show its selection outline and four corner handles. Drag any corner to resize while preserving the aspect ratio. `imageDefaultWidth` is the initial maximum width; the natural image is not enlarged beyond it.
+## Resize and align images
 
-While an image is selected, the existing left, center, and right alignment controls apply to the image. Set `imageResize: false` to disable the overlay and resize handles.
+Click an image to select it, then drag a corner to resize it. The proportions stay the same. An image cannot be made narrower than 120 px or shorter than 80 px.
 
-## Remove an image from the server
+While an image is selected, the left, center, and right alignment buttons move the image instead of the text.
 
-The selected-image overlay includes a delete action. With no handler, it removes only the editor HTML. With `imagesDeleteHandler`, the editor waits for your callback before removing the image; if the callback rejects, the image remains.
+`imageDefaultWidth` sets the width of every new image, 320 px by default. Small images are stretched to it too. Set it to `0` to insert images at their own size.
 
-```ts
-import type {
-    EditorInit,
-    ImageDeleteInfo,
-    ImagesDeleteHandler,
+::: tip
+`imageResize: false` turns off image selection completely. That removes the resize handles, image alignment, and the delete button.
+:::
+
+## Delete images from your server
+
+A selected image has a delete button. On its own, it only removes the image from the content. Add `imagesDeleteHandler` to delete the file from your server first:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import {
+    Editor,
+    type EditorInit,
+    type ImageDeleteInfo,
+    type ImagesDeleteHandler,
 } from '@erag/text-editor-vue';
+
+const content = shallowRef('');
 
 const deleteImage: ImagesDeleteHandler = async (image) => {
     const response = await fetch('/api/editor-images', {
@@ -132,29 +217,72 @@ const deleteImage: ImagesDeleteHandler = async (image) => {
     });
 
     if (!response.ok) {
-        throw new Error('Image deletion failed.');
+        throw new Error('The image could not be deleted.');
     }
 };
 
 const editorConfig: EditorInit = {
+    imagesUploadUrl: '/api/editor-images',
     imagesDeleteHandler: deleteImage,
 };
 
 function handleImageRemove(image: ImageDeleteInfo): void {
-    console.log('Removed:', image.src, image.width, image.height);
+    console.log('Removed', image.src);
 }
+</script>
+
+<template>
+    <Editor
+        v-model="content"
+        :init="editorConfig"
+        @image-remove="handleImageRemove"
+    />
+</template>
 ```
 
-```vue
-<Editor
-    v-model="content"
-    :init="editorConfig"
-    @image-remove="handleImageRemove"
-/>
-```
+The editor waits for your function. If it throws, the image stays in the content.
 
-The event is emitted once, after successful editor removal. The payload contains `src`, `alt`, rendered `width`, and rendered `height`. See the [API reference](./api.html) for the other events.
+`image-remove` fires after the image is gone. Your handler and the event both get `src`, `alt`, `width`, and `height`, with the size as shown on screen.
 
-## Paste behavior
+Three things to know:
 
-When `pasteImages` and `automaticUploads` are true, pasted image files use the configured uploader. Normal pasted HTML is sanitized and inserted once. Clipboard permissions and available image data vary by browser.
+- Both run only for the delete button. An image removed with `Backspace`, a cut, or a replaced selection does not call them, so clean up unused files on your server from time to time.
+- The handler also runs for images added by URL. Check on your server that the file is yours before you delete it.
+- Undo can bring the image back into the content, but not the deleted file.
+
+## Image options
+
+| Option                    | Type                     | Default              | What it does                                                                         |
+| ------------------------- | ------------------------ | -------------------- | ------------------------------------------------------------------------------------ |
+| `imagesUploadUrl`         | `string`                 | —                    | Address that receives the files.                                                     |
+| `imagesUploadHandler`     | `ImagesUploadHandler`    | —                    | Your own upload function.                                                            |
+| `imagesDeleteHandler`     | `ImagesDeleteHandler`    | —                    | Runs before the delete button removes an image.                                      |
+| `uploadFieldName`         | `string`                 | `'file'`             | Form field name for `imagesUploadUrl`.                                               |
+| `uploadHeaders`           | `Record<string, string>` | `{}`                 | Headers for `imagesUploadUrl`.                                                       |
+| `uploadCredentials`       | `RequestCredentials`     | `'same-origin'`      | Whether `imagesUploadUrl` requests send cookies. Use `'include'` for another domain. |
+| `resolveUploadedImageUrl` | `(response) => string`   | Reads `url`          | Gets the image URL from your response. It can be async.                              |
+| `acceptedFormats`         | `string[]`               | JPEG, PNG, WebP, GIF | Allowed MIME types.                                                                  |
+| `maxImageSize`            | `number`                 | `5 * 1024 * 1024`    | Largest file in bytes, 5 MB by default.                                              |
+| `pasteImages`             | `boolean`                | `true`               | Uploads images pasted into the text.                                                 |
+| `automaticUploads`        | `boolean`                | `true`               | Must also be on for pasted images. It does not affect the upload card.               |
+| `imageFilePicker`         | `boolean`                | `true`               | Lets people drop or choose a file in the card.                                       |
+| `imageUrlInput`           | `boolean`                | `true`               | Lets people enter an image URL in the card.                                          |
+| `imageResize`             | `boolean`                | `true`               | Lets people select an image to resize, align, or delete it.                          |
+| `imageDefaultWidth`       | `number`                 | `320`                | Width in pixels for new images.                                                      |
+
+## Upload error messages
+
+| Message                                                                         | What to do                                                                   |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Invalid image type.`                                                           | Add the type to `acceptedFormats`, or use another file.                      |
+| `Image exceeds the 5 MB limit.`                                                 | Raise `maxImageSize`, or use a smaller file.                                 |
+| `No image upload handler or URL was configured.`                                | Set `imagesUploadUrl` or `imagesUploadHandler`.                              |
+| `Image upload failed (422).`                                                    | Your server refused the file. The number is the HTTP status.                 |
+| `The upload response did not contain a URL. Configure resolveUploadedImageUrl.` | Return `{ "url": "..." }`, or set `resolveUploadedImageUrl`.                 |
+| `The image could not be inserted.`                                              | The returned URL is not allowed. Return an `http`, `https`, or relative URL. |
+
+If you do not want uploads at all, set `imageFilePicker: false` and `pasteImages: false`. People can then add images only by URL.
+
+::: warning Check every file on your server
+The type and size checks here help honest users, but anyone can send a request straight to your upload address. Check the type, size, and permissions again on the server. The [Laravel guide](./laravel-integration.html) has a complete example.
+:::
