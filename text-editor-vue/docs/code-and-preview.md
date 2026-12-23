@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Source Code and Preview"
-description: "Use the Vue 3 editor code, preview and fullscreen plugins, keep the source dialog read-only, and open dialogs from a template ref with openSourceCode()."
+title: "Vue 3 Editor Source Code, Preview, Print and Fullscreen"
+description: "Let users edit the HTML source, preview and print the content, and work in fullscreen in the Vue 3 editor. Make the source read-only or open dialogs from code."
 head:
     - - meta
       - name: robots
@@ -17,9 +17,73 @@ head:
 </div>
 
 
-# Source code, preview, and fullscreen for Vue 3
+# Source code, preview and fullscreen in the Vue 3 editor
 
-Three plugins in the Vue 3 editor help users check what they wrote: `code` for the raw HTML, `preview` for a sanitized read-only view, and `fullscreen` for distraction-free editing. Besides the toolbar and menus, a template ref lets your component open the dialogs itself:
+Three tools help users check and focus on their work: **Source code** shows the HTML, **Preview** shows the content without the editor around it, and **Fullscreen** fills the screen. All three are on by default.
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+
+const content = shallowRef('<p>Draft</p>');
+
+const editorConfig: EditorInit = {
+    toolbar: 'undo redo | bold italic | code preview fullscreen',
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
+| Tool        | Toolbar and plugin name | Menu items                              |
+| ----------- | ----------------------- | --------------------------------------- |
+| Source code | `code`                  | View → Source code, Tools → Source code |
+| Preview     | `preview`               | View → Preview, File → Preview          |
+| Fullscreen  | `fullscreen`            | View → Fullscreen                       |
+
+If you pass your own `plugins` list, include the ones you want to keep.
+
+## Edit the HTML source
+
+The **Source code** dialog shows the content as HTML. Users can change it and click **Apply**.
+
+**Apply** cleans and repairs the HTML first:
+
+- With `sanitize` on (the default), tags and attributes that are not allowed are removed.
+- Loose text and `<div>` elements become paragraphs.
+- Lists, tables and other blocks are moved out of paragraphs, headings and inline tags such as `<b>`.
+- Repeated tags such as `<b><b>` become one.
+
+So the HTML can look different when you open the dialog again. Text is not lost when the structure is repaired.
+
+### Make the source code read-only
+
+Set `sourceCodeEditable: false` to let users look at the HTML but not change it. The **Apply** button is hidden.
+
+```ts
+import type { EditorInit } from '@erag/text-editor-vue';
+
+const editorConfig: EditorInit = {
+    sourceCodeEditable: false,
+};
+```
+
+The dialog is also read-only when the editor is `readonly` or `disabled`.
+
+## Preview the content
+
+**Preview** opens a dialog with only the content, without the toolbar or menus. Users can also press `Ctrl+Shift+P` / `Cmd+Shift+P`. In a `readonly` editor, the toolbar button and menu items work but the shortcut does not.
+
+The preview uses your `contentStyle` option, but not `contentClass` or the CSS of your public page. Content may look different there.
+
+The dialog has a **Print** button. **File → Print** prints the content without opening the preview. See [print only the editor content](./editing-experience.html#print-only-the-editor-content).
+
+## Open the dialogs from your own buttons
+
+Use a template ref to call `openSourceCode()` and `openPreview()`:
 
 ```vue
 <script setup lang="ts">
@@ -28,85 +92,19 @@ import { Editor, type EditorInstance } from '@erag/text-editor-vue';
 
 const content = shallowRef('<p>Draft</p>');
 const editor = useTemplateRef<EditorInstance>('editor');
-
-function showPreview(): void {
-    editor.value?.openPreview();
-}
 </script>
 
 <template>
-    <button type="button" @click="showPreview">Preview</button>
+    <button type="button" @click="editor?.openPreview()">Preview</button>
+    <button type="button" @click="editor?.openSourceCode()">View HTML</button>
     <Editor ref="editor" v-model="content" />
 </template>
 ```
 
-The full list of exposed methods is in the [API reference](./api.html).
+These methods work even if you removed the `preview` or `code` plugin. All methods are in the [API reference](./api.html).
 
----
+## Write in fullscreen
 
-## Configuration
+**Fullscreen** makes the editor fill the whole screen. Click the button again or press `Escape` to leave.
 
-Enable `code`, `preview`, and `fullscreen` plugins:
-
-```ts
-const editorConfig: EditorInit = {
-    plugins: ['code', 'preview', 'fullscreen'],
-    toolbar: 'undo redo | blocks | bold italic | code preview fullscreen',
-    sourceCodeEditable: true,
-};
-```
-
----
-
-## 1. Source Code View (`code`)
-
-Clicking the **Source Code** (`code`) button or opening **Tools → Source code** launches an interactive HTML code modal.
-
-- Displays raw sanitized HTML structure.
-- Allows developers or power users to inspect and directly edit HTML tags.
-- Applying changes re-sanitizes and updates the active editor canvas.
-- Applying also repairs broken HTML: loose text is wrapped in paragraphs, stray `<div>` elements become paragraphs, inline tags such as `<b>` are closed around blocks instead of wrapping lists or tables, a repeated tag such as `<b><b>` is reduced to one, and blocks are lifted out of `<p>` and headings. The text itself is kept.
-
-Source editing is enabled by default. To keep the dialog available for HTML inspection while preventing changes, set:
-
-```ts
-const editorConfig: EditorInit = {
-    sourceCodeEditable: false,
-};
-```
-
-When disabled, the source textarea is read-only and the **Apply** button is hidden. The editor's `readonly` or `disabled` state also keeps this dialog read-only.
-
-Programmatic invocation:
-
-```ts
-editor.value?.openSourceCode();
-```
-
----
-
-## 2. Live Preview (`preview`)
-
-Clicking **Preview** (`preview`) or opening **File → Preview** launches a modal dialog rendering the sanitized document inside a clean view-only frame.
-
-- Prevents accidental edits while reviewing.
-- Shows exact layout rendering without editor toolbars or chrome.
-- Includes a **Print** button that prints only the preview content.
-
-Programmatic invocation:
-
-```ts
-editor.value?.openPreview();
-```
-
-You can also choose **File → Print** without opening Preview. The editor creates a temporary print-only portal, calls the browser print dialog, and cleans the portal afterward so the surrounding application page is not part of the printed document. The [editor workflow page](./editing-experience.html) describes printing alongside undo, paste, and resizing.
-
----
-
-## 3. Fullscreen Editing Mode (`fullscreen`)
-
-Clicking **Fullscreen** (`fullscreen`) expands the editor canvas across the full browser viewport.
-
-- Hides surrounding page elements and navigation sidebars.
-- Uses native browser Fullscreen API with automatic fallback for restricted environments.
-- The browser's Escape behavior or clicking the Fullscreen button again exits native fullscreen. The CSS fallback can be toggled with the same editor button.
+If the browser does not allow fullscreen, for example in some iframes, the editor fills the browser window or the iframe instead. `Escape` does not close that version; click the button again.
