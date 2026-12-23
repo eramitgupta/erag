@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Find and Replace"
-description: "Turn on the find-replace plugin in the Vue 3 editor to search content, step through matches, and replace one or all without adding highlight markup."
+title: "Find and Replace Text in the Vue 3 Rich Text Editor"
+description: "Search the content of the Vue 3 editor, step through the matches, and replace one or all of them with match case, whole word and a single undo step."
 head:
     - - meta
       - name: robots
@@ -19,23 +19,7 @@ head:
 
 # Find and replace in the Vue 3 editor
 
-Enable the `find-replace` plugin and the Vue 3 editor gets a dialog for searching and replacing text in the current document. Replacements are ordinary edits, so the updated HTML flows back through your `v-model` binding.
-
----
-
-## Configuration
-
-Enable the `find-replace` plugin:
-
-```ts
-const editorConfig: EditorInit = {
-    plugins: ['find-replace'],
-    menubar: ['edit'],
-    toolbar: 'undo redo | bold italic | removeformat',
-};
-```
-
-Inside a single-file component it looks like this:
+Users press `Ctrl+F` / `Cmd+F` in the editor, or choose **Edit → Find and replace**, to search the content and replace text. It is on by default.
 
 ```vue
 <script setup lang="ts">
@@ -43,8 +27,8 @@ import { shallowRef } from 'vue';
 import { Editor, type EditorInit } from '@erag/text-editor-vue';
 
 const content = shallowRef('<p>Search this draft.</p>');
+
 const editorConfig: EditorInit = {
-    plugins: ['history', 'formatting', 'find-replace'],
     menubar: ['edit'],
 };
 </script>
@@ -54,22 +38,30 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
-The [configuration reference](./configuration.html#plugins) explains how an explicit `plugins` array filters the other controls.
+If you pass your own `plugins` list, include `'find-replace'` to keep the menu item. `find-replace` is a plugin name, not a toolbar keyword.
 
----
+The shortcut works while the caret is in the editor. Elsewhere on the page, `Ctrl+F` opens the browser's own search.
 
-## Interactive Find and Replace Dialog
+## The Find and replace dialog
 
-Navigate to **Edit → Find and replace** or press `Ctrl+F` / `Cmd+F` while the editor is focused to open the dialog. `find-replace` is a plugin and menu action; it is not a toolbar keyword.
+| Control                | What it does                                                      |
+| ---------------------- | ----------------------------------------------------------------- |
+| **Find**               | The text to look for. The dialog shows how many matches there are |
+| **Replace with**       | The new text. Leave it empty to delete the matches                |
+| **Match case**         | Treats `Vue` and `vue` as different                               |
+| **Whole word**         | Skips matches inside longer words                                 |
+| **Previous**, **Next** | Selects the previous or next match                                |
+| **Replace**            | Replaces the selected match and moves to the next one             |
+| **Replace all**        | Replaces every match                                              |
 
-1. **Find Input**: Enter search term.
-2. **Replace With Input**: Enter replacement string.
-3. **Match Case Checkbox**: Toggle case-sensitive matching.
-4. **Whole Word Checkbox**: Exclude partial-word matches.
-5. **Find Next / Previous**: Step through matching occurrences in the document canvas.
-6. **Replace**: Replaces the current occurrence: the match reached with Next or Previous, or a match the user selected by hand.
-7. **Replace All**: Replaces all matching occurrences and updates the document.
+## Good to know
 
-Previous and Next use the browser selection to show the active match. The editor does not insert permanent highlight spans into the saved HTML.
+- **Replace all** is one undo step.
+- The new text takes the formatting found where the match starts.
+- A match can include bold or linked text, but it never runs from one paragraph into the next.
+- The search looks for the exact text you type. Patterns (regular expressions) are not supported.
+- **Whole word** is made for English letters, digits and `_`. It can miss words that start or end with other letters, such as `é`.
+- Matches are shown with the normal text selection, so no highlight markup ends up in your saved HTML.
+- Find and replace is not available in a `readonly` or `disabled` editor.
 
-The shortcut also appears in the [keyboard shortcut table](./editing-experience.html#keyboard-shortcuts). Dividers and timestamps are switched on the same way, as shown in [horizontal rules and date-time](./horizontal-rules-and-datetime.html).
+See all [keyboard shortcuts](./editing-experience.html#keyboard-shortcuts), or the [plugins option](./configuration.html#plugins).
