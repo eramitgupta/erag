@@ -1,5 +1,5 @@
 ---
-title: "Add Links and Anchors in the Vue 3 Rich Text Editor"
+title: "Links and Anchors in the Vue 3 Editor"
 description: "Let users add, edit and remove links in the Vue 3 editor, open them in a new window, block unsafe URLs, and add anchors to link to a place on the page."
 head:
     - - meta
