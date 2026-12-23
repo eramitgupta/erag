@@ -527,17 +527,17 @@ const measureFlow = () => {
 /* Colours for the canvases come from the same custom properties as the page, per theme. */
 const cssValue = (name: string) => (root.value ? getComputedStyle(root.value).getPropertyValue(name).trim() : '')
 const scenePalette = () => ({
-  text: cssValue('--rh-text') || '#f2ede5',
-  muted: cssValue('--rh-scene-ink') || '#968c7f',
+  text: cssValue('--rh-text') || '#f5f5f5',
+  muted: cssValue('--rh-scene-ink') || '#949494',
   line: cssValue('--rh-scene-line') || '#34302a',
   accent: cssValue('--rh-accent') || '#e59a65',
   pass: cssValue('--rh-pass') || '#a9c3a0',
-  bg: cssValue('--rh-bg') || '#14120f',
+  bg: cssValue('--rh-bg') || '#000000',
   glow: Number(cssValue('--rh-glow')) || 0.2,
 })
 const artPalette = () => ({
-  text: cssValue('--rh-text') || '#f2ede5',
-  muted: cssValue('--rh-scene-ink') || '#968c7f',
+  text: cssValue('--rh-text') || '#f5f5f5',
+  muted: cssValue('--rh-scene-ink') || '#949494',
   accent: cssValue('--rh-accent') || '#e59a65',
   glow: Number(cssValue('--rh-glow')) || 0.2,
 })
@@ -938,26 +938,26 @@ onBeforeUnmount(() => {
 }
 
 .dark .rh {
-  --rh-bg: #14120f;
-  --rh-line: #2b2721;
-  --rh-text: #f2ede5;      /* 16.0:1 */
-  --rh-text-2: #b8afa2;    /* 8.6:1 */
-  --rh-text-3: #968c7f;    /* 5.7:1 */
-  --rh-accent: #f26a52;    /* 6.2:1 */
-  --rh-pass: #a9c3a0;      /* 9.8:1 */
-  --rh-button-bg: #f2ede5;
-  --rh-button-text: #14120f;
-  --rh-scene-ink: #968c7f;
-  --rh-scene-line: #302b25;
+  --rh-bg: #000000;
+  --rh-line: #262626;
+  --rh-text: #f5f5f5;      /* 19.3:1 */
+  --rh-text-2: #b3b3b3;    /* 10.0:1 */
+  --rh-text-3: #949494;    /* 6.9:1 */
+  --rh-accent: #f26a52;    /* 7.0:1 */
+  --rh-pass: #a9c3a0;      /* 11.0:1 */
+  --rh-button-bg: #f5f5f5;
+  --rh-button-text: #000000;
+  --rh-scene-ink: #949494;
+  --rh-scene-line: #2a2a2a;
   --rh-glow: 0.2;
 
-  --tk-base: #e4ddd2;      /* 13.9:1 */
-  --tk-k: #c3a9dd;         /* 8.9:1 */
-  --tk-t: #dcc38c;         /* 10.9:1 */
-  --tk-f: #a0bfdc;         /* 9.8:1 */
-  --tk-s: #adc69e;         /* 10.1:1 */
-  --tk-a: #968c7f;         /* 5.7:1 */
-  --tk-no: #8a8175;        /* 4.9:1 */
+  --tk-base: #e5e5e5;      /* 16.7:1 */
+  --tk-k: #c3a9dd;         /* 10.0:1 */
+  --tk-t: #dcc38c;         /* 12.2:1 */
+  --tk-f: #a0bfdc;         /* 11.0:1 */
+  --tk-s: #adc69e;         /* 11.3:1 */
+  --tk-a: #949494;         /* 6.9:1 */
+  --tk-no: #8a8a8a;        /* 6.1:1 */
   --tk-hl: rgba(242, 106, 82, 0.08);
   --rh-accent-line: rgba(242, 106, 82, 0.7);
 }

@@ -7,8 +7,15 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } f
 import CodeInput from './fields/CodeInput.vue';
 import QuantityStepper from './fields/QuantityStepper.vue';
 import Rating from './fields/Rating.vue';
-import type { DemoCode, DemoFramework } from '../demo-code.data.mts';
-import { onFrameworkChange, preferredFramework, setPreferredFramework } from '../framework-tabs';
+import type { DemoBackend, DemoCode, DemoFramework } from '../demo-code.data.mts';
+import {
+    onBackendChange,
+    onFrameworkChange,
+    preferredBackend,
+    preferredFramework,
+    setPreferredBackend,
+    setPreferredFramework,
+} from '../framework-tabs';
 interface DemoForm {
     key: string;
     label: string;
@@ -86,6 +93,18 @@ const frameworks: Array<{ key: DemoFramework; label: string }> = [
     { key: 'svelte', label: 'Svelte' },
 ];
 const framework = ref<DemoFramework>('vue');
+const backends: Array<{ key: DemoBackend; label: string }> = [
+    { key: 'php', label: 'Laravel (PHP)' },
+    { key: 'rust', label: 'Laravel Rust' },
+];
+const backend = ref<DemoBackend>('php');
+
+/** The form's file in the chosen backend: `AllFieldsForm.php` or `all_fields_form.rs`. */
+const formFile = computed(() =>
+    backend.value === 'rust'
+        ? `${active.value.className.replace(/(?<!^)([A-Z])/g, '_$1').toLowerCase()}.rs`
+        : `${active.value.className}.php`,
+);
 const activeKey = ref(forms.some((form) => form.key === props.initial) ? props.initial : forms[0]!.key);
 const accent = ref(accents[0]!.value);
 const payload = ref<string | null>(null);
@@ -95,7 +114,10 @@ const formVersion = ref(0);
 const active = computed(() => forms.find((form) => form.key === activeKey.value) ?? forms[0]!);
 const demoCode = shallowRef<DemoCode | null>(null);
 const files = computed(() =>
-    (demoCode.value?.[active.value.key] ?? []).filter((file) => !file.framework || file.framework === framework.value),
+    (demoCode.value?.[active.value.key] ?? []).filter(
+        (file) =>
+            (!file.framework || file.framework === framework.value) && (!file.backend || file.backend === backend.value),
+    ),
 );
 
 /** The reader's pick applies to every page, see framework-tabs.ts. */
@@ -117,7 +139,30 @@ function showFramework(key: DemoFramework): void {
     activeFile.value = Math.max(match, 0);
 }
 
-let stopFrameworkSync: (() => void) | null = null;
+function selectBackend(key: DemoBackend): void {
+    setPreferredBackend(key);
+}
+
+function showBackend(key: DemoBackend): void {
+    if (backend.value === key) {
+        return;
+    }
+
+    const current = files.value[activeFile.value];
+    // Stay on the same kind of file (the form, the handler, the routes) when switching backends.
+    const position = current?.backend ? files.value.filter((file) => file.backend).indexOf(current) : -1;
+    backend.value = key;
+
+    if (position >= 0) {
+        const backendFiles = files.value.filter((file) => file.backend);
+        const match = backendFiles[Math.min(position, backendFiles.length - 1)];
+        activeFile.value = Math.max(match ? files.value.indexOf(match) : 0, 0);
+    } else {
+        activeFile.value = Math.min(activeFile.value, Math.max(files.value.length - 1, 0));
+    }
+}
+
+const stopSync: Array<() => void> = [];
 
 onMounted(() => {
     const preferred = preferredFramework();
@@ -126,10 +171,16 @@ onMounted(() => {
         showFramework(preferred);
     }
 
-    stopFrameworkSync = onFrameworkChange(showFramework);
+    const preferredServer = preferredBackend();
+
+    if (preferredServer) {
+        showBackend(preferredServer);
+    }
+
+    stopSync.push(onFrameworkChange(showFramework), onBackendChange(showBackend));
 });
 
-onBeforeUnmount(() => stopFrameworkSync?.());
+onBeforeUnmount(() => stopSync.forEach((stop) => stop()));
 
 // Highlighted sources are only downloaded the first time the Code view opens.
 watch(view, async (current) => {
@@ -237,7 +288,7 @@ function beforeSubmit(
                             {{ option.label }}
                         </button>
                     </div>
-                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">{{ active.className }}.php</span>
+                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">{{ formFile }}</span>
                 </div>
 
                 <div v-show="view === 'preview'" class="erag-demo vp-raw p-5 sm:p-6">
@@ -253,8 +304,23 @@ function beforeSubmit(
                 </div>
 
                 <div v-if="view === 'code'" class="demo-code">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
-                        <span class="text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase dark:text-zinc-400">Frontend</span>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
+                        <span class="text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase dark:text-zinc-400">Backend</span>
+                        <div class="inline-flex rounded-lg border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900" role="tablist" aria-label="Backend">
+                            <button
+                                v-for="option in backends"
+                                :key="option.key"
+                                type="button"
+                                role="tab"
+                                :aria-selected="backend === option.key"
+                                :data-backend="option.key"
+                                class="demo-framework-tab inline-flex items-center rounded-md px-3 py-1 text-xs font-semibold text-zinc-500 transition hover:text-zinc-900 aria-selected:bg-[color-mix(in_oklab,var(--demo-accent,#4f46e5)_12%,white)] aria-selected:text-[var(--demo-accent,#4f46e5)] dark:text-zinc-400 dark:hover:text-zinc-100 dark:aria-selected:bg-[color-mix(in_oklab,var(--demo-accent,#4f46e5)_22%,#18181b)] dark:aria-selected:text-[color-mix(in_oklab,var(--demo-accent,#4f46e5)_55%,white)]"
+                                @click="selectBackend(option.key)"
+                            >
+                                {{ option.label }}
+                            </button>
+                        </div>
+                        <span class="text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:ml-auto dark:text-zinc-400">Frontend</span>
                         <div class="inline-flex rounded-lg border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900" role="tablist" aria-label="Frontend framework">
                             <button
                                 v-for="option in frameworks"

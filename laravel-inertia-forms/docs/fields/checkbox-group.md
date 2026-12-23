@@ -25,7 +25,9 @@ head:
 
 **When to use:** picking several values from a short list, where a multi-select would hide the choices. When users type their own values instead, use [Tags Input](/fields/tags-input).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\CheckboxGroup;
 
 CheckboxGroup::make('topics')->options([
@@ -35,9 +37,23 @@ CheckboxGroup::make('topics')->options([
 ])->inline();
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::CheckboxGroup;
+
+CheckboxGroup::make("topics")
+    .options([
+        ("news", "Product news"),
+        ("tips", "Tips and tutorials"),
+        ("events", "Events"),
+    ])
+    .inline();
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -45,7 +61,13 @@ Three options on one line. The value is an array of the checked keys.
 
 <Example id="fields/checkbox-group/basic">
 
-<<< @/../examples/fields/checkbox-group/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/checkbox-group/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/checkbox-group/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +77,13 @@ Options with descriptions become cards; `columns(2)` puts them in a grid. At lea
 
 <Example id="fields/checkbox-group/cards">
 
-<<< @/../examples/fields/checkbox-group/cards.php#example
+::: code-group
+
+<<< @/../examples/fields/checkbox-group/cards.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/checkbox-group/cards.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -65,7 +93,13 @@ Options with descriptions become cards; `columns(2)` puts them in a grid. At lea
 
 <Example id="fields/checkbox-group/buttons">
 
-<<< @/../examples/fields/checkbox-group/buttons.php#example
+::: code-group
+
+<<< @/../examples/fields/checkbox-group/buttons.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/checkbox-group/buttons.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -77,35 +111,84 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The choices. Accepts every format described in [Combobox → Option formats](/fields/combobox#option-formats).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 CheckboxGroup::make('permissions')->options(Permission::pluck('label', 'name'));
 ```
+
+```rust [Laravel Rust]
+let permissions = Permission::all().await?;
+let options: Vec<_> = permissions
+    .into_iter()
+    .map(|permission| (permission.name, permission.label))
+    .collect();
+CheckboxGroup::make("permissions").options(options);
+```
+
+:::
 
 ### `inline(bool $inline = true)`
 
 Place checkboxes next to each other on one line (wrapping when needed).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 CheckboxGroup::make('days')->options(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])->inline();
 ```
+
+```rust [Laravel Rust]
+CheckboxGroup::make("days")
+    .options(["Mon", "Tue", "Wed", "Thu", "Fri"])
+    .inline();
+```
+
+:::
 
 ### `columns(?int $columns)`
 
 Lay options out in a grid of 1 to 4 columns on wider screens. Ignored when `inline()` is on.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 CheckboxGroup::make('features')->options([...])->columns(2);
 ```
+
+```rust [Laravel Rust]
+CheckboxGroup::make("features")
+    .options([("sso", "Single sign-on"), ("audit_log", "Audit log")])
+    .columns(2);
+```
+
+:::
 
 ### `buttons(bool $buttons = true)`
 
 Draw each option as a pill-shaped toggle button. Clicking a pill switches it on (filled with the accent color) or off. Pills wrap onto new lines as needed, which works well for tags, days of the week, or interests. The checkboxes stay in the page (visually hidden), so keyboard and screen reader support is unchanged.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 CheckboxGroup::make('days')
     ->options(['mon' => 'Mon', 'tue' => 'Tue', 'wed' => 'Wed', 'thu' => 'Thu', 'fri' => 'Fri'])
     ->buttons();
 ```
+
+```rust [Laravel Rust]
+CheckboxGroup::make("days")
+    .options([
+        ("mon", "Mon"),
+        ("tue", "Tue"),
+        ("wed", "Wed"),
+        ("thu", "Thu"),
+        ("fri", "Fri"),
+    ])
+    .buttons();
+```
+
+:::
 
 In this mode only labels are shown; descriptions, `inline()`, and `columns()` are ignored.
 
@@ -116,11 +199,21 @@ In this mode only labels are shown; descriptions, `inline()`, and `columns()` ar
 | `name` | `array` (plus `required`/`nullable` and your own rules) |
 | `name.*` | `Rule::in(<option values>)` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 CheckboxGroup::make('topics')->options(['news', 'tips'])->required();
 // 'topics'   => ['required', 'array']
 // 'topics.*' => [Rule::in(['news', 'tips'])]
 ```
+
+```rust [Laravel Rust]
+CheckboxGroup::make("topics").options(["news", "tips"]).required();
+// "topics"   => [required, array]
+// "topics.*" => [one_of(["news", "tips"])]
+```
+
+:::
 
 `required()` means at least one box must be checked, because Laravel's `required` rule rejects an empty array. Use `->rule('min:2')` or `->rule('max:3')` to limit the count.
 

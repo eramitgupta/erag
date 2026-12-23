@@ -4,12 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { createMarkdownRenderer, defineLoader, type SiteConfig } from 'vitepress';
 
 export type DemoFramework = 'vue' | 'react' | 'svelte';
+export type DemoBackend = 'php' | 'rust';
 
 export interface DemoCodeFile {
     name: string;
     html: string;
     /** Only shown for this frontend; backend files have none. */
     framework?: DemoFramework;
+    /** Only shown for this backend; frontend files have none. */
+    backend?: DemoBackend;
 }
 
 /**
@@ -22,6 +25,7 @@ export { data };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const demoDir = resolve(here, '../../../demo');
+const rustDir = resolve(demoDir, 'rust');
 
 /**
  * Where each framework's custom field components live, and their file extension.
@@ -73,6 +77,51 @@ use Illuminate\\Support\\Facades\\Route;
 Route::get('${url}', [${name}Controller::class, 'create']);
 Route::post('${url}', [${name}Controller::class, 'store']);
 `;
+
+/**
+ * A Rust handler or routes file for a demo form, from `demo/rust/templates/`.
+ * The docs' Rust check (rust-check/build.rs) fills them in the same way and
+ * compiles the result.
+ */
+function rustTemplate(template: string, form: { name: string; file: string; module: string; url: string }): string {
+    return template
+        .replaceAll('ExampleForm', `${form.name}Form`)
+        .replaceAll('example_form', form.file)
+        .replaceAll('"Example"', `"${form.name}"`)
+        .replaceAll('"/example"', '"\u0000"')
+        .replace(/(?<![\p{L}\p{N}_])example(?![\p{L}\p{N}_])/gu, form.module)
+        .replaceAll('\u0000', form.url);
+}
+
+/** The Rust version of a demo form: the form, its custom fields, a handler and routes. */
+function rustFiles(name: string, key: string, file: (name: string, language: string, code: string) => DemoCodeFile): DemoCodeFile[] {
+    const stem = `${name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase()}_form`;
+    const path = resolve(rustDir, `${stem}.rs`);
+
+    if (!existsSync(path)) {
+        return [];
+    }
+
+    const source = readFileSync(path, 'utf8');
+    const module = stem.replace(/_form$/, '');
+    const url = source.match(/\.url\("([^"]+)"\)/)?.[1] ?? `/${key}`;
+    const fieldImports = source.match(/^use crate::forms::fields::(?:\{([^}]+)\}|(\w+));$/m);
+    const fields = (fieldImports?.[1] ?? fieldImports?.[2] ?? '')
+        .split(',')
+        .map((field) => field.trim())
+        .filter(Boolean)
+        .map((field) => field.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase());
+    const form = { name, file: stem, module, url };
+
+    return [
+        file(`forms/${stem}.rs`, 'rust', source),
+        ...fields.map((field) =>
+            file(`forms/fields/${field}.rs`, 'rust', readFileSync(resolve(rustDir, 'fields', `${field}.rs`), 'utf8')),
+        ),
+        file(`http/handlers/${module}.rs`, 'rust', rustTemplate(readFileSync(resolve(rustDir, 'templates/handler.rs'), 'utf8'), form)),
+        file('routes/web.rs', 'rust', rustTemplate(readFileSync(resolve(rustDir, 'templates/web.rs'), 'utf8'), form)),
+    ];
+}
 
 function pageCode(framework: DemoFramework, name: string, fields: string[]): string {
     const list = fields.join(', ');
@@ -129,6 +178,9 @@ export default defineLoader({
             html: md.render(fence(language, code)),
             ...(framework ? { framework } : {}),
         });
+        const backend =
+            (backend: DemoBackend) =>
+            (name: string, language: string, code: string): DemoCodeFile => ({ ...file(name, language, code), backend });
         const code: DemoCode = {};
 
         for (const formFile of readdirSync(demoDir).filter((entry) => entry.endsWith('Form.php'))) {
@@ -137,13 +189,15 @@ export default defineLoader({
             const key = name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
             const url = source.match(/\$actionUrl = '([^']+)'/)?.[1] ?? `/${key}`;
             const fields = [...source.matchAll(/^use App\\Forms\\Fields\\(\w+);$/gm)].map(([, field]) => field!);
+            const php = backend('php');
             const files: DemoCodeFile[] = [
-                file(formFile, 'php', source),
+                php(formFile, 'php', source),
                 ...fields.map((field) =>
-                    file(`${field}.php`, 'php', readFileSync(resolve(demoDir, 'Fields', `${field}.php`), 'utf8')),
+                    php(`${field}.php`, 'php', readFileSync(resolve(demoDir, 'Fields', `${field}.php`), 'utf8')),
                 ),
-                file(`${name}Controller.php`, 'php', controllerCode(name)),
-                file('web.php', 'php', routesCode(name, url)),
+                php(`${name}Controller.php`, 'php', controllerCode(name)),
+                php('web.php', 'php', routesCode(name, url)),
+                ...rustFiles(name, key, backend('rust')),
             ];
 
             for (const framework of ['vue', 'react', 'svelte'] as const) {

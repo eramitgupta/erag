@@ -7,6 +7,7 @@ import HeroBadge from './components/HeroBadge.vue';
 import HeroFloaters from './components/HeroFloaters.vue';
 import HeroInstall from './components/HeroInstall.vue';
 import PromptLibrary from './components/PromptLibrary.vue';
+import StackTabs from './components/StackTabs.vue';
 import './demo-reset.css';
 import './demo.css';
 import { installFrameworkTabs } from './framework-tabs';
@@ -45,6 +46,7 @@ export default {
         }),
     enhanceApp({ app, router, siteData }) {
         app.component('PromptLibrary', PromptLibrary);
+        app.component('StackTabs', StackTabs);
         app.component('FormPlayground', LazyFormPlayground);
         app.component(
             'IconGallery',
@@ -56,7 +58,7 @@ export default {
         );
     },
     setup() {
-        // Picking Vue, React or Svelte in one code group switches them all.
+        // Picking Vue, React or Svelte, or Laravel (PHP) or Laravel Rust, in one code group switches them all.
         onMounted(installFrameworkTabs);
     },
 } satisfies Theme;

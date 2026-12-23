@@ -25,7 +25,9 @@ head:
 
 **When to use:** support replies, comments, chat messages, notes on a record, and any form whose main job is sending a short message, often with a file.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Composer;
 use Erag\InertiaForms\Form;
 
@@ -50,11 +52,42 @@ class ReplyForm extends Form
 }
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::fields;
+use erag_inertia_forms::fields::Composer;
+use erag_inertia_forms::prelude::*;
+
+use crate::http::handlers::replies;
+
+#[derive(Default)]
+pub struct ReplyForm;
+
+impl Form for ReplyForm {
+    fn fields(&self) -> Vec<Item> {
+        fields![
+            Composer::make("reply")
+                .placeholder("Write a reply…")
+                .required()
+                .accept(["pdf", "png", "jpg"])
+                .max_files(3)
+                .max_size(5120)
+                .quick_replies(["Thanks, looking into it now.", "Could you send a screenshot?"]),
+        ]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new().route(replies::store, ()).reset_on_success(true)
+    }
+}
+```
+
+:::
+
 Try it on the **Support chat** form in the [Live Demo](/demo).
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -62,7 +95,13 @@ A one-line message box. Enter sends it and Shift+Enter adds a line. `required()`
 
 <Example id="fields/composer/basic">
 
-<<< @/../examples/fields/composer/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/composer/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/composer/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -72,7 +111,13 @@ A taller box with a character limit. `submitOnEnter(false)` makes Enter add a li
 
 <Example id="fields/composer/comment">
 
-<<< @/../examples/fields/composer/comment.php#example
+::: code-group
+
+<<< @/../examples/fields/composer/comment.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/composer/comment.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -82,7 +127,13 @@ A taller box with a character limit. `submitOnEnter(false)` makes Enter add a li
 
 <Example id="fields/composer/support-reply">
 
-<<< @/../examples/fields/composer/support-reply.php#example
+::: code-group
+
+<<< @/../examples/fields/composer/support-reply.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/composer/support-reply.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -161,7 +212,9 @@ In the browser the value is an object with the message and the selected files:
 
 `$form->validated()` trims the message and returns the files as `UploadedFile` instances:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $reply = $form->validated('reply');
 // ['message' => 'Here is the invoice.', 'attachments' => [UploadedFile, ...]]
 
@@ -169,6 +222,39 @@ foreach ($reply['attachments'] as $file) {
     $file->store('ticket-attachments');
 }
 ```
+
+```rust [Laravel Rust]
+use laravel::http::UploadedFile;
+
+/// The reply's files, which the form's values leave out.
+#[laravel::input]
+#[validate(anyone)]
+pub struct ReplyUpload {
+    reply: ReplyFiles,
+}
+
+#[laravel::input]
+pub struct ReplyFiles {
+    #[serde(default)]
+    attachments: Vec<UploadedFile>,
+}
+
+pub async fn store(mut request: Request) -> laravel::Result<Redirect> {
+    let values = ReplyForm::make().validate(&mut request).await?;
+    // values["reply"]: {"message": "Here is the invoice.", "attachments": []}
+
+    let upload: ReplyUpload = request.validate().await?;
+    for file in upload.reply.attachments {
+        file.store("ticket-attachments").await?;
+    }
+
+    Ok(Redirect::back())
+}
+```
+
+:::
+
+In Laravel Rust, the validated values don't hold the uploaded files: read them with an input struct of your own, as the `store` handler does.
 
 Empty value: `['message' => '', 'attachments' => []]`. A bound string (or an array with a `message` key) fills in the message; files are never filled in from a model.
 

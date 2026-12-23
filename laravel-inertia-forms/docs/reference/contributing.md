@@ -38,19 +38,20 @@ Bug reports, new field ideas and pull requests for Laravel Inertia Forms are wel
 | `@erag/inertia-forms-vue` | [npm](https://www.npmjs.com/package/@erag/inertia-forms-vue) |
 | `@erag/inertia-forms-react` | [npm](https://www.npmjs.com/package/@erag/inertia-forms-react) |
 | `@erag/inertia-forms-svelte` | [npm](https://www.npmjs.com/package/@erag/inertia-forms-svelte) |
+| `laravel-rust-inertia-forms` (Laravel Rust) | [crates.io](https://crates.io/crates/laravel-rust-inertia-forms) |
 
-All four live in one repository: [eramitgupta/laravel-Inertia-forms](https://github.com/eramitgupta/laravel-Inertia-forms).
+The first four live in one repository: [eramitgupta/laravel-Inertia-forms](https://github.com/eramitgupta/laravel-Inertia-forms). The Rust crate has its own: [eramitgupta/laravel-rust-inertia-forms](https://github.com/eramitgupta/laravel-rust-inertia-forms).
 
 ## Before opening a PR
 
 1. Open an issue first if the change is large or changes the public API.
-2. Keep behavior the same in PHP and in the Vue, React, and Svelte packages.
+2. Keep behavior the same in PHP, in the Rust crate, and in the Vue, React, and Svelte packages.
 3. Add or update tests where behavior changes.
 4. Update these docs when a public method, prop, or event changes.
 
 ## Step by step
 
-You need PHP 8.3+ with Composer, and Node.js 22+ with npm.
+You need PHP 8.3+ with Composer, and Node.js 22+ with npm. For the Rust crate, you need Rust 1.99+.
 
 1. **Fork and clone** [eramitgupta/laravel-Inertia-forms](https://github.com/eramitgupta/laravel-Inertia-forms):
 
@@ -62,10 +63,19 @@ git remote add upstream https://github.com/eramitgupta/laravel-Inertia-forms.git
 
 2. **Install** the PHP package and all three frontend packages (npm workspaces):
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 composer install
 npm install
 ```
+
+```bash [Laravel Rust]
+# In your clone of eramitgupta/laravel-rust-inertia-forms
+cargo build
+```
+
+:::
 
 3. **Create a branch** from an up-to-date `main`:
 
@@ -79,10 +89,21 @@ git checkout -b fix/combobox-keyboard
 
 5. **Run the checks.** These are the same checks CI runs:
 
-```bash
+::: code-group
+
+```bash [Laravel (PHP)]
 vendor/bin/pint
 vendor/bin/pest
 ```
+
+```bash [Laravel Rust]
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+cargo doc --no-deps
+```
+
+:::
 
 ```bash
 npm run format

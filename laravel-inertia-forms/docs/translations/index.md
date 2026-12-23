@@ -59,7 +59,9 @@ What the package does **not** translate:
 
 Labels and other copy live in the form class, so translate them there with your app's keys. `fields()` runs on every request, after your locale middleware, so `__()` returns the right language:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 class ContactForm extends Form
 {
     protected ?string $actionRoute = 'contact.store';
@@ -86,6 +88,51 @@ class ContactForm extends Form
 }
 ```
 
+```rust [Laravel Rust]
+use std::collections::HashMap;
+
+use crate::http::handlers::contact;
+
+/// Your text in the reader's language, keyed like `contact.email`.
+#[derive(Default)]
+pub struct ContactForm {
+    pub text: HashMap<String, String>,
+}
+
+impl ContactForm {
+    fn t(&self, key: &str) -> String {
+        self.text.get(key).cloned().unwrap_or_else(|| key.to_owned())
+    }
+}
+
+impl Form for ContactForm {
+    fn fields(&self) -> Vec<Item> {
+        fields![
+            Fieldset::make(self.t("contact.details")).fields(fields![
+                TextInput::make("email")
+                    .label(self.t("contact.email"))
+                    .placeholder(self.t("contact.email_placeholder"))
+                    .help(self.t("contact.email_help"))
+                    .required(),
+                Combobox::make("topic").label(self.t("contact.topic")).options([
+                    ("sales", self.t("contact.topics.sales")),
+                    ("support", self.t("contact.topics.support")),
+                ]),
+            ]),
+            Submit::make(self.t("contact.send")),
+        ]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new().route(contact::store, ())
+    }
+}
+```
+
+:::
+
+Laravel Rust has no `__()` helper or language files. Load your text for the reader's language the way your app stores it, and build the form with it: `FormInstance::new(ContactForm { text })`.
+
 Laravel uses the field label as the `:attribute` in validation messages, so a translated label also translates the attribute name in errors.
 
 ### Fields without a label
@@ -94,7 +141,9 @@ A field with no `label()` gets one from its name: `email` shows as "Email" and `
 
 Add the names to the `attributes` array of your app's `lang/{locale}/validation.php`. The package uses it for the label, and Laravel uses it for the `:attribute` in messages:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // lang/hi/validation.php
 return [
     'required' => ':attribute भरना ज़रूरी है।',
@@ -106,14 +155,27 @@ return [
 ];
 ```
 
-`TextInput::make('email')` now shows "ईमेल" and its error reads "ईमेल भरना ज़रूरी है।". The full field name is checked first, then its last segment, so `billing.first_name` also matches `first_name`. A `label()` you set yourself always wins, and a name with no translation keeps the readable English name.
+```rust [Laravel Rust]
+// In the form: Laravel Rust has no validation language files.
+fn messages(&self) -> Vec<(String, String)> {
+    vec![("required".into(), ":attribute भरना ज़रूरी है।".into())]
+}
+
+fn attributes(&self) -> Vec<(String, String)> {
+    vec![("email".into(), "ईमेल".into()), ("full_name".into(), "पूरा नाम".into())]
+}
+```
+
+:::
+
+`TextInput::make('email')` now shows "ईमेल" and its error reads "ईमेल भरना ज़रूरी है।". In Laravel Rust, `attributes()` only renames the field in messages; set the shown label with `label()`. The full field name is checked first, then its last segment, so `billing.first_name` also matches `first_name`. A `label()` you set yourself always wins, and a name with no translation keeps the readable English name.
 
 ::: warning Submit buttons
 `Submit::make('Save draft')` uses its first argument as the button text, so pass translated text: `Submit::make(__('forms.save_draft'))`. The same goes for `itemLabel()`, `addActionLabel()` and every other text you write in the form class.
 :::
 
 ::: warning Locale on the package endpoints
-[Wizard](/concepts/wizard) step checks and [remote combobox search](/fields/combobox#searchusing-closure-callback) rebuild your form on a package endpoint. Those routes use the middleware in `config/inertia-forms.php` (`['web', 'throttle:60,1']` by default). If your locale middleware is part of the `web` group, nothing else is needed. If not, add it to `search.middleware` and `wizard.middleware`, or step errors come back in the default language.
+[Wizard](/concepts/wizard) step checks and [remote combobox search](/fields/combobox#searchusing-closure-callback) rebuild your form on a package endpoint. Those routes use the middleware in `config/inertia-forms.php` (`['web', 'throttle:60,1']` by default). If your locale middleware is part of the `web` group, nothing else is needed. If not, add it to `search.middleware` and `wizard.middleware`, or step errors come back in the default language. In Laravel Rust, both endpoints are always in the `web` group.
 :::
 
 

@@ -52,9 +52,11 @@ Field components use the same props as [custom fields](/frontend/custom-fields#_
 
 ## Getting a `field` object
 
-Components read their settings (type, options, placeholder, ...) from `field`. The easiest way to get a correct object is to build the field in PHP and pass it as a prop. Fields are `Arrayable`, so they serialize like forms:
+Components read their settings (type, options, placeholder, ...) from `field`. The easiest way to get a correct object is to build the field on the server and pass it as a prop. In PHP, fields are `Arrayable`, so they serialize like forms:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Combobox;
 use Erag\InertiaForms\Fields\TextInput;
 
@@ -64,6 +66,32 @@ return Inertia::render('Orders/Index', [
     'statusField' => Combobox::make('status')->options(OrderStatus::class)->placeholder('All statuses'),
 ]);
 ```
+
+```rust [Laravel Rust]
+use erag_inertia_forms::fields::{Combobox, TextInput};
+use erag_inertia_forms::prelude::*;
+use laravel::inertia::{self, Page, props};
+
+pub async fn index() -> laravel::Result<Page> {
+    let orders = Order::all().await?;
+
+    Ok(inertia::render(
+        "Orders/Index",
+        props! {
+            orders => orders,
+            "searchField" => TextInput::make("search").search().placeholder("Search orders…").schema(),
+            "statusField" => Combobox::make("status")
+                .options(OrderStatus::options())
+                .placeholder("All statuses")
+                .schema(),
+        },
+    ))
+}
+```
+
+:::
+
+In Laravel Rust, a field's `schema()` gives the object to pass as a prop.
 
 You can also write the object by hand. TypeScript expects the common keys to be present:
 

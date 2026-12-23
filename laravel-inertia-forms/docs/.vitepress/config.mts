@@ -14,8 +14,8 @@ const siteOrigin = 'https://erag.in';
 const siteBase = '/laravel-inertia-forms';
 const siteUrl = `${siteOrigin}${siteBase}`;
 const siteName = 'Laravel Inertia Forms';
-const homeImage = `${siteUrl}/og-image.png`;
-const docsImage = `${siteUrl}/og-docs.png`;
+const homeImage = `${siteUrl}/social-banner.png`;
+const docsImage = homeImage;
 const organizationId = `${siteOrigin}/#organization`;
 const websiteId = `${siteUrl}/#website`;
 const eragWebsiteId = `${siteOrigin}/#website`;
@@ -179,7 +179,7 @@ export default defineConfig({
     lang: 'en-US',
 
     description:
-        'Define Laravel forms in PHP and render them in Inertia with one Form component for Vue, React, or Svelte. Validation, conditional fields, and uploads included.',
+        'Define Laravel forms in PHP or Rust and render them in Inertia with one Form component for Vue, React, or Svelte. Validation, conditional fields, and uploads included.',
 
     lastUpdated: true,
 
@@ -273,7 +273,7 @@ export default defineConfig({
         const isNotFound = page === '404.md';
         const pageTitle = pageData.title || title;
         const image = isHomePage ? homeImage : docsImage;
-        const imageAlt = isHomePage ? 'Laravel Inertia Forms: build Inertia forms in PHP' : pageTitle;
+        const imageAlt = isHomePage ? 'Laravel Inertia Forms: build Inertia forms in PHP or Rust' : pageTitle;
         const modified = pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : null;
         const published = pageData.frontmatter.date
             ? new Date(pageData.frontmatter.date).toISOString()
@@ -290,7 +290,7 @@ export default defineConfig({
             name: siteName,
             url: `${siteUrl}/`,
             description:
-                'Documentation for Laravel Inertia Forms: define forms in PHP and render them in Vue, React or Svelte.',
+                'Documentation for Laravel Inertia Forms: define forms in PHP or Rust and render them in Vue, React or Svelte.',
             inLanguage: 'en-US',
             publisher: { '@id': organizationId },
         };

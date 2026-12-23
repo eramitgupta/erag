@@ -12,7 +12,7 @@ const siteFolder = 'laravel-disposable-email'
 const siteName = 'Laravel Disposable Email'
 const repository = 'https://github.com/eramitgupta/laravel-disposable-email'
 const composerPackage = 'erag/laravel-disposable-email'
-const socialImage = `${siteOrigin}/og-image-erag.png`
+const socialImage = `${siteUrl}/social-banner.png`
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const rawMarkdownBase = `https://raw.githubusercontent.com/eramitgupta/erag/main/${siteFolder}/docs/`
 const websiteId = `${siteOrigin}/#website`
@@ -110,7 +110,7 @@ export default defineConfig({
       })),
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#14120f' }],
+    ['meta', { name: 'theme-color', content: '#000000' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap' }],

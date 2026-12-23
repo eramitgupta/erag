@@ -27,7 +27,7 @@ head:
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -35,7 +35,13 @@ A 0 to 100 slider that starts at 40. The current value is shown next to it.
 
 <Example id="fields/slider/basic">
 
-<<< @/../examples/fields/slider/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/slider/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slider/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -45,7 +51,13 @@ A 0 to 100 slider that starts at 40. The current value is shown next to it.
 
 <Example id="fields/slider/units">
 
-<<< @/../examples/fields/slider/units.php#example
+::: code-group
+
+<<< @/../examples/fields/slider/units.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slider/units.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +67,13 @@ Several sliders in a two-column [fieldset](/concepts/fieldsets). The last one hi
 
 <Example id="fields/slider/preferences">
 
-<<< @/../examples/fields/slider/preferences.php#example
+::: code-group
+
+<<< @/../examples/fields/slider/preferences.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/slider/preferences.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -67,41 +85,81 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The lowest value. Default `0`. Also used as the empty value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('rating')->min(1)->max(10);
 ```
+
+```rust [Laravel Rust]
+Slider::make("rating").min(1).max(10);
+```
+
+:::
 
 ### `max(int|float $max)`
 
 The highest value. Default `100`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('discount')->max(50);
 ```
+
+```rust [Laravel Rust]
+Slider::make("discount").max(50);
+```
+
+:::
 
 ### `step(int|float $step)`
 
 The distance between values. Default `1`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('opacity')->min(0)->max(1)->step(0.1);
 ```
+
+```rust [Laravel Rust]
+Slider::make("opacity").min(0).max(1).step(0.1);
+```
+
+:::
 
 ### `showValue(bool $show = true)`
 
 Show the current value next to the slider. On by default; pass `false` to hide it.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('mood')->showValue(false);
 ```
+
+```rust [Laravel Rust]
+Slider::make("mood").show_value(false);
+```
+
+:::
 
 ### `suffix(?string $suffix)`
 
 A unit shown after the displayed value, like `%` or `px`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('font_size')->min(12)->max(32)->suffix('px');
 ```
+
+```rust [Laravel Rust]
+Slider::make("font_size").min(12).max(32).suffix("px");
+```
+
+:::
 
 ## Validation rules
 
@@ -109,10 +167,19 @@ Slider::make('font_size')->min(12)->max(32)->suffix('px');
 | ------------- | ----- |
 | always | `numeric`, `min:<min>`, `max:<max>` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Slider::make('volume')->min(0)->max(100);
 // ['nullable', 'numeric', 'min:0', 'max:100']
 ```
+
+```rust [Laravel Rust]
+Slider::make("volume").min(0).max(100);
+// [nullable, numeric, min_value(0), max_value(100)]
+```
+
+:::
 
 `step()` is not validated on the server.
 

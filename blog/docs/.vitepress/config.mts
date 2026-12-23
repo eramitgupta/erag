@@ -10,7 +10,7 @@ import { faqAnswerText, type FaqItem } from './theme/faq'
 const siteOrigin = 'https://erag.in'
 const siteBase = '/blog'
 const siteUrl = `${siteOrigin}${siteBase}`
-const socialImage = `${siteOrigin}/og-image-erag.png`
+const socialImage = `${siteUrl}/social-banner.png`
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const rawMarkdownBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/blog/docs/'
 const authorName = 'Er Amit Gupta'

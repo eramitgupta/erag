@@ -29,7 +29,7 @@ Try it on the **Landing page** and **All fields** forms in the [Live Demo](/demo
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ A list of links. Each item has the same two fields, and the value is a plain arr
 
 <Example id="fields/repeater/basic">
 
-<<< @/../examples/fields/repeater/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/repeater/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/repeater/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ A list of links. Each item has the same two fields, and the value is a plain arr
 
 <Example id="fields/repeater/faq">
 
-<<< @/../examples/fields/repeater/faq.php#example
+::: code-group
+
+<<< @/../examples/fields/repeater/faq.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/repeater/faq.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ Two contacts are filled in with `default()` and start collapsed. Each item uses 
 
 <Example id="fields/repeater/contacts">
 
-<<< @/../examples/fields/repeater/contacts.php#example
+::: code-group
+
+<<< @/../examples/fields/repeater/contacts.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/repeater/contacts.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -90,7 +108,9 @@ Use a field's value as the item title once it is filled in.
 
 Lay each item's fields out in a grid of 1 to 6 columns. Fields use `columnSpan()` as usual.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Repeater::make('contacts')
     ->itemLabel('Contact')
     ->columns(2)
@@ -100,6 +120,19 @@ Repeater::make('contacts')
         TextInput::make('role')->columnSpan(2),
     ]);
 ```
+
+```rust [Laravel Rust]
+Repeater::make("contacts")
+    .item_label("Contact")
+    .columns(2)
+    .fields(fields![
+        TextInput::make("name").required(),
+        TextInput::make("email").email(),
+        TextInput::make("role").column_span(2),
+    ]);
+```
+
+:::
 
 ### `addActionLabel(?string $label)`
 
@@ -142,11 +175,22 @@ The value is a list of rows, one array per item:
 
 `$form->validated()` returns the same shape, but each row only keeps the item's own visible fields. Unknown keys are dropped:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 // submitted: [['label' => 'Docs', 'url' => 'https://erag.in', 'extra' => 'x']]
 $form->validated('links');
 // [['label' => 'Docs', 'url' => 'https://erag.in']]
 ```
+
+```rust [Laravel Rust]
+// submitted: [{"label": "Docs", "url": "https://erag.in", "extra": "x"}]
+let values = LinksForm::make().validate(&mut request).await?;
+let links = &values["links"];
+// [{"label": "Docs", "url": "https://erag.in"}]
+```
+
+:::
 
 That is ready to store in a `json` / `array` cast column. Defaults, [bound models](/concepts/model-binding) and JSON strings are filled in the same way, and missing fields get their starting value: `default([['label' => 'Docs']])` becomes `[['label' => 'Docs', 'url' => '']]`.
 

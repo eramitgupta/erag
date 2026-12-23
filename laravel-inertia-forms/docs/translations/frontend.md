@@ -163,7 +163,11 @@ A few buttons get their text from PHP when you set it, and from a frontend key w
 | Key Value column headings | `keyLabel()`, `valueLabel()` | `key_value_key`, `key_value_value` |
 | Composer Send button | `sendLabel()` | `composer_send` |
 
-```php
+In Laravel Rust, the methods are `add_action_label()`, `key_label()`, `value_label()` and `send_label()`, and the wizard labels are `next_label()` and `back_label()` on the form's `Settings`.
+
+::: code-group
+
+```php [Laravel (PHP)]
 class OnboardingForm extends Form
 {
     protected bool $wizard = true;
@@ -188,5 +192,47 @@ class OnboardingForm extends Form
     }
 }
 ```
+
+```rust [Laravel Rust]
+use std::collections::HashMap;
+
+/// Your text in the reader's language, keyed like `onboarding.next`.
+#[derive(Default)]
+pub struct OnboardingForm {
+    pub text: HashMap<String, String>,
+}
+
+impl OnboardingForm {
+    fn t(&self, key: &str) -> String {
+        self.text.get(key).cloned().unwrap_or_else(|| key.to_owned())
+    }
+}
+
+impl Form for OnboardingForm {
+    const KEY: &str = "onboarding";
+
+    fn fields(&self) -> Vec<Item> {
+        fields![
+            Repeater::make("contacts")
+                .item_label(self.t("onboarding.contact"))
+                .add_action_label(self.t("onboarding.add_contact")),
+            KeyValue::make("headers")
+                .key_label(self.t("onboarding.header"))
+                .value_label(self.t("onboarding.value"))
+                .add_action_label(self.t("onboarding.add_header")),
+            Composer::make("message").send_label(self.t("onboarding.post")),
+        ]
+    }
+
+    fn settings(&self) -> Settings {
+        Settings::new()
+            .wizard(true)
+            .next_label(self.t("onboarding.next"))
+            .back_label(self.t("onboarding.back"))
+    }
+}
+```
+
+:::
 
 Without these calls, PHP sends `null` and the browser shows the translated key. So you don't need them just to translate: `setTranslations()` already covers every form.

@@ -29,7 +29,7 @@ Try it on the **Onboarding wizard** and **All fields** forms in the [Live Demo](
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -37,7 +37,13 @@ Six numeric boxes, the default. Try pasting a code like `123-456`.
 
 <Example id="fields/otp-input/basic">
 
-<<< @/../examples/fields/otp-input/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/otp-input/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/otp-input/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -47,7 +53,13 @@ Six numeric boxes, the default. Try pasting a code like `123-456`.
 
 <Example id="fields/otp-input/auto-submit">
 
-<<< @/../examples/fields/otp-input/auto-submit.php#example
+::: code-group
+
+<<< @/../examples/fields/otp-input/auto-submit.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/otp-input/auto-submit.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -57,7 +69,13 @@ An eight-character invite code that accepts letters, shown in upper case, and a 
 
 <Example id="fields/otp-input/invite">
 
-<<< @/../examples/fields/otp-input/invite.php#example
+::: code-group
+
+<<< @/../examples/fields/otp-input/invite.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/otp-input/invite.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -88,9 +106,17 @@ Split the boxes into groups of this size. `null` (default) shows one row without
 
 Allow letters as well as digits. Letters are upper-cased in the browser and on the server.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 OtpInput::make('invite_code')->length(8)->alphanumeric()->groupSize(4);
 ```
+
+```rust [Laravel Rust]
+OtpInput::make("invite_code").length(8).alphanumeric().group_size(4);
+```
+
+:::
 
 ### `password(bool $masked = true)`
 
@@ -100,9 +126,17 @@ Hide the characters as they are typed.
 
 Submit the form once every box is filled in, so users don't have to press the button. The normal submit flow runs, including `onBeforeSubmit` and validation.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 OtpInput::make('code')->length(6)->autoSubmit()->required();
 ```
+
+```rust [Laravel Rust]
+OtpInput::make("code").length(6).auto_submit().required();
+```
+
+:::
 
 ## Validation rules
 

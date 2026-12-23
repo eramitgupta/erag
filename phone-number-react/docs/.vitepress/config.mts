@@ -13,7 +13,7 @@ const siteUrl = `${siteOrigin}${siteBase}`
 const siteName = 'Phone Number React'
 const packageName = '@erag/phone-number-react'
 const codeRepository = 'https://github.com/eramitgupta/phone-number-react'
-const socialImage = 'https://erag.in/og-image-erag.png'
+const socialImage = `${siteUrl}/social-banner.png`
 const markdownSourceBase = 'https://raw.githubusercontent.com/eramitgupta/erag/main/phone-number-react/docs'
 
 const softwareId = `${siteUrl}/#software`

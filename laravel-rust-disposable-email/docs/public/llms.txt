@@ -9,7 +9,7 @@
 - **crates.io**: https://crates.io/crates/laravel-rust-disposable-email
 - **Author**: Er Amit Gupta (https://erag.in/)
 - **License**: MIT
-- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.2
+- **Requirements**: Rust 1.99 or newer, a Laravel for Rust application on `laravel-rust` 0.3
 
 ## Installation
 ```sh

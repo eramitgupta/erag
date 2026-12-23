@@ -32,16 +32,24 @@
 
     function type(index: number, event: Event) {
         const input = event.currentTarget as HTMLInputElement;
-        const digit = input.value.replace(/\D/g, '').slice(-1);
-        input.value = code[index] ?? '';
+        const old = code[index] ?? '';
+        let digits = input.value.replace(/\D/g, '');
+        input.value = old;
 
-        if (!digit) {
+        // The box already held a digit: keep only what was added to it. Several digits at once
+        // (autofill of a one-time code) fill the boxes that follow.
+        if (old && digits.length > 1) {
+            const at = digits.indexOf(old);
+            digits = at === -1 ? digits : digits.slice(0, at) + digits.slice(at + 1);
+        }
+
+        if (!digits) {
             return;
         }
 
         const position = Math.min(index, code.length);
-        update((code.slice(0, position) + digit + code.slice(position + 1)).slice(0, length));
-        focusBox(position + 1);
+        update((code.slice(0, position) + digits + code.slice(position + digits.length)).slice(0, length));
+        focusBox(position + digits.length);
     }
 
     function keydown(index: number, event: KeyboardEvent) {

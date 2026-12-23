@@ -23,14 +23,26 @@ head:
 
 Each field builds its own Laravel validation rules from its configuration. You add extra rules when you need them, and validate the request with one call.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TextInput::make('email')->email()->required()->rule('unique:users,email');
 // Rules: ['required', 'string', 'email', 'unique:users,email']
 ```
 
+```rust [Laravel Rust]
+TextInput::make("email")
+    .email()
+    .required()
+    .rule(Rule::unique(User::email).into());
+// Rules: [required, string, email, unique(User::email)]
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. The docs have no server, so the preview only checks `required` fields in the browser. Every other rule shown here runs in Laravel when you call `validate()`.
+Each example is a live form built from the code below it, in PHP or Rust. The docs have no server, so the preview only checks `required` fields in the browser. Every other rule shown here runs in Laravel when you call `validate()`.
 
 ### Basic
 
@@ -38,7 +50,13 @@ Presence, generated rules and your own rules on a few fields. `website` is not r
 
 <Example id="concepts/validation/basic">
 
-<<< @/../examples/concepts/validation/basic.php#example
+::: code-group
+
+<<< @/../examples/concepts/validation/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/validation/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -48,7 +66,13 @@ Presence, generated rules and your own rules on a few fields. `website` is not r
 
 <Example id="concepts/validation/messages">
 
-<<< @/../examples/concepts/validation/messages.php#example
+::: code-group
+
+<<< @/../examples/concepts/validation/messages.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/validation/messages.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -58,7 +82,13 @@ Card and bank fields are both `required`, but only the visible group is validate
 
 <Example id="concepts/validation/conditional">
 
-<<< @/../examples/concepts/validation/conditional.php#example
+::: code-group
+
+<<< @/../examples/concepts/validation/conditional.php#example [Laravel (PHP)]
+
+<<< @/../examples/concepts/validation/conditional.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -92,7 +122,9 @@ For every field, the rule list is built in this order:
 
 You can inspect the result at any time:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 ContactForm::make()->rules();
 // [
 //     'name'  => ['required', 'string', 'max:50'],
@@ -102,11 +134,24 @@ ContactForm::make()->rules();
 // ]
 ```
 
+```rust [Laravel Rust]
+let rules = ContactForm::make().rules(&json!({}));
+
+rules.names("name"); // Some(["required", "string", "max_length"])
+rules.names("email"); // Some(["required", "string", "email"])
+rules.names("plan"); // Some(["nullable", "one_of"])
+// ...
+```
+
+:::
+
 ## Adding rules
 
 `rules()` accepts a pipe-separated string or an array. `rule()` adds one rule, which can be a string, a rule object, or a closure.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Illuminate\Validation\Rule;
 
 TextInput::make('username')
@@ -121,6 +166,32 @@ TextInput::make('coupon')->rule(function (string $attribute, mixed $value, \Clos
 });
 ```
 
+```rust [Laravel Rust]
+use laravel::validation::{DatabaseRules, Field, Rule, RuleError, ValidationRule};
+
+TextInput::make("username")
+    .required()
+    .rules([Rule::alpha_dash(), Rule::min_length(3)])
+    .rule(Rule::unique_in::<String>("users", "username").into());
+
+struct UnexpiredCoupon;
+
+impl ValidationRule for UnexpiredCoupon {
+    async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
+        match field.value.and_then(|value| value.as_str()) {
+            Some(code) if !Coupon::valid(code) => Err(field.reject("This coupon has expired.")),
+            _ => Ok(()),
+        }
+    }
+}
+
+TextInput::make("coupon").rule(Rule::custom(UnexpiredCoupon));
+```
+
+:::
+
+In Laravel Rust, `rules()` takes a list of `Rule`s and `rule()` takes one; write your own check as a `ValidationRule` and add it with `Rule::custom()`.
+
 ::: tip Pipes inside a rule
 A string passed to `rules()` is split on `|`. For a regex that contains a pipe, use `rule()` or pass an array.
 :::
@@ -130,13 +201,21 @@ A string passed to `rules()` is split on `|`. For a regex that contains a pipe, 
 - `->required()` adds `required` and shows a `*` next to the label.
 - Without it, the field gets `nullable`, so an empty value passes and other rules are skipped for it.
 
-::: tip Checkboxes and toggles
+:::: tip Checkboxes and toggles
 On a [Checkbox](/fields/checkbox) or [Toggle](/fields/toggle), `required()` means "must be switched on". It generates `accepted` (or `in:<trueValue>` for custom values), which is what you want for "I agree to the terms":
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Checkbox::make('terms')->label('I agree to the terms')->required();
 ```
+
+```rust [Laravel Rust]
+Checkbox::make("terms").label("I agree to the terms").required();
+```
+
 :::
+::::
 
 ## Hidden fields are skipped
 
@@ -152,7 +231,9 @@ To decide what is visible, the form merges the request input over its initial va
 
 Call `validate()` with a request (or no argument to use the current request). It returns the validated data.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 public function store(Request $request)
 {
     $data = ContactForm::make()->validate($request);
@@ -163,6 +244,22 @@ public function store(Request $request)
 }
 ```
 
+```rust [Laravel Rust]
+use laravel::model::create;
+
+pub async fn store(mut request: Request) -> laravel::Result<Redirect> {
+    let data = ContactForm::make().validate(&mut request).await?;
+
+    // NewMessage is a #[derive(Deserialize, Fill)] struct for Message's columns.
+    let message: NewMessage = serde_json::from_value(Value::Object(data))?;
+    create!(Message { ..message }).await?;
+
+    Ok(Redirect::back())
+}
+```
+
+:::
+
 On failure it throws a `ValidationException`. Laravel redirects back and Inertia passes the errors to `<Form>`, which shows each message under its field.
 
 If the form itself is not authorized, `validate()` throws an `AuthorizationException` (HTTP 403).
@@ -171,7 +268,9 @@ If the form itself is not authorized, `validate()` throws an `AuthorizationExcep
 
 Put `#[Validate]` on a controller parameter typed as your form class. Laravel resolves the form from the container and validates the current request before your method runs.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Attributes\Validate;
 
 public function store(#[Validate] ContactForm $form)
@@ -182,12 +281,31 @@ public function store(#[Validate] ContactForm $form)
 }
 ```
 
+```rust [Laravel Rust]
+use laravel::model::create;
+
+// Laravel Rust has no #[Validate] attribute: validate in the handler.
+pub async fn store(mut request: Request) -> laravel::Result<Redirect> {
+    let data = ContactForm::make().validate(&mut request).await?;
+
+    // NewMessage is a #[derive(Deserialize, Fill)] struct for Message's columns.
+    let message: NewMessage = serde_json::from_value(Value::Object(data))?;
+    create!(Message { ..message }).await?;
+
+    Ok(Redirect::back())
+}
+```
+
+:::
+
 Using the attribute on a parameter that is not a `Form` subclass throws an `InvalidArgumentException`.
 
-::: tip Update forms
+:::: tip Update forms
 The attribute creates a fresh form with no bound model and no route. When visibility or rules depend on the model being edited, validate manually instead:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 public function update(Request $request, Post $post)
 {
     $post->update(EditPostForm::make()->bind($post)->validate($request));
@@ -195,17 +313,45 @@ public function update(Request $request, Post $post)
     return back();
 }
 ```
+
+```rust [Laravel Rust]
+use laravel::model::update;
+
+pub async fn update(mut post: Post, mut request: Request) -> laravel::Result<Redirect> {
+    let data = EditPostForm::make().bind(&post)?.validate(&mut request).await?;
+
+    // PostInput is a #[derive(Deserialize, Fill)] struct for Post's columns.
+    let input: PostInput = serde_json::from_value(Value::Object(data))?;
+    update!(post { ..input }).await?;
+
+    Ok(Redirect::back())
+}
+```
+
 :::
+::::
 
 ### `validated()`
 
 After a successful `validate()`, read the data again with `validated()`. Pass a key (dot notation works) to read one value, with an optional default.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 $form->validated();                        // all validated data
 $form->validated('email');                 // one value
 $form->validated('address.city', 'N/A');   // nested value with a default
 ```
+
+```rust [Laravel Rust]
+let data = Value::Object(ContactForm::make().validate(&mut request).await?); // all validated data
+let email = &data["email"]; // one value
+let city = data["address"]["city"].as_str().unwrap_or("N/A"); // nested value with a default
+```
+
+:::
+
+In Laravel Rust, there is no `validated()`: `validate()` returns the validated data as a JSON map.
 
 Only fields that had rules are included. Extra input that the form doesn't know about is dropped.
 
@@ -215,7 +361,9 @@ Field labels are used as attribute names in error messages. A field labelled "Wo
 
 Override messages and attribute names by adding `messages()` and `attributes()` to your form:
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 class ContactForm extends Form
 {
     public function messages(): array
@@ -234,6 +382,23 @@ class ContactForm extends Form
     }
 }
 ```
+
+```rust [Laravel Rust]
+fn messages(&self) -> Vec<(String, String)> {
+    vec![
+        ("email.required".into(), "We need your email to reply.".into()),
+        ("terms.accepted".into(), "Please accept the terms to continue.".into()),
+    ]
+}
+
+fn attributes(&self) -> Vec<(String, String)> {
+    vec![("email".into(), "email address".into())]
+}
+```
+
+:::
+
+In Laravel Rust, `messages()` keys name the rules as the framework does, such as `min_length` and `max_length` for PHP's `min` and `max`.
 
 Entries in `attributes()` take priority over labels.
 

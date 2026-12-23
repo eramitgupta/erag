@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { onBackendChange, preferredBackend, setPreferredBackend, type Backend } from '../framework-tabs';
 
 /** The package for each part of the stack, shown in the hero. */
 const packages = [
-    { key: 'laravel', label: 'Laravel', name: 'composer require erag/inertia-forms', manager: 'composer' },
+    { key: 'laravel', label: 'Laravel (PHP)', name: 'composer require erag/inertia-forms', manager: 'composer' },
+    { key: 'rust', label: 'Laravel Rust', name: 'cargo add laravel-rust-inertia-forms', manager: 'cargo' },
     { key: 'vue', label: 'Vue', name: '@erag/inertia-forms-vue', manager: 'npm' },
     { key: 'react', label: 'React', name: '@erag/inertia-forms-react', manager: 'npm' },
     { key: 'svelte', label: 'Svelte', name: '@erag/inertia-forms-svelte', manager: 'npm' },
@@ -11,6 +13,7 @@ const packages = [
 
 const stack = [
     { name: 'Laravel', version: '13', logo: 'laravel' },
+    { name: 'Laravel Rust', version: '0.4', logo: 'rust' },
     { name: 'Inertia', version: '3', logo: 'inertia' },
     { name: 'Vue', version: '3.5', logo: 'vue' },
     { name: 'React', version: '19', logo: 'react' },
@@ -18,8 +21,41 @@ const stack = [
     { name: 'Tailwind CSS', version: '4', logo: 'tailwind' },
 ];
 
-const selectedKey = ref<(typeof packages)[number]['key']>('laravel');
+type PackageKey = (typeof packages)[number]['key'];
+
+const selectedKey = ref<PackageKey>('laravel');
 const selected = computed(() => packages.find((item) => item.key === selectedKey.value)!);
+
+/** The server tabs follow the reader's Laravel (PHP) / Laravel Rust choice, see framework-tabs.ts. */
+const backendKey: Record<Backend, PackageKey> = { php: 'laravel', rust: 'rust' };
+
+function select(key: PackageKey): void {
+    selectedKey.value = key;
+
+    if (key === 'laravel' || key === 'rust') {
+        setPreferredBackend(key === 'rust' ? 'rust' : 'php');
+    }
+}
+
+function showBackend(backend: Backend): void {
+    if (selectedKey.value === 'laravel' || selectedKey.value === 'rust') {
+        selectedKey.value = backendKey[backend];
+    }
+}
+
+let stopSync: (() => void) | undefined;
+
+onMounted(() => {
+    const backend = preferredBackend();
+
+    if (backend) {
+        showBackend(backend);
+    }
+
+    stopSync = onBackendChange(showBackend);
+});
+
+onBeforeUnmount(() => stopSync?.());
 const copied = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -46,7 +82,7 @@ async function copy(): Promise<void> {
                     type="button"
                     role="tab"
                     :aria-selected="item.key === selectedKey"
-                    @click="selectedKey = item.key"
+                    @click="select(item.key)"
                 >
                     <i :class="['hero-install-logo', `is-${item.key}`]" aria-hidden="true" />
                     {{ item.label }}
@@ -92,7 +128,9 @@ async function copy(): Promise<void> {
 }
 
 .hero-install-card {
-    width: min(100%, 460px);
+    /* Don't let the tabs or the command widen the hero on narrow screens: they scroll or truncate instead. */
+    contain: inline-size;
+    width: min(100%, 580px);
     padding: 6px;
     border: 1px solid #e4e4e7;
     border-radius: 16px;
@@ -101,22 +139,28 @@ async function copy(): Promise<void> {
 }
 
 .hero-install-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 4px;
     padding: 3px;
+    overflow-x: auto;
     border-radius: 11px;
     background: #f4f4f5;
+    scrollbar-width: none;
+}
+
+.hero-install-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .hero-install-tabs button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 1 0 auto;
     gap: 6px;
-    min-width: 0;
-    padding: 6px 4px;
+    padding: 6px 10px;
     border-radius: 8px;
+    white-space: nowrap;
     color: #71717a;
     font-size: 0.8rem;
     font-weight: 600;

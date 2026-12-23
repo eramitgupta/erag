@@ -25,7 +25,9 @@ head:
 
 **When to use:** a small set of choices (2 to 6) that users should see at a glance.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 use Erag\InertiaForms\Fields\Radio;
 
 Radio::make('shipping')->options([
@@ -34,9 +36,25 @@ Radio::make('shipping')->options([
 ])->default('standard')->columns(2);
 ```
 
+```rust [Laravel Rust]
+use erag_inertia_forms::SelectOption;
+use erag_inertia_forms::fields::Radio;
+use erag_inertia_forms::prelude::*;
+
+Radio::make("shipping")
+    .options([
+        SelectOption::new("standard", "Standard").description("3 to 5 business days"),
+        SelectOption::new("express", "Express").description("Next business day"),
+    ])
+    .default("standard")
+    .columns(2);
+```
+
+:::
+
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -44,7 +62,13 @@ Three plain options on one line with `inline()`.
 
 <Example id="fields/radio/basic">
 
-<<< @/../examples/fields/radio/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/radio/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/radio/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -54,7 +78,13 @@ When options have descriptions, each one is drawn as a card. Here in two columns
 
 <Example id="fields/radio/cards">
 
-<<< @/../examples/fields/radio/cards.php#example
+::: code-group
+
+<<< @/../examples/fields/radio/cards.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/radio/cards.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -64,7 +94,13 @@ When options have descriptions, each one is drawn as a card. Here in two columns
 
 <Example id="fields/radio/buttons">
 
-<<< @/../examples/fields/radio/buttons.php#example
+::: code-group
+
+<<< @/../examples/fields/radio/buttons.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/radio/buttons.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -76,36 +112,71 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The choices. Accepts every format described in [Combobox → Option formats](/fields/combobox#option-formats), including enums and collections.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Radio::make('size')->options(['S', 'M', 'L']);
 ```
+
+```rust [Laravel Rust]
+Radio::make("size").options(["S", "M", "L"]);
+```
+
+:::
 
 ### `inline(bool $inline = true)`
 
 Place options next to each other on one line (wrapping when needed).
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Radio::make('answer')->options(['yes' => 'Yes', 'no' => 'No'])->inline();
 ```
+
+```rust [Laravel Rust]
+Radio::make("answer").options([("yes", "Yes"), ("no", "No")]).inline();
+```
+
+:::
 
 ### `columns(?int $columns)`
 
 Lay options out in a grid. Supports 1 to 4 columns on wider screens; options stack on mobile. Ignored when `inline()` is on.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Radio::make('plan')->options(Plan::class)->columns(3);
 ```
+
+```rust [Laravel Rust]
+Radio::make("plan").options(Plan::options()).columns(3);
+```
+
+:::
 
 ### `buttons(bool $buttons = true)`
 
 Draw the options as a segmented control: one row of joined buttons where the selected one is filled with the accent color. It suits short labels like view modes, billing periods, or sizes. The real radio inputs stay in the page (visually hidden), so arrow keys, Tab, and screen readers work as usual.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Radio::make('billing')
     ->options(['monthly' => 'Monthly', 'yearly' => 'Yearly'])
     ->default('monthly')
     ->buttons();
 ```
+
+```rust [Laravel Rust]
+Radio::make("billing")
+    .options([("monthly", "Monthly"), ("yearly", "Yearly")])
+    .default("monthly")
+    .buttons();
+```
+
+:::
 
 In this mode only labels are shown; descriptions, `inline()`, and `columns()` are ignored. The row wraps when it runs out of room.
 
@@ -115,10 +186,21 @@ In this mode only labels are shown; descriptions, `inline()`, and `columns()` ar
 | ------------- | ----- |
 | default | `Rule::in(<option values>)` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 Radio::make('contact_method')->options(['email' => 'Email', 'phone' => 'Phone'])->required();
 // ['required', Rule::in(['email', 'phone'])]
 ```
+
+```rust [Laravel Rust]
+Radio::make("contact_method")
+    .options([("email", "Email"), ("phone", "Phone")])
+    .required();
+// [required, one_of(["email", "phone"])]
+```
+
+:::
 
 ## Value
 

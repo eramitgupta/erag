@@ -27,7 +27,7 @@ head:
 
 ## Examples
 
-Each example is a live form built from the PHP below it. Fill it in and press submit to see the data your controller would receive.
+Each example is a live form built from the code below it, in PHP or Rust. Fill it in and press submit to see the data your controller would receive.
 
 ### Basic
 
@@ -35,7 +35,13 @@ An optional time in 15-minute steps, with a × button to clear it.
 
 <Example id="fields/time-picker/basic">
 
-<<< @/../examples/fields/time-picker/basic.php#example
+::: code-group
+
+<<< @/../examples/fields/time-picker/basic.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/time-picker/basic.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -45,7 +51,13 @@ An optional time in 15-minute steps, with a × button to clear it.
 
 <Example id="fields/time-picker/business-hours">
 
-<<< @/../examples/fields/time-picker/business-hours.php#example
+::: code-group
+
+<<< @/../examples/fields/time-picker/business-hours.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/time-picker/business-hours.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -55,7 +67,13 @@ An optional time in 15-minute steps, with a × button to clear it.
 
 <Example id="fields/time-picker/seconds">
 
-<<< @/../examples/fields/time-picker/seconds.php#example
+::: code-group
+
+<<< @/../examples/fields/time-picker/seconds.php#example [Laravel (PHP)]
+
+<<< @/../examples/fields/time-picker/seconds.rs#example [Laravel Rust]
+
+:::
 
 </Example>
 
@@ -75,10 +93,19 @@ All [common field methods](/concepts/form-class#common-field-methods) are availa
 
 The gap between the minutes offered in the picker. The default is `5` (`:00`, `:05`, `:10`, …). Values are clamped between `1` and `30`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('slot')->minuteStep(15); // :00, :15, :30, :45
 TimePicker::make('exact_time')->minuteStep(1);
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("slot").minute_step(15); // :00, :15, :30, :45
+TimePicker::make("exact_time").minute_step(1);
+```
+
+:::
 
 The step only shapes the picker. It is not a validation rule, so add your own rule if the server must enforce it.
 
@@ -86,33 +113,65 @@ The step only shapes the picker. It is not a validation rule, so add your own ru
 
 Add a seconds column. The value format becomes `H:i:s`.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('lap_time')->withSeconds();
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("lap_time").with_seconds();
+```
+
+:::
 
 ### `minTime(?string $time)`
 
 The earliest allowed time, as a string like `'09:00'`. Earlier minutes are disabled in the picker, and an `after_or_equal:` rule is added.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('opens_at')->minTime('06:00');
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("opens_at").min_time("06:00");
+```
+
+:::
 
 ### `maxTime(?string $time)`
 
 The latest allowed time. Later minutes are disabled in the picker, and a `before_or_equal:` rule is added.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('closes_at')->maxTime('23:30');
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("closes_at").max_time("23:30");
+```
+
+:::
 
 ### `clearable(bool $clearable = true)`
 
 Shows a × button in the field once a time is set. Clicking it empties the value.
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('reminder_at')->clearable();
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("reminder_at").clearable();
+```
+
+:::
 
 ### `placeholder(?string $placeholder)`
 
@@ -127,10 +186,19 @@ Text shown while no time is set. Defaults to `--:--` (or `--:--:--` with `withSe
 | `minTime('09:00')` | adds `after_or_equal:09:00` |
 | `maxTime('17:00')` | adds `before_or_equal:17:00` |
 
-```php
+::: code-group
+
+```php [Laravel (PHP)]
 TimePicker::make('call_time')->required()->minTime('09:00');
 // ['required', 'date_format:H:i', 'after_or_equal:09:00']
 ```
+
+```rust [Laravel Rust]
+TimePicker::make("call_time").required().min_time("09:00");
+// [required, date_format("H:i"), after_or_equal("09:00")]
+```
+
+:::
 
 ## Value
 

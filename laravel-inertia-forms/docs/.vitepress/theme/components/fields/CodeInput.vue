@@ -41,16 +41,26 @@ function focusBox(index: number): void {
 
 function type(index: number, event: Event): void {
     const input = event.target as HTMLInputElement;
-    const digit = input.value.replace(/\D/g, '').slice(-1);
-    input.value = code.value[index] ?? '';
+    // `latest`, not `code`: a fast second digit can arrive before the new value comes back.
+    const current = latest;
+    const old = current[index] ?? '';
+    let digits = input.value.replace(/\D/g, '');
+    input.value = old;
 
-    if (!digit) {
+    // The box already held a digit: keep only what was added to it. Several digits at once
+    // (autofill of a one-time code) fill the boxes that follow.
+    if (old && digits.length > 1) {
+        const at = digits.indexOf(old);
+        digits = at === -1 ? digits : digits.slice(0, at) + digits.slice(at + 1);
+    }
+
+    if (!digits) {
         return;
     }
 
-    const position = Math.min(index, code.value.length);
-    emitCode((code.value.slice(0, position) + digit + code.value.slice(position + 1)).slice(0, length.value));
-    focusBox(position + 1);
+    const position = Math.min(index, current.length);
+    emitCode((current.slice(0, position) + digits + current.slice(position + digits.length)).slice(0, length.value));
+    focusBox(position + digits.length);
 }
 
 function keydown(index: number, event: KeyboardEvent): void {
