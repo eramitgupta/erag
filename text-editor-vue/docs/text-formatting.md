@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Text Formatting: Headings, Fonts, Colors"
+title: "Vue 3 Editor Text Formatting and Fonts"
 description: "Add headings, fonts, sizes, bold, colors, alignment and line height to the Vue 3 editor toolbar, and set your own list of blocks, fonts, sizes and colors."
 head:
     - - meta
