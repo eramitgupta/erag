@@ -9,6 +9,7 @@ import {
     type MergeTagItem,
 } from '@erag/text-editor-vue';
 import '@erag/text-editor-vue/style.css';
+import { demoImageUpload } from './demoImageUpload';
 import HomeEditorCode from './HomeEditorCode.vue';
 import { homeEditorExampleCode } from './homeEditorExampleCode';
 
@@ -325,6 +326,19 @@ const templateGroups = [
     },
 ] as const;
 
+const demoMergeTagValues: Readonly<Record<string, string>> = {
+    '{{client.name}}': 'Olivia Bennett',
+    '{{consultant.name}}': 'Jordan Lee',
+};
+
+// The tags are filled in here, so tags already in the content stay as they are.
+function resolveMergeTags(html: string): string {
+    return Object.entries(demoMergeTagValues).reduce(
+        (resolvedHtml, [tag, value]) => resolvedHtml.replaceAll(tag, value),
+        html,
+    );
+}
+
 const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
     ({ group, templates }) =>
         templates.map(([label, description], templateIndex) => ({
@@ -332,7 +346,7 @@ const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
             label,
             group,
             description,
-            content:
+            content: resolveMergeTags(
                 `<h2>${label}</h2>` +
                 '<p>Hi {{client.name}},</p>' +
                 `<p>${description}</p>` +
@@ -340,6 +354,7 @@ const templateItems: EditorTemplateItem[] = templateGroups.flatMap(
                 '<p>Please take a moment to review this update and reply if you have questions, changes, or additional details to share.</p>' +
                 '<p>Thank you for your time. We look forward to helping you move ahead with confidence.</p>' +
                 '<p>Best regards,<br>{{consultant.name}}</p>',
+            ),
         })),
 );
 
@@ -364,11 +379,6 @@ const copyButtonLabel = computed(() => {
     return 'Copy';
 });
 
-const demoMergeTagValues: Readonly<Record<string, string>> = {
-    '{{client.name}}': 'Olivia Bennett',
-    '{{consultant.name}}': 'Jordan Lee',
-};
-
 const editorConfig = computed<EditorInit>(() => ({
     height: 440,
     minHeight: 320,
@@ -378,6 +388,7 @@ const editorConfig = computed<EditorInit>(() => ({
     statusbar: true,
     resize: true,
     placeholder: 'Start writing...',
+    imagesUploadHandler: demoImageUpload,
     mentions: {
         enabled: true,
         limit: 50,
@@ -411,23 +422,6 @@ function clearContent(): void {
     }
 
     editor.value?.clear();
-}
-
-function replaceInsertedMergeTags(): void {
-    const currentHtml = editor.value?.getHtml();
-
-    if (!currentHtml) {
-        return;
-    }
-
-    const resolvedHtml = Object.entries(demoMergeTagValues).reduce(
-        (html, [tag, value]) => html.replaceAll(tag, value),
-        currentHtml,
-    );
-
-    if (resolvedHtml !== currentHtml) {
-        editor.value?.setHtml(resolvedHtml);
-    }
 }
 
 async function copyExampleCode(): Promise<void> {
@@ -549,7 +543,7 @@ onBeforeUnmount(() => {
                     </button>
                 </div>
 
-                <div v-show="!showCode" class="home-editor-demo__editor-panel">
+                <div v-show="!showCode" class="home-editor-demo__editor-panel vp-raw">
                     <ClientOnly>
                         <Editor
                             ref="editor"
@@ -558,7 +552,6 @@ onBeforeUnmount(() => {
                             :disabled="isDisabled"
                             :readonly="isReadonly"
                             aria-label="Live rich text editor demo"
-                            @template-insert="replaceInsertedMergeTags"
                         />
 
                         <template #fallback>
