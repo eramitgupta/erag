@@ -36,6 +36,7 @@ Use it wherever people write more than plain text:
 ## What you get
 
 - **A complete editor from the start.** The menus, toolbar and status bar are already there, and they adjust to narrow screens.
+- **A small download.** The whole editor is about 73 KB, minified and gzipped.
 - **Everyday writing tools.** Headings, fonts, colors, lists, checklists, links, undo, and find and replace.
 - **Tables and media.** Build and edit tables, upload and resize images, and add video or audio.
 - **Personal content.** Mention people, insert merge tags, and start from a template.
