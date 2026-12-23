@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Mentions: Add an @Mention Autocomplete"
+title: "Vue 3 Editor Mentions with @ Autocomplete"
 description: "Add @mentions to the Vue 3 rich text editor with a static list or an API search, handle select and remove events, style the list, and read the saved HTML."
 head:
     - - meta
