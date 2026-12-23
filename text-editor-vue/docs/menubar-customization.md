@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Menubar Options"
-description: "Show all Vue 3 editor menus, choose and order them with EditorMenuName values, or hide the bar, and switch it reactively with a computed :init object."
+title: "Customize the Vue 3 Editor Menubar: Menus and Options"
+description: "Choose which menus the Vue 3 editor menubar shows, remove single menu items with plugins, hide the bar, or switch it on and off with a computed init object."
 head:
     - - meta
       - name: robots
@@ -17,139 +17,101 @@ head:
 </div>
 
 
-# Customizing the Menubar in Vue 3
+# Customize the menubar in the Vue 3 editor
 
-`@erag/text-editor-vue` renders an optional desktop-style menubar with File, Edit, View, Insert, Merge tag, Templates, Format, Tools, Table, and Help menus. Set `menubar` in the object bound to `:init` to show every menu, a chosen list in your own order, or none at all. Build that object with `computed` and the bar updates whenever the reactive state behind it changes.
+The menubar is the row of menus above the toolbar: File, Edit, View, Insert, Format, Tools, Table and Help, plus Merge tag and Templates when you set them up. Use the `menubar` option to show all of them, only some, or none.
 
----
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
 
-## Overview of Menubar Items
+const content = shallowRef('');
+
+const editorConfig: EditorInit = {
+    menubar: ['edit', 'insert', 'format'],
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
+## Show, choose or hide menus
+
+| `menubar` value                | Result           |
+| ------------------------------ | ---------------- |
+| `true` (default)               | Every menu       |
+| `['edit', 'insert', 'format']` | Only these menus |
+| `false`                        | No menubar       |
+
+- The menus always appear in the built-in order, whatever order you list them in.
+- To hide the bar, use `false`. An empty array leaves an empty bar.
+- To hide the menubar, toolbar and status bar together and build your own interface, use [headless mode](./headless.html).
+
+## All menus and their items
+
+| Menu      | Keyword        | Items                                                                                                                                               |
+| --------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File      | `'file'`       | Preview, Print                                                                                                                                      |
+| Edit      | `'edit'`       | Undo, Redo, Cut, Copy, Paste, Paste as plain text, Find and replace                                                                                 |
+| View      | `'view'`       | Source code, Preview, Fullscreen                                                                                                                    |
+| Insert    | `'insert'`     | Image, Link, Media, Table, Checklist, Special character, Emoji, Horizontal line, Anchor, Date/time                                                  |
+| Merge tag | `'merge-tags'` | No dropdown: opens the merge tag sidebar                                                                                                            |
+| Templates | `'templates'`  | No dropdown: opens the template picker                                                                                                              |
+| Format    | `'format'`     | Bold, Italic, Underline, Strikethrough, Superscript, Subscript, Inline code, Change case, Formats, Blocks, Alignment, Line height, Clear formatting |
+| Tools     | `'tools'`      | Source code, Word count                                                                                                                             |
+| Table     | `'table'`      | Insert table, Table properties, Delete table, Cell, Row, Column                                                                                     |
+| Help      | `'help'`       | Shortcuts, About                                                                                                                                    |
+
+Good to know:
+
+- **Merge tag** and **Templates** appear only when you have configured [merge tags](./merge-tags.html) or [templates](./templates.html) with at least one item.
+- Table items other than **Insert table** are disabled until the caret is in a table.
+- In a `readonly` editor, only items that do not change the content work, such as **Preview**, **Print**, **Copy** and **Word count**.
+- There is no **Select all** item. Users press `Ctrl+A` / `Cmd+A`; your code can call the `selectAll()` method.
+
+Each feature has its own page: [text formatting](./text-formatting.html), [links and anchors](./links-and-anchors.html), [media](./media-and-embeds.html), [tables](./table-editor.html), [special characters and emoji](./special-characters.html), [dividers and dates](./horizontal-rules-and-datetime.html), [find and replace](./find-and-replace.html), and [source code and preview](./code-and-preview.html).
+
+## Remove single menu items
+
+Some items belong to a plugin. All plugins are on by default. Pass your own `plugins` list and the items of the plugins you leave out disappear from the menus and the toolbar.
 
 ```ts
-import type { EditorInit, EditorMenuName } from '@erag/text-editor-vue';
+import type { EditorInit } from '@erag/text-editor-vue';
 
-// 1. Display all default menus
-const defaultConfig: EditorInit = {
-    menubar: true,
-};
-
-// 2. Specify custom menu items & order
-const customConfig: EditorInit = {
-    menubar: [
-        'file',
-        'edit',
-        'insert',
-        'merge-tags',
-        'templates',
-        'format',
-        'tools',
-        'table',
-    ],
-};
-
-// 3. Hide menubar completely
-const noMenubarConfig: EditorInit = {
-    menubar: false,
+// Insert shows only Image, Link and Checklist.
+const editorConfig: EditorInit = {
+    menubar: ['edit', 'insert', 'format'],
+    plugins: ['image', 'link', 'lists'],
 };
 ```
 
----
+| Plugin              | Menu items it controls                  |
+| ------------------- | --------------------------------------- |
+| `image`             | Insert → Image                          |
+| `link`              | Insert → Link                           |
+| `media`             | Insert → Media                          |
+| `table`             | Insert → Table, Table → Insert table    |
+| `lists`             | Insert → Checklist                      |
+| `special-character` | Insert → Special character              |
+| `emoji`             | Insert → Emoji                          |
+| `horizontal-rule`   | Insert → Horizontal line                |
+| `anchor`            | Insert → Anchor                         |
+| `date-time`         | Insert → Date/time                      |
+| `find-replace`      | Edit → Find and replace                 |
+| `code`              | View → Source code, Tools → Source code |
+| `preview`           | File → Preview, View → Preview          |
+| `fullscreen`        | View → Fullscreen                       |
+| `merge-tags`        | Merge tag                               |
+| `templates`         | Templates                               |
 
-## All Available Menubar Menus (`EditorMenuName`)
+Other items, such as **Print** or **Bold**, have no plugin. You can only hide them with their whole menu.
 
-| Menu Name     | Configuration Keyword | Sub-menu Items and Features                                                                                                                       |
-| :------------ | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File**      | `'file'`              | **Print** and **Preview**.                                                                                                                      |
-| **Edit**      | `'edit'`              | **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Paste as plain text**, and **Find and replace**.                                            |
-| **View**      | `'view'`              | **Source code**, **Preview**, and **Fullscreen**.                                                                                               |
-| **Insert**    | `'insert'`            | **Image**, **Link**, **Media**, **Table**, **Checklist**, **Special character**, **Emoji**, **Horizontal line**, **Anchor**, and **Date/time**. |
-| **Merge tag** | `'merge-tags'`        | Triggers the right slide-out panel for grouped merge tags (`client.name`, `proposal.number`, etc.).                                             |
-| **Templates** | `'templates'`         | Opens the searchable template picker modal with live preview.                                                                                   |
-| **Format**    | `'format'`            | Inline styles, change case, nested formats, blocks, alignment, line height, and clear formatting.                                               |
-| **Tools**     | `'tools'`             | **Source code** and detailed **Word count** statistics.                                                                                         |
-| **Table**     | `'table'`             | Insert/properties/delete plus context-sensitive cell, row, and column operations.                                                               |
-| **Help**      | `'help'`              | Keyboard shortcuts and the About dialog.                                                                                                        |
+## Toggle the menubar from your app
 
-The Insert menu items are explained in more detail in [links and anchors](./links-and-anchors.html), [media and embeds](./media-and-embeds.html), [the table editor](./table-editor.html), and [special characters and emoji](./special-characters.html). See [merge tags](./merge-tags.html) and [templates](./templates.html) for the two feature menus.
-
----
-
-## Detailed Sub-Menu Breakdown
-
-### 1. File Menu (`'file'`)
-
-- **Preview**: Opens the view-only modal dialog.
-- **Print**: Triggers browser print dialog for sanitized canvas content.
-
-### 2. Edit Menu (`'edit'`)
-
-- **Undo / Redo**: Step back or forward through history.
-- **Cut / Copy / Paste**: Standard clipboard operations.
-- **Paste as plain text**: Inserts clipboard text without copied HTML formatting.
-- **Find and replace**: Opens the `Ctrl+F` search and replace modal.
-
-The Edit menu has no **Select all** item. Use `Ctrl+A` / `Cmd+A` in the editor, or call the exposed `selectAll()` method.
-
-Menus work from the keyboard: arrow keys move between items, `ArrowRight`, `Enter` or `Space` opens a submenu, `Escape` or `ArrowLeft` closes only the submenu and returns to its parent item, and `Escape` in a menu closes it and puts focus back on its menubar button.
-
-### 3. View Menu (`'view'`)
-
-- **Source code**: Opens the editable, sanitized HTML source dialog.
-- **Preview**: Opens a read-only rendering of the current document.
-- **Fullscreen**: Uses the Fullscreen API with a CSS fallback.
-
-### 4. Insert Menu (`'insert'`)
-
-- **Image**: File picker, URL uploader, and aspect ratio resizing.
-- **Media**: Video, audio, and iframe embed code tab.
-- **Table**: 10x10 interactive table insertion grid.
-- **Checklist**: Inserts an interactive checkbox list when the `lists` plugin is enabled.
-- **Link and Anchor**: Hyperlink dialog and internal page bookmarks.
-- **Special character**: Categorized symbol picker (Math, Currency, Arrows, etc.).
-- **Horizontal line**: Section divider (`<hr>`).
-- **Date/time**: Insert formatted timestamp.
-- **Emoji**: Searchable categorized emoji picker.
-
-### 5. Format Menu (`'format'`)
-
-- **Text Styles**: Bold, Italic, Underline, Strikethrough, Superscript, Subscript, and Inline code.
-- **Change Case**: UPPERCASE, lowercase, Title Case.
-- **Formats**: Nested heading, inline, block, and alignment groups.
-- **Blocks**: Paragraph, Heading 1–6, Preformatted, and Blockquote.
-- **Alignment**: Left, center, right, and justify.
-- **Line height**: Uses the reactive values from `lineHeightFormats`.
-- **Clear Formatting**: Strips inline tags and inline styles (`removeformat`).
-
-### 6. Tools Menu (`'tools'`)
-
-- **Source code**: Opens the same source dialog as the View menu.
-- **Word count**: Shows document and selected-text counts for words and characters.
-
-### 7. Table Menu (`'table'`)
-
-- **Table Operations**: Insert row above/below, delete row, insert column before/after, delete column, merge/split cells, edit table properties, and delete the table.
-- Table-only actions remain disabled until the caret is inside a table cell.
-
-### 8. Help Menu (`'help'`)
-
-- **Keyboard shortcuts**: Displays the built-in shortcut reference (`Alt+0`).
-- **About**: Shows the package description, installed version, GitHub repository, and documentation link.
-
-The **Merge tag** and **Templates** menus appear only when their plugin, feature configuration, and item list are all available. If `menubar` is an explicit array, include `'merge-tags'` or `'templates'` to place the matching menu.
-
----
-
-## Responsive layout and menu icons
-
-The menubar wraps according to the editor's actual container width. In compact editors (`420px` wide or less), labels are visually hidden and the icon buttons keep their `aria-label` and `title`, so the complete menubar stays usable without overflowing its border.
-
-The first dropdown level displays an icon for each action or category. Nested submenus keep their text, active check, shortcut, and direction arrow but omit repeated icons to preserve space.
-
----
-
-## Reactive Menubar Toggle
-
-Toggle menubar visibility dynamically using Vue reactive state (matching `Dashboard.vue`). [Using the Editor component](./usage.html) applies the same `computed` approach to other options:
+Build `init` with `computed`, and the menubar follows your state:
 
 ```vue
 <script setup lang="ts">
@@ -160,19 +122,46 @@ const showMenubar = shallowRef(true);
 const content = shallowRef('');
 
 const editorConfig = computed<EditorInit>(() => ({
-    height: 420,
     menubar: showMenubar.value,
     toolbar: 'bold italic | bullist numlist | link image',
 }));
 </script>
 
 <template>
-    <div class="mb-4">
-        <label class="flex items-center gap-2 text-sm">
-            <input v-model="showMenubar" type="checkbox" /> Show Menubar
-        </label>
-    </div>
+    <label>
+        <input v-model="showMenubar" type="checkbox" />
+        Show menubar
+    </label>
 
     <Editor v-model="content" :init="editorConfig" />
 </template>
 ```
+
+[Using the Editor component](./usage.html) applies the same pattern to other options.
+
+## Add your own content to the menubar
+
+The `menubar-end` slot puts your content at the end of the bar:
+
+```vue
+<Editor v-model="content" :init="editorConfig">
+    <template #menubar-end>
+        <span>Draft saved</span>
+    </template>
+</Editor>
+```
+
+## Keyboard navigation in menus
+
+| Key                              | What it does                                                   |
+| -------------------------------- | -------------------------------------------------------------- |
+| `Enter` or `Space` on a menu     | Opens or closes it. Press `Tab` to move into the open menu     |
+| `ArrowUp` / `ArrowDown`          | Moves between items                                            |
+| `Home` / `End`                   | Jumps to the first or last item                                |
+| `ArrowRight`, `Enter` or `Space` | Opens a submenu and moves into it                              |
+| `ArrowLeft` or `Escape`          | In a submenu, goes back to the item that opened it             |
+| `Escape`                         | In a top-level menu, closes it and returns focus to its button |
+
+## Menubar on small screens
+
+The menubar wraps onto more lines when the editor is narrow. In a window 680px wide or less, it stays on one line and scrolls sideways. See [responsive toolbar and menus](./editing-experience.html#responsive-toolbar-and-menus).
