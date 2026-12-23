@@ -22,7 +22,7 @@ const entries: FaqEntry[] = [
     },
     {
         question: 'Can I use my own toolbar design?',
-        answer: 'Yes, with headless mode. It hides the built-in interface and gives you typed commands and live button state for your own components. It arrives with the next release after 1.3.0.',
+        answer: 'Yes, with headless mode. It hides the built-in interface and gives you typed commands and live button state for your own components.',
         link: '/headless.html',
         linkText: 'See headless mode',
     },
