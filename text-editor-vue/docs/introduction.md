@@ -1,6 +1,6 @@
 ---
-title: "Introduction to the Vue 3 Editor"
-description: "A Vue 3 Composition API rich text editor bound with v-model, with typed events and slots, native browser editing, and no runtime dependencies."
+title: "Introduction to the Vue 3 Rich Text Editor Component"
+description: "See what the @erag/text-editor-vue rich text editor for Vue 3 can do, how v-model and init options work, and which guide covers each feature."
 head:
     - - meta
       - name: robots
@@ -17,24 +17,15 @@ head:
 </div>
 
 
-# Introduction to the Vue 3 text editor
+# Introduction to the Vue 3 rich text editor
 
-`@erag/text-editor-vue` is a rich text editor for Vue 3 that you drop into a `<script setup>` component and bind with `v-model`. It is written with the Composition API on top of native browser editing APIs, so it does not wrap a separate editor engine, and Vue is its only peer dependency. Options go through a reactive `init` prop, and its props, emitted events, slots, and exposed methods all come with TypeScript types.
+`@erag/text-editor-vue` is a rich text (WYSIWYG) editor component for Vue 3. You bind HTML with `v-model`, pass options with `init`, and get a menubar, toolbar and status bar without extra setup.
 
-## What it includes
+Vue is its only peer dependency. Its props, events, slots and methods are all typed.
 
-- Controlled HTML content through `v-model` or `model-value` plus `update:model-value`.
-- Container-responsive menubar and toolbar controls for grouped alignment, line height, styled lists, checklists, links, media, tables, code, preview, and fullscreen.
-- Optional mentions, merge tags, and consumer-provided templates.
-- Consumer-controlled image upload and deletion callbacks, URL uploads with Fetch, paste uploads, alignment, and four-corner resizing.
-- Source editing, sanitized preview, print, find and replace, special characters, emoji, and date/time insertion.
-- Disabled and readonly modes, keyboard shortcuts, ARIA labels, selection preservation, and typed events.
-- Automatic light/dark themes from the operating system, with explicit `html.dark` and `data-theme` overrides.
-- ESM output, generated TypeScript declarations, and package-scoped `erag-` CSS.
+## Quick example
 
-## How content flows
-
-The editor is a controlled Vue component:
+[Install the package](/installation.html), then copy this component:
 
 ```vue
 <script setup lang="ts">
@@ -50,46 +41,88 @@ const content = shallowRef('<p>Hello</p>');
 </template>
 ```
 
-Typing or running an editor action updates the generated HTML. The component emits `update:modelValue` only when that HTML changes. A new external model value updates the canvas without publishing the same value back in a loop.
+`content` always holds the current HTML, ready to save.
 
-## Defaults and explicit configuration
+## How v-model works
 
-Omitting `init` enables the full standard editor. Passing a partial object keeps defaults for omitted properties. Explicit toolbar and menubar choices are exact, and explicit plugin arrays filter plugin-backed controls instead of silently restoring excluded features.
+- The editor emits `update:modelValue` only when the HTML really changes.
+- When you assign a new value to `content`, the editor shows it and does not emit it back, so there is no update loop.
+- The editor sanitizes the HTML you pass in before showing it. Your own value stays as it is until the next edit.
 
-```ts
-import type { EditorInit } from '@erag/text-editor-vue';
+## Default editor and options
 
+Leave out `init` to get the standard editor: all the standard menus, the full toolbar and the status bar. [Mentions](/mentions.html), [merge tags](/merge-tags.html) and [templates](/templates.html) stay off until you set them up.
+
+To change something, pass only the options you need. This is a small editor for comments:
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import { Editor, type EditorInit } from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
+
+const content = shallowRef('');
 const commentEditor: EditorInit = {
     height: 240,
     menubar: false,
     statusbar: false,
-    plugins: ['history', 'formatting', 'lists', 'link'],
     toolbar: 'bold italic | bullist numlist checklist | link',
 };
+</script>
+
+<template>
+    <Editor v-model="content" :init="commentEditor" />
+</template>
 ```
 
-## Browser API limitations
+- Options you leave out keep their defaults.
+- An array replaces the default array. It is not merged with it.
+- `toolbar` shows only the buttons you list, and `menubar` only the menus you list.
+- `plugins` works as a filter: leave a plugin out, and its buttons and menu items disappear.
 
-Native `contenteditable` and editing commands have small browser differences. Clipboard operations require a user gesture and can be blocked by permissions. Fullscreen uses the Fullscreen API with a CSS fallback. Image uploads require a handler or URL supplied by your application.
+The [configuration reference](/configuration.html) lists every option.
 
-The component is SSR-safe during initialization, but browser-only utilities cannot sanitize on the server. Always sanitize untrusted HTML again at your backend boundary.
+## Headless mode
 
-## Feature documentation map
+Want your own toolbar design? Set `headless: true` in `init` to start without the built-in menubar, toolbar, status bar and frame, then add your own controls. See [headless mode](/headless.html).
 
-| Package area                                                                     | Documentation                                                                                                                                               |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Controlled HTML, reactive config, disabled/readonly, methods                     | [Basic and reactive usage](/usage.html), [API reference](/api.html)                                                                                         |
-| Menubar, toolbar overflow, history, clipboard, shortcuts, status, resize, print  | [Menubar customization](/menubar-customization.html), [Workflow and responsive UI](/editing-experience.html)                                                |
-| Headings, fonts, colors, line height, case, list styles, checklists, indentation | [Text formatting](/text-formatting.html), [Lists, checklists, and indentation](/lists-and-indentation.html)                                                 |
-| Links, anchors, video, audio, iframe, and tables                                 | [Links and anchors](/links-and-anchors.html), [Media and embeds](/media-and-embeds.html), [Table editor](/table-editor.html)                                |
-| Mentions, merge tags, and consumer-defined templates                             | [Mentions](/mentions.html), [Merge tags](/merge-tags.html), [Templates](/templates.html)                                                                    |
-| File/URL/paste image uploads, alignment, resize, and deletion                    | [Image uploads](/image-upload.html)                                                                                                                         |
-| Emoji, symbols, horizontal rules, and date-time                                  | [Special characters and emoji](/special-characters.html), [Horizontal rules and date-time](/horizontal-rules-and-datetime.html)                             |
-| Source HTML, preview, fullscreen, find, and replace                              | [Code, preview, and fullscreen](/code-and-preview.html), [Find and replace](/find-and-replace.html)                                                         |
-| Sanitization, scoped CSS, themes, public types, and Laravel integration          | [Security](/security.html), [CSS customization](/css-customization.html), [TypeScript types](/types.html), [Laravel and Inertia](/laravel-integration.html) |
+## Features and guides
+
+| What you want to do                                             | Guide                                                                                                |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Bind HTML, change options, use readonly mode, call methods      | [Usage](/usage.html), [API reference](/api.html)                                                     |
+| Choose which menus to show                                      | [Menubar customization](/menubar-customization.html)                                                 |
+| Undo, paste, shortcuts, toolbar overflow, word count, print     | [Workflow and responsive UI](/editing-experience.html)                                               |
+| Format headings, fonts, sizes, colors, line height and case     | [Text formatting](/text-formatting.html)                                                             |
+| Add bulleted, numbered and nested lists, checklists and indents | [Lists and indentation](/lists-and-indentation.html)                                                 |
+| Add links and anchors                                           | [Links and anchors](/links-and-anchors.html)                                                         |
+| Embed video, audio and iframes                                  | [Media and embeds](/media-and-embeds.html)                                                           |
+| Create and edit tables                                          | [Table editor](/table-editor.html)                                                                   |
+| Upload, paste, align, resize and delete images                  | [Image uploads](/image-upload.html)                                                                  |
+| Mention people with `@`                                         | [Mentions](/mentions.html)                                                                           |
+| Insert placeholders such as a client name                       | [Merge tags](/merge-tags.html)                                                                       |
+| Insert ready-made content                                       | [Templates](/templates.html)                                                                         |
+| Add emoji, symbols, horizontal lines, dates and times           | [Special characters](/special-characters.html), [Date and time](/horizontal-rules-and-datetime.html) |
+| Edit the HTML source, preview or go fullscreen                  | [Code, preview and fullscreen](/code-and-preview.html)                                               |
+| Find and replace text                                           | [Find and replace](/find-and-replace.html)                                                           |
+| Match your design, or set light and dark themes                 | [CSS customization](/css-customization.html)                                                         |
+| Save content with Laravel                                       | [Laravel and Inertia](/laravel-integration.html)                                                     |
+| Sanitize HTML                                                   | [Security](/security.html)                                                                           |
+| Look up a type                                                  | [TypeScript types](/types.html)                                                                      |
+
+## Good to know before you start
+
+- **Editing engine:** the content area is a `contenteditable` element. Formatting, lists, tables and undo run on the editor's own engine, not on the browser's old `document.execCommand`.
+- **Clipboard:** **Cut**, **Copy** and **Paste** in the Edit menu use the browser's Clipboard API, which can ask for permission or be blocked. Keyboard shortcuts are the reliable fallback.
+- **Fullscreen:** the editor uses the browser's Fullscreen API, and falls back to CSS when that is not available.
+- **Image files:** uploading a file or pasting an image needs an upload handler or URL from your app. Inserting an image by its URL works without one.
+- **Server rendering:** the component can render on the server, but the content only appears after it mounts in the browser.
+- **Security:** the editor sanitizes HTML in the browser only. Always sanitize it again on your server before you store or show it.
 
 ## Next steps
 
-Start with [installation](/installation.html), continue to [basic usage](/usage.html), and review the [editor workflow and responsive UI](/editing-experience.html). Use the [configuration reference](/configuration.html) for the complete option list.
+1. [Install the editor](/installation.html).
+2. Learn the basics in [usage](/usage.html).
+3. Try the [live examples](./examples.html) and copy their code.
 
-Working demos with copyable SFC code are on the [examples page](./examples.html), and the [contributing guide](./contributing.html) covers building the package from source.
+To work on the package itself, read the [contributing guide](./contributing.html).
