@@ -2,7 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type HeadConfig } from 'vitepress';
+import {
+    defineConfig,
+    postcssIsolateStyles,
+    type HeadConfig,
+} from 'vitepress';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const srcDir = resolve(__dirname, '..');
@@ -344,6 +348,18 @@ export default defineConfig({
         ]);
 
         return head;
+    },
+    vite: {
+        css: {
+            postcss: {
+                // Keep the page's text styles out of the live editors, which sit inside `.vp-raw`.
+                plugins: [
+                    postcssIsolateStyles({
+                        includeFiles: [/vp-doc\.css/, /theme\/custom\.css/],
+                    }),
+                ],
+            },
+        },
     },
     themeConfig: {
         logo: '/logo.svg',
