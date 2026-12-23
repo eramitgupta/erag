@@ -1,6 +1,6 @@
 ---
 title: "Introduction to the Vue 3 Rich Text Editor"
-description: "See what the @erag/text-editor-vue rich text editor for Vue 3 can do, how v-model and init options work, and which guide covers each feature."
+description: "Text Editor Vue is a free rich text editor for Vue 3. See what it does, who it is for, the two ways to use it, and what your own app needs to handle."
 head:
     - - meta
       - name: robots
@@ -19,110 +19,49 @@ head:
 
 # Introduction to the Vue 3 rich text editor
 
-`@erag/text-editor-vue` is a rich text (WYSIWYG) editor component for Vue 3. You bind HTML with `v-model`, pass options with `init`, and get a menubar, toolbar and status bar without extra setup.
+Text Editor Vue is a rich text editor for Vue 3 apps. People write and format content the way they do in a word processor, and your app gets clean HTML to save.
 
-Vue is its only peer dependency. Its props, events, slots and methods are all typed.
+It comes as one package, **@erag/text-editor-vue**. It is free under the MIT license, written in TypeScript, and needs nothing besides Vue.
 
-## Quick example
+## Who it is for
 
-[Install the package](/installation.html), then copy this component:
+Use it wherever people write more than plain text:
 
-```vue
-<script setup lang="ts">
-import { shallowRef } from 'vue';
-import { Editor } from '@erag/text-editor-vue';
-import '@erag/text-editor-vue/style.css';
+- **Blogs and content sites:** articles with headings, images, tables and video.
+- **Email and message tools:** ready-made templates, with merge tags for names and dates.
+- **Support desks and CRMs:** replies, notes and mentions of teammates.
+- **Admin panels:** product descriptions, help pages and announcements.
+- **Comments and short forms:** a small editor with only a few buttons.
 
-const content = shallowRef('<p>Hello</p>');
-</script>
+## What you get
 
-<template>
-    <Editor v-model="content" />
-</template>
-```
+- **A complete editor from the start.** The menus, toolbar and status bar are already there, and they adjust to narrow screens.
+- **Everyday writing tools.** Headings, fonts, colors, lists, checklists, links, undo, and find and replace.
+- **Tables and media.** Build and edit tables, upload and resize images, and add video or audio.
+- **Personal content.** Mention people, insert merge tags, and start from a template.
+- **Control over the HTML.** View and edit the source, preview the result, and remove unsafe code.
+- **Your own look.** Change colors, spacing and fonts with CSS variables, and switch between light and dark themes.
 
-`content` always holds the current HTML, ready to save.
+## Two ways to use it
 
-## How v-model works
+**The ready-made editor** suits most projects. Add it to a page and it works. You can then hide the menus and buttons you don't need.
 
-- The editor emits `update:modelValue` only when the HTML really changes.
-- When you assign a new value to `content`, the editor shows it and does not emit it back, so there is no update loop.
-- The editor sanitizes the HTML you pass in before showing it. Your own value stays as it is until the next edit.
+**Headless mode** is for teams with their own design. You build the toolbar and menus, and the editor handles the writing, formatting and undo. The [headless guide](./headless.html) shows how.
 
-## Default editor and options
+## What your app still does
 
-Leave out `init` to get the standard editor: all the standard menus, the full toolbar and the status bar. [Mentions](/mentions.html), [merge tags](/merge-tags.html) and [templates](/templates.html) stay off until you set them up.
+The editor runs in the browser, so three jobs stay with you:
 
-To change something, pass only the options you need. This is a small editor for comments:
+- **Saving:** the editor gives you the HTML, and your app stores it.
+- **Image files:** uploads go to your own server. The [image upload guide](./image-upload.html) covers the setup.
+- **Security:** the editor cleans HTML in the browser, but your server must clean it again before you store or show it. Read the [security guide](./security.html).
 
-```vue
-<script setup lang="ts">
-import { shallowRef } from 'vue';
-import { Editor, type EditorInit } from '@erag/text-editor-vue';
-import '@erag/text-editor-vue/style.css';
+Using Laravel? The [Laravel and Inertia guide](./laravel-integration.html) covers all three.
 
-const content = shallowRef('');
-const commentEditor: EditorInit = {
-    height: 240,
-    menubar: false,
-    statusbar: false,
-    toolbar: 'bold italic | bullist numlist checklist | link',
-};
-</script>
+## Where to go next
 
-<template>
-    <Editor v-model="content" :init="commentEditor" />
-</template>
-```
+1. [Install the editor](./installation.html) in your Vue 3 project.
+2. Learn the basics in the [usage guide](./usage.html).
+3. Try the [live examples](./examples.html).
 
-- Options you leave out keep their defaults.
-- An array replaces the default array. It is not merged with it.
-- `toolbar` shows only the buttons you list, and `menubar` only the menus you list.
-- `plugins` works as a filter: leave a plugin out, and its buttons and menu items disappear.
-
-The [configuration reference](/configuration.html) lists every option.
-
-## Headless mode
-
-Want your own toolbar design? Set `headless: true` in `init` to start without the built-in menubar, toolbar, status bar and frame, then add your own controls. See [headless mode](/headless.html).
-
-## Features and guides
-
-| What you want to do                                             | Guide                                                                                                |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Bind HTML, change options, use readonly mode, call methods      | [Usage](/usage.html), [API reference](/api.html)                                                     |
-| Choose which menus to show                                      | [Menubar customization](/menubar-customization.html)                                                 |
-| Undo, paste, shortcuts, toolbar overflow, word count, print     | [Workflow and responsive UI](/editing-experience.html)                                               |
-| Format headings, fonts, sizes, colors, line height and case     | [Text formatting](/text-formatting.html)                                                             |
-| Add bulleted, numbered and nested lists, checklists and indents | [Lists and indentation](/lists-and-indentation.html)                                                 |
-| Add links and anchors                                           | [Links and anchors](/links-and-anchors.html)                                                         |
-| Embed video, audio and iframes                                  | [Media and embeds](/media-and-embeds.html)                                                           |
-| Create and edit tables                                          | [Table editor](/table-editor.html)                                                                   |
-| Upload, paste, align, resize and delete images                  | [Image uploads](/image-upload.html)                                                                  |
-| Mention people with `@`                                         | [Mentions](/mentions.html)                                                                           |
-| Insert placeholders such as a client name                       | [Merge tags](/merge-tags.html)                                                                       |
-| Insert ready-made content                                       | [Templates](/templates.html)                                                                         |
-| Add emoji, symbols, horizontal lines, dates and times           | [Special characters](/special-characters.html), [Date and time](/horizontal-rules-and-datetime.html) |
-| Edit the HTML source, preview or go fullscreen                  | [Code, preview and fullscreen](/code-and-preview.html)                                               |
-| Find and replace text                                           | [Find and replace](/find-and-replace.html)                                                           |
-| Match your design, or set light and dark themes                 | [CSS customization](/css-customization.html)                                                         |
-| Save content with Laravel                                       | [Laravel and Inertia](/laravel-integration.html)                                                     |
-| Sanitize HTML                                                   | [Security](/security.html)                                                                           |
-| Look up a type                                                  | [TypeScript types](/types.html)                                                                      |
-
-## Good to know before you start
-
-- **Editing engine:** the content area is a `contenteditable` element. Formatting, lists, tables and undo run on the editor's own engine, not on the browser's old `document.execCommand`.
-- **Clipboard:** **Cut**, **Copy** and **Paste** in the Edit menu use the browser's Clipboard API, which can ask for permission or be blocked. Keyboard shortcuts are the reliable fallback.
-- **Fullscreen:** the editor uses the browser's Fullscreen API, and falls back to CSS when that is not available.
-- **Image files:** uploading a file or pasting an image needs an upload handler or URL from your app. Inserting an image by its URL works without one.
-- **Server rendering:** the component can render on the server, but the content only appears after it mounts in the browser.
-- **Security:** the editor sanitizes HTML in the browser only. Always sanitize it again on your server before you store or show it.
-
-## Next steps
-
-1. [Install the editor](/installation.html).
-2. Learn the basics in [usage](/usage.html).
-3. Try the [live examples](./examples.html) and copy their code.
-
-To work on the package itself, read the [contributing guide](./contributing.html).
+To see every setting, open the [configuration options](./configuration.html).
