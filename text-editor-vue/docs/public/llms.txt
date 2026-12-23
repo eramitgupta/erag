@@ -1,6 +1,6 @@
 # Text Editor Vue (@erag/text-editor-vue)
 
-> A Vue 3 rich text editor (WYSIWYG) with no runtime dependencies, built on native browser APIs. Supports TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, and custom toolbars.
+> A Vue 3 rich text editor (WYSIWYG) with its own editing engine and no runtime dependencies. Supports TypeScript, mentions (@), merge tags ({{), templates, image uploads, tables, HTML editing, custom toolbars, and a headless mode for your own interface.
 
 ## Core Information
 - **Package**: `@erag/text-editor-vue`
@@ -51,7 +51,27 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
-Package exports: `Editor`, `defaultEditorConfig`, `sanitizeHtml`, plus TypeScript types (`EditorInit`, `EditorProps`, `EditorInstance`, `MentionItem`, `MergeTagItem`, `EditorTemplateItem`, and more). Stylesheet: `@erag/text-editor-vue/style.css`. `Editor` props: `modelValue` (`v-model`), `init`, `disabled`, `readonly`, `id`, `name`, `ariaLabel`.
+Package exports: `Editor`, `defaultEditorConfig`, `sanitizeHtml`, plus TypeScript types (`EditorInit`, `EditorProps`, `EditorInstance`, `EditorControls`, `EditorCommandName`, `MentionItem`, `MergeTagItem`, `EditorTemplateItem`, and more). Stylesheet: `@erag/text-editor-vue/style.css`. `Editor` props: `modelValue` (`v-model`), `init`, `disabled`, `readonly`, `id`, `name`, `ariaLabel`.
+
+### Headless mode (after version 1.3.0)
+
+`init: { headless: true }` starts without the menubar, toolbar, status bar, frame and padding. Build your own toolbar in the `#controls` slot, or call the same functions on the component ref: `runCommand(command, value?)`, `openDialog(dialog)`, `isActive(command, value?)`, `canRun(command)`, `getFormats()`.
+
+```vue
+<Editor v-model="content" :init="{ headless: true }">
+  <template #controls="{ runCommand, isActive, canRun }">
+    <button
+      type="button"
+      :aria-pressed="isActive('bold')"
+      :disabled="!canRun('bold')"
+      @mousedown.prevent
+      @click="runCommand('bold')"
+    >
+      Bold
+    </button>
+  </template>
+</Editor>
+```
 
 ### Mentions (@), Merge Tags ({{) and Templates
 ```typescript
@@ -87,7 +107,7 @@ const editorConfig: EditorInit = {
 }
 ```
 
-Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`, `resize`, `selection-change`, `mention-search`, `mention-select`, `mention-remove`, `merge-tag-select`, `merge-tag-remove`, `template-insert`, `image-remove`.
+Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`, `resize`, `selection-change`, `mention-search`, `mention-select`, `mention-remove`, `merge-tag-select`, `merge-tag-remove`, `template-insert`, `image-remove`, `image-upload-error` (after version 1.3.0).
 
 ---
 
@@ -98,6 +118,7 @@ Events include `update:modelValue`, `change`, `input`, `focus`, `blur`, `ready`,
 - [Configuration](https://erag.in/text-editor-vue/configuration.html): Complete EditorInit options reference
 - [Examples & Demos](https://erag.in/text-editor-vue/examples.html): Interactive live examples and setups
 - [Usage](https://erag.in/text-editor-vue/usage.html): v-model binding, events, and component props
+- [Headless Mode](https://erag.in/text-editor-vue/headless.html): Build your own toolbar and interface
 - [Laravel & Inertia](https://erag.in/text-editor-vue/laravel-integration.html): Laravel and Inertia.js v3 integration
 - [Text Formatting](https://erag.in/text-editor-vue/text-formatting.html): Headings, fonts, bold, italic, colors, alignment
 - [Lists & Indentation](https://erag.in/text-editor-vue/lists-and-indentation.html): Bulleted, numbered, and checklist controls
