@@ -1,5 +1,5 @@
 ---
-title: "Headless Vue 3 Rich Text Editor: Build Your Own UI"
+title: "Headless Vue 3 Rich Text Editor"
 description: "Use @erag/text-editor-vue in headless mode: hide the built-in toolbar and frame, then build your own Vue 3 toolbar with typed commands and live state."
 head:
     - - meta
@@ -23,8 +23,8 @@ Headless mode gives you the editor without its interface. The menubar, toolbar, 
 
 Use it when the editor has to match your own design system, or when you only need a few buttons.
 
-::: warning Needs a newer version than 1.3.0
-Headless mode is not in version 1.3.0. It arrives with the next release. Check your version with `npm ls @erag/text-editor-vue`.
+::: tip Version 1.4.0
+Headless mode needs version 1.4.0 or newer. Check your version with `npm ls @erag/text-editor-vue`.
 :::
 
 ## Quick start
