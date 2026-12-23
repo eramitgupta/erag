@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Security: HTML Sanitization and XSS"
+title: "Vue 3 Editor Security and HTML Sanitizing"
 description: "Learn which unsafe HTML the Vue 3 editor removes, why you must clean it again on the server, and how to show saved content safely with v-html."
 head:
     - - meta
