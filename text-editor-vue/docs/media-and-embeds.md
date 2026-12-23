@@ -1,6 +1,6 @@
 ---
-title: "Video, Audio and Embeds in Vue 3"
-description: "Let Vue 3 users add HTML5 video, audio, and sandboxed HTTPS iframes from a URL with the media plugin, configured in :init and saved through v-model."
+title: "Embed Video, Audio and iframes in the Vue 3 Editor"
+description: "Let users insert video, audio and sandboxed HTTPS iframes from a URL in the Vue 3 editor, and learn why YouTube players need an extra step on your page."
 head:
     - - meta
       - name: robots
@@ -17,13 +17,9 @@ head:
 </div>
 
 
-# Video, Audio and Embeds in the Vue 3 Editor
+# Video, audio and embeds in the Vue 3 editor
 
-The `media` plugin lets a Vue 3 `<Editor>` insert HTML5 video, audio, or a sandboxed HTTPS iframe from a URL. Turn it on in the object you bind to `:init`; the inserted `<video>`, `<audio>`, or `<iframe>` tag then becomes part of the `v-model` HTML. Raw embed code and scripts are not accepted.
-
-For ordinary hyperlinks and bookmarks, see [links and anchors](./links-and-anchors.html).
-
-## Configuration
+The media dialog inserts a video, an audio player or an iframe from a URL. Users open it with the toolbar button or **Insert → Media**. It is on by default.
 
 ```vue
 <script setup lang="ts">
@@ -33,9 +29,8 @@ import { Editor, type EditorInit } from '@erag/text-editor-vue';
 const content = shallowRef('');
 
 const editorConfig: EditorInit = {
-    plugins: ['media'],
     menubar: ['insert'],
-    toolbar: 'media',
+    toolbar: 'undo redo | bold italic | media',
 };
 </script>
 
@@ -44,15 +39,19 @@ const editorConfig: EditorInit = {
 </template>
 ```
 
-If you provide an explicit plugin array, include `media` or its toolbar and Insert-menu controls are filtered out.
+If you pass your own `plugins` list, include `'media'`, or the button and menu item disappear.
 
-## Insert media
+## Insert video, audio or an iframe
 
-Open **Insert → Media** or click the toolbar media button, then choose a type:
+| Media type   | Fields                                  | Result                             |
+| ------------ | --------------------------------------- | ---------------------------------- |
+| Video        | Source URL, Width, Height, Poster image | `<video controls>`                 |
+| Audio        | Source URL                              | `<audio controls>`                 |
+| Secure embed | Source URL, Width, Height               | A sandboxed `<iframe>`, HTTPS only |
 
-- **Video** inserts `<video controls>` and accepts width, height, and an optional safe poster URL.
-- **Audio** inserts `<audio controls>` from a direct source URL.
-- **Secure embed** inserts an `<iframe>` only for an `https://` source, with a restrictive sandbox and an accessible title. For a full YouTube walkthrough, including a Laravel check that only lets trusted video hosts through, see [embedding YouTube videos in a rich text editor](https://erag.in/blog/rich-text-editor-embed-youtube.html).
+Width and height start at 640 × 360. The poster image is optional.
+
+The saved HTML looks like this:
 
 ```html
 <video src="/media/demo.mp4" width="640" height="360" controls></video>
@@ -60,7 +59,7 @@ Open **Insert → Media** or click the toolbar media button, then choose a type:
 <audio src="/media/demo.mp3" controls></audio>
 
 <iframe
-    src="https://www.youtube.com/embed/example"
+    src="https://www.youtube.com/embed/VIDEO_ID"
     width="640"
     height="360"
     sandbox="allow-same-origin allow-presentation"
@@ -68,4 +67,29 @@ Open **Insert → Media** or click the toolbar media button, then choose a type:
 ></iframe>
 ```
 
-The media dialog accepts URLs, not pasted HTML. Unsafe protocols and non-HTTPS iframe sources are rejected. More on this in [security and sanitization](./security.html). `relativeUrls: false` can be used when your application requires absolute media URLs.
+Good to know:
+
+- The dialog takes a URL, not embed code. From an `<iframe>` snippet, copy only the address in `src`.
+- It does not upload files. Upload the video or audio first, then paste its URL.
+- There is no edit dialog for inserted media. Change it in [Source code](./code-and-preview.html), or delete it and insert it again.
+
+## Embed YouTube and Vimeo videos
+
+Use the embed address, such as `https://www.youtube.com/embed/VIDEO_ID`, not the normal watch page.
+
+::: warning The player may stay blank in the editor
+The editor puts a strict `sandbox` on every iframe, and it does not allow scripts. YouTube and Vimeo players need scripts, so they may not play in the editor, in the preview or in the saved HTML.
+:::
+
+To make them play on your public page, check the host on your server and write the iframe again with the permissions the player needs. [Embedding YouTube videos in a rich text editor](https://erag.in/blog/rich-text-editor-embed-youtube.html) shows how to do this in Laravel.
+
+## Which media URLs are allowed
+
+- Video and audio accept `http:`, `https:`, `blob:` and relative URLs.
+- Iframes must start with `https://`.
+- Unsafe URLs such as `javascript:` are refused. An unsafe poster image is left out.
+- Set `relativeUrls: false` to refuse relative URLs. This also applies to links and images.
+
+The editor does not limit which HTTPS sites can be embedded. If that matters, check the host on your server. See [security and sanitization](./security.html).
+
+For normal links, see [links and anchors](./links-and-anchors.html).
