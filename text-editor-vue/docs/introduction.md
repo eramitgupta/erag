@@ -1,5 +1,5 @@
 ---
-title: "Introduction to the Vue 3 Rich Text Editor Component"
+title: "Introduction to the Vue 3 Rich Text Editor"
 description: "See what the @erag/text-editor-vue rich text editor for Vue 3 can do, how v-model and init options work, and which guide covers each feature."
 head:
     - - meta
