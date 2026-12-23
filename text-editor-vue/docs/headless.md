@@ -21,7 +21,7 @@ head:
 
 Headless mode gives you the editor without its interface. The menubar, toolbar, status bar, border and padding are gone. You write the buttons, and the editor does the editing: formatting, undo history, paste cleanup, tables, mentions and `v-model`.
 
-Use it when the editor has to match your own design system, or when you only need a few buttons.
+Use it when the editor has to match your own design system, or when you only need a few buttons. You can [try a live headless editor](./examples.html#headless-editor-with-your-own-toolbar) first.
 
 ::: tip Version 1.4.0
 Headless mode needs version 1.4.0 or newer. Check your version with `npm ls @erag/text-editor-vue`.
