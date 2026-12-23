@@ -1,5 +1,5 @@
 ---
-title: "Style the Vue 3 Editor: CSS Variables and Dark Mode"
+title: "Style the Vue 3 Editor with CSS Variables"
 description: "Change the look of the Vue 3 editor with CSS variables and classes: colors, dark mode, toolbar spacing, dialogs, mentions and merge tags."
 head:
     - - meta
