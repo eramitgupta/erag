@@ -18,7 +18,7 @@ const { code, label = 'Complete Vue editor example' } =
     defineProps<HomeEditorCodeProps>();
 
 const tokenPattern =
-    /(\/\/.*$|\/\*.*?\*\/|<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|`(?:\\.|[^`])*`|'(?:\\.|[^'])*'|"(?:\\.|[^"])*"|\b(?:as|async|await|const|else|export|false|from|function|if|import|interface|let|new|null|return|true|type|undefined)\b|\b(?:AbortSignal|Array|Blob|EditorInit|EditorInstance|EditorTemplateItem|ImageDeleteInfo|MentionItem|MentionRemoveEvent|MentionSelectEvent|MergeTagItem|MergeTagRemoveEvent|MergeTagSelectEvent|Readonly|Record|TemplateInsertEvent|string|void)\b|\b\d+(?:\.\d+)?\b)/g;
+    /(\/\/.*$|\/\*.*?\*\/|<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|`(?:\\.|[^`])*`|'(?:\\.|[^'])*'|"(?:\\.|[^"])*"|\b(?:as|async|await|const|else|export|false|from|function|if|import|interface|let|new|null|return|true|type|undefined)\b|\b(?:AbortSignal|Array|Blob|EditorInit|EditorInstance|EditorTemplateItem|ImageDeleteInfo|ImagesUploadHandler|MentionItem|MentionRemoveEvent|MentionSelectEvent|MergeTagItem|MergeTagRemoveEvent|MergeTagSelectEvent|Readonly|Record|TemplateInsertEvent|string|void)\b|\b\d+(?:\.\d+)?\b)/g;
 
 const keywords = new Set([
     'as',
@@ -50,6 +50,7 @@ const typeNames = new Set([
     'EditorInstance',
     'EditorTemplateItem',
     'ImageDeleteInfo',
+    'ImagesUploadHandler',
     'MentionItem',
     'MentionRemoveEvent',
     'MentionSelectEvent',
