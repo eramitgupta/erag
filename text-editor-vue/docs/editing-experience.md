@@ -1,6 +1,6 @@
 ---
-title: "Vue 3 Editor Workflow and Shortcuts"
-description: "Learn how undo, paste, keyboard shortcuts, toolbar overflow, the status bar, printing and the resize event behave in the Vue 3 rich text editor."
+title: "Vue 3 Editor Shortcuts, Undo, Paste, Resize and Print"
+description: "See how undo, paste, keyboard shortcuts, the responsive toolbar, word count, resizing and printing work in the Vue 3 editor, and which options change them."
 head:
     - - meta
       - name: robots
@@ -17,38 +17,55 @@ head:
 </div>
 
 
-# Vue 3 editing workflow, shortcuts, and layout
+# Vue 3 editor shortcuts, undo, paste and layout
 
-This page covers what users do inside the Vue 3 editor every day: undo, paste, shortcuts, the overflowing toolbar, the status bar, resizing, and printing. The selection is kept while a menu or dialog is open. From your component you can call the exposed `undo()` and `redo()` methods and listen for the `resize` event.
+This page covers what people do in the editor every day, and what you can change: undo, paste, keyboard shortcuts, the toolbar on narrow screens, the status bar, resizing and printing. Everything here works without setup.
 
 ## Undo and redo
 
-History is available through toolbar buttons, Edit-menu actions, keyboard shortcuts, and the public `undo()` and `redo()` methods. Undo and redo controls reflect whether a matching history step is currently available.
+Users can undo with the toolbar buttons, the **Edit** menu or `Ctrl+Z` / `Cmd+Z`. From your own code, call `undo()` and `redo()` on a template ref:
 
-```ts
-const editorConfig: EditorInit = {
-    toolbar: 'undo redo | bold italic',
-    menubar: ['edit'],
-};
+```vue
+<script setup lang="ts">
+import { shallowRef, useTemplateRef } from 'vue';
+import { Editor, type EditorInstance } from '@erag/text-editor-vue';
+
+const content = shallowRef('<p>Draft</p>');
+const editor = useTemplateRef<EditorInstance>('editor');
+</script>
+
+<template>
+    <button type="button" @click="editor?.undo()">Undo</button>
+    <button type="button" @click="editor?.redo()">Redo</button>
+    <Editor ref="editor" v-model="content" />
+</template>
 ```
 
-Use `Ctrl+Z` or `Cmd+Z` to undo. Redo uses `Ctrl+Y`, `Cmd+Shift+Z`, or the toolbar action.
+Good to know:
 
-## Clipboard and paste
+- The editor keeps its own history of the last 100 states. Typing, formatting, dialogs, tables and `setHtml()` calls can all be undone.
+- Quick typing counts as one step. A pause of a second starts a new one.
+- Setting `v-model` to new HTML from your code clears the history. Call `setHtml()` instead if the user should be able to undo the change.
 
-The Edit menu provides **Cut**, **Copy**, **Paste**, and **Paste as plain text**. Cut and copy require a non-collapsed selection inside the editor. Paste uses the browser clipboard when permission is available and falls back to content copied through the editor during the current page session.
+## Copy, cut and paste
 
-Normal paste handling:
+Pasting with `Ctrl+V` / `Cmd+V` keeps useful formatting and drops the styling of the page it came from:
 
-- Preserves allowlisted headings, lists, links, images, tables, and inline formatting.
-- Sanitizes pasted HTML before insertion when `sanitize` is enabled.
-- Cleans markup copied from web pages: `id` attributes, the site's own classes, comments, page fonts, near-black text colors, and white or transparent backgrounds are removed. Text color, background color, bold, italic, underline, alignment, list style, indentation, and image/table sizes are kept.
-- Repairs the pasted structure, so a block is never left inside a paragraph or inline tag.
-- Converts plain-text line breaks to `<br>` elements.
-- Uploads pasted image files when `pasteImages`, `automaticUploads`, and an uploader are configured.
-- Never throws into the consumer application when clipboard permission is denied.
+| Kept                                                    | Removed                                           |
+| ------------------------------------------------------- | ------------------------------------------------- |
+| Headings, lists, links, images and tables               | Tags and attributes the sanitizer does not allow  |
+| Bold, italic, underline, alignment, list style, indents | Page fonts, font sizes and spacing                |
+| Text and background colors                              | Near-black text color, white or clear backgrounds |
+| Sizes of images, videos, embeds and tables              | IDs, comments and the page's own classes          |
 
-Browsers may reject programmatic clipboard reads unless the action follows a user gesture or the page has permission. In that case, use the operating system paste shortcut directly in the editable area.
+Plain text keeps its line breaks as `<br>`. The sanitizer runs while `sanitize` is on, which is the default.
+
+Pasted image files are uploaded when `pasteImages` and `automaticUploads` are on (the default) and you have set up an uploader. See [image uploads](./image-upload.html).
+
+The **Edit** menu also has **Cut**, **Copy**, **Paste** and **Paste as plain text**. Two things to know:
+
+- **Edit → Paste** needs the browser's clipboard permission and inserts plain text. It keeps formatting only for content copied or cut with the editor's own **Edit** menu. For formatted content from elsewhere, use `Ctrl+V` / `Cmd+V`.
+- **Cut** and **Copy** do nothing until some text in the editor is selected.
 
 ## Keyboard shortcuts
 
@@ -63,52 +80,65 @@ Browsers may reject programmatic clipboard reads unless the action follows a use
 | Redo             | `Ctrl+Y` / `Ctrl+Shift+Z` | `Cmd+Y` / `Cmd+Shift+Z` |
 | Find and replace | `Ctrl+F`                  | `Cmd+F`                 |
 | Preview          | `Ctrl+Shift+P`            | `Cmd+Shift+P`           |
-| Shortcut help    | `Alt+0`                   | `Alt+0`                 |
+| Shortcut help    | `Alt+0`                   | `Option+0`              |
 
-Mention and merge-tag dropdowns handle `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Tab`, and `Escape`. Inside a table, `Tab` and `Shift+Tab` move between cells.
+Shortcuts work while the editor has focus. They are off when the editor is `readonly` or `disabled`.
 
-For the dialogs behind two of these shortcuts, see [find and replace](./find-and-replace.html) and [code, preview, and fullscreen](./code-and-preview.html).
+On some Mac keyboard layouts `Option+0` types a character instead. **Help → Shortcuts** opens the same list.
+
+### Enter and Tab
+
+- `Enter` starts a new paragraph. At the end of a heading, quote or preformatted block, the next block is a normal paragraph.
+- `Enter` in an empty list item leaves the list, or moves up a level in a nested list.
+- `Enter` in a table cell adds a line break.
+- `Tab` and `Shift+Tab` move between [table cells](./table-editor.html). They do not indent text or list items; use the [indent buttons](./lists-and-indentation.html#indent-and-outdent).
+- In an open mention or merge-tag list, use the arrow keys, `Home` and `End` to move, `Enter` or `Tab` to insert, and `Escape` to close.
 
 ## Responsive toolbar and menus
 
-The toolbar measures its available width with `ResizeObserver`. Complete toolbar groups that no longer fit move behind the **More** (`…`) button instead of overflowing the editor. It recalculates when the editor or its parent changes size, so the behavior also works when a narrow editor is placed inside a wide desktop viewport.
+The toolbar adapts to the width of the editor, not only the window. Groups that do not fit move behind a **More** (`…`) button:
 
-Clicking **More** adds the hidden groups as a second toolbar row directly below the primary row. It is not a floating popup. The expanded row:
+- **More** opens a second toolbar row below the first. It stays open until the user clicks **More** again.
+- The open or closed state survives a page reload. It is saved in `localStorage` under `erag-editor:toolbar-more-open`.
+- Whole groups move, never single buttons. Put the most used groups first, and keep each group small.
 
-- Uses the same buttons, selects, group separators, active states, and disabled states as the primary toolbar.
-- Stays open until **More** is clicked again. Clicking in the canvas, elsewhere on the page, or in a dialog does not close it; only small popovers such as the color or case menus close on an outside click.
-- Is remembered across page reloads. The open or closed state is stored in the browser's `localStorage` under `erag-editor:toolbar-more-open`. The value is only read as `true` or `false` and is never sent to the server. If storage is blocked, the row still works and starts closed after a reload.
-- Opens alignment, line-height, color, list-style, and case-change popovers from the selected control as usual.
+In a window 680px wide or less, there is no **More** button: the toolbar and the menubar scroll sideways and show every item.
 
-The menubar responds to the editor container width rather than only the viewport width. Menu entries wrap inside the editor, and widths at or below `420px` use compact icon-only buttons with accessible labels and native title tooltips. The editor itself can shrink below the previous `260px` minimum without forcing horizontal page overflow.
+```ts
+import type { EditorInit } from '@erag/text-editor-vue';
 
-Floating menus stay inside the viewport, flip when there is not enough room, close on outside interaction or `Escape`, and support arrow-key navigation. Active formatting uses selected states, while commands that cannot run are disabled.
+const editorConfig: EditorInit = {
+    toolbar: 'bold italic underline | bullist numlist | link image | undo redo',
+};
+```
 
-Toolbar icons use dedicated visual symbols for numbered lists, clear formatting, links, line height, checklists, and both indent directions. Dropdown groups show the currently relevant icon, including the active alignment icon.
-
-The classes used by the toolbar and menubar are listed in [CSS customization](./css-customization.html#toolbar-menubar-and-mention-spacing).
+For the menus, see [menubar options](./menubar-customization.html). To change how the bars look, see [CSS customization](./css-customization.html). To hide them all and build your own interface, use [headless mode](./headless.html).
 
 ## Status bar and word count
 
-With `statusbar: true`, the bottom bar shows:
+The status bar shows:
 
-- The current element path, such as `p`, `ul > li`, or `table > tbody > tr > td`.
-- Current document word and character counts.
-- The configurable `helpShortcutText`.
-- A resize handle when `resize` is enabled.
+- the element path at the caret, such as `ul > li`
+- the word and character count of the document
+- a help text you can change with `helpShortcutText`
+- the resize handle, when `resize` is on
 
-**Tools → Word count** opens detailed document and selection statistics for words, characters with spaces, and characters without spaces. The document counts use the same text as the status bar, so both show the same word and character totals. Counts are read from the document tree without a page layout, which keeps typing fast in long documents; the detailed dialog counts are only worked out while it is open.
+**Tools → Word count** opens a table with words, characters, and characters without spaces, for the document and for the selected text. The document totals match the status bar.
 
 ```ts
+import type { EditorInit } from '@erag/text-editor-vue';
+
 const editorConfig: EditorInit = {
     statusbar: true,
     helpShortcutText: 'Press Alt+0 for keyboard shortcuts',
 };
 ```
 
-## Editor resizing
+Set `statusbar: false` to hide it.
 
-Vertical resizing is enabled by default. Numeric dimensions are pixels, and CSS length strings are also accepted.
+## Editor height and resizing
+
+Users can drag the handle in the status bar to change the height. Listen to `resize` if you want to save it:
 
 ```vue
 <script setup lang="ts">
@@ -133,10 +163,22 @@ function handleResize({ height }: { height: number }): void {
 </template>
 ```
 
-The resize handle clamps the result between `minHeight` and `maxHeight` and emits `{ height }` while the user drags it.
+| Option      | Default  | What it does                       |
+| ----------- | -------- | ---------------------------------- |
+| `height`    | `420`    | Starting height                    |
+| `minHeight` | `240`    | Smallest height                    |
+| `maxHeight` | no limit | Largest height                     |
+| `resize`    | `true`   | Shows the handle in the status bar |
 
-## Print only editor content
+- Numbers are pixels. CSS lengths such as `'50vh'` also work, but use numbers for `minHeight` and `maxHeight` when `resize` is on: the drag limits are read as pixels.
+- The handle is part of the status bar, so `statusbar: false` hides it too.
+- `resize` fires many times during a drag. Debounce it before you save.
+- Changing the `init` object puts the height back to `height`.
 
-**File → Print** creates a temporary print-only copy of the sanitized editor content, opens the browser print dialog, and removes the temporary copy after printing. The surrounding application page and editor controls are excluded. The Preview dialog also provides a Print action.
+## Print only the editor content
 
-Printing still follows the browser's print settings, available fonts, and page margins.
+**File → Print** prints the content without your page or the editor's buttons. It also works in a `readonly` editor. The [preview dialog](./code-and-preview.html) has a **Print** button too.
+
+The printout uses the editor's font, text size, line height and text color. Paper size, headers and footers come from the browser's print dialog.
+
+Printing always cleans the content with the package's default allowed tags. If you added your own tags with `allowedTags`, their text is printed but the tags are not.
