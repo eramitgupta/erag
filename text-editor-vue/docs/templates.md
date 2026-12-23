@@ -1,6 +1,6 @@
 ---
-title: "Content Templates in Vue 3 Editor"
-description: "Offer Vue 3 users a searchable picker of grouped HTML snippets defined under templates in :init, with sanitized preview and a template-insert event."
+title: "Content Templates in the Vue 3 Rich Text Editor"
+description: "Add reusable HTML templates to the Vue 3 rich text editor. Set up the searchable picker with preview, group items, use merge tags, and handle insert events."
 head:
     - - meta
       - name: robots
@@ -17,115 +17,123 @@ head:
 </div>
 
 
-# Content Templates in the Vue 3 Editor
+# Content templates for the Vue 3 editor
 
-A Vue 3 `<Editor>` can offer a picker of reusable HTML snippets, for example reply texts, proposal headers, or document outlines. Define them as `EditorTemplateItem` objects under `templates` in your `:init` binding and listen for `@template-insert` to run code after a user inserts one.
+Give people ready-made content to insert: reply texts, proposal intros, report outlines. They open **Templates** in the menubar, preview one, and insert it at the caret.
 
-Snippets can contain [merge tags](./merge-tags.html) like <code>&#123;&#123;client.name&#125;&#125;</code>; Step 5 of the [Laravel and Inertia guide](./laravel-integration.html) replaces them with real values after insertion.
+## Quick start
 
----
+Pass a `templates` object with your list. That is enough to turn the feature on.
 
-## Key Highlights
+```vue
+<script setup lang="ts">
+import { shallowRef } from 'vue';
+import {
+    Editor,
+    type EditorInit,
+    type EditorTemplateItem,
+} from '@erag/text-editor-vue';
+import '@erag/text-editor-vue/style.css';
 
-- 📋 **Consumer-defined content**: Templates come only from `init.templates.items`, so the list matches your app.
-- 🔍 **Searchable picker**: Filter by label or description, or switch between tabs built from each item's `group`.
-- 👁️ **Sanitized preview**: See how a template renders before it lands in the document.
-- 🎯 **Caret-aware insert**: The snippet is placed at the saved selection and the new HTML flows into `v-model`.
+const content = shallowRef('');
 
----
-
-## Configuration and Item Properties
-
-Define template items in `init.templates`:
-
-```ts
-import type { EditorInit, EditorTemplateItem } from '@erag/text-editor-vue';
-
-const templateItems: EditorTemplateItem[] = [
+const templates: EditorTemplateItem[] = [
     {
         id: 'message-received',
-        label: 'Message Received',
-        description: 'Confirm that a request was received.',
-        group: 'Quick Replies',
+        label: 'Message received',
+        description: 'Confirm that you got the request.',
+        group: 'Quick replies',
         content:
-            '<p>Hi {{client.name}},</p><p>We received your message and will get back to you shortly.</p>',
+            '<p>Hi there,</p><p>We got your message and will reply soon.</p>',
     },
     {
-        id: 'progress-update',
-        label: 'Progress Update',
-        description: 'Share a brief progress update with the client.',
-        group: 'Quick Replies',
+        id: 'proposal-intro',
+        label: 'Proposal intro',
+        description: 'Heading, short text, and a link.',
+        group: 'Proposals',
         content:
-            '<p>Hi {{client.name}},</p>' +
-            '<p>Just a quick note to let you know we are working on your request.</p>' +
-            '<p>Best regards,<br>{{consultant.name}}</p>',
-    },
-    {
-        id: 'hero-with-link',
-        label: 'Hero Header Block',
-        description: 'A reusable introduction block with call to action link.',
-        group: 'Hero Blocks',
-        content:
-            '<h2>Welcome, {{client.name}}</h2>' +
-            '<p>Your proposal is ready for review.</p>' +
-            '<p><a href="/proposals">Review Proposal</a></p>',
+            '<h2>Your proposal is ready</h2>' +
+            '<p><a href="/proposals">Review the proposal</a></p>',
     },
 ];
 
 const editorConfig: EditorInit = {
     templates: {
-        enabled: true,
-        items: templateItems,
+        items: templates,
+    },
+};
+</script>
+
+<template>
+    <Editor v-model="content" :init="editorConfig" />
+</template>
+```
+
+## Template options
+
+| Option    | Type                   | Default                        | What it does                                               |
+| --------- | ---------------------- | ------------------------------ | ---------------------------------------------------------- |
+| `items`   | `EditorTemplateItem[]` | `[]`                           | Your templates. The package has none built in.             |
+| `enabled` | `boolean`              | `true` when you pass an object | Set it to `false` to turn templates off but keep the list. |
+
+### Template item fields
+
+| Field         | Type               | Required | What it is for                                        |
+| ------------- | ------------------ | -------- | ----------------------------------------------------- |
+| `id`          | `string \| number` | Yes      | A unique ID for the template.                         |
+| `label`       | `string`           | Yes      | The name shown in the list.                           |
+| `content`     | `string`           | Yes      | The HTML to insert.                                   |
+| `description` | `string`           | No       | A short line under the name.                          |
+| `group`       | `string`           | No       | A heading to list it under. Without one: **General**. |
+
+## Show the Templates menu
+
+The **Templates** menu shows when you have at least one item. If you set your own `menubar` or `plugins` list, add `'templates'` to it:
+
+```ts
+const editorConfig: EditorInit = {
+    menubar: ['file', 'edit', 'insert', 'templates', 'format'],
+    templates: {
+        items: templates,
     },
 };
 ```
 
-| Option    | Type                   | Default | Description                                     |
-| --------- | ---------------------- | ------- | ----------------------------------------------- |
-| `enabled` | `boolean`              | `true`  | Enables an object-based template configuration. |
-| `items`   | `EditorTemplateItem[]` | `[]`    | Consumer-owned templates shown by the picker.   |
+See [menubar customization](./menubar-customization.html) for the other menus.
 
-No starter templates are bundled. The Templates menu appears only when the feature is enabled and at least one item is configured.
+## How the template picker works
 
-### Template Item Interface (`EditorTemplateItem`)
+1. **Search** by name, description, or group.
+2. **Click** a template to preview it.
+3. Click **Insert**, or double-click the template.
 
-| Property      | Type               | Required | Description                                                                  |
-| :------------ | :----------------- | :------- | :--------------------------------------------------------------------------- |
-| `id`          | `string \| number` | **Yes**  | Stable identifier for the template item.                                     |
-| `label`       | `string`           | **Yes**  | Display title shown in the list and dialog.                                  |
-| `content`     | `string`           | **Yes**  | HTML content string inserted into the editor.                                |
-| `group`       | `string`           | Optional | Category name for group tab filtering (e.g. `Quick Replies`, `Hero Blocks`). |
-| `description` | `string`           | Optional | Short summary description shown under the label.                             |
+The template goes in at the caret and replaces any selected text. The rest of the document stays as it is.
 
----
+The preview and the inserted HTML go through the editor's sanitizer, so tags and attributes outside your allowlist are removed. See [security and sanitization](./security.html).
 
-## Interactive Template Modal Dialog
+## Run code after a template is inserted
 
-Enabling templates adds a dynamic top-level **Templates** menubar entry when configured items exist. If `menubar` is an explicit array, include `'templates'` at the desired position, as shown in [menubar customization](./menubar-customization.html).
-
-Opening the modal presents:
-
-1. **Search Bar**: Instant filter by template name, description, or group.
-2. **Category Tabs**: Filter templates by specified `group` names.
-3. **Live Preview Frame**: Displays how the template's HTML will render once inserted.
-4. **Insert Button**: Inserts the selected template at the cursor location and closes the modal.
-
----
-
-## Template Events
-
-Listen to the `template-insert` event to trigger application behavior whenever a user inserts a template:
+Listen for `template-insert`. The payload is `{ item }`, the template that was picked. `v-model` already holds the new HTML when the event fires.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { Editor, type TemplateInsertEvent } from '@erag/text-editor-vue';
+import {
+    Editor,
+    type EditorInit,
+    type TemplateInsertEvent,
+} from '@erag/text-editor-vue';
 
 const content = shallowRef('');
 
-function handleTemplateInsert(event: TemplateInsertEvent) {
-    console.log('Inserted template ID:', event.item.id);
-    console.log('Inserted template label:', event.item.label);
+const editorConfig: EditorInit = {
+    templates: {
+        items: [{ id: 'hello', label: 'Hello', content: '<p>Hello!</p>' }],
+    },
+};
+
+function handleTemplateInsert(event: TemplateInsertEvent): void {
+    console.log('Inserted template', event.item.id);
 }
 </script>
 
@@ -136,4 +144,31 @@ function handleTemplateInsert(event: TemplateInsertEvent) {
         @template-insert="handleTemplateInsert"
     />
 </template>
+```
+
+## Use merge tags in a template
+
+Write the placeholder straight into `content`:
+
+```ts
+const greeting: EditorTemplateItem = {
+    id: 'greeting',
+    label: 'Greeting',
+    content: '<p>Hi {{client.name}},</p>',
+};
+```
+
+This inserts plain text, not a [merge tag](./merge-tags.html) chip. Your server can replace it all the same: see [replace merge tags with real values](./merge-tags.html#replace-merge-tags-with-real-values).
+
+To get a chip that people cannot edit by accident, write the chip markup in the template:
+
+```ts
+const greetingWithChip: EditorTemplateItem = {
+    id: 'greeting-chip',
+    label: 'Greeting with chip',
+    content:
+        '<p>Hi <span class="erag-merge-tag" data-erag-merge-tag="true"' +
+        ' data-erag-merge-tag-value="{{client.name}}"' +
+        ' contenteditable="false">{{client.name}}</span>,</p>',
+};
 ```
