@@ -1,5 +1,5 @@
 ---
-title: "Contribute to the Vue 3 Rich Text Editor Package"
+title: "Contribute to the Vue 3 Rich Text Editor"
 description: "Set up @erag/text-editor-vue on your computer, run the tests, check formatting and types, build the package, and open a pull request."
 head:
     - - meta
