@@ -1,6 +1,6 @@
 ---
-title: "Vue Editor Props, Events and Slots"
-description: "Look up the Vue 3 Editor API: modelValue for v-model, readonly and disabled props, emitted events, named slots, and methods exposed through a template ref."
+title: "Vue Rich Text Editor API: Props, Events, Slots"
+description: "API reference for the Vue 3 Editor component: props, v-model, events, slots, headless controls and the methods you can call through a template ref."
 head:
     - - meta
       - name: robots
@@ -17,11 +17,11 @@ head:
 </div>
 
 
-# Vue 3 API reference: props, emits, slots, and exposed methods
+# Vue 3 editor API reference
 
-In a Vue template, `Editor` works like any other component: bind content with `v-model`, listen with `@` handlers, fill named slots, and call exposed methods through `useTemplateRef`. The snippets use `<script setup lang="ts">` and the types published with `@erag/text-editor-vue`. See the [configuration reference](./configuration.html) for everything `init` accepts, or the [examples page](./examples.html) for complete components.
+Everything the `Editor` component accepts, emits and exposes. For the options inside `init`, see the [configuration reference](./configuration.html). For full components you can copy, see the [examples](./examples.html).
 
-## Runtime exports
+## Package exports
 
 ```ts
 import {
@@ -31,13 +31,13 @@ import {
 } from '@erag/text-editor-vue';
 ```
 
-| Export                        | Purpose                                                                                                                                                                                                                       |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Editor`                      | The Vue component used to render the editor.                                                                                                                                                                                  |
-| `defaultEditorConfig`         | The resolved default configuration. Treat it as read-only; pass your overrides through `init`.                                                                                                                                |
-| `sanitizeHtml(html, options)` | Sanitizes an HTML string using explicit `allowedTags`, `allowedAttributes`, and `allowRelativeUrls` options. It returns an empty string when browser DOM APIs are unavailable; sanitize untrusted HTML on the server as well. |
+| Export                        | What it is                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `Editor`                      | The editor component.                                                             |
+| `defaultEditorConfig`         | The default options. Read from it, but pass your changes through `init`.          |
+| `sanitizeHtml(html, options)` | Cleans an HTML string with the tags, attributes and URL rule you pass.            |
 
-Most consumers should configure `init.sanitize` and let `Editor` call the sanitizer. The direct utility is useful when preparing a browser-side preview with the same allowlist.
+The editor already cleans its own content. Use `sanitizeHtml` when you show saved HTML somewhere else, as in [rendering saved HTML](./security.html#rendering-saved-html-with-v-html).
 
 ```ts
 const safeHtml = sanitizeHtml('<p>Hello</p><script>alert(1)</script>', {
@@ -47,17 +47,19 @@ const safeHtml = sanitizeHtml('<p>Hello</p><script>alert(1)</script>', {
 });
 ```
 
+It runs in the browser only. On the server it returns an empty string.
+
 ## Props (`EditorProps`)
 
 | Prop         | Type         | Default              | Description                                                                                |
 | ------------ | ------------ | -------------------- | ------------------------------------------------------------------------------------------ |
-| `modelValue` | `string`     | `''`                 | HTML controlled by `v-model`.                                                              |
-| `init`       | `EditorInit` | package defaults     | Partial editor configuration. It is normalized reactively and is not mutated.              |
-| `disabled`   | `boolean`    | `false`              | Disables editing and editor actions.                                                       |
-| `readonly`   | `boolean`    | `false`              | Prevents content changes while keeping safe viewing actions available.                     |
-| `id`         | `string`     | —                    | Applied to the editable content element.                                                   |
-| `name`       | `string`     | —                    | Adds a hidden form input containing the current HTML.                                      |
-| `ariaLabel`  | `string`     | `'Rich text editor'` | Accessible label for the editing surface. In templates, use `aria-label` or `:aria-label`. |
+| `modelValue` | `string`     | `''`                 | The HTML content. Use it with `v-model`.                                                   |
+| `init`       | `EditorInit` | package defaults     | Your [options](./configuration.html). Reactive.                                            |
+| `disabled`   | `boolean`    | `false`              | Turns the whole editor off.                                                                |
+| `readonly`   | `boolean`    | `false`              | Stops changes, but reading, copying, preview and print still work.                         |
+| `id`         | `string`     | —                    | The `id` of the text area.                                                                 |
+| `name`       | `string`     | —                    | Adds a hidden form input with the current HTML, for normal form posts.                     |
+| `ariaLabel`  | `string`     | `'Rich text editor'` | The label screen readers announce. In a template, write `aria-label`.                      |
 
 ```vue
 <Editor
@@ -72,26 +74,27 @@ const safeHtml = sanitizeHtml('<p>Hello</p><script>alert(1)</script>', {
 
 ## Events (`EditorEmits`)
 
-| Event               | Payload               | When it is emitted                                                |
+| Event               | Payload               | When it fires                                                     |
 | ------------------- | --------------------- | ----------------------------------------------------------------- |
-| `update:modelValue` | `string`              | HTML actually changed. Duplicate model updates are not emitted.   |
-| `click`             | `MouseEvent`          | The editable area is clicked.                                     |
-| `focus`             | `FocusEvent`          | The editable area receives focus.                                 |
-| `blur`              | `FocusEvent`          | The editable area loses focus.                                    |
-| `input`             | `InputEvent`          | A native editor input is handled.                                 |
-| `change`            | `string`              | On blur, when HTML changed since the previous committed value.    |
+| `update:modelValue` | `string`              | The HTML changed. This is what `v-model` listens to.              |
+| `click`             | `MouseEvent`          | The text area is clicked.                                         |
+| `focus`             | `FocusEvent`          | The text area gets focus.                                         |
+| `blur`              | `FocusEvent`          | The text area loses focus.                                        |
+| `input`             | `InputEvent`          | The user types or deletes.                                        |
+| `change`            | `string`              | On blur, if the HTML changed since the last time.                 |
 | `keydown`           | `KeyboardEvent`       | A key is pressed in the editor.                                   |
-| `paste`             | `ClipboardEvent`      | A paste action is handled.                                        |
-| `ready`             | `HTMLElement`         | The editable root is connected on the client.                     |
-| `selection-change`  | `Selection`           | The browser selection changes while the editor is active.         |
-| `resize`            | `{ height: number }`  | The bottom resize handle changes editor height.                   |
-| `mention-search`    | `MentionSearchEvent`  | A debounced mention search starts.                                |
+| `paste`             | `ClipboardEvent`      | Something is pasted.                                              |
+| `ready`             | `HTMLElement`         | The editor is on the page and ready to use.                       |
+| `selection-change`  | `Selection`           | The caret or selection moves inside the editor.                   |
+| `resize`            | `{ height: number }`  | The user drags the resize handle.                                 |
+| `mention-search`    | `MentionSearchEvent`  | A mention search starts.                                          |
 | `mention-select`    | `MentionSelectEvent`  | A mention is inserted.                                            |
-| `mention-remove`    | `MentionRemoveEvent`  | A complete mention token is removed.                              |
+| `mention-remove`    | `MentionRemoveEvent`  | A mention is removed.                                             |
 | `merge-tag-select`  | `MergeTagSelectEvent` | A merge tag is inserted.                                          |
-| `merge-tag-remove`  | `MergeTagRemoveEvent` | A complete merge-tag token is removed.                            |
-| `template-insert`   | `TemplateInsertEvent` | A configured template is inserted.                                |
-| `image-remove`      | `ImageDeleteInfo`     | An image is removed after any configured delete handler succeeds. |
+| `merge-tag-remove`  | `MergeTagRemoveEvent` | A merge tag is removed.                                           |
+| `template-insert`   | `TemplateInsertEvent` | A template is inserted.                                           |
+| `image-remove`      | `ImageDeleteInfo`     | An image is removed, after your delete handler succeeds.          |
+| `image-upload-error` | `{ file: File; message: string }` | A pasted image could not be uploaded.                 |
 
 ```vue
 <Editor
@@ -100,12 +103,17 @@ const safeHtml = sanitizeHtml('<p>Hello</p><script>alert(1)</script>', {
     @change="saveDraft"
     @resize="({ height }) => console.log(height)"
     @image-remove="handleImageRemove"
+    @image-upload-error="({ message }) => showToast(message)"
 />
 ```
 
+::: tip After 1.3.0
+`image-upload-error` is not in version 1.3.0. It arrives with the next release.
+:::
+
 ## Exposed methods (`EditorInstance`)
 
-Use a typed template ref when another control needs to call the editor directly.
+Use a template ref when a button or other code outside the editor needs to control it.
 
 ```vue
 <script setup lang="ts">
@@ -128,35 +136,52 @@ function insertGreeting(): void {
 
 | Method              | Result                | Description                                            |
 | ------------------- | --------------------- | ------------------------------------------------------ |
-| `focus()`           | `void`                | Focuses the editable area.                             |
-| `blur()`            | `void`                | Removes focus from it.                                 |
-| `getHtml()`         | `string`              | Returns current normalized HTML.                       |
-| `setHtml(value)`    | `void`                | Replaces content and publishes the change.             |
-| `getText()`         | `string`              | Returns plain text.                                    |
-| `clear()`           | `void`                | Replaces content with an empty string.                 |
-| `insertHtml(value)` | `void`                | Sanitizes and inserts HTML at the saved selection.     |
-| `insertText(value)` | `void`                | Escapes and inserts plain text.                        |
-| `selectAll()`       | `void`                | Selects the editor content.                            |
-| `undo()` / `redo()` | `void`                | Moves through editor history when possible.            |
-| `openSourceCode()`  | `void`                | Opens the source-code dialog.                          |
-| `openPreview()`     | `void`                | Opens the preview dialog.                              |
-| `getRootElement()`  | `HTMLElement \| null` | Returns the editable root, not the outer editor shell. |
+| `focus()`           | `void`                | Puts the caret in the editor.                          |
+| `blur()`            | `void`                | Takes focus away.                                      |
+| `getHtml()`         | `string`              | Returns the current HTML.                              |
+| `setHtml(value)`    | `void`                | Replaces all content and updates `v-model`.            |
+| `getText()`         | `string`              | Returns the text without HTML.                         |
+| `clear()`           | `void`                | Empties the editor.                                    |
+| `insertHtml(value)` | `void`                | Cleans the HTML and inserts it at the caret.           |
+| `insertText(value)` | `void`                | Inserts plain text at the caret.                       |
+| `selectAll()`       | `void`                | Selects everything.                                    |
+| `undo()` / `redo()` | `void`                | Goes one step back or forward.                         |
+| `openSourceCode()`  | `void`                | Opens the Source code dialog.                          |
+| `openPreview()`     | `void`                | Opens the Preview dialog.                              |
+| `getRootElement()`  | `HTMLElement \| null` | Returns the text area element.                         |
 
-The `openSourceCode()` and `openPreview()` methods open the dialogs covered in [code, preview, and fullscreen](./code-and-preview.html).
+The Source code and Preview dialogs are described in [code, preview, and fullscreen](./code-and-preview.html).
+
+### Controls for your own toolbar
+
+These five are on the ref and in the `#controls` slot. The [headless guide](./headless.html) shows them in use and lists every command and dialog name.
+
+| Method                        | Result                   | Description                                                   |
+| ----------------------------- | ------------------------ | ------------------------------------------------------------- |
+| `runCommand(command, value?)` | `void`                   | Runs a command, such as `bold` or `formatBlock` with `h2`.    |
+| `openDialog(dialog)`          | `void`                   | Opens a built-in dialog, such as `link` or `table`.           |
+| `isActive(command, value?)`   | `boolean`                | Whether a format is on at the caret.                          |
+| `canRun(command)`             | `boolean`                | Whether a command can run now.                                |
+| `getFormats()`                | `EditorSelectionFormats` | The block, font family and font size at the caret.            |
+
+::: tip After 1.3.0
+These methods and the `controls` slot are not in version 1.3.0. They arrive with the next release.
+:::
 
 ## Slots
 
-| Slot              | Props              | Purpose                                                |
+| Slot              | Props              | Use it for                                             |
 | ----------------- | ------------------ | ------------------------------------------------------ |
-| `toolbar-start`   | —                  | Content before toolbar groups.                         |
-| `toolbar-end`     | —                  | Content after toolbar groups.                          |
-| `menubar-end`     | —                  | Content at the end of the menubar.                     |
-| `statusbar-start` | —                  | Content before the status information.                 |
-| `statusbar-end`   | —                  | Content after the status information.                  |
-| `empty`           | —                  | Custom empty-state content inside the editable canvas. |
-| `mention-item`    | `{ item, active }` | Custom mention result rendering.                       |
-| `mention-loading` | `{ query }`        | Custom mention loading state.                          |
-| `mention-empty`   | `{ query }`        | Custom mention empty state.                            |
-| `mention-error`   | `{ query, retry }` | Custom mention error state.                            |
+| `controls`        | `EditorControls`   | Your own toolbar, above the content. See [headless mode](./headless.html). |
+| `toolbar-start`   | —                  | Your content before the toolbar buttons.               |
+| `toolbar-end`     | —                  | Your content after the toolbar buttons.                |
+| `menubar-end`     | —                  | Your content at the end of the menubar.                |
+| `statusbar-start` | —                  | Your content at the start of the status bar.           |
+| `statusbar-end`   | —                  | Your content at the end of the status bar.             |
+| `empty`           | —                  | What shows while the editor is empty.                  |
+| `mention-item`    | `{ item, active }` | How one mention result looks.                          |
+| `mention-loading` | `{ query }`        | What shows while mentions load.                        |
+| `mention-empty`   | `{ query }`        | What shows when no mention matches.                    |
+| `mention-error`   | `{ query, retry }` | What shows when the mention search fails.              |
 
-Slots add presentation only; editor keyboard handling and selection management remain internal.
+Slots change how things look. The editor still handles the keyboard and the selection.
