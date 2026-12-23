@@ -1,5 +1,5 @@
 ---
-title: "Vue 3 Editor Lists: Bullets, Numbers and Checklists"
+title: "Vue 3 Editor Lists, Checklists and Indents"
 description: "Add bulleted and numbered lists, marker styles, checklists that save their ticks, nested items and indent buttons to the Vue 3 editor with toolbar keywords."
 head:
     - - meta
