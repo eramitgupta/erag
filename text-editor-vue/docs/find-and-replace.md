@@ -1,5 +1,5 @@
 ---
-title: "Find and Replace Text in the Vue 3 Rich Text Editor"
+title: "Find and Replace in the Vue 3 Editor"
 description: "Search the content of the Vue 3 editor, step through the matches, and replace one or all of them with match case, whole word and a single undo step."
 head:
     - - meta
