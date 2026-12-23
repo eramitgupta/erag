@@ -11,9 +11,11 @@ interface CodeToken {
 
 interface HomeEditorCodeProps {
     code: string;
+    label?: string;
 }
 
-const props = defineProps<HomeEditorCodeProps>();
+const { code, label = 'Complete Vue editor example' } =
+    defineProps<HomeEditorCodeProps>();
 
 const tokenPattern =
     /(\/\/.*$|\/\*.*?\*\/|<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|`(?:\\.|[^`])*`|'(?:\\.|[^'])*'|"(?:\\.|[^"])*"|\b(?:as|async|await|const|else|export|false|from|function|if|import|interface|let|new|null|return|true|type|undefined)\b|\b(?:AbortSignal|Array|Blob|EditorInit|EditorInstance|EditorTemplateItem|ImageDeleteInfo|MentionItem|MentionRemoveEvent|MentionSelectEvent|MergeTagItem|MergeTagRemoveEvent|MergeTagSelectEvent|Readonly|Record|TemplateInsertEvent|string|void)\b|\b\d+(?:\.\d+)?\b)/g;
@@ -120,12 +122,12 @@ function tokenizeLine(line: string): CodeToken[] {
 }
 
 const highlightedLines = computed(() =>
-    props.code.split('\n').map(tokenizeLine),
+    code.split('\n').map(tokenizeLine),
 );
 </script>
 
 <template>
-    <ol class="home-editor-code" aria-label="Complete Vue editor example">
+    <ol class="home-editor-code" :aria-label="label">
         <li
             v-for="(line, lineIndex) in highlightedLines"
             :key="lineIndex"
